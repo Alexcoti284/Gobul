@@ -14,6 +14,8 @@ const pg = new EmbeddedPostgres({
   persistent: true,
   // Windows would otherwise pick a legacy code page.
   initdbFlags: ["--encoding=UTF8", "--locale=C"],
+  // macOS and Linux need some links that npm 12 does not let the package create.
+  autoRehydrateSymlinks: true,
   onLog: () => {},
 });
 
