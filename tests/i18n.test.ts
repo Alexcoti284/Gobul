@@ -21,7 +21,7 @@ const english = new Map(flatten(en));
 
 // Names of the variables and tags of a message: "{count}", "<link>".
 const slots = (text: string) =>
-  [...new Set(text.match(/\{\w+|<\w+>/g) ?? [])].sort();
+  [...new Set(text.match(/\{\w+(?=[,}])|<\w+>/g) ?? [])].sort();
 
 describe("translations", () => {
   it("have the same keys in Spanish and English", () => {

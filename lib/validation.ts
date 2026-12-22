@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+import { lengthSources, modalities, speciesIds } from "@/data/catalog";
+
+import { parseDecimal } from "./decimal";
+
 // Messages are keys of "errors" in messages/*.json, so forms can translate them.
 
 const requiredText = (max: number) =>
@@ -40,3 +44,86 @@ export const profileSchema = z.object({
   bio: optionalText(280),
   area: optionalText(60),
 });
+
+// For the ids that come in the address.
+export const isId = (value: unknown): value is string =>
+  z.guid().safeParse(value).success;
+
+const optionalId = z
+  .string()
+  .nullish()
+  .transform((id) => id || null)
+  .pipe(z.guid("notFound").nullable());
+
+// Forms send every date in UTC. Five minutes of margin for clocks that run fast.
+const pastDate = z.iso
+  .datetime("dateInvalid")
+  .transform((text) => new Date(text))
+  .refine(
+    (date) =>
+      date.getFullYear() >= 1950 && date.getTime() < Date.now() + 5 * 60_000,
+    "dateInvalid",
+  );
+
+// Turns what the angler typed, in cm or kg, into whole mm or g. Zero is not a
+// measurement: leaving the field empty is how you say you don't know.
+const measurement = (perUnit: number, max: number, message: string) =>
+  z
+    .string()
+    .nullish()
+    .transform((text, ctx) => {
+      if (!text?.trim()) return null;
+      const value = Math.round(parseDecimal(text) * perUnit);
+      if (value >= 1 && value <= max) return value;
+      ctx.addIssue({ code: "custom", message });
+      return z.NEVER;
+    });
+
+const isPublic = z.string().transform((value) => value === "on");
+
+export const catchSchema = z.object({
+  speciesId: z.enum(speciesIds, "speciesRequired"),
+  caughtAt: pastDate,
+  length: measurement(10, 5_000, "lengthInvalid"),
+  lengthSource: z.enum(lengthSources).catch("manual"),
+  weight: measurement(1_000, 1_000_000, "weightInvalid"),
+  bait: optionalText(80),
+  tripId: optionalId,
+  spotId: optionalId,
+  released: z
+    .enum(["", "yes", "no"])
+    .nullish()
+    .transform((value) => (value ? value === "yes" : null)),
+  isPublic,
+});
+
+export const newCatchSchema = catchSchema.extend({
+  // Made by the phone, so that sending the same catch twice saves it once.
+  id: z.string().regex(/^[0-9a-f]{32}$/),
+});
+
+export const tripSchema = z.object({
+  spotId: optionalId,
+  modality: z
+    .enum(["", ...modalities])
+    .nullish()
+    .transform((value) => value || null),
+  gearIds: z.array(z.guid("notFound")).max(30, "tooLong"),
+  notes: optionalText(1_000),
+  isPublic,
+});
+
+export const startedAtSchema = z.object({ startedAt: pastDate });
+
+const wholeNumber = (max: number) =>
+  z.coerce
+    .number("durationInvalid")
+    .int("durationInvalid")
+    .min(0)
+    .max(max, "durationInvalid");
+
+// In minutes.
+export const durationSchema = z
+  .object({ hours: wholeNumber(72), minutes: wholeNumber(59) })
+  .transform(({ hours, minutes }) => hours * 60 + minutes)
+  .refine((total) => total > 0, { error: "durationInvalid", path: ["hours"] });
