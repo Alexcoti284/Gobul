@@ -1,33 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Camera } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { updateProfileAction } from "@/actions/account";
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
+import { PhotoButton } from "@/components/photo-button";
 import { UserAvatar } from "@/components/ui/avatar";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import type { CurrentUser } from "@/lib/auth";
-import { shrinkPhoto } from "@/lib/shrink-photo";
-import { cn } from "@/lib/utils";
 
 export function ProfileForm({ user }: { user: CurrentUser }) {
   const t = useTranslations("settings");
-  const errors = useTranslations("errors");
   // undefined: unchanged; null: removed
   const [photo, setPhoto] = useState<{ file: File; url: string } | null>();
-
-  async function choose(file: File | undefined) {
-    if (!file) return;
-    try {
-      const small = await shrinkPhoto(file, 800);
-      setPhoto({ file: small, url: URL.createObjectURL(small) });
-    } catch {
-      toast.error(errors("photoType"));
-    }
-  }
 
   return (
     <ActionForm
@@ -55,21 +42,15 @@ export function ProfileForm({ user }: { user: CurrentUser }) {
           />
         )}
         <div className="flex flex-wrap gap-3">
-          <label
-            className={cn(
-              buttonVariants({ variant: "secondary", size: "sm" }),
-              "has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea",
-            )}
+          <PhotoButton
+            size="sm"
+            maxSide={800}
+            onPhoto={(file) =>
+              setPhoto({ file, url: URL.createObjectURL(file) })
+            }
           >
-            <Camera aria-hidden />
             {t("changePhoto")}
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              className="sr-only"
-              onChange={(event) => choose(event.target.files?.[0])}
-            />
-          </label>
+          </PhotoButton>
           {(photo || (user.avatar && photo === undefined)) && (
             <Button variant="ghost" size="sm" onClick={() => setPhoto(null)}>
               {t("removePhoto")}

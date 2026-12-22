@@ -1,0 +1,162 @@
+import { eq } from "drizzle-orm";
+import { Pencil, Plus } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getFormatter, getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
+
+import { deleteTripAction } from "@/actions/trips";
+import { Author } from "@/components/author";
+import { BackLink } from "@/components/back-link";
+import { CatchCard } from "@/components/catch-card";
+import { ConfirmDelete } from "@/components/confirm-delete";
+import { Duration, NotLogged } from "@/components/measures";
+import { SpotName } from "@/components/spot-name";
+import { Button } from "@/components/ui/button";
+import { listCatches } from "@/db/queries/catches";
+import { getTrip } from "@/db/queries/trips";
+import { catches } from "@/db/schema";
+import { requireUser } from "@/lib/auth";
+import { isId } from "@/lib/validation";
+
+import { ActiveTrip } from "./active-trip";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("trip"))("one") };
+}
+
+export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
+  const user = await requireUser();
+  const { id } = await params;
+  const trip = isId(id) && (await getTrip(user.id, id));
+  if (!trip) notFound();
+
+  const t = await getTranslations();
+  const format = await getFormatter();
+  const caught = await listCatches(user.id, eq(catches.tripId, id), {
+    limit: 200,
+  });
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      {trip.isMine ? (
+        <BackLink href="/trips">{t("trip.title")}</BackLink>
+      ) : (
+        <Author user={trip.user} />
+      )}
+
+      <h1 className="mt-3 text-3xl first-letter:uppercase">
+        {format.dateTime(trip.startedAt, { dateStyle: "full" })}
+      </h1>
+
+      {trip.isMine && <ActiveTrip trip={trip} catches={caught} />}
+
+      <dl className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-white">
+        <Row label={t("trip.startedAt")}>
+          {format.dateTime(trip.startedAt, { timeStyle: "short" })}
+        </Row>
+        {trip.endedAt && (
+          <Row label={t("trip.duration")}>
+            <Duration from={trip.startedAt} to={trip.endedAt} />
+          </Row>
+        )}
+        <Row label={t("trip.spot")}>
+          <SpotName spot={trip.spot} link />
+        </Row>
+        <Row label={t("trip.modality")}>
+          {trip.modality ? t(`modality.${trip.modality}`) : <NotLogged />}
+        </Row>
+        <Row label={t("trip.gear")}>
+          {trip.gear.length > 0 ? (
+            <ul>
+              {trip.gear.map((item) => (
+                <li key={item.id}>
+                  {[item.name, item.brand].filter(Boolean).join(" · ")}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <NotLogged />
+          )}
+        </Row>
+        <Row label={t("trip.notes")} wide={!!trip.notes}>
+          {trip.notes ? (
+            <span className="font-semibold whitespace-pre-line">
+              {trip.notes}
+            </span>
+          ) : (
+            <NotLogged />
+          )}
+        </Row>
+      </dl>
+
+      {trip.isMine && (
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <Button variant="secondary" size="sm" asChild>
+            <Link href={`/trips/${id}/edit`}>
+              <Pencil aria-hidden />
+              {t("common.edit")}
+            </Link>
+          </Button>
+          <ConfirmDelete
+            label={t("trip.delete")}
+            title={t("trip.deleteTitle")}
+            text={t("trip.deleteText")}
+            action={deleteTripAction.bind(null, id)}
+          />
+        </div>
+      )}
+
+      <section className="mt-10">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-2xl">{t("trip.catches")}</h2>
+          {trip.isMine && trip.endedAt && (
+            <Button variant="secondary" size="sm" asChild>
+              <Link href={`/log/catch?trip=${id}`}>
+                <Plus aria-hidden strokeWidth={3} />
+                {t("common.add")}
+              </Link>
+            </Button>
+          )}
+        </div>
+        {caught.length > 0 ? (
+          <ul className="mt-4 grid gap-4">
+            {caught.map((item) => (
+              <li key={item.id}>
+                <CatchCard catch={item} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 text-soft">
+            {trip.isMine ? t("trip.noCatchesText") : t("trip.noCatchesTitle")}
+          </p>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function Row({
+  label,
+  wide,
+  children,
+}: {
+  label: string;
+  wide?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`flex min-h-14 gap-x-6 gap-y-1 border-b-2 border-sand-1 px-4 py-3 last:border-0 ${wide ? "flex-col" : "items-center justify-between"}`}
+    >
+      <dt className="shrink-0 font-bold text-soft">{label}</dt>
+      <dd
+        className={`min-w-0 font-extrabold break-words ${wide ? "" : "text-right"}`}
+      >
+        {children}
+      </dd>
+    </div>
+  );
+}

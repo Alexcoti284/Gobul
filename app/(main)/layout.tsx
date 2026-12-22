@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { ActiveTripBar } from "@/components/active-trip-bar";
 import { BottomNav } from "@/components/bottom-nav";
 import { Sidebar } from "@/components/sidebar";
+import { getActiveTrip } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
 
 export default async function MainLayout({
@@ -12,6 +14,7 @@ export default async function MainLayout({
 }) {
   const user = await requireUser();
   const t = await getTranslations("nav");
+  const trip = await getActiveTrip(user.id);
 
   return (
     <>
@@ -26,6 +29,7 @@ export default async function MainLayout({
         id="content"
         className="mx-auto max-w-5xl px-4 pt-6 pb-32 lg:pr-8 lg:pb-12 lg:pl-72 xl:max-w-6xl"
       >
+        {trip && <ActiveTripBar trip={trip} />}
         {children}
       </main>
       <BottomNav username={user.username} />
