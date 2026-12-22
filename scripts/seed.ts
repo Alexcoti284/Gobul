@@ -223,7 +223,7 @@ async function addAngler(
           ? Math.max(10, Math.round(grams / 10) * 10)
           : null,
         bait: chance(0.8) ? pick(random, plan.baits) : null,
-        spotId,
+        spotId: isLoose ? spotId : null, // in a trip, its spot counts
         released: chance(0.85) ? chance(0.75) : null,
         photo: hasPhoto
           ? await savePhoto(await catchPhoto(speciesId, plan.ground, random))

@@ -266,6 +266,7 @@
     "weightKg": "Weight in kg",
     "hiddenSpot": "Private spot",
     "noTrip": "Not part of a trip",
+    "sameSpot": "Same as the trip",
     "public": "Public catch",
     "publicText": "Shows in the feed, on your profile and on the leaderboard. A private spot stays hidden.",
     "addPhoto": "Add photo",
@@ -355,7 +356,7 @@
     "saved": "Trip saved",
     "delete": "Delete trip",
     "deleteTitle": "Delete this trip?",
-    "deleteText": "Its catches are kept in your log, just without a trip. Everything else is gone for good.",
+    "deleteText": "Its catches stay in your log, just without the trip or its spot. This can’t be undone.",
     "by": "Trip by {name}",
     "speciesCount": "Species"
   },

@@ -149,10 +149,14 @@ export default async function CatchPage({
             {t("catch.spot")}
             <select
               name="spotId"
-              defaultValue={c.spot && c.spot !== "hidden" ? c.spot.id : ""}
+              defaultValue={
+                c.hasOwnSpot && c.spot && c.spot !== "hidden" ? c.spot.id : ""
+              }
               className={`${inputClass} mt-1.5`}
             >
-              <option value="">{t("common.notLogged")}</option>
+              <option value="">
+                {t(c.trip?.hasSpot ? "catch.sameSpot" : "common.notLogged")}
+              </option>
               {spots.map((spot) => (
                 <option key={spot.id} value={spot.id}>
                   {spot.name}
