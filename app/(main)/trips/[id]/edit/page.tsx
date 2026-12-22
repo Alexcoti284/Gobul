@@ -5,7 +5,9 @@ import { getTranslations } from "next-intl/server";
 import { updateTripAction } from "@/actions/trips";
 import { BackLink } from "@/components/back-link";
 import { TripForm } from "@/components/trip-form";
-import { getOwnGear, getOwnSpots, getTrip } from "@/db/queries/trips";
+import { listGear } from "@/db/queries/gear";
+import { getOwnSpots } from "@/db/queries/spots";
+import { getTrip } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
 import { isId } from "@/lib/validation";
 
@@ -30,7 +32,7 @@ export default async function EditTripPage({
         withTimes
         trip={trip}
         spots={await getOwnSpots(user.id)}
-        gear={await getOwnGear(user.id)}
+        gear={await listGear(user.id)}
         action={updateTripAction.bind(null, id)}
         submitLabel={t("common.save")}
       />

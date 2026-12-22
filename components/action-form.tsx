@@ -46,6 +46,8 @@ export function ActionForm<T>({
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // A form in a dialog may have been opened from another form.
+    event.stopPropagation();
     const data = new FormData(event.currentTarget);
     startTransition(async () => {
       const result = await action(data);

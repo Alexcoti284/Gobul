@@ -45,7 +45,7 @@ export async function SpeciesSheet({
   );
   const date = (value: Date) => format.dateTime(value, { dateStyle: "medium" });
   const logCatch = (
-    <Button size="lg" asChild>
+    <Button asChild>
       <Link href={`/log/catch?species=${speciesId}`}>
         <Plus aria-hidden strokeWidth={3} />
         {t("trip.addCatch")}
@@ -54,7 +54,7 @@ export async function SpeciesSheet({
   );
 
   return (
-    <article className="mx-auto max-w-3xl">
+    <article>
       <div className="mt-2 grid items-center gap-6 sm:grid-cols-[1.2fr_1fr]">
         <div
           className={`pebble p-6 sm:p-8 ${summary.count > 0 ? "bg-turquoise-2" : "bg-sea-1"}`}
@@ -81,7 +81,7 @@ export async function SpeciesSheet({
         </EmptyState>
       ) : (
         <>
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-12 [&>div]:sm:col-span-3 [&>div:first-child]:max-sm:col-span-2 [&>div:nth-child(-n+3)]:sm:col-span-4">
             <Fact label={t("bestiary.times")}>
               {format.number(summary.count)}
             </Fact>

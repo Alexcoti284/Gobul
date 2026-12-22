@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { mapTiles } from "@/config/site";
+
 const isDev = process.env.NODE_ENV === "development";
 
 // Strict Content Security Policy. Next.js reads the nonce from the request
@@ -10,7 +12,7 @@ export function proxy(request: NextRequest) {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data: https://tile.openstreetmap.org",
+    `img-src 'self' blob: data: ${new URL(mapTiles.url).origin}`,
     `connect-src 'self'${isDev ? " ws:" : ""}`,
     "worker-src 'self'",
     "object-src 'none'",

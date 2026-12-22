@@ -101,25 +101,3 @@ export async function listTrips(
   }));
 }
 export type TripSummary = Awaited<ReturnType<typeof listTrips>>[number];
-
-// What the forms offer to choose from.
-export async function getOwnSpots(userId: string) {
-  return db
-    .select({ id: spots.id, name: spots.name })
-    .from(spots)
-    .where(eq(spots.userId, userId))
-    .orderBy(asc(spots.name));
-}
-
-export async function getOwnGear(userId: string) {
-  return db
-    .select({
-      id: gear.id,
-      type: gear.type,
-      name: gear.name,
-      brand: gear.brand,
-    })
-    .from(gear)
-    .where(eq(gear.userId, userId))
-    .orderBy(asc(gear.type), asc(gear.name));
-}

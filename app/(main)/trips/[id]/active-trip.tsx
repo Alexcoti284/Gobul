@@ -41,11 +41,11 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
           <p className="font-display text-5xl font-semibold">
             <Timer since={trip.startedAt} />
           </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-4">
+          <div className="mt-5 flex flex-col gap-4 sm:flex-row">
             <Button
               variant="secondary"
               size="lg"
-              className="flex-1 border-0 [--edge:var(--color-turquoise-edge)]"
+              className="border-0 [--edge:var(--color-turquoise-edge)] sm:flex-1"
               asChild
             >
               <Link href={`/log/catch?trip=${trip.id}`}>
@@ -56,7 +56,7 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
             <Button
               variant="sea"
               size="lg"
-              className="flex-1"
+              className="sm:flex-1"
               onClick={() => {
                 setForgotten(Date.now() - trip.startedAt.getTime() > FORGOTTEN);
                 setOpen(true);

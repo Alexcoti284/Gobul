@@ -1,12 +1,17 @@
 "use client";
 
-import Link from "next/link";
+import { Plus } from "lucide-react";
 import { useTimeZone, useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
+import { GearDialog } from "@/components/gear-dialog";
+import { SpotDialog } from "@/components/map/spot-dialog";
 import { Pill, PillGroup } from "@/components/pill";
 import { Switch } from "@/components/switch";
-import { gearTypes, modalities, type GearType } from "@/data/catalog";
+import { Button } from "@/components/ui/button";
+import { gearTypes, modalities } from "@/data/catalog";
+import type { GearItem } from "@/db/queries/gear";
 import type { TripDetail } from "@/db/queries/trips";
 import type { Result } from "@/lib/action";
 import { fromLocalInput, toLocalInput } from "@/lib/dates";
@@ -16,7 +21,7 @@ type TripFormProps = {
   withTimes?: boolean;
   trip?: TripDetail;
   spots: { id: string; name: string }[];
-  gear: { id: string; type: GearType; name: string; brand: string | null }[];
+  gear: GearItem[];
   action: (data: FormData) => Promise<Result>;
   submitLabel: string;
 };
@@ -31,6 +36,11 @@ export function TripForm({
 }: TripFormProps) {
   const t = useTranslations();
   const timeZone = useTimeZone();
+  const [spotId, setSpotId] = useState(
+    trip?.spot && trip.spot !== "hidden" ? trip.spot.id : "",
+  );
+  // Gear created from here comes already chosen.
+  const [added, setAdded] = useState<string[]>([]);
   const minutes =
     trip?.endedAt &&
     Math.max(
@@ -61,25 +71,32 @@ export function TripForm({
         <DurationFields minutes={minutes ?? undefined} />
       )}
 
-      <Field
-        name="spotId"
-        label={t("trip.spot")}
-        render={(props) => (
-          <select
-            {...props}
-            defaultValue={
-              trip?.spot && trip.spot !== "hidden" ? trip.spot.id : ""
-            }
-          >
-            <option value="">{t("common.notLogged")}</option>
-            {spots.map((spot) => (
-              <option key={spot.id} value={spot.id}>
-                {spot.name}
-              </option>
-            ))}
-          </select>
-        )}
-      />
+      <div>
+        <Field
+          name="spotId"
+          label={t("trip.spot")}
+          render={(props) => (
+            <select
+              {...props}
+              value={spotId}
+              onChange={(event) => setSpotId(event.target.value)}
+            >
+              <option value="">{t("common.notLogged")}</option>
+              {spots.map((spot) => (
+                <option key={spot.id} value={spot.id}>
+                  {spot.name}
+                </option>
+              ))}
+            </select>
+          )}
+        />
+        <SpotDialog onSaved={setSpotId}>
+          <Button variant="secondary" size="sm" className="mt-3">
+            <Plus aria-hidden strokeWidth={3} />
+            {t("spots.new")}
+          </Button>
+        </SpotDialog>
+      </div>
 
       <PillGroup legend={t("trip.modality")}>
         <Pill
@@ -107,18 +124,7 @@ export function TripForm({
         <h2 className="mb-3 font-sans text-base font-extrabold">
           {t("trip.gear")}
         </h2>
-        {gear.length === 0 && (
-          <p className="text-soft">
-            {t("trip.noGear")}{" "}
-            <Link
-              href="/gear"
-              className="font-extrabold text-turquoise-dark underline underline-offset-4"
-            >
-              {t("trip.addGear")}
-            </Link>
-          </p>
-        )}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 not-empty:mb-4">
           {gearTypes
             .filter((type) => gear.some((item) => item.type === type))
             .map((type) => (
@@ -131,9 +137,10 @@ export function TripForm({
                       type="checkbox"
                       name="gearIds"
                       value={item.id}
-                      defaultChecked={trip?.gear.some(
-                        ({ id }) => id === item.id,
-                      )}
+                      defaultChecked={
+                        added.includes(item.id) ||
+                        trip?.gear.some(({ id }) => id === item.id)
+                      }
                     >
                       {item.name}
                     </Pill>
@@ -141,6 +148,12 @@ export function TripForm({
               </PillGroup>
             ))}
         </div>
+        <GearDialog onSaved={(id) => setAdded([...added, id])}>
+          <Button variant="secondary" size="sm">
+            <Plus aria-hidden strokeWidth={3} />
+            {t("trip.addGear")}
+          </Button>
+        </GearDialog>
       </div>
 
       {withTimes && <NotesField defaultValue={trip?.notes} />}
