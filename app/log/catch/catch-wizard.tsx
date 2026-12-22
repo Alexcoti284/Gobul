@@ -28,6 +28,7 @@ import { SpeciesPicker } from "./species-picker";
 
 type CatchWizardProps = {
   trip: { id: string; startedAt: Date; active: boolean } | null;
+  species: SpeciesId | ""; // already chosen when coming from its page
   spots: { id: string; name: string }[];
   counts: Partial<Record<SpeciesId, number>>;
   baits: string[];
@@ -67,6 +68,7 @@ export function CatchWizard(props: CatchWizardProps) {
 
 function Steps({
   trip,
+  species,
   spots,
   counts,
   baits,
@@ -81,7 +83,7 @@ function Steps({
     id: Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
       byte.toString(16).padStart(2, "0"),
     ).join(""),
-    speciesId: "" as SpeciesId | "",
+    speciesId: species,
     photo: null as { file: File; url: string } | null,
     length: "",
     lengthSource: "manual" as LengthSource,

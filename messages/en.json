@@ -15,7 +15,8 @@
     "public": "Public",
     "private": "Private",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "showMore": "Show more"
   },
   "locale": {
     "label": "Language",
@@ -358,7 +359,39 @@
     "deleteTitle": "Delete this trip?",
     "deleteText": "Its catches are kept in your log, just without a trip. Everything else is gone for good.",
     "by": "Trip by {name}",
-    "more": "Show more trips",
     "speciesCount": "Species"
+  },
+  "bestiary": {
+    "title": "Bestiary",
+    "titleOf": "{name}'s bestiary",
+    "onlyPublic": "Only counts public catches.",
+    "progress": "{caught} of {total} species caught",
+    "status": "Caught or not",
+    "habitat": "Where they live",
+    "all": "All",
+    "caught": "Caught",
+    "missing": "Not yet",
+    "habitats": {
+      "all": "Sea and fresh",
+      "sea": "Sea",
+      "fresh": "Freshwater"
+    },
+    "notCaught": "Not caught yet",
+    "results": "{count, plural, one {# species listed} other {# species listed}}",
+    "noneTitle": "Nothing matches",
+    "noneText": "Try another name or clear the filters.",
+    "clear": "Clear filters",
+    "missingTitle": "Not caught yet",
+    "missingText": "Land the first one and it will fill with colour.",
+    "missingOther": "No public catches of this species.",
+    "times": "Times caught",
+    "first": "First catch",
+    "last": "Latest catch",
+    "longest": "Longest",
+    "heaviest": "Heaviest",
+    "averageLength": "Average length",
+    "averageWeight": "Average weight",
+    "logged": "{count} of {total} logged",
+    "allCatches": "All catches"
   }
 }
