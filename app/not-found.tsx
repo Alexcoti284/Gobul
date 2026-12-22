@@ -7,9 +7,10 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   const t = useTranslations("errorPage");
   return (
-    <div className="flex min-h-[70dvh] items-center">
+    <main className="flex min-h-dvh items-center">
       <EmptyState
         mood="lost"
+        heading="h1"
         title={t("notFoundTitle")}
         text={t("notFoundText")}
       >
@@ -17,6 +18,6 @@ export default function NotFound() {
           <Link href="/">{t("goHome")}</Link>
         </Button>
       </EmptyState>
-    </div>
+    </main>
   );
 }
