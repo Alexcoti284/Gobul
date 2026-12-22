@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
 import sharp from "sharp";
 
@@ -6,6 +6,13 @@ export const password = "a-good-password";
 
 export async function signUp(page: Page) {
   const username = `e2e_${randomBytes(5).toString("hex")}`;
+  // Each test comes from its own address, or the limit of new accounts per
+  // address would stop them after a few runs.
+  await page.context().setExtraHTTPHeaders({
+    "x-forwarded-for": Array.from({ length: 4 }, () => randomInt(1, 255)).join(
+      ".",
+    ),
+  });
   await page.goto("/register");
   await page.locator("[name=username]").fill(username);
   await page.locator("[name=email]").fill(`${username}@example.com`);
@@ -36,6 +43,19 @@ export const photo = async (color = "#2a6fb0") => ({
     .jpeg()
     .toBuffer(),
 });
+
+// OpenStreetMap's server is for people, not for tests.
+export const withoutMapServer = (page: Page) =>
+  page.route("https://tile.openstreetmap.org/**", async (route) =>
+    route.fulfill({
+      contentType: "image/png",
+      body: await sharp({
+        create: { width: 256, height: 256, channels: 3, background: "#cfe6ee" },
+      })
+        .png()
+        .toBuffer(),
+    }),
+  );
 
 export function failOnConsoleErrors(page: Page) {
   const errors: string[] = [];

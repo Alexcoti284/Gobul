@@ -16,10 +16,15 @@ export default defineConfig({
     actionTimeout: 10_000,
     navigationTimeout: 20_000,
     screenshot: "only-on-failure",
+    // Watched by Playwright, a service worker that is being replaced can freeze
+    // the page that is loading. It does not happen in Chrome on its own.
+    serviceWorkers: "block",
   },
-  webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000/api/health",
-    reuseExistingServer: true,
-  },
+  webServer: process.env.BASE_URL
+    ? undefined
+    : {
+        command: "npm run dev",
+        url: "http://localhost:3000/api/health",
+        reuseExistingServer: true,
+      },
 });
