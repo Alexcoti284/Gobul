@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { LogOut } from "lucide-react";
+
+import { logoutAction } from "@/actions/account";
+import { LocaleSwitcher } from "@/components/locale-switcher";
+import { Button } from "@/components/ui/button";
+import { requireUser } from "@/lib/auth";
+
+import { DeleteAccount } from "./delete-account";
+import { ProfileForm } from "./profile-form";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("settings"))("title") };
+}
+
+export default async function SettingsPage() {
+  const user = await requireUser();
+  const t = await getTranslations();
+
+  return (
+    <div className="max-w-xl">
+      <h1 className="text-3xl">{t("settings.title")}</h1>
+
+      <section className="mt-8">
+        <h2 className="mb-4 text-xl">{t("settings.profile")}</h2>
+        <ProfileForm user={user} />
+      </section>
+
+      <section className="mt-10 border-t-2 border-sand-2 pt-8">
+        <h2 className="mb-4 text-xl">{t("locale.label")}</h2>
+        <LocaleSwitcher />
+      </section>
+
+      <section className="mt-10 border-t-2 border-sand-2 pt-8">
+        <h2 className="mb-4 text-xl">{t("settings.account")}</h2>
+        <p className="mb-5 font-semibold break-words text-soft">{user.email}</p>
+        <div className="flex flex-wrap gap-4">
+          <form action={logoutAction}>
+            <Button type="submit" variant="secondary">
+              <LogOut aria-hidden />
+              {t("auth.logout")}
+            </Button>
+          </form>
+          <DeleteAccount />
+        </div>
+      </section>
+    </div>
+  );
+}
