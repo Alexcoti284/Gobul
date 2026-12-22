@@ -34,6 +34,8 @@ async function startServer(dir: string) {
     password: "test",
     persistent: true, // removed below, with the rest
     initdbFlags: ["--encoding=UTF8", "--locale=C"],
+    // macOS and Linux need some links that npm 12 does not let the package create.
+    autoRehydrateSymlinks: true,
     onLog: () => {},
   });
   await server.initialise();
