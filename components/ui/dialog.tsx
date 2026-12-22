@@ -5,6 +5,8 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { cn } from "@/lib/utils";
+
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
@@ -16,6 +18,7 @@ type DialogContentProps = {
   // For dialogs that only ask for one thing. The rest focus the dialog itself,
   // so that the keyboard of a phone does not cover it right away.
   focusField?: boolean;
+  fullScreen?: boolean; // on phones; on larger screens, as tall as they are
   children: ReactNode;
 };
 
@@ -24,6 +27,7 @@ export function DialogContent({
   description,
   image,
   focusField,
+  fullScreen,
   children,
 }: DialogContentProps) {
   const t = useTranslations("common");
@@ -41,7 +45,12 @@ export function DialogContent({
           event.preventDefault();
           content.current?.focus();
         }}
-        className="fixed inset-x-4 top-1/2 z-50 mx-auto max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 overflow-y-auto rounded-3xl bg-white p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+        className={cn(
+          "fixed z-50 mx-auto overflow-y-auto bg-white p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+          fullScreen
+            ? "inset-0 max-w-3xl sm:inset-y-6 sm:rounded-3xl"
+            : "inset-x-4 top-1/2 max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 rounded-3xl",
+        )}
       >
         {image && <div className="mb-4 flex justify-center">{image}</div>}
         <DialogPrimitive.Title

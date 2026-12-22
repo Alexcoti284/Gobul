@@ -1,15 +1,16 @@
 "use client";
 
-import { ArrowLeft, Plus } from "lucide-react";
+import { ArrowLeft, Plus, Ruler } from "lucide-react";
 import type { Route } from "next";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useTimeZone, useTranslations } from "next-intl";
+import { useFormatter, useTimeZone, useTranslations } from "next-intl";
 import { useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { createCatchAction } from "@/actions/catches";
 import { inputClass } from "@/components/ui/input";
 import { SpotDialog } from "@/components/map/spot-dialog";
+import { MeasureDialog } from "@/components/measure/measure-dialog";
 import { PhotoButton } from "@/components/photo-button";
 import { Pill, PillGroup } from "@/components/pill";
 import { Switch } from "@/components/switch";
@@ -77,6 +78,7 @@ function Steps({
   onAgain,
 }: CatchWizardProps & { onAgain: () => void }) {
   const t = useTranslations();
+  const format = useFormatter();
   const timeZone = useTimeZone();
   const router = useRouter();
 
@@ -282,6 +284,30 @@ function Steps({
               value={draft.length}
               onChange={(length) => change({ length, lengthSource: "manual" })}
             />
+            {draft.lengthSource === "photo" && (
+              <p className="mt-4 text-center font-semibold text-pretty text-soft">
+                {t("measure.note")}
+              </p>
+            )}
+            <div className="mt-7 flex justify-center">
+              <MeasureDialog
+                photo={draft.photo?.url}
+                onMeasure={(millimetres) =>
+                  change({
+                    length: format.number(millimetres / 10, {
+                      useGrouping: false,
+                      maximumFractionDigits: 1,
+                    }),
+                    lengthSource: "photo",
+                  })
+                }
+              >
+                <Button variant="secondary">
+                  <Ruler aria-hidden />
+                  {t("measure.open")}
+                </Button>
+              </MeasureDialog>
+            </div>
           </Screen>
         )}
 

@@ -13,6 +13,7 @@ type PhotoButtonProps = {
   onPhoto: (photo: File) => void;
   maxSide?: number;
   size?: "sm" | "default" | "lg";
+  variant?: "primary" | "secondary";
   children: ReactNode;
 };
 
@@ -21,6 +22,7 @@ export function PhotoButton({
   onPhoto,
   maxSide,
   size,
+  variant = "secondary",
   children,
 }: PhotoButtonProps) {
   const t = useTranslations("errors");
@@ -28,7 +30,7 @@ export function PhotoButton({
   return (
     <label
       className={cn(
-        buttonVariants({ variant: "secondary", size }),
+        buttonVariants({ variant, size }),
         "has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea",
       )}
     >
