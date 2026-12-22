@@ -1,5 +1,4 @@
 import { Plus } from "lucide-react";
-import type { Route } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -10,7 +9,9 @@ import { listCatches } from "@/db/queries/catches";
 
 import { CatchCard } from "./catch-card";
 import { EmptyState } from "./empty-state";
+import { Fact } from "./fact";
 import { Length, Weight } from "./measures";
+import { ShowMore } from "./show-more";
 import { SpeciesArt } from "./species-art";
 import { Button } from "./ui/button";
 
@@ -89,20 +90,20 @@ export async function SpeciesSheet({
             <Fact label={t("bestiary.last")}>{date(summary.last)}</Fact>
             <Fact
               label={t("bestiary.longest")}
-              record={summary.longest?.catchId}
               note={
                 summary.longest?.source === "photo"
                   ? t("catch.lengthEstimated")
                   : undefined
               }
             >
-              <Length mm={summary.longest?.value ?? null} />
+              <Record catchId={summary.longest?.catchId}>
+                <Length mm={summary.longest?.value ?? null} />
+              </Record>
             </Fact>
-            <Fact
-              label={t("bestiary.heaviest")}
-              record={summary.heaviest?.catchId}
-            >
-              <Weight grams={summary.heaviest?.value ?? null} />
+            <Fact label={t("bestiary.heaviest")}>
+              <Record catchId={summary.heaviest?.catchId}>
+                <Weight grams={summary.heaviest?.value ?? null} />
+              </Record>
             </Fact>
             <Fact
               label={t("bestiary.averageLength")}
@@ -140,18 +141,7 @@ export async function SpeciesSheet({
             ))}
           </ul>
           {list.length > show && (
-            <Button
-              variant="secondary"
-              className="mx-auto mt-6 flex w-fit"
-              asChild
-            >
-              <Link
-                scroll={false}
-                href={`${path}?show=${show + PAGE}` as Route}
-              >
-                {t("common.showMore")}
-              </Link>
-            </Button>
+            <ShowMore href={`${path}?show=${show + PAGE}`} />
           )}
         </>
       )}
@@ -159,37 +149,21 @@ export async function SpeciesSheet({
   );
 }
 
-function Fact({
-  label,
-  note,
-  record,
+// Links a record to the catch that holds it, if there is one.
+function Record({
+  catchId,
   children,
 }: {
-  label: string;
-  note?: string;
-  record?: string; // the catch that holds it
+  catchId?: string;
   children: ReactNode;
 }) {
+  if (!catchId) return children;
   return (
-    <div className="flex flex-col rounded-3xl border-2 border-sand-2 bg-white p-4">
-      <dt className="text-sm font-bold text-soft">{label}</dt>
-      <dd className="mt-1 font-display text-xl font-semibold">
-        {record ? (
-          <Link
-            href={`/catches/${record}`}
-            className="text-turquoise-dark underline underline-offset-4"
-          >
-            {children}
-          </Link>
-        ) : (
-          children
-        )}
-        {note && (
-          <span className="block font-sans text-xs font-semibold text-soft">
-            {note}
-          </span>
-        )}
-      </dd>
-    </div>
+    <Link
+      href={`/catches/${catchId}`}
+      className="text-turquoise-dark underline underline-offset-4"
+    >
+      {children}
+    </Link>
   );
 }

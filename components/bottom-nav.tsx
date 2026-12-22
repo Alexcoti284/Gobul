@@ -3,6 +3,11 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { NavLink } from "@/components/nav-link";
+import { navLinks } from "@/config/nav";
+
+const profileSections = navLinks
+  .filter(({ onProfile }) => onProfile)
+  .map(({ href }) => href);
 
 const itemClass =
   "group flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-extrabold text-soft";
@@ -69,6 +74,7 @@ export function BottomNav({ username }: { username: string }) {
         <li>
           <NavLink
             href={`/u/${username}`}
+            sections={profileSections}
             className={itemClass}
             activeClassName={activeClass}
           >

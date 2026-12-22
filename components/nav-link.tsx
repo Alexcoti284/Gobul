@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 
 type NavLinkProps<T extends string> = {
   href: Route<T>;
+  // Other sections that are reached from this one.
+  sections?: string[];
   children: ReactNode;
   className: string;
   activeClassName: string;
@@ -16,17 +18,19 @@ type NavLinkProps<T extends string> = {
 
 export function NavLink<T extends string>({
   href,
+  sections = [],
   children,
   className,
   activeClassName,
 }: NavLinkProps<T>) {
   const pathname = usePathname();
-  const active = pathname === href || pathname.startsWith(`${href}/`);
+  const isHere = pathname === href || pathname.startsWith(`${href}/`);
+  const active = isHere || sections.includes(pathname);
 
   return (
     <Link
       href={href}
-      aria-current={active ? "page" : undefined}
+      aria-current={isHere ? "page" : active ? "true" : undefined}
       className={cn(className, active && activeClassName)}
     >
       {children}

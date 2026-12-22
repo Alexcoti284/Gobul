@@ -48,6 +48,17 @@ export async function getCatch(viewerId: string, id: string) {
 }
 export type CatchDetail = NonNullable<Awaited<ReturnType<typeof getCatch>>>;
 
+export const catchSummary = {
+  id: catches.id,
+  speciesId: sql<SpeciesId>`${catches.speciesId}`,
+  caughtAt: catches.caughtAt,
+  lengthMm: catches.lengthMm,
+  lengthSource: catches.lengthSource,
+  weightG: catches.weightG,
+  photo: catches.photo,
+  isPublic: catches.isPublic,
+};
+
 type CatchFilter = { ownerId?: string; speciesId?: SpeciesId; tripId?: string };
 
 // The short version for lists, newest first.
@@ -56,17 +67,8 @@ export async function listCatches(
   { ownerId, speciesId, tripId }: CatchFilter,
   { limit = 60, offset = 0 } = {},
 ) {
-  const rows = await db
-    .select({
-      id: catches.id,
-      speciesId: sql<SpeciesId>`${catches.speciesId}`,
-      caughtAt: catches.caughtAt,
-      lengthMm: catches.lengthMm,
-      lengthSource: catches.lengthSource,
-      weightG: catches.weightG,
-      photo: catches.photo,
-      isPublic: catches.isPublic,
-    })
+  return db
+    .select(catchSummary)
     .from(catches)
     .where(
       and(
@@ -79,7 +81,6 @@ export async function listCatches(
     .orderBy(desc(catches.caughtAt), desc(catches.id))
     .limit(limit)
     .offset(offset);
-  return rows;
 }
 export type CatchSummary = Awaited<ReturnType<typeof listCatches>>[number];
 

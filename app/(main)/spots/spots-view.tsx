@@ -125,7 +125,7 @@ function Visibility({ isPublic }: { isPublic: boolean }) {
 function Details({ spot, onClose }: { spot: SpotOnMap; onClose: () => void }) {
   const t = useTranslations();
   return (
-    <div className="absolute inset-x-3 bottom-3 z-[1000] max-h-[calc(100%-1.5rem)] animate-pop overflow-y-auto rounded-3xl border-2 border-sand-3 bg-white p-4 sm:right-auto sm:w-80">
+    <div className="absolute inset-x-3 bottom-6 z-[1000] max-h-[calc(100%-2.25rem)] animate-pop overflow-y-auto rounded-3xl border-2 border-sand-3 bg-white p-4 sm:right-auto sm:w-80">
       <h2
         ref={focusOnMount}
         tabIndex={-1}

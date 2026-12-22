@@ -141,6 +141,13 @@ export const gearSchema = z.object({
   notes: optionalText(300),
 });
 
+export const targetSchema = z.object({
+  type: z.enum(["catch", "trip"], "notFound"),
+  id: z.guid("notFound"),
+});
+
+export const commentSchema = z.object({ body: requiredText(500) });
+
 export const startedAtSchema = z.object({ startedAt: pastDate });
 
 const wholeNumber = (max: number) =>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
+import { ShowMore } from "@/components/show-more";
 import { TripCard } from "@/components/trip-card";
 import { Button } from "@/components/ui/button";
 import { listTrips } from "@/db/queries/trips";
@@ -49,13 +50,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
           ))}
         </ul>
       )}
-      {trips.length > show && (
-        <Button variant="secondary" className="mx-auto mt-6 flex w-fit" asChild>
-          <Link scroll={false} href={`/trips?show=${show + PAGE}`}>
-            {t("common.showMore")}
-          </Link>
-        </Button>
-      )}
+      {trips.length > show && <ShowMore href={`/trips?show=${show + PAGE}`} />}
     </>
   );
 }
