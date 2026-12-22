@@ -9,7 +9,6 @@
     "add": "Add",
     "loading": "Loading…",
     "retry": "Try again",
-    "seeAll": "See all",
     "notLogged": "Not logged",
     "notices": "Notifications",
     "public": "Public",
@@ -103,6 +102,7 @@
     "passwordShort": "Use at least 8 characters.",
     "badCredentials": "That email and password don’t match.",
     "tooManyAttempts": "Too many attempts. Wait a while and try again.",
+    "tooManyPhotos": "That’s a lot of photos in a short time. Wait a while, or save without one.",
     "wrongPassword": "That’s not your password.",
     "photoType": "Use a JPG, PNG or WebP photo.",
     "photoSize": "That photo is too big. The limit is 8 MB.",
@@ -277,7 +277,6 @@
     "deleteTitle": "Delete this catch?",
     "deleteText": "Its photo, likes and comments will be deleted too. This can’t be undone.",
     "delete": "Delete catch",
-    "by": "Caught by {name}",
     "visibility": "Visibility",
     "seeTrip": "View trip"
   },
@@ -338,7 +337,6 @@
     "public": "Public trip",
     "publicText": "Shows in the feed and on your profile once finished, including gear and notes. A private spot stays hidden.",
     "inProgress": "Trip in progress",
-    "elapsed": "Time fishing",
     "addCatch": "Log a catch",
     "finish": "Finish trip",
     "finishTitle": "Packing up?",
@@ -357,7 +355,6 @@
     "delete": "Delete trip",
     "deleteTitle": "Delete this trip?",
     "deleteText": "Its catches stay in your log, just without the trip or its spot. This can’t be undone.",
-    "by": "Trip by {name}",
     "speciesCount": "Species"
   },
   "bestiary": {

@@ -56,6 +56,8 @@ npm run dev           # http://localhost:3000
 
 La cuenta demo es `demo@example.com`, con contraseña `demo-demo`.
 
+npm 12 avisa de que ha bloqueado unos scripts de instalación. No hacen falta.
+
 La página «Sin cobertura» solo existe en la versión final: `npm run build && npm start`.
 
 ## Comandos
@@ -159,8 +161,8 @@ límites están en [docs/medicion.md](docs/medicion.md).
 - La ubicación se pide solo al pulsar «Usar mi ubicación».
 - El navegador pide el mapa a openstreetmap.org, que ve la IP y la zona que se mira. El servidor de mapas se cambia en
   `config/site.ts`.
-- El login admite cinco intentos por correo e IP cada 15 minutos. Hay más límites por IP y por correo, y también en el
-  registro y los comentarios.
+- El login admite cinco intentos por correo e IP cada 15 minutos. También hay límites para registrarse, comentar y
+  subir fotos.
 - La política de contenido es estricta: solo se ejecutan los scripts de la propia app.
 - Los registros del servidor no incluyen los valores de una consulta fallida.
 - Al borrar la cuenta se borran todos sus datos y sus fotos.

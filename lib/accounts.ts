@@ -9,7 +9,7 @@ import { catches, users } from "@/db/schema";
 
 import { AppError } from "./errors";
 import { hashPassword, verifyPassword } from "./password";
-import { deletePhoto, savePhoto } from "./photos";
+import { deletePhoto, uploadPhoto } from "./photos";
 import { clearLimit, isOverLimit } from "./rate-limit";
 import { loginSchema, profileSchema, registerSchema } from "./validation";
 
@@ -79,7 +79,11 @@ export async function updateProfile(
 ) {
   const profile = profileSchema.parse(input);
   const avatar =
-    photo === "remove" ? null : photo ? await savePhoto(photo) : user.avatar;
+    photo === "remove"
+      ? null
+      : photo
+        ? await uploadPhoto(user.id, photo)
+        : user.avatar;
 
   await db
     .update(users)
