@@ -221,5 +221,3 @@ export const comments = pgTable(
 export type User = typeof users.$inferSelect;
 export type Spot = typeof spots.$inferSelect;
 export type Gear = typeof gear.$inferSelect;
-export type Trip = typeof trips.$inferSelect;
-export type Catch = typeof catches.$inferSelect;

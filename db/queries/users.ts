@@ -45,7 +45,6 @@ export async function getProfile(username: string) {
     .where(eq(users.username, username.toLowerCase()));
   return user ?? null;
 }
-export type Profile = NonNullable<Awaited<ReturnType<typeof getProfile>>>;
 
 // The numbers of a profile. Catches are only those the viewer may see.
 export async function getProfileCounts(viewerId: string, userId: string) {
