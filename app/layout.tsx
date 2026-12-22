@@ -4,6 +4,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTimeZone, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { OfflineBanner } from "@/components/offline-banner";
+import { ServiceWorker } from "@/components/service-worker";
 import { TimeZoneSync } from "@/components/time-zone-sync";
 import { Toaster } from "@/components/ui/sonner";
 import { siteName, themeColor } from "@/config/site";
@@ -45,17 +47,18 @@ export default async function RootLayout({
 }: {
   children: ReactNode;
 }) {
+  const locale = await getLocale();
+
   return (
-    <html
-      lang={await getLocale()}
-      className={`${nunito.variable} ${fredoka.variable}`}
-    >
+    <html lang={locale} className={`${nunito.variable} ${fredoka.variable}`}>
       <body>
         <NextIntlClientProvider>
+          <OfflineBanner />
           {children}
           <Toaster />
         </NextIntlClientProvider>
         <TimeZoneSync current={await getTimeZone()} />
+        <ServiceWorker locale={locale} />
       </body>
     </html>
   );
