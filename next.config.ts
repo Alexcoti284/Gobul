@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   typedRoutes: true,
   agentRules: false,
+  // The build finds sharp's own library but not libvips, which it loads itself.
+  outputFileTracingIncludes: { "/*": ["node_modules/@img/sharp-*/**/*"] },
   experimental: {
     agentUpgrade: false,
     // Anglers lose coverage: saving waits and retries instead of failing.
@@ -27,6 +29,10 @@ const nextConfig: NextConfig = {
   },
   headers: async () => [
     { source: "/:path*", headers: securityHeaders },
+    {
+      source: "/:folder(species|icons)/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
+    },
     {
       // OpenCV.js builds functions at runtime. Only its worker may do so; the
       // rest of the app keeps the strict policy set in proxy.ts.
