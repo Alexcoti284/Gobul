@@ -32,7 +32,7 @@ async function startServer(dir: string) {
     port,
     user: "test",
     password: "test",
-    persistent: false,
+    persistent: true, // removed below, with the rest
     initdbFlags: ["--encoding=UTF8", "--locale=C"],
     onLog: () => {},
   });
@@ -58,6 +58,7 @@ export default async function setup(project: TestProject) {
 
   return async () => {
     await embedded?.server.stop();
-    await rm(dir, { recursive: true, force: true });
+    // Windows takes a moment to let go of the files.
+    await rm(dir, { recursive: true, force: true, maxRetries: 10 });
   };
 }
