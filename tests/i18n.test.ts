@@ -1,5 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import {
+  parse,
+  TYPE,
+  type MessageFormatElement,
+} from "@formatjs/icu-messageformat-parser";
 import { describe, expect, it } from "vitest";
 
 import { gearTypes, modalities, speciesIds } from "@/data/catalog";
@@ -19,9 +24,23 @@ const flatten = (tree: Tree, prefix = ""): [string, string][] =>
 const spanish = new Map(flatten(es));
 const english = new Map(flatten(en));
 
-// Names of the variables and tags of a message: "{count}", "<link>".
-const slots = (text: string) =>
-  [...new Set(text.match(/\{\w+(?=[,}])|<\w+>/g) ?? [])].sort();
+// Names of the variables and tags of a message: "{count}", "<link>". Throws if
+// its syntax is wrong.
+function slots(text: string) {
+  const names = new Set<string>();
+  const visit = (parts: MessageFormatElement[]) => {
+    for (const part of parts) {
+      if (part.type === TYPE.literal || part.type === TYPE.pound) continue;
+      names.add(part.value);
+      if (part.type === TYPE.tag) visit(part.children);
+      if ("options" in part) {
+        Object.values(part.options).forEach(({ value }) => visit(value));
+      }
+    }
+  };
+  visit(parse(text));
+  return [...names].sort();
+}
 
 describe("translations", () => {
   it("have the same keys in Spanish and English", () => {

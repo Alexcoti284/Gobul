@@ -20,6 +20,7 @@ export function DeleteAccount() {
         title={t("deleteTitle")}
         description={t("deleteText")}
         image={<Mascot mood="lost" className="size-24" />}
+        focusField
       >
         <ActionForm action={deleteAccountAction}>
           <Field

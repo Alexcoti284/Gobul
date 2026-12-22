@@ -5,7 +5,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import type { gear, spots, trips } from "@/db/schema";
 
-import { AppError } from "./action";
+import { AppError } from "./errors";
 
 // Nobody can attach someone else's spot, trip or gear to their own things.
 export async function requireOwn(

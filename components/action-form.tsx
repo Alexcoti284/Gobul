@@ -15,7 +15,9 @@ import { CircleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import type { ErrorCode, Result } from "@/lib/action";
+import { inputClass } from "@/components/ui/input";
+import type { Result } from "@/lib/action";
+import type { ErrorCode } from "@/lib/errors";
 import { cn } from "@/lib/utils";
 
 const FormContext = createContext<{
@@ -41,8 +43,14 @@ export function ActionForm<T>({
   const t = useTranslations("errors");
   const form = useRef<HTMLFormElement>(null);
   const [result, setResult] = useState<Result<T>>();
+  const [corrected, setCorrected] = useState<string[]>([]);
   const [pending, startTransition] = useTransition();
   const failure = result && !result.ok ? result : undefined;
+  const errors = Object.fromEntries(
+    Object.entries(failure?.fields ?? {}).filter(
+      ([name]) => !corrected.includes(name),
+    ),
+  );
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -52,8 +60,15 @@ export function ActionForm<T>({
     startTransition(async () => {
       const result = await action(data);
       setResult(result);
+      setCorrected([]);
       if (result.ok) onSuccess?.(result.data);
     });
+  }
+
+  // The error of a field goes away as soon as it is corrected.
+  function onInput({ target }: FormEvent<HTMLFormElement>) {
+    const { name } = target as HTMLInputElement;
+    if (errors[name]) setCorrected([...corrected, name]);
   }
 
   useEffect(() => {
@@ -66,10 +81,11 @@ export function ActionForm<T>({
     <form
       ref={form}
       onSubmit={onSubmit}
+      onInput={onInput}
       noValidate
       className={cn("flex flex-col gap-5", className)}
     >
-      <FormContext value={{ pending, errors: failure?.fields ?? {} }}>
+      <FormContext value={{ pending, errors }}>
         {failure && !failure.fields && (
           <p
             role="alert"
@@ -97,9 +113,6 @@ export function SubmitButton({
     </Button>
   );
 }
-
-export const inputClass =
-  "min-h-12 w-full rounded-2xl border-2 border-field bg-white px-4 text-base font-semibold placeholder:font-medium placeholder:text-soft aria-invalid:border-coral-edge aria-invalid:bg-coral-1";
 
 type FieldProps = ComponentProps<"input"> & {
   name: string;

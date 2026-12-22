@@ -5,7 +5,7 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { gear } from "@/db/schema";
 
-import { AppError } from "./action";
+import { AppError } from "./errors";
 import { gearSchema } from "./validation";
 
 const isOwn = (userId: string, id: string) =>

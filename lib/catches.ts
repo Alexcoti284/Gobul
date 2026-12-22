@@ -5,7 +5,7 @@ import { and, count, countDistinct, eq, max, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { catches, spots, trips } from "@/db/schema";
 
-import { AppError } from "./action";
+import { AppError } from "./errors";
 import { requireOwn } from "./ownership";
 import { deletePhoto, savePhoto } from "./photos";
 import { catchSchema, newCatchSchema } from "./validation";
