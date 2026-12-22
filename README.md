@@ -58,7 +58,7 @@ La cuenta demo es `demo@example.com`, con contraseña `demo-demo`.
 
 npm 12 avisa de que ha bloqueado unos scripts de instalación. No hacen falta.
 
-La página «Sin cobertura» solo existe en la versión final: `npm run build && npm start`.
+Lo que se ve sin cobertura solo se activa en la versión final: `npm run build && npm start`.
 
 ## Comandos
 
