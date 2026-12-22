@@ -83,4 +83,3 @@ export async function getSpeciesSummary(
     heaviest: await record(catches.weightG),
   };
 }
-export type SpeciesSummary = Awaited<ReturnType<typeof getSpeciesSummary>>;

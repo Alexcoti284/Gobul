@@ -53,7 +53,6 @@ export async function getCatch(viewerId: string, id: string) {
     trip: row.trip,
   };
 }
-export type CatchDetail = NonNullable<Awaited<ReturnType<typeof getCatch>>>;
 
 export const catchSummary = {
   id: catches.id,
