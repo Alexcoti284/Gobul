@@ -16,7 +16,7 @@ const times = (count: number, draw: (i: number) => string) =>
 const rect = (y: number, h: number, fill: string) =>
   `<rect y="${y}" width="${width}" height="${h}" fill="${fill}"/>`;
 
-const grounds: Record<Ground, (random: Random) => string> = {
+export const grounds: Record<Ground, (random: Random) => string> = {
   deck: (random) =>
     times(6, (i) => {
       const y = i * 150;
