@@ -17,7 +17,8 @@ ENV NODE_ENV=production \
     PORT=3000 \
     UPLOAD_DIR=/data
 
-COPY --from=build /app/.next/standalone ./
+# Next writes a small cache among its own files.
+COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 COPY --from=build /app/drizzle ./drizzle
