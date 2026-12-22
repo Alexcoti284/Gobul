@@ -1,0 +1,32 @@
+// Starts a real PostgreSQL for development on machines without Docker.
+// Data lives in .data/postgres; stop it with Ctrl+C.
+import { existsSync } from "node:fs";
+import EmbeddedPostgres from "embedded-postgres";
+
+const dir = ".data/postgres";
+const port = 5433;
+
+const pg = new EmbeddedPostgres({
+  databaseDir: dir,
+  port,
+  user: "app",
+  password: "app",
+  persistent: true,
+  // Windows would otherwise pick a legacy code page.
+  initdbFlags: ["--encoding=UTF8", "--locale=C"],
+  onLog: () => {},
+});
+
+const firstRun = !existsSync(`${dir}/PG_VERSION`);
+if (firstRun) await pg.initialise();
+await pg.start();
+if (firstRun) await pg.createDatabase("app");
+
+console.log(`PostgreSQL ready: postgresql://app:app@localhost:${port}/app`);
+
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  process.on(signal, async () => {
+    await pg.stop();
+    process.exit(0);
+  });
+}
