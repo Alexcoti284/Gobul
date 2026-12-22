@@ -1,28 +1,24 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Toaster as Sonner } from "sonner";
 
-type ToasterProps = React.ComponentProps<typeof Sonner>;
+export function Toaster() {
+  const t = useTranslations("common");
 
-const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
-      theme="light"
-      className="toaster group"
+      position="top-center"
+      containerAriaLabel={t("notices")}
       toastOptions={{
+        unstyled: true,
         classNames: {
           toast:
-            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
-          description: "group-[.toast]:text-muted-foreground",
-          actionButton:
-            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-          cancelButton:
-            "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
+            "flex w-full items-center gap-3 rounded-2xl border-2 border-sand-3 bg-white p-4 font-sans font-bold text-ink shadow-lg shadow-ink/10",
+          success: "!border-turquoise !bg-turquoise-1",
+          error: "!border-coral !bg-coral-1",
         },
       }}
-      {...props}
     />
   );
-};
-
-export { Toaster };
+}

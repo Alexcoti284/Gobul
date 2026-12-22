@@ -1,50 +1,62 @@
-import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
+import localFont from "next/font/local";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTimeZone, getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
-import { ExitModal } from "@/components/modals/exit-modal";
-import { HeartsModal } from "@/components/modals/hearts-modal";
-import { PracticeModal } from "@/components/modals/practice-modal";
+import { TimeZoneSync } from "@/components/time-zone-sync";
 import { Toaster } from "@/components/ui/sonner";
-import { siteConfig } from "@/config";
+import { siteName, themeColor } from "@/config/site";
 
 import "./globals.css";
 
-const font = Nunito({ subsets: ["latin"] });
+const nunito = localFont({
+  src: "./fonts/nunito.woff2",
+  weight: "200 1000",
+  variable: "--font-nunito",
+});
+const fredoka = localFont({
+  src: "./fonts/fredoka.woff2",
+  weight: "300 700",
+  variable: "--font-fredoka",
+});
 
 export const viewport: Viewport = {
-  themeColor: "#22C55E",
+  themeColor,
+  viewportFit: "cover",
+  // Keeps the fixed footers above the on-screen keyboard.
+  interactiveWidget: "resizes-content",
 };
 
-export const metadata: Metadata = siteConfig;
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meta");
+  return {
+    metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),
+    title: { default: siteName, template: `%s · ${siteName}` },
+    description: t("description"),
+    applicationName: siteName,
+    manifest: `/manifest/${await getLocale()}`,
+    appleWebApp: { capable: true, title: siteName },
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: {
+  children: ReactNode;
+}) {
   return (
-    <ClerkProvider
-      appearance={{
-        options: {
-          logoImageUrl: "/favicon.ico",
-        },
-        variables: {
-          colorPrimary: "#22C55E",
-        },
-      }}
-      telemetry={false}
-      afterSignOutUrl="/"
+    <html
+      lang={await getLocale()}
+      className={`${nunito.variable} ${fredoka.variable}`}
     >
-      <html lang="en">
-        <body className={font.className}>
-          <Toaster theme="light" richColors closeButton />
-          <ExitModal />
-          <HeartsModal />
-          <PracticeModal />
+      <body>
+        <NextIntlClientProvider>
           {children}
-        </body>
-      </html>
-    </ClerkProvider>
+          <Toaster />
+        </NextIntlClientProvider>
+        <TimeZoneSync current={await getTimeZone()} />
+      </body>
+    </html>
   );
 }

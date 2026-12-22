@@ -1,18 +1,34 @@
-import type { PropsWithChildren } from "react";
+import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
-import { MobileHeader } from "@/components/mobile-header";
+import { BottomNav } from "@/components/bottom-nav";
 import { Sidebar } from "@/components/sidebar";
+import { requireUser } from "@/lib/auth";
 
-const MainLayout = ({ children }: PropsWithChildren) => {
+export default async function MainLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const user = await requireUser();
+  const t = await getTranslations("nav");
+
   return (
     <>
-      <MobileHeader />
-      <Sidebar className="hidden lg:flex" />
-      <main className="h-full pt-[50px] lg:pl-[256px] lg:pt-0">
-        <div className="mx-auto h-full max-w-[1056px] pt-6">{children}</div>
+      <a
+        href="#content"
+        className="fixed top-2 left-2 z-50 -translate-y-20 rounded-2xl bg-ink px-4 py-3 font-bold text-white focus:translate-y-0"
+      >
+        {t("skip")}
+      </a>
+      <Sidebar user={user} />
+      <main
+        id="content"
+        className="mx-auto max-w-5xl px-4 pt-6 pb-32 lg:pr-8 lg:pb-12 lg:pl-72 xl:max-w-6xl"
+      >
+        {children}
       </main>
+      <BottomNav username={user.username} />
     </>
   );
-};
-
-export default MainLayout;
+}

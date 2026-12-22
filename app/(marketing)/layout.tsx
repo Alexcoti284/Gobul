@@ -1,20 +1,34 @@
-import type { PropsWithChildren } from "react";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
-import { Footer } from "./footer";
-import { Header } from "./header";
+import { LocaleSwitcher } from "@/components/locale-switcher";
+import { Logo } from "@/components/logo";
 
-const MarketingLayout = ({ children }: PropsWithChildren) => {
+export default async function MarketingLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const t = await getTranslations("landing");
+
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-
-      <main className="flex flex-1 flex-col items-center justify-center">
-        {children}
-      </main>
-
-      <Footer />
+    <div className="flex min-h-dvh flex-col">
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4">
+        <Link href="/" className="rounded-2xl">
+          <Logo />
+        </Link>
+        <LocaleSwitcher />
+      </header>
+      <main className="flex flex-1 flex-col">{children}</main>
+      <footer className="bg-sand-1 text-soft">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm font-semibold">
+          <p>{t("credits")}</p>
+          <Link href="/licenses" className="underline underline-offset-4">
+            {t("licenses")}
+          </Link>
+        </div>
+      </footer>
     </div>
   );
-};
-
-export default MarketingLayout;
+}

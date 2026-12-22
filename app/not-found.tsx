@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+
+import { EmptyState } from "@/components/empty-state";
+import { Button } from "@/components/ui/button";
+
+export default function NotFound() {
+  const t = useTranslations("errorPage");
+  return (
+    <div className="flex min-h-[70dvh] items-center">
+      <EmptyState
+        mood="lost"
+        title={t("notFoundTitle")}
+        text={t("notFoundText")}
+      >
+        <Button asChild>
+          <Link href="/">{t("goHome")}</Link>
+        </Button>
+      </EmptyState>
+    </div>
+  );
+}
