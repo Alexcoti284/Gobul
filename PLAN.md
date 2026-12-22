@@ -6,11 +6,11 @@ App web de pesca (nombre provisional en `config/site.ts`), mobile-first, en espa
 
 Se parte de [sanidhyy/duolingo-clone](https://github.com/sanidhyy/duolingo-clone) (MIT, commit `954feb1`). Revisado el código, compensa usarlo:
 
-| Se aprovecha                                                            | Se elimina                                                         |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Layout con barra lateral, columna fija derecha y `FeedWrapper`          | Clerk, Stripe, Neon, Vercel, panel `react-admin`                   |
-| `components/ui` (botón con relieve, diálogo, progreso, avatar, avisos)  | Cursos, unidades, lecciones, vidas, tienda, promociones            |
-| Flujo de lección: cabecera con progreso, tarjetas de opción, pie, final | Todos los SVG, sonidos, mascotas, nombre y logo                    |
+| Se aprovecha                                                            | Se elimina                                                           |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Layout con barra lateral, columna fija derecha y `FeedWrapper`          | Clerk, Stripe, Neon, Vercel, panel `react-admin`                     |
+| `components/ui` (botón con relieve, diálogo, progreso, avatar, avisos)  | Cursos, unidades, lecciones, vidas, tienda, promociones              |
+| Flujo de lección: cabecera con progreso, tarjetas de opción, pie, final | Todos los SVG, sonidos, mascotas, nombre y logo                      |
 | Ranking y tarjeta de misiones (pasa a progreso del bestiario)           | `zustand`, `react-use`, `react-confetti` (se resuelven sin librería) |
 
 ## Bloques
