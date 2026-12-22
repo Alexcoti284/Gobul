@@ -14,14 +14,14 @@ export default async function MarketingLayout({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4">
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4 print:hidden">
         <Link href="/" className="rounded-2xl">
           <Logo />
         </Link>
         <LocaleSwitcher />
       </header>
       <main className="flex flex-1 flex-col">{children}</main>
-      <footer className="bg-sand-1 text-soft">
+      <footer className="bg-sand-1 text-soft print:hidden">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm font-semibold">
           <p>{t("credits")}</p>
           <Link href="/licenses" className="underline underline-offset-4">

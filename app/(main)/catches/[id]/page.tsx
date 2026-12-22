@@ -30,6 +30,7 @@ import { isId } from "@/lib/validation";
 
 import { CatchPhoto } from "./catch-photo";
 import { CatchRow } from "./catch-row";
+import { LengthField } from "./length-field";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("catch"))("title") };
@@ -91,12 +92,9 @@ export default async function CatchPage({
           value={<Length mm={c.lengthMm} />}
           missing={c.lengthMm === null}
         >
-          <Field
-            name="length"
-            label={t("catch.lengthCm")}
-            inputMode="decimal"
-            autoComplete="off"
+          <LengthField
             defaultValue={decimal(c.lengthMm && c.lengthMm / 10)}
+            photo={c.photo}
           />
         </CatchRow>
         <CatchRow
