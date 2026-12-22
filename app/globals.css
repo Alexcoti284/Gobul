@@ -1,82 +1,163 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
 
-html,
-body,
-:root {
-  @apply h-full;
+@theme {
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+
+  /* Marine palette. Tailwind's own colours are removed so nothing strays from
+     it. Text pairs were checked at 4.5:1 or better. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #fffbf2;
+  --color-ink: #15324a;
+  --color-soft: #4b6478; /* secondary text */
+  --color-field: #7c909e; /* borders of form fields, 3:1 on white */
+
+  --color-sand-1: #faf1df;
+  --color-sand-2: #f0e3c8;
+  --color-sand-3: #e0cfa8;
+
+  /* Main colour: buttons carry ink text, links use the dark tone. */
+  --color-turquoise-1: #ddf5f1;
+  --color-turquoise-2: #b5e9e3;
+  --color-turquoise: #2fc6bc;
+  --color-turquoise-edge: #1a9f98;
+  --color-turquoise-dark: #0b7672;
+
+  --color-sea-1: #ddedf9;
+  --color-sea-2: #b7d8f1;
+  --color-sea: #2a6fb0;
+  --color-sea-edge: #1e5a94;
+  --color-sea-dark: #17486f;
+
+  /* Accent and errors. */
+  --color-coral-1: #ffe6df;
+  --color-coral: #ff8872;
+  --color-coral-edge: #de5f4a;
+  --color-coral-dark: #b53a28;
+
+  /* Records. */
+  --color-sun-1: #fff2cf;
+  --color-sun: #ffcb57;
+  --color-sun-edge: #dba32c;
+  --color-sun-dark: #80560a;
+
+  --breakpoint-xs: 23rem;
+
+  --animate-bob: bob 1.6s ease-in-out infinite;
+  --animate-rise: rise 2.4s ease-out both;
+  --animate-reveal: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  --animate-pop: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hop: hop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes bob {
+    50% {
+      transform: translateY(6px) rotate(-6deg);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(0) scale(0.4);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-70vh) scale(1);
+      opacity: 0;
+    }
+  }
+  @keyframes reveal {
+    from {
+      clip-path: circle(0% at 50% 60%);
+    }
+    to {
+      clip-path: circle(120% at 50% 60%);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+  }
+  @keyframes hop {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    55% {
+      transform: translateY(-8px);
+      opacity: 1;
+    }
+  }
+}
+
+/* Chunky relief for anything pressable. Set --edge to the darker tone. */
+@utility raised {
+  box-shadow: 0 4px 0 var(--edge);
+  transition:
+    transform 80ms,
+    box-shadow 80ms,
+    background-color 120ms;
+
+  &:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--edge);
+  }
+}
+
+/* River pebble, the shape every species sits on. */
+@utility pebble {
+  border-radius: 46% 54% 51% 49% / 54% 47% 53% 46%;
+
+  li:nth-child(3n + 2) & {
+    border-radius: 53% 47% 46% 54% / 47% 55% 45% 53%;
+  }
+  li:nth-child(3n) & {
+    border-radius: 49% 51% 55% 45% / 52% 45% 55% 48%;
+  }
 }
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+  html {
+    -webkit-tap-highlight-color: transparent;
+    accent-color: var(--color-turquoise-dark);
+    scroll-padding-top: 1rem;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply min-h-dvh bg-paper font-sans font-medium text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance;
+  }
+  button,
+  a,
+  label,
+  select {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sea);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-turquoise-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

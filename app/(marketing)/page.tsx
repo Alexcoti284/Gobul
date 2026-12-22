@@ -1,58 +1,50 @@
-import {
-  ClerkLoaded,
-  ClerkLoading,
-  SignInButton,
-  SignUpButton,
-  Show,
-} from "@clerk/nextjs";
-import { Loader } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
+import { Mascot } from "@/components/mascot";
 import { Button } from "@/components/ui/button";
+import { Wave } from "@/components/wave";
+import { getCurrentUser } from "@/lib/auth";
 
-export default function MarketingPage() {
+export default async function LandingPage() {
+  const t = await getTranslations("landing");
+  const user = await getCurrentUser();
+
   return (
-    <div className="mx-auto flex w-full max-w-[988px] flex-1 flex-col items-center justify-center gap-2 p-4 lg:flex-row">
-      <div className="relative mb-8 h-[240px] w-[240px] lg:mb-0 lg:h-[424px] lg:w-[424px]">
-        <Image src="/hero.svg" alt="Hero" fill />
-      </div>
-
-      <div className="flex flex-col items-center gap-y-8">
-        <h1 className="max-w-[480px] text-center text-xl font-bold text-neutral-600 lg:text-3xl">
-          Learn, practice and master new languages with Lingo.
-        </h1>
-
-        <div className="flex w-full max-w-[330px] flex-col items-center gap-y-3">
-          <ClerkLoading>
-            <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
-          </ClerkLoading>
-
-          <ClerkLoaded>
-            <Show when="signed-in">
-              <Button size="lg" variant="secondary" className="w-full" asChild>
-                <Link href="/learn" prefetch>
-                  Continue Learning
-                </Link>
+    <section className="relative flex flex-1 flex-col">
+      <div className="mx-auto grid w-full max-w-5xl flex-1 items-end gap-6 px-4 pt-6 lg:grid-cols-[1.1fr_1fr]">
+        <div className="text-center lg:self-center lg:pb-24 lg:text-left">
+          <h1 className="text-4xl leading-tight sm:text-5xl">
+            {t.rich("title", {
+              line: (text) => <span className="block">{text}</span>,
+            })}
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-lg text-pretty text-soft lg:mx-0">
+            {t("text")}
+          </p>
+          <div className="mx-auto mt-8 flex max-w-xs flex-col gap-4 lg:mx-0">
+            {user ? (
+              <Button size="lg" asChild>
+                <Link href="/feed">{t("enter")}</Link>
               </Button>
-            </Show>
-
-            <Show when="signed-out">
-              <SignUpButton mode="modal">
-                <Button size="lg" variant="secondary" className="w-full">
-                  Get Started
+            ) : (
+              <>
+                <Button size="lg" asChild>
+                  <Link href="/register">{t("signUp")}</Link>
                 </Button>
-              </SignUpButton>
-
-              <SignInButton mode="modal">
-                <Button size="lg" variant="primaryOutline" className="w-full">
-                  I already have an account
+                <Button size="lg" variant="secondary" asChild>
+                  <Link href="/login">{t("logIn")}</Link>
                 </Button>
-              </SignInButton>
-            </Show>
-          </ClerkLoaded>
+              </>
+            )}
+          </div>
         </div>
+        <Mascot className="mx-auto -mb-14 size-64 lg:size-96" />
       </div>
-    </div>
+      <div className="relative text-turquoise">
+        <Wave className="h-8" />
+        <div className="h-24 bg-turquoise" />
+      </div>
+    </section>
   );
 }

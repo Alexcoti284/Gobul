@@ -1,58 +1,61 @@
-import { ClerkLoading, ClerkLoaded, UserButton } from "@clerk/nextjs";
-import { Loader } from "lucide-react";
-import Image from "next/image";
+import { Plus } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
-import { cn } from "@/lib/utils";
+import { Logo } from "@/components/logo";
+import { NavLink } from "@/components/nav-link";
+import { UserAvatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { navLinks } from "@/config/nav";
+import type { CurrentUser } from "@/lib/auth";
 
-import { SidebarItem } from "./sidebar-item";
+export function Sidebar({ user }: { user: CurrentUser }) {
+  const t = useTranslations("nav");
 
-type SidebarProps = {
-  className?: string;
-};
-
-export const Sidebar = ({ className }: SidebarProps) => {
   return (
-    <div
-      className={cn(
-        "left-0 top-0 flex h-full flex-col border-r-2 px-4 lg:fixed lg:w-[256px]",
-        className
-      )}
+    <nav
+      aria-label={t("main")}
+      className="fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto border-r-2 border-sand-2 px-4 py-6 lg:flex"
     >
-      <Link href="/learn" prefetch>
-        <div className="flex items-center gap-x-3 pb-7 pl-4 pt-8">
-          <Image src="/mascot.svg" alt="Mascot" height={40} width={40} />
-
-          <h1 className="text-2xl font-extrabold tracking-wide text-green-600">
-            Lingo
-          </h1>
-        </div>
+      <Link href="/feed" className="rounded-2xl px-2">
+        <Logo />
       </Link>
 
-      <div className="flex flex-1 flex-col gap-y-2">
-        <SidebarItem label="Learn" href="/learn" iconSrc="/learn.svg" />
-        <SidebarItem
-          label="Leaderboard"
-          href="/leaderboard"
-          iconSrc="/leaderboard.svg"
-        />
-        <SidebarItem label="Quests" href="/quests" iconSrc="/quests.svg" />
-        <SidebarItem label="Shop" href="/shop" iconSrc="/shop.svg" />
-      </div>
+      <Button size="lg" className="mt-6" asChild>
+        <Link href="/log">
+          <Plus aria-hidden strokeWidth={3} />
+          {t("log")}
+        </Link>
+      </Button>
 
-      <div className="p-4">
-        <ClerkLoading>
-          <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
-        </ClerkLoading>
+      <ul className="mt-6 flex flex-1 flex-col gap-1">
+        {navLinks.map(({ key, href, icon: Icon }) => (
+          <li key={key}>
+            <NavLink
+              href={href}
+              className="flex min-h-12 items-center gap-4 rounded-2xl border-2 border-transparent px-4 font-extrabold text-soft hover:bg-sand-1"
+              activeClassName="border-turquoise-2 bg-turquoise-1 text-turquoise-dark hover:bg-turquoise-1"
+            >
+              <Icon aria-hidden className="size-6" strokeWidth={2.4} />
+              {t(key)}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
 
-        <ClerkLoaded>
-          <UserButton
-            appearance={{
-              elements: { userButtonPopoverCard: { pointerEvents: "initial" } },
-            }}
-          />
-        </ClerkLoaded>
-      </div>
-    </div>
+      <NavLink
+        href={`/u/${user.username}`}
+        className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-transparent p-2 hover:bg-sand-1"
+        activeClassName="border-turquoise-2 bg-turquoise-1 hover:bg-turquoise-1"
+      >
+        <UserAvatar user={user} />
+        <span className="min-w-0">
+          <span className="block truncate font-extrabold">{user.name}</span>
+          <span className="block truncate text-sm text-soft">
+            {t("profile")}
+          </span>
+        </span>
+      </NavLink>
+    </nav>
   );
-};
+}

@@ -1,51 +1,34 @@
 "use client";
 
-import * as React from "react";
-
 import * as AvatarPrimitive from "@radix-ui/react-avatar";
 
 import { cn } from "@/lib/utils";
 
-const Avatar = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Root
-    ref={ref}
-    className={cn(
-      "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
-      className
-    )}
-    {...props}
-  />
-));
-Avatar.displayName = AvatarPrimitive.Root.displayName;
+type UserAvatarProps = {
+  user: { name: string; avatar: string | null };
+  className?: string;
+};
 
-const AvatarImage = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Image>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Image
-    ref={ref}
-    className={cn("aspect-square h-full w-full", className)}
-    {...props}
-  />
-));
-AvatarImage.displayName = AvatarPrimitive.Image.displayName;
-
-const AvatarFallback = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Fallback>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Fallback
-    ref={ref}
-    className={cn(
-      "flex h-full w-full items-center justify-center rounded-full bg-muted",
-      className
-    )}
-    {...props}
-  />
-));
-AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName;
-
-export { Avatar, AvatarImage, AvatarFallback };
+// Decorative: the name is always written next to it.
+export function UserAvatar({ user, className }: UserAvatarProps) {
+  return (
+    <AvatarPrimitive.Root
+      aria-hidden
+      className={cn(
+        "relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sea-1 font-display text-lg font-semibold text-sea-dark",
+        className,
+      )}
+    >
+      {user.avatar && (
+        <AvatarPrimitive.Image
+          src={`/api/photos/${user.avatar}?size=small`}
+          alt=""
+          className="size-full object-cover"
+        />
+      )}
+      <AvatarPrimitive.Fallback>
+        {user.name.charAt(0).toUpperCase()}
+      </AvatarPrimitive.Fallback>
+    </AvatarPrimitive.Root>
+  );
+}
