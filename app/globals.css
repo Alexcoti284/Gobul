@@ -121,6 +121,17 @@
   }
 }
 
+/* Fills in while it scrolls into view. Where browsers cannot do it, or people
+   prefer less motion, it is already full. */
+@utility fill-in-view {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
