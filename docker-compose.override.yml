@@ -1,0 +1,6 @@
+# Only for this computer: "docker compose up" adds it by itself. Coolify does
+# not read it.
+services:
+  app:
+    ports:
+      - "127.0.0.1:3000:3000"
