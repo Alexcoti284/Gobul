@@ -7,7 +7,7 @@ import { catches, spots, trips } from "@/db/schema";
 
 import { AppError } from "./errors";
 import { requireOwn } from "./ownership";
-import { deletePhoto, savePhoto } from "./photos";
+import { deletePhoto, uploadPhoto } from "./photos";
 import { catchSchema, newCatchSchema } from "./validation";
 
 type CatchInput = ReturnType<typeof catchSchema.parse>;
@@ -34,7 +34,7 @@ export async function createCatch(
   await requireOwn(userId, spots, [data.spotId]);
   await requireOwn(userId, trips, [data.tripId]);
 
-  const photoId = photo && (await savePhoto(photo));
+  const photoId = photo && (await uploadPhoto(userId, photo));
   const [created] = await db
     .insert(catches)
     .values({ ...toColumns(data), id: clientId, userId, photo: photoId })
@@ -112,7 +112,7 @@ export async function updateCatch(
       ? current.photo
       : photo === "remove"
         ? null
-        : await savePhoto(photo);
+        : await uploadPhoto(userId, photo);
   await db
     .update(catches)
     .set({ ...toColumns(data), photo: newPhoto })

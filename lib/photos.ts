@@ -6,12 +6,14 @@ import path from "node:path";
 import sharp from "sharp";
 
 import { AppError } from "./errors";
+import { isOverLimit } from "./rate-limit";
 
 // The server is small and shared: one thread, and nothing kept in memory.
 sharp.concurrency(1);
 sharp.cache(false);
 
 const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_PER_HOUR = 60;
 const FORMATS = ["jpeg", "png", "webp"];
 const sizes = { large: 1600, small: 480 };
 export type PhotoSize = keyof typeof sizes;
@@ -28,6 +30,15 @@ export function savePhoto(file: File) {
   const saved = queue.then(() => encodePhoto(file));
   queue = saved.catch(() => {});
   return saved;
+}
+
+// Everyone waits in the same queue and shares the same disk, so nobody can send
+// too many.
+export async function uploadPhoto(userId: string, file: File) {
+  if (await isOverLimit(`photo:${userId}`, MAX_PER_HOUR, 60)) {
+    throw new AppError("tooManyPhotos", "photo");
+  }
+  return savePhoto(file);
 }
 
 // Decodes and re-encodes the photo. That proves it is an image, whatever its

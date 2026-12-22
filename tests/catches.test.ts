@@ -8,6 +8,7 @@ import { canSeePhoto } from "@/db/queries/photos";
 import { catches } from "@/db/schema";
 import { createCatch, deleteCatch, updateCatch } from "@/lib/catches";
 import { readPhoto } from "@/lib/photos";
+import { isOverLimit } from "@/lib/rate-limit";
 import { addPastTrip } from "@/lib/trips";
 
 import {
@@ -261,6 +262,20 @@ describe("privacy", () => {
       name: spot.name,
     });
   });
+});
+
+it("accepts a limited number of photos per hour from each angler", async () => {
+  const [busy, other] = [await newUser(), await newUser()];
+  const photo = await photoWithGps();
+  for (let i = 0; i < 60; i++) await isOverLimit(`photo:${busy.id}`, 60, 60);
+
+  expect(await errorCode(createCatch(busy.id, catchInput(), photo))).toBe(
+    "tooManyPhotos",
+  );
+  expect(await errorCode(createCatch(busy.id, catchInput(), null))).toBe(null);
+  expect(await errorCode(createCatch(other.id, catchInput(), photo))).toBe(
+    null,
+  );
 });
 
 it("deletes the photo when it is replaced, removed or the catch goes", async () => {

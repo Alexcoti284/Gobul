@@ -9,7 +9,6 @@
     "add": "Añadir",
     "loading": "Cargando…",
     "retry": "Reintentar",
-    "seeAll": "Ver todo",
     "notLogged": "Sin apuntar",
     "notices": "Avisos",
     "public": "Pública",
@@ -103,6 +102,7 @@
     "passwordShort": "Usa 8 caracteres o más.",
     "badCredentials": "El correo y la contraseña no coinciden.",
     "tooManyAttempts": "Demasiados intentos. Espera un rato y vuelve a probar.",
+    "tooManyPhotos": "Has subido muchas fotos en poco tiempo. Espera un rato o guarda sin foto.",
     "wrongPassword": "Esa no es tu contraseña.",
     "photoType": "Usa una foto JPG, PNG o WebP.",
     "photoSize": "La foto pesa demasiado. El máximo son 8 MB.",
@@ -277,7 +277,6 @@
     "deleteTitle": "¿Borrar esta captura?",
     "deleteText": "Se borran también su foto, sus me gusta y sus comentarios. No se puede deshacer.",
     "delete": "Borrar captura",
-    "by": "Captura de {name}",
     "visibility": "Visibilidad",
     "seeTrip": "Ver la salida"
   },
@@ -338,7 +337,6 @@
     "public": "Salida pública",
     "publicText": "Sale en el inicio y en tu perfil al terminarla, con el equipo y las notas. Si el spot es privado, nadie lo ve.",
     "inProgress": "Salida en curso",
-    "elapsed": "Tiempo de pesca",
     "addCatch": "Apuntar captura",
     "finish": "Terminar salida",
     "finishTitle": "¿Recogemos?",
@@ -357,7 +355,6 @@
     "delete": "Borrar salida",
     "deleteTitle": "¿Borrar esta salida?",
     "deleteText": "Sus capturas no se borran: se quedan en tu cuaderno, sin la salida ni su spot. No se puede deshacer.",
-    "by": "Salida de {name}",
     "speciesCount": "Especies"
   },
   "bestiary": {
