@@ -30,7 +30,7 @@ if (inProduction && !process.argv.includes("--demo")) {
 }
 // With no password given, production gets one that nobody can guess.
 const password =
-  process.env.DEMO_PASSWORD ?? (inProduction ? randomUUID() : "demo-demo");
+  process.env.DEMO_PASSWORD || (inProduction ? randomUUID() : "demo-demo");
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;

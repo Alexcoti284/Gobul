@@ -13,6 +13,7 @@
     "build:measure": "tsx scripts/build-measure.ts",
     "build:species": "tsx scripts/build-species.ts",
     "build:icons": "tsx scripts/build-icons.ts",
+    "build:scripts": "tsx scripts/build-scripts.ts",
     "lint": "eslint .",
     "types": "next typegen && tsc --noEmit",
     "format": "prettier --write .",

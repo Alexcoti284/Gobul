@@ -14,7 +14,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Only for the Docker image, which then carries just what the server uses.
+  // "npm start" needs the normal output.
+  output: process.env.STANDALONE ? "standalone" : undefined,
   poweredByHeader: false,
   devIndicators: false,
   typedRoutes: true,
