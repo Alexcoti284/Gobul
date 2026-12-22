@@ -35,7 +35,7 @@ export default async function MarkerPage() {
           viewBox="-14 -14 128 140"
           role="img"
           aria-label={t("alt")}
-          className="text-[#000] mx-auto block h-auto w-full max-w-[128mm] print:w-[128mm]"
+          className="mx-auto block h-auto w-full max-w-[128mm] text-[#000] print:w-[128mm]"
         >
           <rect
             x="-12"
