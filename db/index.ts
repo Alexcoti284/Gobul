@@ -1,7 +1,17 @@
+import { inspect } from "node:util";
+import { DrizzleQueryError } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
 import * as schema from "./schema";
+
+// The error of a failed query carries its values, and errors end up in the logs.
+// An e-mail or the place of a private spot must not.
+Object.assign(DrizzleQueryError.prototype, {
+  [inspect.custom](this: DrizzleQueryError) {
+    return `Failed query: ${this.query}\n${this.cause?.stack}`;
+  },
+});
 
 function createPool() {
   const pool = new Pool({ connectionString: process.env.DATABASE_URL });

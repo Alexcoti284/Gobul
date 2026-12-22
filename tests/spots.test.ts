@@ -1,9 +1,13 @@
+import { randomUUID } from "node:crypto";
+import { inspect } from "node:util";
 import { describe, expect, it } from "vitest";
 
+import { db } from "@/db";
 import { getCatch } from "@/db/queries/catches";
 import { listGear } from "@/db/queries/gear";
 import { getOwnSpots, listSpots } from "@/db/queries/spots";
 import { getTrip } from "@/db/queries/trips";
+import { spots } from "@/db/schema";
 import { deleteGear, saveGear } from "@/lib/gear";
 import { deleteSpot, saveSpot } from "@/lib/spots";
 import { addPastTrip, startTrip } from "@/lib/trips";
@@ -82,6 +86,21 @@ describe("spots", () => {
       expect(seen).not.toContain(secret);
     }
     expect(await getCatch(other.id, catchId)).toMatchObject({ spot: "hidden" });
+  });
+
+  it("stay out of the logs when a query fails", async () => {
+    const error = await db
+      .insert(spots)
+      .values({
+        userId: randomUUID(),
+        name: "The old pier",
+        lat: 42.3,
+        lng: 3.1,
+      })
+      .catch((error: unknown) => error);
+
+    expect(inspect(error)).toContain("violates foreign key constraint");
+    expect(inspect(error)).not.toMatch(/The old pier|42\.3/);
   });
 
   it("count only the catches the viewer may see", async () => {
