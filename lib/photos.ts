@@ -7,7 +7,7 @@ import sharp from "sharp";
 
 import { AppError } from "./errors";
 
-// The server is small and shared: one image at a time, nothing kept in memory.
+// The server is small and shared: one thread, and nothing kept in memory.
 sharp.concurrency(1);
 sharp.cache(false);
 
@@ -21,9 +21,18 @@ const uploadDir = process.env.UPLOAD_DIR ?? ".data/uploads";
 const filePath = (id: string, size: string) =>
   path.join(/* turbopackIgnore: true */ uploadDir, `${id}-${size}.webp`);
 
+// A huge photo takes about 100 MB while it is open, so they wait their turn.
+let queue: Promise<unknown> = Promise.resolve();
+
+export function savePhoto(file: File) {
+  const saved = queue.then(() => encodePhoto(file));
+  queue = saved.catch(() => {});
+  return saved;
+}
+
 // Decodes and re-encodes the photo. That proves it is an image, whatever its
 // name says, and leaves out all EXIF data, GPS included.
-export async function savePhoto(file: File) {
+async function encodePhoto(file: File) {
   if (file.size > MAX_BYTES) throw new AppError("photoSize", "photo");
 
   const input = Buffer.from(await file.arrayBuffer());
