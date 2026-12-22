@@ -5,7 +5,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { gear, spots, tripGear, trips } from "@/db/schema";
 
-import { AppError } from "./action";
+import { AppError } from "./errors";
 import { requireOwn } from "./ownership";
 import { durationSchema, startedAtSchema, tripSchema } from "./validation";
 

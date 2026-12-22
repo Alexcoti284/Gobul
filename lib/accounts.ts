@@ -7,7 +7,7 @@ import type { Locale } from "@/config/site";
 import { db } from "@/db";
 import { catches, users } from "@/db/schema";
 
-import { AppError } from "./action";
+import { AppError } from "./errors";
 import { hashPassword, verifyPassword } from "./password";
 import { deletePhoto, savePhoto } from "./photos";
 import { clearLimit, isOverLimit } from "./rate-limit";

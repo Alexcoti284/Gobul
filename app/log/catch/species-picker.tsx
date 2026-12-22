@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { inputClass } from "@/components/action-form";
+import { inputClass } from "@/components/ui/input";
 import { SpeciesArt } from "@/components/species-art";
 import { OptionCard } from "@/components/wizard/option-card";
 import { scientificName, speciesIds, type SpeciesId } from "@/data/catalog";

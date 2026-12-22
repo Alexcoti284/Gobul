@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { inputClass } from "@/components/action-form";
+import { inputClass } from "@/components/ui/input";
 import { EmptyState } from "@/components/empty-state";
 import { Pill } from "@/components/pill";
 import { SpeciesArt } from "@/components/species-art";

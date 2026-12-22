@@ -8,7 +8,7 @@ import { useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { createCatchAction } from "@/actions/catches";
-import { inputClass } from "@/components/action-form";
+import { inputClass } from "@/components/ui/input";
 import { SpotDialog } from "@/components/map/spot-dialog";
 import { PhotoButton } from "@/components/photo-button";
 import { Pill, PillGroup } from "@/components/pill";
@@ -19,7 +19,8 @@ import { WizardFooter } from "@/components/wizard/footer";
 import { WizardHeader } from "@/components/wizard/header";
 import { OptionCard } from "@/components/wizard/option-card";
 import type { LengthSource, SpeciesId } from "@/data/catalog";
-import type { ErrorCode, Result } from "@/lib/action";
+import type { Result } from "@/lib/action";
+import type { ErrorCode } from "@/lib/errors";
 import { fromLocalInput, toLocalInput } from "@/lib/dates";
 import { parseDecimal } from "@/lib/decimal";
 import { focusOnMount } from "@/lib/focus";

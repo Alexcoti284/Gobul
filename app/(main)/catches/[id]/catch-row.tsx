@@ -59,7 +59,7 @@ export function CatchRow({
           />
         </span>
       </DialogTrigger>
-      <DialogContent title={label}>
+      <DialogContent title={label} focusField>
         <ActionForm
           action={(data) => {
             const date = data.get("caughtAt");

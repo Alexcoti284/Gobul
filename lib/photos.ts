@@ -5,7 +5,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-import { AppError } from "./action";
+import { AppError } from "./errors";
 
 // The server is small and shared: one image at a time, nothing kept in memory.
 sharp.concurrency(1);

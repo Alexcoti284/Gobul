@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -13,6 +13,9 @@ type DialogContentProps = {
   title: string;
   description?: string;
   image?: ReactNode;
+  // For dialogs that only ask for one thing. The rest focus the dialog itself,
+  // so that the keyboard of a phone does not cover it right away.
+  focusField?: boolean;
   children: ReactNode;
 };
 
@@ -20,9 +23,11 @@ export function DialogContent({
   title,
   description,
   image,
+  focusField,
   children,
 }: DialogContentProps) {
   const t = useTranslations("common");
+  const content = useRef<HTMLDivElement>(null);
 
   return (
     <DialogPrimitive.Portal>
@@ -30,7 +35,13 @@ export function DialogContent({
       <DialogPrimitive.Content
         // Radix warns when the dialog has no description.
         {...(description ? {} : { "aria-describedby": undefined })}
-        className="fixed inset-x-4 top-1/2 z-50 mx-auto max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 overflow-y-auto rounded-3xl bg-white p-6 duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+        ref={content}
+        onOpenAutoFocus={(event) => {
+          if (focusField) return;
+          event.preventDefault();
+          content.current?.focus();
+        }}
+        className="fixed inset-x-4 top-1/2 z-50 mx-auto max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 overflow-y-auto rounded-3xl bg-white p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
       >
         {image && <div className="mb-4 flex justify-center">{image}</div>}
         <DialogPrimitive.Title

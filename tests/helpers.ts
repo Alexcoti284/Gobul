@@ -3,7 +3,7 @@ import sharp from "sharp";
 
 import { db } from "@/db";
 import { gear, spots, users } from "@/db/schema";
-import { AppError } from "@/lib/action";
+import { AppError } from "@/lib/errors";
 import { createCatch } from "@/lib/catches";
 import { hashPassword } from "@/lib/password";
 
@@ -87,9 +87,10 @@ export async function newSpot(userId: string, isPublic = false) {
     .values({
       userId,
       name: `Secret rock ${random()}`,
-      lat: 41.234567,
-      lng: 1.987654,
-      notes: "Behind the lighthouse",
+      // All different, so that a leak can be told apart from other spots.
+      lat: 40 + Math.random(),
+      lng: 1 + Math.random(),
+      notes: `Behind the lighthouse ${random()}`,
       isPublic,
     })
     .returning();
