@@ -1,4 +1,3 @@
-import { eq } from "drizzle-orm";
 import { Pencil, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,7 +15,6 @@ import { SpotName } from "@/components/spot-name";
 import { Button } from "@/components/ui/button";
 import { listCatches } from "@/db/queries/catches";
 import { getTrip } from "@/db/queries/trips";
-import { catches } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import { isId } from "@/lib/validation";
 
@@ -34,9 +32,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
 
   const t = await getTranslations();
   const format = await getFormatter();
-  const caught = await listCatches(user.id, eq(catches.tripId, id), {
-    limit: 200,
-  });
+  const caught = await listCatches(user.id, { tripId: id }, { limit: 200 });
 
   return (
     <div className="mx-auto max-w-2xl">

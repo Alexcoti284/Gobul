@@ -15,7 +15,8 @@
     "public": "Pública",
     "private": "Privada",
     "yes": "Sí",
-    "no": "No"
+    "no": "No",
+    "showMore": "Ver más"
   },
   "locale": {
     "label": "Idioma",
@@ -358,7 +359,39 @@
     "deleteTitle": "¿Borrar esta salida?",
     "deleteText": "Sus capturas no se borran: se quedan en tu cuaderno sin salida. Lo demás no se puede deshacer.",
     "by": "Salida de {name}",
-    "more": "Ver más salidas",
     "speciesCount": "Especies"
+  },
+  "bestiary": {
+    "title": "Bestiario",
+    "titleOf": "Bestiario de {name}",
+    "onlyPublic": "Solo cuenta sus capturas públicas.",
+    "progress": "{caught} de {total} especies pescadas",
+    "status": "Pescadas o por pescar",
+    "habitat": "Dónde viven",
+    "all": "Todas",
+    "caught": "Pescadas",
+    "missing": "Por pescar",
+    "habitats": {
+      "all": "Mar y río",
+      "sea": "Mar",
+      "fresh": "Agua dulce"
+    },
+    "notCaught": "Sin pescar",
+    "results": "{count, plural, one {# especie en la lista} other {# especies en la lista}}",
+    "noneTitle": "Ninguna coincide",
+    "noneText": "Prueba con otro nombre o quita los filtros.",
+    "clear": "Quitar filtros",
+    "missingTitle": "Todavía sin pescar",
+    "missingText": "Cuando caiga la primera, se llenará de color.",
+    "missingOther": "No tiene capturas públicas de esta especie.",
+    "times": "Veces pescada",
+    "first": "Primera captura",
+    "last": "Última captura",
+    "longest": "Récord de talla",
+    "heaviest": "Récord de peso",
+    "averageLength": "Talla media",
+    "averageWeight": "Peso medio",
+    "logged": "{count} de {total} con el dato",
+    "allCatches": "Todas las capturas"
   }
 }

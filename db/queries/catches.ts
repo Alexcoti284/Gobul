@@ -1,15 +1,6 @@
 import "server-only";
 
-import {
-  and,
-  count,
-  desc,
-  eq,
-  isNotNull,
-  max,
-  sql,
-  type SQL,
-} from "drizzle-orm";
+import { and, count, desc, eq, isNotNull, max, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import { catches, gear, spots, trips, users } from "@/db/schema";
@@ -57,10 +48,12 @@ export async function getCatch(viewerId: string, id: string) {
 }
 export type CatchDetail = NonNullable<Awaited<ReturnType<typeof getCatch>>>;
 
+type CatchFilter = { ownerId?: string; speciesId?: SpeciesId; tripId?: string };
+
 // The short version for lists, newest first.
 export async function listCatches(
   viewerId: string,
-  where: SQL | undefined,
+  { ownerId, speciesId, tripId }: CatchFilter,
   { limit = 60, offset = 0 } = {},
 ) {
   const rows = await db
@@ -75,7 +68,14 @@ export async function listCatches(
       isPublic: catches.isPublic,
     })
     .from(catches)
-    .where(and(visibleCatches(viewerId), where))
+    .where(
+      and(
+        visibleCatches(viewerId),
+        ownerId ? eq(catches.userId, ownerId) : undefined,
+        speciesId ? eq(catches.speciesId, speciesId) : undefined,
+        tripId ? eq(catches.tripId, tripId) : undefined,
+      ),
+    )
     .orderBy(desc(catches.caughtAt), desc(catches.id))
     .limit(limit)
     .offset(offset);

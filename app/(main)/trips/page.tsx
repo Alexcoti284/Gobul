@@ -52,7 +52,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
       {trips.length > show && (
         <Button variant="secondary" className="mx-auto mt-6 flex w-fit" asChild>
           <Link scroll={false} href={`/trips?show=${show + PAGE}`}>
-            {t("trip.more")}
+            {t("common.showMore")}
           </Link>
         </Button>
       )}
