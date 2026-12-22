@@ -47,7 +47,7 @@ export function CatchRow({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
-        className={`${rowClass} cursor-pointer gap-3 hover:bg-sand-1`}
+        className={`${rowClass} cursor-pointer gap-3 hover:bg-sand-1 focus-visible:-outline-offset-3`}
       >
         {content}
         <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-turquoise-1 text-turquoise-dark">

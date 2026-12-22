@@ -42,7 +42,7 @@ export function CatchPhoto({
         <img
           src={`/api/photos/${photo}`}
           alt={t("catch.photoAlt", { species: t(`species.${speciesId}`) })}
-          className="max-h-[70vh] w-full rounded-3xl bg-sand-2 object-contain"
+          className="aspect-[auto_4/3] max-h-[70vh] w-full rounded-3xl bg-sand-2 object-contain"
         />
       ) : (
         <div className="flex justify-center rounded-3xl bg-sea-1 py-8">
