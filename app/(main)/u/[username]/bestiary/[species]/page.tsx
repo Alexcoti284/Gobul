@@ -26,7 +26,7 @@ export default async function UserSpeciesPage({ params, searchParams }: Props) {
   const path = `/u/${profile.username}/bestiary` as const;
 
   return (
-    <>
+    <div className="mx-auto max-w-3xl">
       <BackLink href={path}>{t("titleOf", { name: profile.name })}</BackLink>
       <SpeciesSheet
         viewerId={user.id}
@@ -35,6 +35,6 @@ export default async function UserSpeciesPage({ params, searchParams }: Props) {
         show={(await searchParams).show}
         path={`${path}/${species}`}
       />
-    </>
+    </div>
   );
 }

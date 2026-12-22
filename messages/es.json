@@ -299,7 +299,6 @@
     "whereTitle": "¿Dónde fue?",
     "whereText": "Los spots privados solo los ves tú.",
     "noSpot": "Prefiero no apuntarlo",
-    "noSpots": "Aún no tienes spots guardados. Puedes crearlos desde el mapa y añadirlos aquí después.",
     "finishTitle": "¿Volvió al agua?",
     "released": "Sí, la solté",
     "kept": "No, me la quedé",
@@ -313,7 +312,7 @@
     "count": "De esta especie",
     "view": "Ver captura",
     "again": "Apuntar otra",
-    "backToTrip": "Volver a la salida"
+    "backToTrip": "Ir a la salida"
   },
   "trip": {
     "title": "Salidas",
@@ -334,7 +333,6 @@
     "gear": "Equipo",
     "notes": "Notas",
     "notesHint": "Viento, mar, marea, qué funcionó.",
-    "noGear": "Aún no has guardado equipo.",
     "addGear": "Añadir equipo",
     "public": "Salida pública",
     "publicText": "Sale en el inicio y en tu perfil al terminarla, con el equipo y las notas. Si el spot es privado, nadie lo ve.",
@@ -393,5 +391,52 @@
     "averageWeight": "Peso medio",
     "logged": "{count} de {total} con el dato",
     "allCatches": "Todas las capturas"
+  },
+  "map": {
+    "label": "Mapa",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "attribution": "© colaboradores de OpenStreetMap",
+    "pickHint": "Mueve el mapa hasta dejar el pin en el sitio.",
+    "locate": "Usar mi ubicación",
+    "locating": "Buscando…",
+    "locateFailed": "No hemos podido leer tu ubicación. Revisa el permiso o mueve el mapa."
+  },
+  "spots": {
+    "title": "Spots",
+    "new": "Nuevo spot",
+    "edit": "Editar spot",
+    "name": "Nombre",
+    "notes": "Notas",
+    "notesHint": "Acceso, fondo, mejor hora.",
+    "public": "Spot público",
+    "publicText": "Cualquiera verá su nombre, sus notas y el punto exacto, también en tus capturas públicas.",
+    "save": "Guardar spot",
+    "saved": "Spot guardado",
+    "yours": "Tus spots",
+    "onlyYou": "Solo lo ves tú",
+    "everyone": "Lo ve cualquiera",
+    "deleteTitle": "¿Borrar este spot?",
+    "deleteText": "Tus capturas y salidas se quedan, pero sin sitio. No se puede deshacer.",
+    "emptyTitle": "Aún no tienes spots",
+    "emptyText": "Guarda el primero. Solo lo verás tú, salvo que decidas compartirlo."
+  },
+  "gear": {
+    "title": "Equipo",
+    "new": "Añadir equipo",
+    "edit": "Editar equipo",
+    "type": "Tipo",
+    "name": "Nombre o modelo",
+    "brand": "Marca",
+    "notes": "Notas",
+    "notesHint": "Medida, acción, grosor, color.",
+    "save": "Guardar equipo",
+    "saved": "Equipo guardado",
+    "used": "{count, plural, =0 {Sin usar en ninguna salida} one {Usado en # salida} other {Usado en # salidas}}",
+    "delete": "Borrar equipo",
+    "deleteTitle": "¿Borrar este equipo?",
+    "deleteText": "Desaparece también de las salidas en las que lo usaste. No se puede deshacer.",
+    "emptyTitle": "Tu caja está vacía",
+    "emptyText": "Guarda cañas, carretes y señuelos para elegirlos al empezar una salida."
   }
 }

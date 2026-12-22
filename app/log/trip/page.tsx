@@ -5,7 +5,9 @@ import { getTranslations } from "next-intl/server";
 import { startTripAction } from "@/actions/trips";
 import { CloseLink } from "@/components/close-link";
 import { TripForm } from "@/components/trip-form";
-import { getActiveTrip, getOwnGear, getOwnSpots } from "@/db/queries/trips";
+import { listGear } from "@/db/queries/gear";
+import { getOwnSpots } from "@/db/queries/spots";
+import { getActiveTrip } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,7 +27,7 @@ export default async function StartTripPage() {
       <p className="mt-2 mb-8 text-soft">{t("startText")}</p>
       <TripForm
         spots={await getOwnSpots(user.id)}
-        gear={await getOwnGear(user.id)}
+        gear={await listGear(user.id)}
         action={startTripAction}
         submitLabel={t("start")}
       />

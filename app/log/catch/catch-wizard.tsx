@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 import type { Route } from "next";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTimeZone, useTranslations } from "next-intl";
@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 import { createCatchAction } from "@/actions/catches";
 import { inputClass } from "@/components/action-form";
+import { SpotDialog } from "@/components/map/spot-dialog";
 import { PhotoButton } from "@/components/photo-button";
 import { Pill, PillGroup } from "@/components/pill";
 import { Switch } from "@/components/switch";
@@ -96,7 +97,7 @@ function Steps({
     isPublic: true,
   }));
   const change = (changes: Partial<typeof draft>) => {
-    setDraft({ ...draft, ...changes });
+    setDraft((draft) => ({ ...draft, ...changes }));
     setError(undefined);
   };
 
@@ -374,14 +375,10 @@ function Steps({
         {step === "where" && (
           <Screen
             title={t("catchWizard.whereTitle")}
-            text={t(
-              spots.length > 0
-                ? "catchWizard.whereText"
-                : "catchWizard.noSpots",
-            )}
+            text={t("catchWizard.whereText")}
           >
             {spots.length > 0 && (
-              <div className="flex flex-col gap-4">
+              <div className="mb-6 flex flex-col gap-4">
                 {[{ id: "", name: t("catchWizard.noSpot") }, ...spots].map(
                   (spot) => (
                     <OptionCard
@@ -396,6 +393,12 @@ function Steps({
                 )}
               </div>
             )}
+            <SpotDialog onSaved={(spotId) => change({ spotId })}>
+              <Button variant="secondary">
+                <Plus aria-hidden strokeWidth={3} />
+                {t("spots.new")}
+              </Button>
+            </SpotDialog>
           </Screen>
         )}
 
@@ -435,7 +438,7 @@ function Steps({
           <Button
             variant="secondary"
             size="icon"
-            className="size-14"
+            className="mr-auto size-14"
             aria-label={t("wizard.back")}
             onClick={() => window.history.back()}
           >
@@ -446,7 +449,7 @@ function Steps({
           <Button
             variant="secondary"
             size="lg"
-            className="px-4 sm:ml-auto"
+            className="px-4"
             disabled={pending}
             onClick={save}
           >

@@ -1,6 +1,11 @@
 import { z } from "zod";
 
-import { lengthSources, modalities, speciesIds } from "@/data/catalog";
+import {
+  gearTypes,
+  lengthSources,
+  modalities,
+  speciesIds,
+} from "@/data/catalog";
 
 import { parseDecimal } from "./decimal";
 
@@ -111,6 +116,29 @@ export const tripSchema = z.object({
   gearIds: z.array(z.guid("notFound")).max(30, "tooLong"),
   notes: optionalText(1_000),
   isPublic,
+});
+
+// They come from the centre of the map, never typed by hand.
+const coordinate = (limit: number) =>
+  z
+    .string("unexpected")
+    .min(1, "unexpected")
+    .transform(Number)
+    .refine((value) => Math.abs(value) <= limit, "unexpected");
+
+export const spotSchema = z.object({
+  name: requiredText(60),
+  lat: coordinate(90),
+  lng: coordinate(180),
+  notes: optionalText(500),
+  isPublic,
+});
+
+export const gearSchema = z.object({
+  type: z.enum(gearTypes, "required"),
+  name: requiredText(60),
+  brand: optionalText(40),
+  notes: optionalText(300),
 });
 
 export const startedAtSchema = z.object({ startedAt: pastDate });

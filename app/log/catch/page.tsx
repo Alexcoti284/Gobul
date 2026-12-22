@@ -5,7 +5,8 @@ import { z } from "zod";
 
 import { isSpeciesId } from "@/data/catalog";
 import { getUsualChoices } from "@/db/queries/catches";
-import { getOwnSpots, getTrip } from "@/db/queries/trips";
+import { getOwnSpots } from "@/db/queries/spots";
+import { getTrip } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
 
 import { CatchWizard } from "./catch-wizard";

@@ -120,7 +120,7 @@ export function CatchDone({
         <Button
           variant="secondary"
           size="lg"
-          className="flex-1 px-3 sm:max-w-56"
+          className="mr-auto flex-1 px-3 sm:max-w-56"
           onClick={onAgain}
         >
           {t("catchWizard.again")}

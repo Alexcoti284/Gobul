@@ -10,3 +10,11 @@ export const defaultLocale: Locale = "en";
 export const defaultTimeZone = "Europe/Madrid";
 
 export const themeColor = "#FFFBF2";
+
+// The public OpenStreetMap server, fine for a small app that credits it. With
+// more traffic, change it here for a provider of your own.
+export const mapTiles = {
+  url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  credit: "https://www.openstreetmap.org/copyright",
+  maxZoom: 19,
+};
