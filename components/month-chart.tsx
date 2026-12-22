@@ -106,7 +106,10 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
       >
         {data.map(({ month }, i) => (
           <span key={month} className="flex-1 text-center">
-            {name(month, { month: "short" }).slice(0, 3)}
+            {/* Every other name on phones, where they would touch. */}
+            <span className={cn(i % 2 === 1 && "max-sm:invisible")}>
+              {name(month, { month: "short" }).slice(0, 3)}
+            </span>
             {(i === 0 || month.endsWith("-01")) && (
               <span className="block">{month.slice(0, 4)}</span>
             )}
