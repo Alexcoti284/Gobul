@@ -19,6 +19,7 @@ type ConfirmDeleteProps = {
   label: string;
   title: string;
   text: string;
+  quiet?: boolean; // for lists, where a red button on each row would shout
   action: () => Promise<Result>;
 };
 
@@ -26,6 +27,7 @@ export function ConfirmDelete({
   label,
   title,
   text,
+  quiet,
   action,
 }: ConfirmDeleteProps) {
   const t = useTranslations();
@@ -34,10 +36,16 @@ export function ConfirmDelete({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="danger" size="sm">
-          <Trash2 aria-hidden />
-          {label}
-        </Button>
+        {quiet ? (
+          <Button variant="ghost" size="icon" aria-label={label}>
+            <Trash2 aria-hidden />
+          </Button>
+        ) : (
+          <Button variant="danger" size="sm">
+            <Trash2 aria-hidden />
+            {label}
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent
         title={title}

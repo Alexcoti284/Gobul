@@ -11,6 +11,7 @@ import { BackLink } from "@/components/back-link";
 import { CatchCard } from "@/components/catch-card";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { Duration, NotLogged } from "@/components/measures";
+import { Reactions } from "@/components/reactions";
 import { SpotName } from "@/components/spot-name";
 import { Button } from "@/components/ui/button";
 import { listCatches } from "@/db/queries/catches";
@@ -117,7 +118,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
           )}
         </div>
         {caught.length > 0 ? (
-          <ul className="mt-4 grid gap-4">
+          <ul className="mt-4 flex flex-col gap-4">
             {caught.map((item) => (
               <li key={item.id}>
                 <CatchCard catch={item} />
@@ -130,6 +131,9 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
           </p>
         )}
       </section>
+      {trip.isPublic && trip.endedAt && (
+        <Reactions viewerId={user.id} target={{ type: "trip", id }} />
+      )}
     </div>
   );
 }

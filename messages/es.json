@@ -438,5 +438,81 @@
     "deleteText": "Desaparece también de las salidas en las que lo usaste. No se puede deshacer.",
     "emptyTitle": "Tu caja está vacía",
     "emptyText": "Guarda cañas, carretes y señuelos para elegirlos al empezar una salida."
+  },
+  "feed": {
+    "tabs": "Qué ver",
+    "following": "Siguiendo",
+    "everyone": "Descubrir",
+    "trip": "Salida del {date}",
+    "moreCatches": "{count, plural, one {Ver # captura más} other {Ver # capturas más}}",
+    "emptyTitle": "Aguas tranquilas",
+    "emptyText": "Aquí salen tus salidas y capturas públicas, y las de la gente que sigas.",
+    "find": "Buscar pescadores",
+    "everyoneTitle": "Todavía no hay nada",
+    "everyoneText": "Apunta una captura pública y estrena la portada."
+  },
+  "social": {
+    "like": "Me gusta",
+    "likes": "{count, plural, =0 {Sin me gusta} one {# me gusta} other {# me gusta}}",
+    "comments": "Comentarios",
+    "commentCount": "{count, plural, =0 {Sin comentarios} one {# comentario} other {# comentarios}}",
+    "noComments": "Nadie ha comentado todavía.",
+    "write": "Tu comentario",
+    "send": "Comentar",
+    "deleteComment": "Borrar comentario",
+    "deleteCommentTitle": "¿Borrar este comentario?",
+    "deleteCommentText": "No se puede deshacer.",
+    "follow": "Seguir",
+    "following": "Siguiendo"
+  },
+  "people": {
+    "title": "Pescadores",
+    "search": "Nombre o usuario",
+    "go": "Buscar",
+    "following": "Sigues a",
+    "active": "Han pescado hace poco",
+    "noneTitle": "Nadie con ese nombre",
+    "noneText": "Prueba con su nombre de usuario."
+  },
+  "profile": {
+    "since": "Por aquí desde {date}",
+    "edit": "Editar perfil",
+    "catches": "{count, plural, one {Captura} other {Capturas}}",
+    "species": "{count, plural, one {Especie} other {Especies}}",
+    "followers": "{count, plural, one {Seguidor} other {Seguidores}}",
+    "following": "{count, plural, one {Seguido} other {Seguidos}}",
+    "shortcuts": "Tus apartados",
+    "tabs": "Capturas o salidas",
+    "noCatches": "Aún no hay capturas.",
+    "noTrips": "Aún no hay salidas."
+  },
+  "ranking": {
+    "title": "Ranking",
+    "thisMonth": "Ranking del mes",
+    "text": "Quién ha apuntado más capturas públicas cada mes.",
+    "previous": "Mes anterior",
+    "next": "Mes siguiente",
+    "position": "Puesto",
+    "catches": "{count, plural, one {# captura} other {# capturas}}",
+    "emptyTitle": "Nadie ha puntuado este mes",
+    "emptyText": "Con una sola captura pública ya se entra."
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "period": "Periodo",
+    "always": "Siempre",
+    "hours": "Horas de pesca",
+    "lastYear": "Últimos 12 meses",
+    "inYear": "Mes a mes en {year}",
+    "catchesPerMonth": "Capturas por mes",
+    "hoursPerMonth": "Horas por mes",
+    "table": "Ver en tabla",
+    "month": "Mes",
+    "bySpecies": "Capturas por especie",
+    "more": "{count, plural, one {Ver # especie más} other {Ver # especies más}}",
+    "records": "Récords",
+    "noRecords": "Apunta tallas y pesos para ver aquí tus récords.",
+    "emptyTitle": "Aún no hay nada que contar",
+    "emptyText": "Apunta una captura o una salida y esto se irá llenando."
   }
 }

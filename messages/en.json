@@ -438,5 +438,81 @@
     "deleteText": "It also disappears from the trips you used it on. This can't be undone.",
     "emptyTitle": "Your tackle box is empty",
     "emptyText": "Save rods, reels and lures so you can pick them when you start a trip."
+  },
+  "feed": {
+    "tabs": "What to show",
+    "following": "Following",
+    "everyone": "Discover",
+    "trip": "Trip on {date}",
+    "moreCatches": "{count, plural, one {See # more catch} other {See # more catches}}",
+    "emptyTitle": "Calm waters",
+    "emptyText": "Your public trips and catches show up here, along with those of the people you follow.",
+    "find": "Find anglers",
+    "everyoneTitle": "Nothing here yet",
+    "everyoneText": "Log a public catch and get things started."
+  },
+  "social": {
+    "like": "Like",
+    "likes": "{count, plural, =0 {No likes} one {# like} other {# likes}}",
+    "comments": "Comments",
+    "commentCount": "{count, plural, =0 {No comments} one {# comment} other {# comments}}",
+    "noComments": "No comments yet.",
+    "write": "Your comment",
+    "send": "Comment",
+    "deleteComment": "Delete comment",
+    "deleteCommentTitle": "Delete this comment?",
+    "deleteCommentText": "This can't be undone.",
+    "follow": "Follow",
+    "following": "Following"
+  },
+  "people": {
+    "title": "Anglers",
+    "search": "Name or username",
+    "go": "Search",
+    "following": "You follow",
+    "active": "Recently active",
+    "noneTitle": "Nobody by that name",
+    "noneText": "Try their username."
+  },
+  "profile": {
+    "since": "Here since {date}",
+    "edit": "Edit profile",
+    "catches": "{count, plural, one {Catch} other {Catches}}",
+    "species": "{count, plural, one {Species} other {Species}}",
+    "followers": "{count, plural, one {Follower} other {Followers}}",
+    "following": "{count, plural, one {Following} other {Following}}",
+    "shortcuts": "Your sections",
+    "tabs": "Catches or trips",
+    "noCatches": "No catches yet.",
+    "noTrips": "No trips yet."
+  },
+  "ranking": {
+    "title": "Leaderboard",
+    "thisMonth": "This month's leaderboard",
+    "text": "Who logged the most public catches each month.",
+    "previous": "Previous month",
+    "next": "Next month",
+    "position": "Place",
+    "catches": "{count, plural, one {# catch} other {# catches}}",
+    "emptyTitle": "Nobody on the board this month",
+    "emptyText": "A single public catch gets you on it."
+  },
+  "stats": {
+    "title": "Stats",
+    "period": "Period",
+    "always": "All time",
+    "hours": "Hours fished",
+    "lastYear": "Last 12 months",
+    "inYear": "{year} month by month",
+    "catchesPerMonth": "Catches per month",
+    "hoursPerMonth": "Hours per month",
+    "table": "View as table",
+    "month": "Month",
+    "bySpecies": "Catches by species",
+    "more": "{count, plural, one {Show # more species} other {Show # more species}}",
+    "records": "Records",
+    "noRecords": "Log lengths and weights to see your records here.",
+    "emptyTitle": "Nothing to count yet",
+    "emptyText": "Log a catch or a trip and this will start filling up."
   }
 }

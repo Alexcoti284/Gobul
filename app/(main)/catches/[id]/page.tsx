@@ -10,12 +10,14 @@ import {
 } from "next-intl/server";
 
 import { deleteCatchAction } from "@/actions/catches";
-import { Field, inputClass } from "@/components/action-form";
+import { Field } from "@/components/action-form";
+import { inputClass } from "@/components/ui/input";
 import { Author } from "@/components/author";
 import { BackLink } from "@/components/back-link";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { Length, NotLogged, Weight } from "@/components/measures";
 import { Pill, PillGroup } from "@/components/pill";
+import { Reactions } from "@/components/reactions";
 import { SpotName } from "@/components/spot-name";
 import { Switch } from "@/components/switch";
 import { scientificName, speciesIds } from "@/data/catalog";
@@ -291,6 +293,9 @@ export default async function CatchPage({
             action={deleteCatchAction.bind(null, id)}
           />
         </div>
+      )}
+      {c.isPublic && (
+        <Reactions viewerId={user.id} target={{ type: "catch", id }} />
       )}
     </div>
   );
