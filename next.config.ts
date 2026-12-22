@@ -34,6 +34,16 @@ const nextConfig: NextConfig = {
       headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
     },
     {
+      // The names of these files change with their version.
+      source: "/measure/:file((?!worker\\.js).+)",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
+        },
+      ],
+    },
+    {
       // OpenCV.js builds functions at runtime. Only its worker may do so; the
       // rest of the app keeps the strict policy set in proxy.ts.
       source: "/measure/worker.js",
