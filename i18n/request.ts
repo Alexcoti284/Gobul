@@ -19,13 +19,14 @@ const isTimeZone = (value: string) => {
 };
 
 // The language asked for in code, then the profile, then the cookie of a visitor,
-// then the browser.
+// then the browser. Without a database there is no profile, but the error page
+// still has to come out translated.
 export default getRequestConfig(async ({ locale: requested }) => {
   const jar = await cookies();
   const cookie = jar.get(LOCALE_COOKIE)?.value;
   const locale =
     requested ??
-    (await getCurrentUser())?.locale ??
+    (await getCurrentUser().catch(() => null))?.locale ??
     (isLocale(cookie)
       ? cookie
       : matchLocale((await headers()).get("accept-language")));

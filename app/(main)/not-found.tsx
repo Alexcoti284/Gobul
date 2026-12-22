@@ -10,6 +10,7 @@ export default function NotFound() {
     <div className="flex min-h-[60dvh] items-center">
       <EmptyState
         mood="lost"
+        heading="h1"
         title={t("notFoundTitle")}
         text={t("notFoundText")}
       >

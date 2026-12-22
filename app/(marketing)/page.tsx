@@ -35,7 +35,7 @@ export default async function LandingPage() {
       <section className="flex min-h-[calc(100svh-10rem)] flex-col">
         <div className="mx-auto grid w-full max-w-5xl flex-1 items-end gap-6 px-4 pt-6 lg:grid-cols-[1.1fr_1fr]">
           <div className="text-center lg:self-center lg:pb-16 lg:text-left">
-            <h1 className="text-4xl leading-tight sm:text-5xl">
+            <h1 className="text-[min(2.25rem,8.6vw)] leading-tight sm:text-5xl">
               {t.rich("landing.title", {
                 line: (text) => <span className="block">{text}</span>,
               })}
