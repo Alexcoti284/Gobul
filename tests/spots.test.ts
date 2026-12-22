@@ -6,7 +6,7 @@ import { getOwnSpots, listSpots } from "@/db/queries/spots";
 import { getTrip } from "@/db/queries/trips";
 import { deleteGear, saveGear } from "@/lib/gear";
 import { deleteSpot, saveSpot } from "@/lib/spots";
-import { addPastTrip } from "@/lib/trips";
+import { addPastTrip, startTrip } from "@/lib/trips";
 
 import {
   errorCode,
@@ -93,6 +93,62 @@ describe("spots", () => {
       (await listSpots(viewer)).find(({ id }) => id === spot.id)?.catches;
     expect(await countFor(owner.id)).toBe(2);
     expect(await countFor(other.id)).toBe(1);
+  });
+
+  it("are taken from the trip by the catches without one, as private as they are", async () => {
+    const [owner, other] = [await newUser(), await newUser()];
+    const spot = await newSpot(owner.id);
+    const shared = await newSpot(owner.id, true);
+    const past = {
+      startedAt: hoursAgo(5).toISOString(),
+      hours: "2",
+      minutes: "0",
+    };
+    const catchFrom = async (trip: Promise<string>, spotId = "") =>
+      newCatch(owner.id, { tripId: await trip, spotId });
+    const add = (fields: Record<string, string>) =>
+      addPastTrip(owner.id, tripInput({ ...past, ...fields }));
+
+    const atSecret = await catchFrom(add({ spotId: spot.id }));
+    expect(await getCatch(owner.id, atSecret)).toMatchObject({
+      spot: { id: spot.id },
+      hasOwnSpot: false,
+      trip: { hasSpot: true },
+    });
+    const seen = await getCatch(other.id, atSecret);
+    expect(seen).toMatchObject({ spot: "hidden" });
+    expect(JSON.stringify(seen)).not.toContain(spot.id);
+
+    const atShared = await catchFrom(add({ spotId: shared.id }));
+    expect(await getCatch(other.id, atShared)).toMatchObject({
+      spot: { id: shared.id },
+    });
+    const elsewhere = await catchFrom(add({ spotId: shared.id }), spot.id);
+    expect(await getCatch(owner.id, elsewhere)).toMatchObject({
+      spot: { id: spot.id },
+      hasOwnSpot: true,
+    });
+
+    // Not even a public spot is told if the trip is private or still going on.
+    const inPrivate = await catchFrom(add({ spotId: shared.id, isPublic: "" }));
+    const inProgress = await catchFrom(
+      startTrip(owner.id, tripInput({ spotId: shared.id })),
+    );
+    for (const id of [inPrivate, inProgress]) {
+      expect(await getCatch(other.id, id)).toMatchObject({
+        spot: null,
+        trip: null,
+      });
+      expect(await getCatch(owner.id, id)).toMatchObject({
+        spot: { id: shared.id },
+      });
+    }
+
+    const countFor = async (viewer: string, id: string) =>
+      (await listSpots(viewer)).find((spot) => spot.id === id)?.catches;
+    expect(await countFor(owner.id, spot.id)).toBe(2);
+    expect(await countFor(owner.id, shared.id)).toBe(3);
+    expect(await countFor(other.id, shared.id)).toBe(1);
   });
 
   it("can only be changed or deleted by their owner", async () => {

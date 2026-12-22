@@ -266,6 +266,7 @@
     "weightKg": "Peso en kg",
     "hiddenSpot": "Spot privado",
     "noTrip": "Fuera de una salida",
+    "sameSpot": "El de la salida",
     "public": "Captura pública",
     "publicText": "Sale en el inicio, en tu perfil y en el ranking. Si el spot es privado, nadie lo ve.",
     "addPhoto": "Añadir foto",
@@ -355,7 +356,7 @@
     "saved": "Salida guardada",
     "delete": "Borrar salida",
     "deleteTitle": "¿Borrar esta salida?",
-    "deleteText": "Sus capturas no se borran: se quedan en tu cuaderno sin salida. Lo demás no se puede deshacer.",
+    "deleteText": "Sus capturas no se borran: se quedan en tu cuaderno, sin la salida ni su spot. No se puede deshacer.",
     "by": "Salida de {name}",
     "speciesCount": "Especies"
   },

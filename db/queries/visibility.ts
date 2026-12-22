@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq, isNotNull, or } from "drizzle-orm";
+import { and, eq, isNotNull, or, sql } from "drizzle-orm";
 
 import { catches, spots, trips } from "@/db/schema";
 
@@ -19,6 +19,13 @@ export const visibleTrips = (viewerId: string) =>
     eq(trips.userId, viewerId),
     and(eq(trips.isPublic, true), isNotNull(trips.endedAt)),
   )!;
+
+// Where a catch happened: its own spot or, if it has none, that of its trip.
+// Join the trip with visibleTrips(), so that others do not learn from a catch
+// the place of a private trip or of one in progress.
+export const placeOfCatch = sql<
+  string | null
+>`coalesce(${catches.spotId}, ${trips.spotId})`;
 
 type VisibleSpot = { id: string; name: string; isPublic: boolean };
 

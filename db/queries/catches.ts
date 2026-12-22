@@ -7,6 +7,7 @@ import { catches, gear, spots, trips, users } from "@/db/schema";
 import type { SpeciesId } from "@/data/catalog";
 
 import {
+  placeOfCatch,
   spotRef,
   visibleCatches,
   visibleSpots,
@@ -25,14 +26,19 @@ export async function getCatch(viewerId: string, id: string) {
     .select({
       catch: catches,
       user: author,
+      placeId: placeOfCatch,
       spot,
-      trip: { id: trips.id, startedAt: trips.startedAt },
+      trip: {
+        id: trips.id,
+        startedAt: trips.startedAt,
+        hasSpot: sql<boolean>`${trips.spotId} is not null`,
+      },
     })
     .from(catches)
     .innerJoin(users, eq(users.id, catches.userId))
     // A private spot or trip simply does not join for other people.
-    .leftJoin(spots, and(eq(spots.id, catches.spotId), visibleSpots(viewerId)))
     .leftJoin(trips, and(eq(trips.id, catches.tripId), visibleTrips(viewerId)))
+    .leftJoin(spots, and(eq(spots.id, placeOfCatch), visibleSpots(viewerId)))
     .where(and(eq(catches.id, id), visibleCatches(viewerId)));
   if (!row) return null;
 
@@ -42,7 +48,8 @@ export async function getCatch(viewerId: string, id: string) {
     speciesId: speciesId as SpeciesId,
     isMine: userId === viewerId,
     user: row.user,
-    spot: spotRef(spotId, row.spot),
+    spot: spotRef(row.placeId, row.spot),
+    hasOwnSpot: spotId !== null,
     trip: row.trip,
   };
 }
