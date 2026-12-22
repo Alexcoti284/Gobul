@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="#15324A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <title>Propuesta 2: contorno cerrado y labios gruesos</title>
+  <!-- bigotes en S -->
+  <path d="M48 166C24 170 8 156 12 132C15 116 26 106 20 88M208 166C232 170 248 156 244 132C241 116 230 106 236 88"/>
+  <!-- cabeza -->
+  <path d="M128 110C176 110 212 130 212 166C212 208 176 230 128 230C80 230 44 208 44 166C44 130 80 110 128 110Z"/>
+  <!-- labios -->
+  <path d="M68 186C88 170 108 166 128 166C148 166 168 170 188 186C170 199 150 204 128 204C106 204 86 199 68 186ZM68 186C88 181 168 181 188 186"/>
+  <!-- ojos y orificios nasales -->
+  <path d="M68 146H88M168 146H188"/>
+  <path d="M78 151h.01M178 151h.01" stroke-width="13"/>
+  <path d="M115 150h.01M141 150h.01" stroke-width="7"/>
+  <!-- sombrero -->
+  <path d="M84 88C88 99 107 103 128 103C149 103 168 99 172 88"/>
+  <path d="M102 98L99 44C99 32 111 30 119 35C125 39 131 39 137 35C145 30 157 32 157 44L154 98M101 80C117 86 139 86 155 80"/>
+</svg>

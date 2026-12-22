@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Gobul</title>
+  <rect width="256" height="256" rx="60" fill="#2FC6BC"/>
+  <g transform="translate(128 128) scale(0.86) translate(-128 -134)">
+  <g fill="none" stroke="#15324A" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 96C18 96 12 114 12 134C12 166 32 184 60 181C84 178 100 166 128 166C156 166 172 178 196 181C224 184 244 166 244 134C244 114 238 96 220 96"/>
+    <path d="M52 150C54 126 86 112 128 112C170 112 202 126 204 150M58 208C72 226 98 234 128 234C158 234 184 226 198 208"/>
+    <path d="M84 146h.01M172 146h.01" stroke-width="24"/>
+    <path d="M80 96C88 103 106 105 128 105C150 105 168 103 176 96"/>
+    <path d="M100 98V46C100 34 108 32 116 32H140C148 32 156 34 156 46V98Z" fill="#15324A"/>
+  </g>
+  </g>
+</svg>
