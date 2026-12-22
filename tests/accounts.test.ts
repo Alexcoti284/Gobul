@@ -20,19 +20,33 @@ import {
 } from "@/lib/auth";
 import { readPhoto } from "@/lib/photos";
 
-import { errorCode, newUser, PASSWORD, photoWithGps } from "./helpers";
+import { errorCode, newUser, PASSWORD, photoWithGps, random } from "./helpers";
 
 const DAY = 86_400_000;
 
 describe("register", () => {
   it("stores a salted hash, never the password", async () => {
-    const [a, b] = [await newUser(), await newUser()];
-    const rows = await db.select().from(users);
-    const [first, second] = [a, b].map(
-      ({ id }) => rows.find((row) => row.id === id)!.passwordHash,
+    const hashes = await Promise.all(
+      [random(), random()].map(async (name) => {
+        const id = await register(
+          {
+            username: `Hash_${name}`,
+            email: `${name}@example.com`,
+            password: PASSWORD,
+          },
+          "es",
+          name,
+        );
+        const [user] = await db.select().from(users).where(eq(users.id, id));
+        expect(user).toMatchObject({
+          username: `hash_${name}`,
+          name: `Hash_${name}`,
+        });
+        return user.passwordHash;
+      }),
     );
-    expect(first).not.toContain(PASSWORD);
-    expect(first).not.toBe(second);
+    expect(hashes[0]).not.toContain(PASSWORD);
+    expect(hashes[0]).not.toBe(hashes[1]);
   });
 
   it("rejects a taken email or username, whatever the case", async () => {
@@ -212,13 +226,11 @@ describe("delete account", () => {
     const user = await newUser();
     const other = await newUser();
     await updateProfile(user, { name: "Marta" }, await photoWithGps());
-    await db
-      .insert(catches)
-      .values({
-        userId: user.id,
-        speciesId: "sparus-aurata",
-        caughtAt: new Date(),
-      });
+    await db.insert(catches).values({
+      userId: user.id,
+      speciesId: "sparus-aurata",
+      caughtAt: new Date(),
+    });
     const [{ avatar }] = await db
       .select()
       .from(users)
