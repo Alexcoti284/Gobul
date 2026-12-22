@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="#15324A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <title>Propuesta 3: medallón</title>
+  <!-- aro abierto: el sombrero y los bigotes salen de él -->
+  <path d="M28 122C33 78 58 46 94 33M228 122C223 78 198 46 162 33M36 184C52 219 87 243 128 243C169 243 204 219 220 184"/>
+  <!-- boca y bigotes -->
+  <path d="M10 132C2 150 12 172 36 172C62 172 90 157 128 157C166 157 194 172 220 172C244 172 254 150 246 132"/>
+  <!-- cabeza -->
+  <path d="M62 148C64 124 92 111 128 111C164 111 192 124 194 148M68 189C82 206 103 214 128 214C153 214 174 206 188 189"/>
+  <path d="M78 138H95M161 138H178"/>
+  <path d="M87 143h.01M169 143h.01" stroke-width="12"/>
+  <path d="M117 142h.01M139 142h.01" stroke-width="6.500"/>
+  <!-- sombrero -->
+  <path d="M90 92C94 101 110 104 128 104C146 104 162 101 166 92"/>
+  <path d="M106 100L103 32C103 21 113 19 120 24C125 28 131 28 136 24C143 19 153 21 153 32L150 100M105 82C119 87 137 87 151 82"/>
+</svg>
