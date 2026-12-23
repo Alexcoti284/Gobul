@@ -8,7 +8,7 @@ export function MeasureArt({ className }: { className?: string }) {
     <svg
       viewBox="0 0 320 210"
       aria-hidden
-      className={cn("h-auto w-full rounded-3xl text-ink", className)}
+      className={cn("h-auto w-full rounded-3xl text-deep", className)}
     >
       <path className="fill-sand-2" d="M0 0H320V210H0Z" />
       <path
@@ -18,11 +18,12 @@ export function MeasureArt({ className }: { className?: string }) {
         strokeWidth="3"
       />
       <image
-        href="/species/dicentrarchus-labrax.svg"
-        x="20"
-        y="4"
-        width="280"
-        height="168"
+        href="/species/dicentrarchus-labrax.png"
+        x="14.4"
+        y="0.64"
+        width="291.2"
+        height="174.72"
+        className="pixelated"
       />
       <g transform="rotate(-4 160 164)">
         <rect className="fill-white" x="124" y="128" width="72" height="72" />
@@ -40,7 +41,7 @@ export function MeasureArt({ className }: { className?: string }) {
         <circle cx="40" cy="90.5" r="11" />
         <circle cx="278.3" cy="57.9" r="11" />
       </g>
-      <g className="fill-ink">
+      <g className="fill-deep">
         <circle cx="40" cy="90.5" r="2.5" />
         <circle cx="278.3" cy="57.9" r="2.5" />
       </g>
