@@ -22,7 +22,7 @@ export default async function SpeciesPage({ params, searchParams }: Props) {
   const t = await getTranslations("bestiary");
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <BackLink href="/bestiary">{t("title")}</BackLink>
       <SpeciesSheet
         viewerId={user.id}

@@ -27,7 +27,7 @@ export function ThemeSwitcher({ current }: { current: Theme }) {
     <div
       role="group"
       aria-label={t("label")}
-      className="inline-flex flex-wrap rounded-2xl border-2 border-sand-3 bg-card p-1"
+      className="flex w-fit flex-wrap rounded-2xl border-2 border-sand-3 bg-card p-1"
     >
       {themes.map((theme) => (
         <button

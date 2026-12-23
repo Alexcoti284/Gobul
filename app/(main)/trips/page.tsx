@@ -42,7 +42,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
           </Button>
         </EmptyState>
       ) : (
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+        <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {trips.slice(0, show).map((trip) => (
             <li key={trip.id}>
               <TripCard trip={trip} />

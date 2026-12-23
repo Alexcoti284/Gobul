@@ -35,6 +35,9 @@
   --color-deep: #15324a;
   --color-shade: #06101a; /* behind dialogs and in shadows */
 
+  /* Around the icons, so they stand out from the cards. */
+  --color-outline: light-dark(#15324a, #050d15);
+
   /* Borders and hovers. */
   --color-sand-1: light-dark(#faf1df, #20394f);
   --color-sand-2: light-dark(#f0e3c8, #2a465e);

@@ -69,8 +69,8 @@ export function Bestiary({ counts, basePath }: BestiaryProps) {
         <Progress value={(caught / total) * 100} label={progress} />
       </div>
 
-      <search className="mt-5 flex flex-col gap-3">
-        <div className="relative">
+      <search className="mt-5 flex flex-col gap-3 xl:flex-row xl:items-center xl:gap-6">
+        <div className="relative xl:flex-1">
           <Search
             aria-hidden
             className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-soft"
@@ -133,7 +133,7 @@ export function Bestiary({ counts, basePath }: BestiaryProps) {
           </Button>
         </EmptyState>
       ) : (
-        <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6">
+        <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-4 md:grid-cols-5 xl:grid-cols-7 xl:gap-y-7">
           {found.map((id) => (
             <Tile
               key={id}
@@ -169,7 +169,7 @@ function Tile({
             count > 0 ? "bg-turquoise-2" : "bg-sea-1",
           )}
         >
-          <SpeciesArt id={id} silhouette={count === 0} />
+          <SpeciesArt id={id} silhouette={count === 0} className="sm:w-25" />
           {count > 0 && (
             <span
               aria-hidden

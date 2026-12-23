@@ -52,7 +52,7 @@ export function SpeciesPicker({ counts, value, onChange }: SpeciesPickerProps) {
         />
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {found.map((id) => (
           <OptionCard
             key={id}
@@ -61,7 +61,7 @@ export function SpeciesPicker({ counts, value, onChange }: SpeciesPickerProps) {
             onChange={() => onChange(id)}
             className="flex-col justify-end gap-2 p-3 text-center text-base leading-tight"
           >
-            <SpeciesArt id={id} />
+            <SpeciesArt id={id} className="lg:w-37.5" />
             {name(id)}
           </OptionCard>
         ))}

@@ -50,7 +50,7 @@ export function TripForm({
 
   return (
     <ActionForm
-      className="gap-7"
+      className="gap-7 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12"
       action={(data) => {
         const startedAt = data.get("startedAt");
         if (startedAt !== null) {
@@ -59,111 +59,115 @@ export function TripForm({
         return action(data);
       }}
     >
-      {withTimes && (
-        <Field
-          name="startedAt"
-          type="datetime-local"
-          label={t("trip.startedAt")}
-          defaultValue={trip && toLocalInput(trip.startedAt, timeZone)}
-        />
-      )}
-      {withTimes && (!trip || trip.endedAt) && (
-        <DurationFields minutes={minutes ?? undefined} />
-      )}
+      <div className="flex flex-col gap-7">
+        {withTimes && (
+          <Field
+            name="startedAt"
+            type="datetime-local"
+            label={t("trip.startedAt")}
+            defaultValue={trip && toLocalInput(trip.startedAt, timeZone)}
+          />
+        )}
+        {withTimes && (!trip || trip.endedAt) && (
+          <DurationFields minutes={minutes ?? undefined} />
+        )}
 
-      <div>
-        <Field
-          name="spotId"
-          label={t("trip.spot")}
-          render={(props) => (
-            <select
-              {...props}
-              value={spotId}
-              onChange={(event) => setSpotId(event.target.value)}
-            >
-              <option value="">{t("common.notLogged")}</option>
-              {spots.map((spot) => (
-                <option key={spot.id} value={spot.id}>
-                  {spot.name}
-                </option>
-              ))}
-            </select>
-          )}
-        />
-        <SpotDialog onSaved={setSpotId}>
-          <Button variant="secondary" size="sm" className="mt-3">
-            <Plus aria-hidden strokeWidth={3} />
-            {t("spots.new")}
-          </Button>
-        </SpotDialog>
-      </div>
+        <div>
+          <Field
+            name="spotId"
+            label={t("trip.spot")}
+            render={(props) => (
+              <select
+                {...props}
+                value={spotId}
+                onChange={(event) => setSpotId(event.target.value)}
+              >
+                <option value="">{t("common.notLogged")}</option>
+                {spots.map((spot) => (
+                  <option key={spot.id} value={spot.id}>
+                    {spot.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          />
+          <SpotDialog onSaved={setSpotId}>
+            <Button variant="secondary" size="sm" className="mt-3">
+              <Plus aria-hidden strokeWidth={3} />
+              {t("spots.new")}
+            </Button>
+          </SpotDialog>
+        </div>
 
-      <PillGroup legend={t("trip.modality")}>
-        <Pill
-          type="radio"
-          name="modality"
-          value=""
-          defaultChecked={!trip?.modality}
-        >
-          {t("common.notLogged")}
-        </Pill>
-        {modalities.map((modality) => (
+        <PillGroup legend={t("trip.modality")}>
           <Pill
-            key={modality}
             type="radio"
             name="modality"
-            value={modality}
-            defaultChecked={trip?.modality === modality}
+            value=""
+            defaultChecked={!trip?.modality}
           >
-            {t(`modality.${modality}`)}
+            {t("common.notLogged")}
           </Pill>
-        ))}
-      </PillGroup>
-
-      <div>
-        <h2 className="mb-3 font-sans text-base font-extrabold">
-          {t("trip.gear")}
-        </h2>
-        <div className="flex flex-col gap-4 not-empty:mb-4">
-          {gearTypes
-            .filter((type) => gear.some((item) => item.type === type))
-            .map((type) => (
-              <PillGroup key={type} legend={t(`gearTypes.${type}`)}>
-                {gear
-                  .filter((item) => item.type === type)
-                  .map((item) => (
-                    <Pill
-                      key={item.id}
-                      type="checkbox"
-                      name="gearIds"
-                      value={item.id}
-                      defaultChecked={
-                        added.includes(item.id) ||
-                        trip?.gear.some(({ id }) => id === item.id)
-                      }
-                    >
-                      {item.name}
-                    </Pill>
-                  ))}
-              </PillGroup>
-            ))}
-        </div>
-        <GearDialog onSaved={(id) => setAdded([...added, id])}>
-          <Button variant="secondary" size="sm">
-            <Plus aria-hidden strokeWidth={3} />
-            {t("trip.addGear")}
-          </Button>
-        </GearDialog>
+          {modalities.map((modality) => (
+            <Pill
+              key={modality}
+              type="radio"
+              name="modality"
+              value={modality}
+              defaultChecked={trip?.modality === modality}
+            >
+              {t(`modality.${modality}`)}
+            </Pill>
+          ))}
+        </PillGroup>
       </div>
 
-      {withTimes && <NotesField defaultValue={trip?.notes} />}
-      <Switch
-        name="isPublic"
-        label={t("trip.public")}
-        hint={t("trip.publicText")}
-        defaultChecked={trip?.isPublic ?? true}
-      />
-      <SubmitButton>{submitLabel}</SubmitButton>
+      <div className="flex flex-col gap-7">
+        <div>
+          <h2 className="mb-3 font-sans text-base font-extrabold">
+            {t("trip.gear")}
+          </h2>
+          <div className="flex flex-col gap-4 not-empty:mb-4">
+            {gearTypes
+              .filter((type) => gear.some((item) => item.type === type))
+              .map((type) => (
+                <PillGroup key={type} legend={t(`gearTypes.${type}`)}>
+                  {gear
+                    .filter((item) => item.type === type)
+                    .map((item) => (
+                      <Pill
+                        key={item.id}
+                        type="checkbox"
+                        name="gearIds"
+                        value={item.id}
+                        defaultChecked={
+                          added.includes(item.id) ||
+                          trip?.gear.some(({ id }) => id === item.id)
+                        }
+                      >
+                        {item.name}
+                      </Pill>
+                    ))}
+                </PillGroup>
+              ))}
+          </div>
+          <GearDialog onSaved={(id) => setAdded([...added, id])}>
+            <Button variant="secondary" size="sm">
+              <Plus aria-hidden strokeWidth={3} />
+              {t("trip.addGear")}
+            </Button>
+          </GearDialog>
+        </div>
+
+        {withTimes && <NotesField defaultValue={trip?.notes} />}
+        <Switch
+          name="isPublic"
+          label={t("trip.public")}
+          hint={t("trip.publicText")}
+          defaultChecked={trip?.isPublic ?? true}
+        />
+        <SubmitButton>{submitLabel}</SubmitButton>
+      </div>
     </ActionForm>
   );
 }

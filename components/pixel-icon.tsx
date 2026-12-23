@@ -2,10 +2,9 @@ import type { SVGProps } from "react";
 
 import { cn } from "@/lib/utils";
 
-// One letter per colour; a dot is empty. The outline is the same as in the
-// species and the mascot, so everything looks drawn by the same hand.
+// One letter per colour; a dot is empty. By day the outline is the same as in
+// the species and the mascot, so everything looks drawn by the same hand.
 const colours: Record<string, string> = {
-  k: "#15324a",
   w: "#ffffff",
   s: "#b7d8f1",
   b: "#2a6fb0",
@@ -17,7 +16,8 @@ const colours: Record<string, string> = {
   g: "#dba32c",
   o: "#b98350",
   p: "#f6c9a2",
-  // These two follow the theme.
+  // These follow the theme.
+  k: "var(--color-outline)",
   q: "var(--color-sand-2)",
   h: "var(--color-field)",
 };

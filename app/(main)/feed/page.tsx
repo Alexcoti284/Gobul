@@ -36,8 +36,8 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
   const now = await getNow();
 
   return (
-    <div className="gap-8 xl:grid xl:grid-cols-[1fr_18rem]">
-      <div className="mx-auto w-full max-w-2xl">
+    <div className="gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="mx-auto w-full max-w-2xl lg:mx-0 lg:max-w-none">
         <h1 className="mb-4 text-3xl">{t("nav.home")}</h1>
         <Tabs
           label={t("feed.tabs")}
@@ -80,8 +80,8 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
         )}
       </div>
 
-      <aside className="hidden xl:block">
-        <div className="sticky top-6 flex flex-col gap-5">
+      <aside className="hidden lg:block">
+        <div className="sticky top-10 flex flex-col gap-5">
           <BestiaryProgress counts={counts} href="/bestiary" />
           {ranking.length > 0 && (
             <section className="rounded-3xl border-2 border-sand-2 bg-card p-4">

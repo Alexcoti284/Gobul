@@ -70,7 +70,7 @@ export function CatchCard({
           <span className="block text-sm font-semibold text-soft">{date}</span>
         )}
         <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-          <span className="min-w-24 flex-1">
+          <span className="min-w-20 flex-1">
             <span className="block text-xs font-bold text-soft">
               {t(
                 c.lengthSource === "photo"
@@ -82,7 +82,7 @@ export function CatchCard({
               <Length mm={c.lengthMm} />
             </span>
           </span>
-          <span className="min-w-24 flex-1">
+          <span className="min-w-20 flex-1">
             <span className="block text-xs font-bold text-soft">
               {t("catch.weight")}
             </span>

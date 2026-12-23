@@ -49,10 +49,10 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
         </SpotDialog>
       </div>
 
-      <div className="mt-5 gap-6 lg:grid lg:grid-cols-[1fr_17rem]">
+      <div className="mt-5 gap-6 lg:grid lg:grid-cols-[1fr_17rem] xl:grid-cols-[1fr_20rem]">
         <div
           ref={mapBox}
-          className="relative isolate h-[56dvh] min-h-96 scroll-mt-4 overflow-hidden rounded-3xl border-2 border-sand-3 bg-sea-1 lg:h-[calc(100dvh-9rem)]"
+          className="relative isolate h-[56dvh] min-h-96 scroll-mt-4 overflow-hidden rounded-3xl border-2 border-sand-3 bg-sea-1 lg:h-[calc(100dvh-10rem)]"
         >
           <SpotsMap
             spots={spots}

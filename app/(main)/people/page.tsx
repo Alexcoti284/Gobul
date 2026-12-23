@@ -29,9 +29,13 @@ export default async function PeoplePage({
   const found = query ? await searchPeople(user.id, query) : null;
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl lg:max-w-none">
       <h1 className="text-3xl">{t("title")}</h1>
-      <Form action="/people" role="search" className="mt-4 flex gap-3">
+      <Form
+        action="/people"
+        role="search"
+        className="mt-4 flex max-w-2xl gap-3"
+      >
         <div className="relative flex-1">
           <Search
             aria-hidden
@@ -76,9 +80,9 @@ export default async function PeoplePage({
 function People({ title, people }: { title?: string; people: Person[] }) {
   if (people.length === 0) return null;
   return (
-    <section className="mt-6">
+    <section className="mt-6 lg:mt-10">
       {title && <h2 className="mb-3 text-xl">{title}</h2>}
-      <ul className="flex flex-col gap-3">
+      <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4">
         {people.map((person) => (
           <li key={person.id}>
             <PersonRow person={person} />

@@ -20,7 +20,7 @@ export function LocaleSwitcher({ short }: LocaleSwitcherProps) {
     <div
       role="group"
       aria-label={t("label")}
-      className="inline-flex rounded-2xl border-2 border-sand-3 bg-card p-1"
+      className="flex w-fit rounded-2xl border-2 border-sand-3 bg-card p-1"
     >
       {locales.map((locale) => (
         <button

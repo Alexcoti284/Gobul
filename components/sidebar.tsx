@@ -17,7 +17,7 @@ export function Sidebar({ user }: { user: CurrentUser }) {
   return (
     <nav
       aria-label={t("main")}
-      className="fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto border-r-2 border-sand-2 px-4 py-6 lg:flex"
+      className="fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto border-r-2 border-sand-2 bg-card px-4 py-6 lg:flex"
     >
       <Link href="/feed" className="rounded-2xl px-2">
         <Logo />

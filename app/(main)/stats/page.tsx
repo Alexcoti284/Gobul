@@ -105,70 +105,72 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
         </div>
       </Section>
 
-      {stats.species.length > 0 && (
-        <Section title={t("stats.bySpecies")}>
-          <SpeciesBars
-            species={stats.species.slice(0, TOP)}
-            highest={stats.species[0].count}
-          />
-          {stats.species.length > TOP && (
-            <details className="mt-3">
-              <summary className="w-fit cursor-pointer rounded-lg font-extrabold text-turquoise-dark">
-                {t("stats.more", { count: stats.species.length - TOP })}
-              </summary>
-              <SpeciesBars
-                species={stats.species.slice(TOP)}
-                highest={stats.species[0].count}
-              />
-            </details>
-          )}
-        </Section>
-      )}
+      <div className="grid gap-x-10 xl:grid-cols-2">
+        {stats.species.length > 0 && (
+          <Section title={t("stats.bySpecies")}>
+            <SpeciesBars
+              species={stats.species.slice(0, TOP)}
+              highest={stats.species[0].count}
+            />
+            {stats.species.length > TOP && (
+              <details className="mt-3">
+                <summary className="w-fit cursor-pointer rounded-lg font-extrabold text-turquoise-dark">
+                  {t("stats.more", { count: stats.species.length - TOP })}
+                </summary>
+                <SpeciesBars
+                  species={stats.species.slice(TOP)}
+                  highest={stats.species[0].count}
+                />
+              </details>
+            )}
+          </Section>
+        )}
 
-      {stats.species.length > 0 && (
-        <Section title={t("stats.records")}>
-          {measured.length === 0 ? (
-            <p className="text-soft">{t("stats.noRecords")}</p>
-          ) : (
-            <div className="overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
-              <table className="w-full text-left">
-                <thead className="text-sm text-soft">
-                  <tr>
-                    <th scope="col" className="px-4 py-3 font-bold">
-                      {t("catch.species")}
-                    </th>
-                    <th scope="col" className="py-3 pr-3 font-bold">
-                      {t("catch.length")}
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-bold">
-                      {t("catch.weight")}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {measured.map((row) => (
-                    <tr key={row.id} className="border-t-2 border-sand-1">
-                      <th scope="row" className="px-4 py-3 font-extrabold">
-                        {t(`species.${row.id}`)}
+        {stats.species.length > 0 && (
+          <Section title={t("stats.records")}>
+            {measured.length === 0 ? (
+              <p className="text-soft">{t("stats.noRecords")}</p>
+            ) : (
+              <div className="overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
+                <table className="w-full text-left">
+                  <thead className="text-sm text-soft">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-bold">
+                        {t("catch.species")}
                       </th>
-                      <td className="py-3 pr-3 whitespace-nowrap">
-                        <Record catchId={row.longestId}>
-                          <Length mm={row.longest} />
-                        </Record>
-                      </td>
-                      <td className="py-3 pr-4 whitespace-nowrap">
-                        <Record catchId={row.heaviestId}>
-                          <Weight grams={row.heaviest} />
-                        </Record>
-                      </td>
+                      <th scope="col" className="py-3 pr-3 font-bold">
+                        {t("catch.length")}
+                      </th>
+                      <th scope="col" className="py-3 pr-4 font-bold">
+                        {t("catch.weight")}
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </Section>
-      )}
+                  </thead>
+                  <tbody>
+                    {measured.map((row) => (
+                      <tr key={row.id} className="border-t-2 border-sand-1">
+                        <th scope="row" className="px-4 py-3 font-extrabold">
+                          {t(`species.${row.id}`)}
+                        </th>
+                        <td className="py-3 pr-3 whitespace-nowrap">
+                          <Record catchId={row.longestId}>
+                            <Length mm={row.longest} />
+                          </Record>
+                        </td>
+                        <td className="py-3 pr-4 whitespace-nowrap">
+                          <Record catchId={row.heaviestId}>
+                            <Weight grams={row.heaviest} />
+                          </Record>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Section>
+        )}
+      </div>
     </>
   );
 }
@@ -217,7 +219,7 @@ function SpeciesBars({
             href={`/bestiary/${id}`}
             className="flex items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-sand-1"
           >
-            <SpeciesArt id={id} className="w-14 shrink-0" />
+            <SpeciesArt id={id} className="w-12.5 shrink-0" />
             <span className="min-w-0 flex-1">
               <span className="block font-extrabold">{t(`species.${id}`)}</span>
               <span className="mt-1 flex items-center gap-2">
