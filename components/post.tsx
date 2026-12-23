@@ -23,7 +23,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
   const photos = catches.filter(({ photo }) => photo);
 
   return (
-    <article className="rounded-3xl border-2 border-sand-2 bg-card p-4">
+    <article className="rounded-3xl border-2 border-sand-2 bg-card p-4 xl:p-5">
       <Author
         user={post.user}
         detail={format.relativeTime(post.postedAt, now)}
@@ -44,7 +44,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
                     species: t(`species.${c.speciesId}`),
                   })}
                   loading="lazy"
-                  className="aspect-4/3 w-full rounded-2xl bg-sea-1 object-cover"
+                  className="aspect-4/3 max-h-[60dvh] w-full rounded-2xl bg-sea-1 object-cover"
                 />
               </Link>
             </li>

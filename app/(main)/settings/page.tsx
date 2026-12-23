@@ -21,7 +21,7 @@ export default async function SettingsPage() {
   const t = await getTranslations();
 
   return (
-    <div className="max-w-xl">
+    <div className="max-w-xl lg:max-w-4xl [&>section]:gap-8 lg:[&>section]:grid lg:[&>section]:grid-cols-[14rem_1fr]">
       <h1 className="text-3xl">{t("settings.title")}</h1>
 
       <section className="mt-8">
@@ -41,15 +41,19 @@ export default async function SettingsPage() {
 
       <section className="mt-10 border-t-2 border-sand-2 pt-8">
         <h2 className="mb-4 text-xl">{t("settings.account")}</h2>
-        <p className="mb-5 font-semibold break-words text-soft">{user.email}</p>
-        <div className="flex flex-wrap gap-4">
-          <form action={logoutAction}>
-            <Button type="submit" variant="secondary">
-              <LogOut aria-hidden />
-              {t("auth.logout")}
-            </Button>
-          </form>
-          <DeleteAccount />
+        <div>
+          <p className="mb-5 font-semibold break-words text-soft">
+            {user.email}
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <form action={logoutAction}>
+              <Button type="submit" variant="secondary">
+                <LogOut aria-hidden />
+                {t("auth.logout")}
+              </Button>
+            </form>
+            <DeleteAccount />
+          </div>
         </div>
       </section>
     </div>

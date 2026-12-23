@@ -5,6 +5,7 @@ import { useTransition } from "react";
 import { toast } from "sonner";
 
 import { updateCatchAction } from "@/actions/catches";
+import { mascotSays } from "@/components/mascot-toast";
 import { PhotoButton } from "@/components/photo-button";
 import { SpeciesArt } from "@/components/species-art";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,7 @@ export function CatchPhoto({
       const data = new FormData();
       data.set("photo", value);
       const result = await updateCatchAction(catchId, data);
-      if (result.ok) toast.success(t("catch.saved"));
+      if (result.ok) mascotSays(t("catch.saved"), "love");
       else toast.error(t(`errors.${result.error}`));
     });
 
@@ -45,8 +46,8 @@ export function CatchPhoto({
           className="aspect-[auto_4/3] max-h-[70vh] w-full rounded-3xl bg-sand-2 object-contain"
         />
       ) : (
-        <div className="flex justify-center rounded-3xl bg-sea-1 py-8">
-          <SpeciesArt id={speciesId} className="max-w-72" />
+        <div className="flex justify-center rounded-3xl bg-sea-1 py-8 lg:py-20">
+          <SpeciesArt id={speciesId} className="w-75" />
         </div>
       )}
       {isMine && (

@@ -56,14 +56,18 @@ export async function SpeciesSheet({
 
   return (
     <article>
-      <div className="mt-2 grid items-center gap-6 sm:grid-cols-[1.2fr_1fr]">
+      <div className="mt-2 grid items-center gap-6 sm:grid-cols-[1.2fr_1fr] lg:grid-cols-[25rem_1fr] lg:gap-10">
         <div
-          className={`pebble p-6 sm:p-8 ${summary.count > 0 ? "bg-turquoise-2" : "bg-sea-1"}`}
+          className={`flex aspect-3/2 items-center justify-center pebble p-6 ${summary.count > 0 ? "bg-turquoise-2" : "bg-sea-1"}`}
         >
-          <SpeciesArt id={speciesId} silhouette={summary.count === 0} />
+          <SpeciesArt
+            id={speciesId}
+            silhouette={summary.count === 0}
+            className="w-75"
+          />
         </div>
         <div className="text-center sm:text-left">
-          <h1 className="text-4xl">{name}</h1>
+          <h1 className="text-4xl lg:text-5xl">{name}</h1>
           <p className="mt-1 text-lg text-soft italic">
             {scientificName(speciesId)}
           </p>
@@ -133,7 +137,7 @@ export async function SpeciesSheet({
             <h2 className="text-2xl">{t("bestiary.allCatches")}</h2>
             {isMine && logCatch}
           </div>
-          <ul className="grid gap-4 md:grid-cols-2">
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {list.slice(0, show).map((item) => (
               <li key={item.id}>
                 <CatchCard catch={item} showSpecies={false} />

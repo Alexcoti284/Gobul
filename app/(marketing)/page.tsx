@@ -160,7 +160,8 @@ export default async function LandingPage() {
   );
 }
 
-// Clouds that go by and, at night, the moon and a few stars.
+// Clouds that go by and, at night, the moon and a few stars. On phones, none of
+// them behind the words.
 function Sky() {
   return (
     <div aria-hidden className="absolute inset-0 -z-20">
@@ -173,7 +174,10 @@ function Sky() {
         {stars.map(([left, top]) => (
           <span
             key={left}
-            className="absolute size-1 bg-sun"
+            className={cn(
+              "absolute size-1 bg-sun",
+              top < 40 && "max-sm:hidden",
+            )}
             style={{ left: `${left}%`, top: `${top}%` }}
           />
         ))}
@@ -183,7 +187,7 @@ function Sky() {
           key={left}
           name="cloud"
           scale={scale}
-          className="absolute animate-pass"
+          className={cn("absolute animate-pass", top < 40 && "max-sm:hidden")}
           style={{
             left: `${left}%`,
             top: `${top}%`,
@@ -212,11 +216,11 @@ function Band({
 }) {
   return (
     <section className={cn("py-10 sm:py-14", className)}>
-      <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2 lg:gap-20">
         <div
           className={cn("text-center lg:text-left", flip && "lg:order-last")}
         >
-          <h2 className="text-3xl sm:text-4xl">{title}</h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
           <p className="mx-auto mt-4 max-w-md text-lg font-semibold text-pretty lg:mx-0">
             {text}
           </p>

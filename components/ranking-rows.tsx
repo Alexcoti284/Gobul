@@ -29,7 +29,7 @@ export function RankingRows({ rows, viewerId }: RankingRowsProps) {
               {format.number(row.position)}
             </span>
             <UserAvatar user={row} />
-            <span className="min-w-0 flex-1 truncate font-extrabold">
+            <span className="line-clamp-2 min-w-0 flex-1 leading-tight font-extrabold break-words">
               {row.name}
             </span>
             <span className="shrink-0 font-display text-lg font-semibold">

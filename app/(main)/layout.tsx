@@ -25,12 +25,11 @@ export default async function MainLayout({
         {t("skip")}
       </a>
       <Sidebar user={user} />
-      <main
-        id="content"
-        className="mx-auto max-w-5xl px-4 pt-6 pb-32 lg:pr-8 lg:pb-12 lg:pl-72 xl:max-w-6xl"
-      >
-        {trip && <ActiveTripBar trip={trip} />}
-        {children}
+      <main id="content" className="px-4 pt-6 pb-32 lg:pt-10 lg:pb-12 lg:pl-64">
+        <div className="mx-auto max-w-272 lg:px-8 2xl:max-w-304">
+          {trip && <ActiveTripBar trip={trip} />}
+          {children}
+        </div>
       </main>
       <BottomNav username={user.username} />
     </>

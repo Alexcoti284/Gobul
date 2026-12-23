@@ -21,7 +21,7 @@ export default async function StartTripPage() {
   if (active) redirect(`/trips/${active.id}`);
 
   return (
-    <main className="mx-auto w-full max-w-xl px-4 pt-4 pb-10 lg:pt-10">
+    <main className="mx-auto w-full max-w-xl px-4 pt-4 pb-10 lg:max-w-5xl lg:px-10 lg:pt-10">
       <CloseLink href="/log" />
       <h1 className="mt-4 text-3xl">{t("startTitle")}</h1>
       <p className="mt-2 mb-8 text-soft">{t("startText")}</p>

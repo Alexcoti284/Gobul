@@ -36,7 +36,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
   const caught = await listCatches(user.id, { tripId: id }, { limit: 200 });
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl lg:max-w-none">
       {trip.isMine ? (
         <BackLink href="/trips">{t("trip.title")}</BackLink>
       ) : (
@@ -49,91 +49,99 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
 
       {trip.isMine && <ActiveTrip trip={trip} catches={caught} />}
 
-      <dl className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
-        <Row label={t("trip.startedAt")}>
-          {format.dateTime(trip.startedAt, { timeStyle: "short" })}
-        </Row>
-        {trip.endedAt && (
-          <Row label={t("trip.duration")}>
-            <Duration from={trip.startedAt} to={trip.endedAt} />
-          </Row>
-        )}
-        <Row label={t("trip.spot")}>
-          <SpotName spot={trip.spot} link />
-        </Row>
-        <Row label={t("trip.modality")}>
-          {trip.modality ? t(`modality.${trip.modality}`) : <NotLogged />}
-        </Row>
-        <Row label={t("trip.gear")}>
-          {trip.gear.length > 0 ? (
-            <ul>
-              {trip.gear.map((item) => (
-                <li key={item.id}>
-                  {[item.name, item.brand].filter(Boolean).join(" · ")}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <NotLogged />
-          )}
-        </Row>
-        <Row label={t("trip.notes")} wide={!!trip.notes}>
-          {trip.notes ? (
-            <span className="font-semibold whitespace-pre-line">
-              {trip.notes}
-            </span>
-          ) : (
-            <NotLogged />
-          )}
-        </Row>
-      </dl>
+      <div className="gap-8 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[24rem_minmax(0,1fr)]">
+        <div className="lg:sticky lg:top-10">
+          <dl className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
+            <Row label={t("trip.startedAt")}>
+              {format.dateTime(trip.startedAt, { timeStyle: "short" })}
+            </Row>
+            {trip.endedAt && (
+              <Row label={t("trip.duration")}>
+                <Duration from={trip.startedAt} to={trip.endedAt} />
+              </Row>
+            )}
+            <Row label={t("trip.spot")}>
+              <SpotName spot={trip.spot} link />
+            </Row>
+            <Row label={t("trip.modality")}>
+              {trip.modality ? t(`modality.${trip.modality}`) : <NotLogged />}
+            </Row>
+            <Row label={t("trip.gear")}>
+              {trip.gear.length > 0 ? (
+                <ul>
+                  {trip.gear.map((item) => (
+                    <li key={item.id}>
+                      {[item.name, item.brand].filter(Boolean).join(" · ")}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <NotLogged />
+              )}
+            </Row>
+            <Row label={t("trip.notes")} wide={!!trip.notes}>
+              {trip.notes ? (
+                <span className="font-semibold whitespace-pre-line">
+                  {trip.notes}
+                </span>
+              ) : (
+                <NotLogged />
+              )}
+            </Row>
+          </dl>
 
-      {trip.isMine && (
-        <div className="mt-4 flex flex-wrap items-center gap-4">
-          <Button variant="secondary" size="sm" asChild>
-            <Link href={`/trips/${id}/edit`}>
-              <Pencil aria-hidden />
-              {t("common.edit")}
-            </Link>
-          </Button>
-          <ConfirmDelete
-            label={t("trip.delete")}
-            title={t("trip.deleteTitle")}
-            text={t("trip.deleteText")}
-            action={deleteTripAction.bind(null, id)}
-          />
-        </div>
-      )}
-
-      <section className="mt-10">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-2xl">{t("trip.catches")}</h2>
-          {trip.isMine && trip.endedAt && (
-            <Button variant="secondary" size="sm" asChild>
-              <Link href={`/log/catch?trip=${id}`}>
-                <Plus aria-hidden strokeWidth={3} />
-                {t("common.add")}
-              </Link>
-            </Button>
+          {trip.isMine && (
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <Button variant="secondary" size="sm" asChild>
+                <Link href={`/trips/${id}/edit`}>
+                  <Pencil aria-hidden />
+                  {t("common.edit")}
+                </Link>
+              </Button>
+              <ConfirmDelete
+                label={t("trip.delete")}
+                title={t("trip.deleteTitle")}
+                text={t("trip.deleteText")}
+                action={deleteTripAction.bind(null, id)}
+              />
+            </div>
           )}
         </div>
-        {caught.length > 0 ? (
-          <ul className="mt-4 flex flex-col gap-4">
-            {caught.map((item) => (
-              <li key={item.id}>
-                <CatchCard catch={item} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-3 text-soft">
-            {trip.isMine ? t("trip.noCatchesText") : t("trip.noCatchesTitle")}
-          </p>
-        )}
-      </section>
-      {trip.isPublic && trip.endedAt && (
-        <Reactions viewerId={user.id} target={{ type: "trip", id }} />
-      )}
+
+        <div className="min-w-0">
+          <section className="mt-10 lg:mt-6">
+            <div className="flex min-h-11 items-center justify-between gap-4">
+              <h2 className="text-2xl">{t("trip.catches")}</h2>
+              {trip.isMine && trip.endedAt && (
+                <Button variant="secondary" size="sm" asChild>
+                  <Link href={`/log/catch?trip=${id}`}>
+                    <Plus aria-hidden strokeWidth={3} />
+                    {t("common.add")}
+                  </Link>
+                </Button>
+              )}
+            </div>
+            {caught.length > 0 ? (
+              <ul className="mt-4 grid gap-4 xl:grid-cols-2">
+                {caught.map((item) => (
+                  <li key={item.id}>
+                    <CatchCard catch={item} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-soft">
+                {trip.isMine
+                  ? t("trip.noCatchesText")
+                  : t("trip.noCatchesTitle")}
+              </p>
+            )}
+          </section>
+          {trip.isPublic && trip.endedAt && (
+            <Reactions viewerId={user.id} target={{ type: "trip", id }} />
+          )}
+        </div>
+      </div>
     </div>
   );
 }
