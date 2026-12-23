@@ -52,7 +52,11 @@ export default async function PeoplePage({
       </Form>
 
       {found?.length === 0 && (
-        <EmptyState mood="lost" title={t("noneTitle")} text={t("noneText")} />
+        <EmptyState
+          gesture="lost"
+          title={t("noneTitle")}
+          text={t("noneText")}
+        />
       )}
       {found ? (
         <People people={found} />

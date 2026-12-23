@@ -19,7 +19,7 @@ export function DeleteAccount() {
       <DialogContent
         title={t("deleteTitle")}
         description={t("deleteText")}
-        image={<Mascot mood="lost" className="size-24" />}
+        image={<Mascot gesture="lost" className="-mt-8" />}
         focusField
       >
         <ActionForm action={deleteAccountAction}>

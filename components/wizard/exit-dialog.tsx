@@ -22,7 +22,7 @@ export function ExitDialog({ open, onOpenChange, exitHref }: ExitDialogProps) {
       <DialogContent
         title={t("exitTitle")}
         description={t("exitText")}
-        image={<Mascot mood="lost" className="size-28" />}
+        image={<Mascot gesture="lost" className="-mt-8" />}
       >
         <div className="flex flex-col gap-4">
           <DialogClose asChild>

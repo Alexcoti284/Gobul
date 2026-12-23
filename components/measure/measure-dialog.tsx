@@ -209,7 +209,7 @@ function Measure({
       {"url" in state ? (
         <PhotoPreview url={state.url} />
       ) : (
-        <Mascot mood="lost" className="size-32" />
+        <Mascot gesture="lost" className="-mt-8" />
       )}
       <div>
         <h3 className="text-2xl">{t(`${state.step}Title`)}</h3>

@@ -7,7 +7,7 @@ async function savePage() {
   const response = await fetch(PAGE, { cache: "no-store" });
   if (!response.ok) throw new Error(`${PAGE} answered ${response.status}`);
   const html = await response.clone().text();
-  const assets = html.match(/\/_next\/static\/[^"'\\\s]+/g) ?? [];
+  const assets = html.match(/\/(_next\/static|mascot)\/[^"'\\\s)&]+/g) ?? [];
   const cache = await caches.open(CACHE);
   await cache.addAll([...new Set(assets)]);
   await cache.put(PAGE, response);
@@ -34,7 +34,9 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.mode === "navigate") {
     event.respondWith(open(event));
-  } else if (new URL(request.url).pathname.startsWith("/_next/static/")) {
+  } else if (
+    /^\/(_next\/static|mascot)\//.test(new URL(request.url).pathname)
+  ) {
     event.respondWith(
       fetch(request).catch(
         async () => (await caches.match(request)) ?? Response.error(),
