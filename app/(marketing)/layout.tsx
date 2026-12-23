@@ -15,7 +15,7 @@ export default async function MarketingLayout({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-4 px-4 print:hidden">
+      <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 print:hidden">
         <Link href="/" className="rounded-2xl">
           <Logo />
         </Link>

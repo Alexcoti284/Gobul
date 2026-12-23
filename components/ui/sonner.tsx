@@ -14,6 +14,7 @@ export function Toaster() {
       // Above the navigation of phones and the buttons of the wizard.
       offset={{ bottom: "7rem" }}
       mobileOffset={{ bottom: "calc(7rem + env(safe-area-inset-bottom))" }}
+      visibleToasts={1}
       icons={{ error: <Mascot gesture="lost" /> }}
       containerAriaLabel={t("notices")}
       toastOptions={{

@@ -56,7 +56,6 @@ export async function loginAction(data: FormData) {
 
 export async function logoutAction() {
   await logOut();
-  await flash("bye");
   redirect("/");
 }
 
@@ -92,7 +91,6 @@ export async function deleteAccountAction(data: FormData) {
     const user = await requireUser();
     await deleteAccount(user.id, String(data.get("password") ?? ""));
     await logOut();
-    await flash("accountDeleted");
     redirect("/");
   });
 }
