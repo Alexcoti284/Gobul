@@ -4,6 +4,10 @@ Cuaderno de pesca para aficionados. Apuntas capturas y salidas desde el móvil, 
 completas un bestiario de 62 especies. Está en español e inglés y se instala como una app.
 
 <p>
+  <img src="docs/pantallas/portada.webp" width="49%" alt="Portada en un ordenador: el siluro saluda con el sombrero desde el agua">
+  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro y el menú a la izquierda">
+</p>
+<p>
   <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio con la salida de otro pescador: foto, duración, spot privado y captura sin peso apuntado">
   <img src="docs/pantallas/registro.webp" width="24%" alt="Primer paso del registro guiado: elegir la especie">
   <img src="docs/pantallas/bestiario.webp" width="24%" alt="Bestiario con 23 de 62 especies pescadas y el resto en silueta">
@@ -24,6 +28,9 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
 - **Spots en el mapa**, privados mientras no digas lo contrario.
 - **Equipo y estadísticas**, con récords y evolución por meses.
 - **Otros pescadores.** Seguir, me gusta, comentarios y ranking mensual.
+- **Un siluro que reacciona.** La mascota lanza la caña al empezar una salida, salta con cada captura y se duerme donde
+  aún no hay nada.
+- **Modo claro y oscuro**, en el móvil y en el ordenador. De entrada sigue al dispositivo.
 
 ## Arrancarla
 
@@ -71,6 +78,7 @@ Lo que se ve sin cobertura solo se activa en la versión final: `npm run build &
 | `npm run measure:accuracy` | Repite la tabla del error de la medición                                      |
 | `npm run db:generate`      | Crea una migración a partir de los cambios en `db/schema.ts`                  |
 | `npm run build:species`    | Vuelve a dibujar las especies de `scripts/species`                            |
+| `npm run build:mascot`     | Vuelve a dibujar los gestos de la mascota                                     |
 | `npm run build:icons`      | Genera los iconos a partir de `design/logo`                                   |
 
 ## Cómo está hecha
@@ -133,8 +141,13 @@ El nombre de la app se cambia en `config/site.ts`.
 **Interfaz**
 
 - **El idioma no va en la dirección.** Un enlace compartido se abre en el idioma de quien lo recibe.
-- **Las ilustraciones salen de un script.** Las 62 especies comparten trazo y colores, y corregir una regla las corrige
-  todas.
+- **Los dibujos son pixel art y salen de un script.** Las 62 especies comparten trazo y colores, y corregir una regla
+  las corrige todas. Los iconos pequeños, como el lápiz o la papelera, siguen siendo de línea: a ese tamaño se leen
+  mejor.
+- **La mascota se anima con CSS.** Cada gesto es una tira de fotogramas, sin librerías ni vídeo. Con el movimiento
+  reducido, se queda quieta.
+- **El tema se guarda en una cookie.** El servidor ya envía la página con el tema elegido, y no hay un destello blanco
+  al abrirla de noche.
 - **Sin cobertura, el envío espera y se repite al volver.** El móvil no guarda páginas ni fotos: son privadas y los
   móviles se prestan.
 
