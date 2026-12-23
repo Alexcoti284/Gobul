@@ -52,7 +52,7 @@ Tras cambiar `db/schema.ts`, `npm run db:generate` crea la migración. No edites
 | `data/catalog.ts` | Especies, modalidades y tipos de equipo, como identificadores                         |
 | `messages/`       | Textos en `es.json` y `en.json`                                                       |
 | `config/site.ts`  | Nombre de la app, idiomas, zona horaria y servidor de mapas                           |
-| `scripts/`        | Migrar, sembrar, dibujar especies, generar iconos y empaquetar la medición            |
+| `scripts/`        | Migrar, sembrar, dibujar especies y mascota, generar iconos y empaquetar la medición  |
 
 ## Convenciones
 
@@ -68,7 +68,13 @@ Tras cambiar `db/schema.ts`, `npm run db:generate` crea la migración. No edites
   usa `visibleCatches`, `visibleTrips` y `visibleSpots`.
 - **Datos sin apuntar.** Son `null`, nunca 0 ni texto vacío. En pantalla, `NotLogged`, de `components/measures.tsx`,
   pone «— Sin apuntar». No cuentan en récords ni medias.
-- **Colores.** Solo existen los de `app/globals.css`. El texto sobre turquesa es `ink`; los enlaces, `turquoise-dark`.
+- **Colores.** Solo existen los de `app/globals.css`. Los que cambian con el tema llevan ahí sus dos tonos, con
+  `light-dark()`; `dark:` solo se usa para enseñar u ocultar algo. El texto sobre un color vivo, como el turquesa, es
+  `deep`, que no cambia; los enlaces, `turquoise-dark`.
+- **Mascota.** Lo que sale bien se dice con `mascotSays(texto, gesto)` o, sin texto, con `mascotDoes(gesto)`. Si la
+  acción lleva a otra página, con `flash(nombre)` en el servidor. Los gestos están en `data/gestures.json`.
+- **Pixel art.** Se muestra con `pixelated` y a un múltiplo entero de su tamaño: 50 × 30 las especies y 56 × 56 la
+  mascota.
 - **Movimiento.** Breve, y siempre con `prefers-reduced-motion` en cuenta.
 - **Tests.** Cada uno crea sus propias personas, así que los archivos van en paralelo. Una regla nueva de privacidad o
   permisos lleva su test.
@@ -101,6 +107,7 @@ Tras cambiar `db/schema.ts`, `npm run db:generate` crea la migración. No edites
 
 ## Trampas conocidas
 
+- Tailwind descarta los `@keyframes` de `@theme` que no usa ninguna clase. El de la mascota, `strip`, va fuera.
 - Un componente de servidor no puede leer una constante exportada desde un archivo con `"use client"`. Por eso existe
   `components/ui/input.ts`.
 - `refresh()` solo funciona dentro de una acción de servidor.
