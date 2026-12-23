@@ -19,7 +19,7 @@ export default function OfflinePage() {
   return (
     <main className="flex min-h-dvh items-center">
       <EmptyState
-        mood="lost"
+        gesture="lost"
         heading="h1"
         title={t("offline.title")}
         text={t("offline.text")}

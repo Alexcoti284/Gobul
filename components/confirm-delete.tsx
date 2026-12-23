@@ -50,7 +50,7 @@ export function ConfirmDelete({
       <DialogContent
         title={title}
         description={text}
-        image={<Mascot mood="lost" className="size-24" />}
+        image={<Mascot gesture="lost" className="-mt-8" />}
       >
         <div className="flex flex-col gap-4">
           <Button
