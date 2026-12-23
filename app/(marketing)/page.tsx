@@ -3,11 +3,12 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { MapArt } from "@/components/map/map-art";
-import { Mascot } from "@/components/mascot";
 import { MeasureArt } from "@/components/measure/measure-art";
+import { PixelIcon } from "@/components/pixel-icon";
 import { SpeciesArt } from "@/components/species-art";
 import { Button } from "@/components/ui/button";
 import { Wave } from "@/components/wave";
+import { WelcomeMascot } from "@/components/welcome-mascot";
 import { speciesIds, type SpeciesId } from "@/data/catalog";
 import { getCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
@@ -25,6 +26,24 @@ const examples: [SpeciesId, boolean][] = [
   ["balistes-capriscus", false],
 ];
 
+// left (%), top (%), scale and delay (s) of each cloud
+const clouds = [
+  [2, 40, 6, -30],
+  [5, 3, 8, -95],
+  [8, 52, 5, -72],
+];
+// left (%) and top (%)
+const stars = [
+  [6, 14],
+  [15, 38],
+  [22, 7],
+  [31, 55],
+  [68, 48],
+  [74, 9],
+  [83, 40],
+  [94, 58],
+];
+
 export default async function LandingPage() {
   const t = await getTranslations();
   const format = await getFormatter();
@@ -32,41 +51,49 @@ export default async function LandingPage() {
 
   return (
     <>
-      <section className="flex min-h-[calc(100svh-10rem)] flex-col">
-        <div className="mx-auto grid w-full max-w-5xl flex-1 items-end gap-6 px-4 pt-6 lg:grid-cols-[1.1fr_1fr]">
-          <div className="text-center lg:self-center lg:pb-16 lg:text-left">
-            <h1 className="text-[min(2.25rem,8.6vw)] leading-tight sm:text-5xl">
-              {t.rich("landing.title", {
-                line: (text) => <span className="block">{text}</span>,
-              })}
-            </h1>
-            <p className="mx-auto mt-4 max-w-md text-lg text-pretty text-soft lg:mx-0">
-              {t("landing.text")}
-            </p>
-            <div className="mx-auto mt-8 flex max-w-xs flex-col gap-4 lg:mx-0">
-              {user ? (
-                <Button size="lg" asChild>
-                  <Link href="/feed">{t("landing.enter")}</Link>
-                </Button>
-              ) : (
-                <>
-                  <Button size="lg" asChild>
-                    <Link href="/register">{t("landing.signUp")}</Link>
-                  </Button>
-                  <Button size="lg" variant="secondary" asChild>
-                    <Link href="/login">{t("landing.logIn")}</Link>
-                  </Button>
-                </>
-              )}
-            </div>
-          </div>
-          <Mascot className="mx-auto -mb-14 size-64 lg:size-96" />
+      {/* Just the sky, the water and the mascot fit in the first screen. */}
+      <section className="relative isolate flex h-[calc(100svh-5rem)] min-h-136 flex-col items-center overflow-hidden px-4 pt-[4svh] text-center">
+        <Sky />
+        <h1 className="text-[min(2.25rem,8.6vw)] leading-tight sm:text-6xl">
+          {t.rich("landing.title", {
+            line: (text) => <span className="block">{text}</span>,
+          })}
+        </h1>
+        <div className="mt-7 flex w-full max-w-xs flex-col gap-4 sm:mt-9 sm:max-w-none sm:flex-row sm:justify-center">
+          {user ? (
+            <Button size="lg" asChild>
+              <Link href="/feed">{t("landing.enter")}</Link>
+            </Button>
+          ) : (
+            <>
+              <Button size="lg" asChild>
+                <Link href="/register">{t("landing.signUp")}</Link>
+              </Button>
+              <Button size="lg" variant="secondary" asChild>
+                <Link href="/login">{t("landing.logIn")}</Link>
+              </Button>
+            </>
+          )}
         </div>
-        <Wave className="relative h-8 text-turquoise" />
+        <div className="mt-auto -mb-9 tall:-mb-13">
+          <WelcomeMascot />
+        </div>
+        <Wave
+          moving
+          className="absolute inset-x-0 bottom-[calc(14svh-0.75rem)] -z-10 text-water-far"
+        />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-[calc(14svh-0.75rem)] bg-water-far" />
+        <div className="relative -mx-4 self-stretch text-water">
+          <Wave moving className="-mb-px" />
+          <div className="h-[calc(14svh-2rem)] bg-water" />
+        </div>
       </section>
 
+      <p className="bg-water px-4 pt-14 text-center font-display text-2xl font-semibold text-balance sm:pt-20 sm:text-3xl">
+        <span className="mx-auto block max-w-3xl">{t("landing.text")}</span>
+      </p>
       <Band
-        className="relative bg-turquoise pt-16"
+        className="bg-water"
         title={t("landing.bestiaryTitle", { count: speciesIds.length })}
         text={t("landing.bestiaryText")}
         art={
@@ -85,7 +112,7 @@ export default async function LandingPage() {
                 </span>
                 {isCaught && (
                   <span
-                    className="absolute inset-0 flex fill-in-view items-center pebble bg-white p-2 sm:p-3"
+                    className="absolute inset-0 flex fill-in-view items-center pebble bg-card p-2 sm:p-3"
                     style={{
                       animationRange: `cover ${20 + 3 * i}% cover ${36 + 3 * i}%`,
                     }}
@@ -99,23 +126,23 @@ export default async function LandingPage() {
         }
       />
 
-      <Wave className="h-8 bg-turquoise text-sea" />
+      <Wave className="bg-water text-depth" />
       <Band
-        className="bg-sea text-white"
+        className="bg-depth text-white"
         flip
         title={t("landing.measureTitle")}
         text={t("landing.measureText")}
         art={
           <div aria-hidden className="relative">
             <MeasureArt />
-            <p className="absolute right-[7%] bottom-[14%] rounded-full bg-white px-4 py-1 font-display text-xl font-semibold text-ink">
+            <p className="absolute right-[7%] bottom-[14%] rounded-full bg-card px-4 py-1 font-display text-xl font-semibold text-ink">
               {t("measure.centimetres", { value: format.number(42.5) })}
             </p>
           </div>
         }
       />
 
-      <Wave className="h-8 bg-sea text-sand-2" />
+      <Wave className="bg-depth text-sand-2" />
       <Band
         className="bg-sand-2"
         title={t("landing.privacyTitle")}
@@ -128,8 +155,43 @@ export default async function LandingPage() {
           </Button>
         )}
       </Band>
-      <Wave className="h-8 bg-sand-2 text-sand-1" />
+      <Wave className="bg-sand-2 text-sand-1" />
     </>
+  );
+}
+
+// Clouds that go by and, at night, the moon and a few stars.
+function Sky() {
+  return (
+    <div aria-hidden className="absolute inset-0 -z-20">
+      <PixelIcon
+        name="moon"
+        scale={5}
+        className="absolute top-[45%] right-[6%] hidden sm:top-[9%] sm:right-[8%] dark:block"
+      />
+      <div className="hidden dark:block">
+        {stars.map(([left, top]) => (
+          <span
+            key={left}
+            className="absolute size-1 bg-sun"
+            style={{ left: `${left}%`, top: `${top}%` }}
+          />
+        ))}
+      </div>
+      {clouds.map(([left, top, scale, delay]) => (
+        <PixelIcon
+          key={left}
+          name="cloud"
+          scale={scale}
+          className="absolute animate-pass"
+          style={{
+            left: `${left}%`,
+            top: `${top}%`,
+            animationDelay: `${delay}s`,
+          }}
+        />
+      ))}
+    </div>
   );
 }
 
