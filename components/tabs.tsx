@@ -22,7 +22,7 @@ export function Tabs({ label, tabs }: TabsProps) {
             "inline-flex min-h-11 items-center rounded-full border-2 px-4 text-sm font-extrabold",
             tab.active
               ? "border-turquoise-edge bg-turquoise-1 text-turquoise-dark"
-              : "border-sand-3 bg-white hover:bg-sand-1",
+              : "border-sand-3 bg-card hover:bg-sand-1",
           )}
         >
           {tab.label}

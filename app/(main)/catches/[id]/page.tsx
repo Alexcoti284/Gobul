@@ -81,7 +81,7 @@ export default async function CatchPage({
       <h1 className="mt-6 text-3xl">{name}</h1>
       <p className="text-soft italic">{scientificName(c.speciesId)}</p>
 
-      <div className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-white">
+      <div className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
         <CatchRow
           {...row}
           label={t(

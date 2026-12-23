@@ -9,7 +9,11 @@ export const defaultLocale: Locale = "en";
 // which needs the same month boundaries for everybody.
 export const defaultTimeZone = "Europe/Madrid";
 
-export const themeColor = "#FFFBF2";
+// "auto" follows the device.
+export const themes = ["light", "auto", "dark"] as const;
+export type Theme = (typeof themes)[number];
+// The colour of the page in each one, for the bars of the browser.
+export const themeColors = { light: "#fffbf2", dark: "#0f2132" };
 
 // The public OpenStreetMap server, fine for a small app that credits it. With
 // more traffic, change it here for a provider of your own.

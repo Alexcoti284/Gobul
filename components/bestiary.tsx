@@ -64,7 +64,7 @@ export function Bestiary({ counts, basePath }: BestiaryProps) {
 
   return (
     <>
-      <div className="mt-4 rounded-3xl border-2 border-sand-2 bg-white p-4">
+      <div className="mt-4 rounded-3xl border-2 border-sand-2 bg-card p-4">
         <p className="mb-2 font-extrabold">{progress}</p>
         <Progress value={(caught / total) * 100} label={progress} />
       </div>
@@ -121,7 +121,7 @@ export function Bestiary({ counts, basePath }: BestiaryProps) {
       </p>
       {found.length === 0 ? (
         <EmptyState
-          mood="lost"
+          gesture="lost"
           title={t("bestiary.noneTitle")}
           text={t("bestiary.noneText")}
         >
@@ -173,7 +173,7 @@ function Tile({
           {count > 0 && (
             <span
               aria-hidden
-              className="absolute -right-0.5 -bottom-1 rounded-full border-3 border-paper bg-sun px-2 py-0.5 text-sm font-extrabold"
+              className="absolute -right-0.5 -bottom-1 rounded-full border-3 border-paper bg-sun px-2 py-0.5 text-sm font-extrabold text-deep"
             >
               ×{format.number(count)}
             </span>

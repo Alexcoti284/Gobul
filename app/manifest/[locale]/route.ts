@@ -1,7 +1,7 @@
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
-import { locales, siteName, themeColor } from "@/config/site";
+import { locales, siteName, themeColors } from "@/config/site";
 
 // Browsers fetch the manifest without cookies, so the language is in the URL.
 export async function GET(
@@ -22,8 +22,8 @@ export async function GET(
       start_url: "/feed",
       scope: "/",
       display: "standalone",
-      background_color: themeColor,
-      theme_color: themeColor,
+      background_color: themeColors.light,
+      theme_color: themeColors.light,
       icons: [
         { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
         { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

@@ -4,8 +4,10 @@ import { LogOut } from "lucide-react";
 
 import { logoutAction } from "@/actions/account";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth";
+import { getTheme } from "@/lib/theme";
 
 import { DeleteAccount } from "./delete-account";
 import { ProfileForm } from "./profile-form";
@@ -30,6 +32,11 @@ export default async function SettingsPage() {
       <section className="mt-10 border-t-2 border-sand-2 pt-8">
         <h2 className="mb-4 text-xl">{t("locale.label")}</h2>
         <LocaleSwitcher />
+      </section>
+
+      <section className="mt-10 border-t-2 border-sand-2 pt-8">
+        <h2 className="mb-4 text-xl">{t("theme.label")}</h2>
+        <ThemeSwitcher current={await getTheme()} />
       </section>
 
       <section className="mt-10 border-t-2 border-sand-2 pt-8">

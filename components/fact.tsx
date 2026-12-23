@@ -17,7 +17,7 @@ export function Fact({
   return (
     <div
       className={cn(
-        "flex flex-col rounded-3xl border-2 border-sand-2 bg-white p-4",
+        "flex flex-col rounded-3xl border-2 border-sand-2 bg-card p-4",
         className,
       )}
     >

@@ -7,7 +7,11 @@ import { setLocaleAction } from "@/actions/account";
 import { locales } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-export function LocaleSwitcher({ className }: { className?: string }) {
+type LocaleSwitcherProps = {
+  short?: boolean; // the codes instead of the names, on phones
+};
+
+export function LocaleSwitcher({ short }: LocaleSwitcherProps) {
   const t = useTranslations("locale");
   const current = useLocale();
   const [pending, startTransition] = useTransition();
@@ -16,10 +20,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
     <div
       role="group"
       aria-label={t("label")}
-      className={cn(
-        "inline-flex rounded-2xl border-2 border-sand-3 bg-white p-1",
-        className,
-      )}
+      className="inline-flex rounded-2xl border-2 border-sand-3 bg-card p-1"
     >
       {locales.map((locale) => (
         <button
@@ -31,7 +32,14 @@ export function LocaleSwitcher({ className }: { className?: string }) {
           onClick={() => startTransition(() => setLocaleAction(locale))}
           className="min-h-9 cursor-pointer rounded-xl px-3 text-sm font-extrabold text-soft aria-pressed:bg-turquoise-1 aria-pressed:text-turquoise-dark"
         >
-          {t(locale)}
+          {short && (
+            <span aria-hidden className="sm:hidden">
+              {locale.toUpperCase()}
+            </span>
+          )}
+          <span className={cn(short && "sr-only sm:not-sr-only")}>
+            {t(locale)}
+          </span>
         </button>
       ))}
     </div>

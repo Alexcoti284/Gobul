@@ -117,7 +117,7 @@ export function AdjustEnds({
         strokeLinecap="round"
         className="absolute inset-0 size-full [&_*]:[vector-effect:non-scaling-stroke]"
       >
-        <g className="stroke-ink/70" strokeWidth="6">
+        <g className="stroke-deep/70" strokeWidth="6">
           <polygon points={outline} />
           <path d={line} />
         </g>
@@ -151,13 +151,13 @@ export function AdjustEnds({
             onKeyDown(event, i);
           }}
           onBlur={() => setActive(undefined)}
-          className="absolute flex size-13 -translate-1/2 cursor-grab touch-none items-center justify-center rounded-full border-3 border-white bg-coral/15 shadow-[0_0_0_2px_var(--color-ink)] active:cursor-grabbing"
+          className="absolute flex size-13 -translate-1/2 cursor-grab touch-none items-center justify-center rounded-full border-3 border-white bg-coral/15 shadow-[0_0_0_2px_var(--color-deep)] active:cursor-grabbing"
           style={{
             left: `${(100 * ends[i].x) / width}%`,
             top: `${(100 * ends[i].y) / height}%`,
           }}
         >
-          <span className="size-1.5 rounded-full bg-white shadow-[0_0_0_1.5px_var(--color-ink)]" />
+          <span className="size-1.5 rounded-full bg-white shadow-[0_0_0_1.5px_var(--color-deep)]" />
         </button>
       ))}
 
@@ -175,7 +175,7 @@ export function AdjustEnds({
             height={2 * magnifierSide}
             className="size-full"
           />
-          <span className="absolute inset-0 m-auto size-2.5 rounded-full border-2 border-white shadow-[0_0_0_1.5px_var(--color-ink)]" />
+          <span className="absolute inset-0 m-auto size-2.5 rounded-full border-2 border-white shadow-[0_0_0_1.5px_var(--color-deep)]" />
         </div>
       )}
     </div>

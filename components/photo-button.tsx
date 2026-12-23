@@ -31,7 +31,7 @@ export function PhotoButton({
     <label
       className={cn(
         buttonVariants({ variant, size }),
-        "has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea",
+        "has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea-bright",
       )}
     >
       <Camera aria-hidden />

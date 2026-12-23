@@ -10,14 +10,14 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "raised bg-turquoise text-ink [--edge:var(--color-turquoise-edge)] hover:bg-turquoise/85",
+          "raised bg-turquoise text-deep [--edge:var(--color-turquoise-edge)] hover:bg-turquoise/85",
         secondary:
-          "raised border-2 border-sand-3 bg-white text-ink [--edge:var(--color-sand-3)] hover:bg-sand-1",
+          "raised border-2 border-sand-3 bg-card text-ink [--edge:var(--color-sand-3)] hover:bg-sand-1",
         sea: "raised bg-sea text-white [--edge:var(--color-sea-edge)] hover:bg-sea/90",
         coral:
-          "raised bg-coral text-ink [--edge:var(--color-coral-edge)] hover:bg-coral/85",
+          "raised bg-coral text-deep [--edge:var(--color-coral-edge)] hover:bg-coral/85",
         danger:
-          "raised border-2 border-coral bg-white text-coral-dark [--edge:var(--color-coral)] hover:bg-coral-1",
+          "raised border-2 border-coral bg-card text-coral-dark [--edge:var(--color-coral)] hover:bg-coral-1",
         ghost: "text-turquoise-dark transition-colors hover:bg-turquoise-1",
       },
       size: {

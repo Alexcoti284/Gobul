@@ -22,6 +22,13 @@
     "es": "Español",
     "en": "English"
   },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "auto": "Auto",
+    "dark": "Dark",
+    "toggle": "Switch between light and dark"
+  },
   "meta": {
     "description": "A fishing journal for coast and river: log catches and trips, save your spots and fill your bestiary."
   },
@@ -53,7 +60,8 @@
     "privacyTitle": "Your spots stay yours",
     "privacyText": "They start out private. Nobody else sees where they are, on the map or in your catches.",
     "credits": "Made with care for people who get up early.",
-    "licenses": "Licenses"
+    "licenses": "Licenses",
+    "mascot": "Wave at the catfish"
   },
   "auth": {
     "registerTitle": "Create your account",

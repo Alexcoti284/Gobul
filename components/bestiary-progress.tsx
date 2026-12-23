@@ -24,7 +24,7 @@ export function BestiaryProgress({ counts, href }: BestiaryProgressProps) {
   return (
     <Link
       href={href as Route}
-      className="block rounded-3xl border-2 border-sand-2 bg-white p-4 hover:bg-sand-1"
+      className="block rounded-3xl border-2 border-sand-2 bg-card p-4 hover:bg-sand-1"
     >
       <span className="flex items-center justify-between gap-3 font-display text-lg font-semibold">
         {t("title")}

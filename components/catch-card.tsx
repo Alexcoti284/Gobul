@@ -32,7 +32,7 @@ export function CatchCard({
         "flex items-center hover:bg-sand-1",
         inPost
           ? "gap-3 rounded-2xl py-3"
-          : "gap-4 rounded-3xl border-2 border-sand-2 bg-white p-3",
+          : "gap-4 rounded-3xl border-2 border-sand-2 bg-card p-3",
       )}
     >
       <span

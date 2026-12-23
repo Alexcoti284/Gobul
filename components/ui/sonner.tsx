@@ -14,7 +14,7 @@ export function Toaster() {
         unstyled: true,
         classNames: {
           toast:
-            "flex w-full items-center gap-3 rounded-2xl border-2 border-sand-3 bg-white p-4 font-sans font-bold text-ink shadow-lg shadow-ink/10",
+            "flex w-full items-center gap-3 rounded-2xl border-2 border-sand-3 bg-card p-4 font-sans font-bold text-ink shadow-lg shadow-shade/20",
           success: "!border-turquoise !bg-turquoise-1",
           error: "!border-coral !bg-coral-1",
         },

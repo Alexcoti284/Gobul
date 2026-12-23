@@ -33,7 +33,7 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
   ) => formatter.dateTime(middleOf(month), options);
 
   return (
-    <figure className="rounded-3xl border-2 border-sand-2 bg-white p-4">
+    <figure className="rounded-3xl border-2 border-sand-2 bg-card p-4">
       <figcaption className="font-extrabold">{title}</figcaption>
       <div className="mt-8 flex h-40 gap-2">
         <div
@@ -65,7 +65,7 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
                 <span
                   className={cn(
                     "w-3/5 max-w-6 rounded-t transition-opacity group-hover:opacity-75 group-focus:opacity-75",
-                    tone === "sea" ? "bg-sea" : "bg-turquoise-edge",
+                    tone === "sea" ? "bg-sea-bright" : "bg-turquoise-edge",
                   )}
                   style={{ height: `${(value / (lines * step)) * 100}%` }}
                 />
@@ -82,7 +82,7 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
                   )}
                 <span
                   className={cn(
-                    "pointer-events-none absolute z-10 mb-1 rounded-xl bg-ink px-3 py-1.5 text-center text-xs leading-tight whitespace-nowrap text-white opacity-0 group-hover:opacity-100 group-focus:opacity-100",
+                    "pointer-events-none absolute z-10 mb-1 rounded-xl bg-ink px-3 py-1.5 text-center text-xs leading-tight whitespace-nowrap text-paper opacity-0 group-hover:opacity-100 group-focus:opacity-100",
                     i < 3 && "left-0",
                     i > 8 && "right-0",
                   )}

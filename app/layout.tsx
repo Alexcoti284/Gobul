@@ -8,7 +8,8 @@ import { OfflineBanner } from "@/components/offline-banner";
 import { ServiceWorker } from "@/components/service-worker";
 import { TimeZoneSync } from "@/components/time-zone-sync";
 import { Toaster } from "@/components/ui/sonner";
-import { siteName, themeColor } from "@/config/site";
+import { siteName, themeColors } from "@/config/site";
+import { getTheme } from "@/lib/theme";
 
 import "./globals.css";
 
@@ -23,12 +24,21 @@ const fredoka = localFont({
   variable: "--font-fredoka",
 });
 
-export const viewport: Viewport = {
-  themeColor,
-  viewportFit: "cover",
-  // Keeps the fixed footers above the on-screen keyboard.
-  interactiveWidget: "resizes-content",
-};
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await getTheme();
+  return {
+    themeColor:
+      theme === "auto"
+        ? (["light", "dark"] as const).map((scheme) => ({
+            media: `(prefers-color-scheme: ${scheme})`,
+            color: themeColors[scheme],
+          }))
+        : themeColors[theme],
+    viewportFit: "cover",
+    // Keeps the fixed footers above the on-screen keyboard.
+    interactiveWidget: "resizes-content",
+  };
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -48,9 +58,14 @@ export default async function RootLayout({
   children: ReactNode;
 }) {
   const locale = await getLocale();
+  const theme = await getTheme();
 
   return (
-    <html lang={locale} className={`${nunito.variable} ${fredoka.variable}`}>
+    <html
+      lang={locale}
+      data-theme={theme}
+      className={`${nunito.variable} ${fredoka.variable}`}
+    >
       <body>
         <NextIntlClientProvider>
           <OfflineBanner />
@@ -58,7 +73,7 @@ export default async function RootLayout({
           <Toaster />
         </NextIntlClientProvider>
         <TimeZoneSync current={await getTimeZone()} />
-        <ServiceWorker locale={locale} />
+        <ServiceWorker version={`locale=${locale}&theme=${theme}`} />
       </body>
     </html>
   );

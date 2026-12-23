@@ -130,7 +130,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
           {measured.length === 0 ? (
             <p className="text-soft">{t("stats.noRecords")}</p>
           ) : (
-            <div className="overflow-hidden rounded-3xl border-2 border-sand-2 bg-white">
+            <div className="overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
               <table className="w-full text-left">
                 <thead className="text-sm text-soft">
                   <tr>

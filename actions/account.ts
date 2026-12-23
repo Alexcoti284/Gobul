@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { getLocale } from "next-intl/server";
 
-import type { Locale } from "@/config/site";
+import type { Locale, Theme } from "@/config/site";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { isLocale } from "@/i18n/match-locale";
@@ -18,6 +18,13 @@ import {
 } from "@/lib/accounts";
 import { run } from "@/lib/action";
 import { getCurrentUser, logIn, logOut, requireUser } from "@/lib/auth";
+import { isTheme, THEME_COOKIE } from "@/lib/theme";
+
+const preference = {
+  path: "/",
+  sameSite: "lax",
+  maxAge: 365 * 24 * 3600,
+} as const;
 
 // The proxy in front of the app appends the real address at the end.
 async function clientIp() {
@@ -55,11 +62,11 @@ export async function setLocaleAction(locale: Locale) {
   if (user) {
     await db.update(users).set({ locale }).where(eq(users.id, user.id));
   }
-  (await cookies()).set(LOCALE_COOKIE, locale, {
-    path: "/",
-    sameSite: "lax",
-    maxAge: 365 * 24 * 3600,
-  });
+  (await cookies()).set(LOCALE_COOKIE, locale, preference);
+}
+
+export async function setThemeAction(theme: Theme) {
+  if (isTheme(theme)) (await cookies()).set(THEME_COOKIE, theme, preference);
 }
 
 export async function updateProfileAction(data: FormData) {
