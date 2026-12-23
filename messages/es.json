@@ -33,13 +33,11 @@
   "flash": {
     "welcome": "Ya formas parte de la tripulación",
     "hello": "Qué bien verte otra vez",
-    "bye": "Hasta la próxima",
     "tripStarted": "Salida en marcha. ¡Buena pesca!",
     "tripSaved": "Salida guardada",
     "tripUpdated": "Salida actualizada",
     "tripDeleted": "Salida borrada",
-    "catchDeleted": "Captura borrada",
-    "accountDeleted": "Cuenta borrada. Que vaya bien"
+    "catchDeleted": "Captura borrada"
   },
   "meta": {
     "description": "Cuaderno de pesca para la costa y el río: apunta capturas y salidas, guarda tus spots y completa tu bestiario."

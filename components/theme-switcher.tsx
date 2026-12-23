@@ -35,7 +35,7 @@ export function ThemeSwitcher({ current }: { current: Theme }) {
           type="button"
           aria-pressed={theme === current}
           onClick={() => setTheme(theme)}
-          className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-extrabold text-soft aria-pressed:bg-turquoise-1 aria-pressed:text-turquoise-dark"
+          className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-extrabold text-soft aria-pressed:bg-turquoise-1 aria-pressed:text-turquoise-dark max-sm:flex-col max-sm:gap-1 max-sm:py-2"
         >
           <PixelIcon name={icons[theme]} />
           {t(theme)}

@@ -33,13 +33,11 @@
   "flash": {
     "welcome": "You’re part of the crew now",
     "hello": "Good to see you again",
-    "bye": "See you next time",
     "tripStarted": "Trip started. Tight lines!",
     "tripSaved": "Trip saved",
     "tripUpdated": "Trip updated",
     "tripDeleted": "Trip deleted",
-    "catchDeleted": "Catch deleted",
-    "accountDeleted": "Account deleted. Take care"
+    "catchDeleted": "Catch deleted"
   },
   "meta": {
     "description": "A fishing journal for coast and river: log catches and trips, save your spots and fill your bestiary."

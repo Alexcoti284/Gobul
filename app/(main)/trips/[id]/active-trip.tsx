@@ -38,7 +38,7 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
         <section className="relative isolate mt-6 overflow-hidden rounded-3xl bg-turquoise-1 p-5 pb-10 text-center lg:flex lg:items-end lg:gap-8 lg:px-8 lg:pt-6 lg:text-left">
           <Mascot
             gesture="fish"
-            className="mx-auto -mt-10 -mb-4 size-42 lg:mx-0 lg:-mb-6"
+            className="mx-auto -mt-10 mb-1 size-42 lg:mx-0 lg:-mb-6"
           />
           <div className="absolute inset-x-0 bottom-0 -z-10 text-turquoise">
             <Wave moving />
@@ -52,7 +52,12 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
             </p>
           </div>
           <div className="mt-5 flex flex-col gap-4 sm:flex-row lg:mb-4">
-            <Button variant="secondary" size="lg" className="sm:flex-1" asChild>
+            <Button
+              variant="secondary"
+              size="lg"
+              className="whitespace-nowrap sm:flex-1"
+              asChild
+            >
               <Link href={`/log/catch?trip=${trip.id}`}>
                 <Fish aria-hidden />
                 {t("trip.addCatch")}
@@ -61,7 +66,7 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
             <Button
               variant="sea"
               size="lg"
-              className="sm:flex-1"
+              className="whitespace-nowrap sm:flex-1"
               onClick={() => {
                 setForgotten(Date.now() - trip.startedAt.getTime() > FORGOTTEN);
                 setOpen(true);
