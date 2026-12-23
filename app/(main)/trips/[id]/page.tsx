@@ -49,7 +49,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
 
       {trip.isMine && <ActiveTrip trip={trip} catches={caught} />}
 
-      <dl className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-white">
+      <dl className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
         <Row label={t("trip.startedAt")}>
           {format.dateTime(trip.startedAt, { timeStyle: "short" })}
         </Row>

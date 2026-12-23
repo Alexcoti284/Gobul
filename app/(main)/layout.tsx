@@ -20,7 +20,7 @@ export default async function MainLayout({
     <>
       <a
         href="#content"
-        className="fixed top-2 left-2 z-50 -translate-y-20 rounded-2xl bg-ink px-4 py-3 font-bold text-white focus:translate-y-0"
+        className="fixed top-2 left-2 z-50 -translate-y-20 rounded-2xl bg-ink px-4 py-3 font-bold text-paper focus:translate-y-0"
       >
         {t("skip")}
       </a>

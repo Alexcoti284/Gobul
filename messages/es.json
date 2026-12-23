@@ -22,6 +22,13 @@
     "es": "Español",
     "en": "English"
   },
+  "theme": {
+    "label": "Aspecto",
+    "light": "Claro",
+    "auto": "Automático",
+    "dark": "Oscuro",
+    "toggle": "Cambiar entre claro y oscuro"
+  },
   "meta": {
     "description": "Cuaderno de pesca para la costa y el río: apunta capturas y salidas, guarda tus spots y completa tu bestiario."
   },
@@ -53,7 +60,8 @@
     "privacyTitle": "Tus spots son tuyos",
     "privacyText": "Nacen privados. Nadie más ve dónde están, ni en el mapa ni en tus capturas.",
     "credits": "Hecho con cariño para gente que madruga.",
-    "licenses": "Licencias"
+    "licenses": "Licencias",
+    "mascot": "Saludar al siluro"
   },
   "auth": {
     "registerTitle": "Crea tu cuenta",

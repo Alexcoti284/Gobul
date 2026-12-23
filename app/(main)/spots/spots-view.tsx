@@ -88,7 +88,7 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
                         select(spot.id);
                         mapBox.current?.scrollIntoView({ block: "nearest" });
                       }}
-                      className="w-full cursor-pointer rounded-3xl border-2 border-sand-2 bg-white px-4 py-3 text-left hover:bg-sand-1 aria-pressed:border-turquoise-edge aria-pressed:bg-turquoise-1"
+                      className="w-full cursor-pointer rounded-3xl border-2 border-sand-2 bg-card px-4 py-3 text-left hover:bg-sand-1 aria-pressed:border-turquoise-edge aria-pressed:bg-turquoise-1"
                     >
                       <span className="block font-extrabold break-words">
                         {spot.name}
@@ -125,7 +125,7 @@ function Visibility({ isPublic }: { isPublic: boolean }) {
 function Details({ spot, onClose }: { spot: SpotOnMap; onClose: () => void }) {
   const t = useTranslations();
   return (
-    <div className="absolute inset-x-3 bottom-6 z-[1000] max-h-[calc(100%-2.25rem)] animate-pop overflow-y-auto rounded-3xl border-2 border-sand-3 bg-white p-4 sm:right-auto sm:w-80">
+    <div className="absolute inset-x-3 bottom-6 z-[1000] max-h-[calc(100%-2.25rem)] animate-pop overflow-y-auto rounded-3xl border-2 border-sand-3 bg-card p-4 sm:right-auto sm:w-80">
       <h2
         ref={focusOnMount}
         tabIndex={-1}

@@ -7,6 +7,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { BestiaryProgress } from "@/components/bestiary-progress";
 import { CatchCard } from "@/components/catch-card";
 import { FollowButton } from "@/components/follow-button";
+import { PixelIcon } from "@/components/pixel-icon";
 import { ShowMore } from "@/components/show-more";
 import { Tabs } from "@/components/tabs";
 import { TripCard } from "@/components/trip-card";
@@ -93,7 +94,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
         </p>
       )}
 
-      <dl className="mt-6 grid grid-cols-4 gap-1 rounded-3xl border-2 border-sand-2 bg-white py-4 text-center">
+      <dl className="mt-6 grid grid-cols-4 gap-1 rounded-3xl border-2 border-sand-2 bg-card py-4 text-center">
         {(["catches", "species", "followers", "following"] as const).map(
           (key) => (
             <div key={key} className="flex min-w-0 flex-col-reverse px-1">
@@ -113,17 +114,13 @@ export default async function ProfilePage({ params, searchParams }: Props) {
           <ul className="grid grid-cols-3 gap-3">
             {navLinks
               .filter(({ onProfile }) => onProfile)
-              .map(({ key, href, icon: Icon }) => (
+              .map(({ key, href }) => (
                 <li key={key}>
                   <Link
                     href={href}
-                    className="flex h-full min-h-20 flex-col items-center justify-center gap-1.5 rounded-3xl border-2 border-sand-2 bg-white px-1 py-3 text-center text-sm leading-tight font-extrabold hover:bg-sand-1"
+                    className="flex h-full min-h-20 flex-col items-center justify-center gap-1.5 rounded-3xl border-2 border-sand-2 bg-card px-1 py-3 text-center text-sm leading-tight font-extrabold hover:bg-sand-1"
                   >
-                    <Icon
-                      aria-hidden
-                      className="size-6 text-turquoise-dark"
-                      strokeWidth={2.4}
-                    />
+                    <PixelIcon name={key} />
                     {t(`nav.${key}`)}
                   </Link>
                 </li>

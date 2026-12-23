@@ -1,47 +1,71 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* The theme chosen is in <html data-theme>: "light", "dark" or "auto". */
+@custom-variant dark {
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme="auto"] *) {
+      @slot;
+    }
+  }
+}
+
+/* Room enough for bigger drawings. */
+@custom-variant tall (@media (min-width: 40rem) and (min-height: 50rem));
+
 @theme {
   --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
   --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
 
-  /* Marine palette. Tailwind's own colours are removed so nothing strays from
-     it. Text pairs were checked at 4.5:1 or better. */
+  /* Marine palette, by day and by night: light-dark(light, dark). Tailwind's own
+     colours are removed so nothing strays from it. Text pairs were checked at
+     4.5:1 or better in both. */
   --color-*: initial;
+  --color-paper: light-dark(#fffbf2, #0f2132); /* the page */
+  --color-card: light-dark(#ffffff, #182f44); /* cards, fields and dialogs */
+  --color-ink: light-dark(#15324a, #f4ecdc);
+  --color-soft: light-dark(#4b6478, #a9bdcd); /* secondary text */
+  --color-field: light-dark(#7c909e, #7a93a6); /* borders of fields, 3:1 */
+
+  /* The same by day and by night, for what goes on bright colours. */
   --color-white: #ffffff;
-  --color-paper: #fffbf2;
-  --color-ink: #15324a;
-  --color-soft: #4b6478; /* secondary text */
-  --color-field: #7c909e; /* borders of form fields, 3:1 on white */
+  --color-deep: #15324a;
+  --color-shade: #06101a; /* behind dialogs and in shadows */
 
-  --color-sand-1: #faf1df;
-  --color-sand-2: #f0e3c8;
-  --color-sand-3: #e0cfa8;
+  /* Borders and hovers. */
+  --color-sand-1: light-dark(#faf1df, #20394f);
+  --color-sand-2: light-dark(#f0e3c8, #2a465e);
+  --color-sand-3: light-dark(#e0cfa8, #3a5a75);
 
-  /* Main colour: buttons carry ink text, links use the dark tone. */
-  --color-turquoise-1: #ddf5f1;
-  --color-turquoise-2: #b5e9e3;
+  /* Main colour: buttons carry deep text, links use the dark tone. */
+  --color-turquoise-1: light-dark(#ddf5f1, #143f47);
+  --color-turquoise-2: light-dark(#b5e9e3, #1b575b);
   --color-turquoise: #2fc6bc;
   --color-turquoise-edge: #1a9f98;
-  --color-turquoise-dark: #0b7672;
+  --color-turquoise-dark: light-dark(#0b7672, #62ddd3);
 
-  --color-sea-1: #ddedf9;
-  --color-sea-2: #b7d8f1;
+  --color-sea-1: light-dark(#ddedf9, #1d3f5c);
+  --color-sea-2: light-dark(#b7d8f1, #2f5f88);
   --color-sea: #2a6fb0;
   --color-sea-edge: #1e5a94;
-  --color-sea-dark: #17486f;
+  --color-sea-dark: light-dark(#17486f, #b3d7f5);
+  --color-sea-bright: light-dark(#2a6fb0, #6fb3ec); /* focus and charts */
 
   /* Accent and errors. */
-  --color-coral-1: #ffe6df;
+  --color-coral-1: light-dark(#ffe6df, #4b2a2c);
   --color-coral: #ff8872;
   --color-coral-edge: #de5f4a;
-  --color-coral-dark: #b53a28;
+  --color-coral-dark: light-dark(#b53a28, #ffb0a0);
 
-  /* Records. */
-  --color-sun-1: #fff2cf;
-  --color-sun: #ffcb57;
-  --color-sun-edge: #dba32c;
-  --color-sun-dark: #80560a;
+  --color-sun: #ffcb57; /* records */
+
+  /* The water of the welcome page, from the surface down. */
+  --color-water: light-dark(#2fc6bc, #12666b);
+  --color-water-far: light-dark(#8fded7, #174a57);
+  --color-depth: light-dark(#2a6fb0, #143c60);
 
   --breakpoint-xs: 23rem;
 
@@ -49,7 +73,8 @@
   --animate-rise: rise 2.4s ease-out both;
   --animate-reveal: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
   --animate-pop: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-hop: hop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drift: drift 9s steps(48) infinite;
+  --animate-pass: pass 120s linear infinite;
 
   @keyframes bob {
     50% {
@@ -83,14 +108,28 @@
       opacity: 0;
     }
   }
-  @keyframes hop {
+  /* The frames of a gesture of the mascot, which are side by side. */
+  @keyframes strip {
     from {
-      transform: translateY(24px);
-      opacity: 0;
+      background-position: 0 0;
     }
-    55% {
-      transform: translateY(-8px);
-      opacity: 1;
+    to {
+      background-position: 100% 0;
+    }
+  }
+  /* One wave to the side, a drawn pixel at a time. */
+  @keyframes drift {
+    to {
+      mask-position: 192px bottom;
+    }
+  }
+  /* A cloud, from one side of the sky to the other. */
+  @keyframes pass {
+    from {
+      transform: translateX(-20vw);
+    }
+    to {
+      transform: translateX(110vw);
     }
   }
 }
@@ -107,6 +146,18 @@
     transform: translateY(4px);
     box-shadow: 0 0 0 var(--edge);
   }
+}
+
+/* Keeps the pixels of small drawings sharp when they grow. */
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+/* Waves of 48 × 8 pixels, each one four of the screen. They take the colour of
+   the background. */
+@utility waves {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 8' width='192' height='32' shape-rendering='crispEdges'%3E%3Cpath d='M0 5H3V6H7V5H12V4H18V5H26V4H29V3H31V2H33V1H35V0H40V1H42V2H44V3H46V4H48V8H0z'/%3E%3C/svg%3E")
+    0 bottom / 192px 32px repeat-x;
 }
 
 /* River pebble, the shape every species sits on. */
@@ -132,11 +183,37 @@
   }
 }
 
+/* The maps come with light colours only. */
+.leaflet-tile-pane {
+  @variant dark {
+    filter: invert(1) hue-rotate(180deg) saturate(0.6) brightness(1.15)
+      contrast(0.8);
+  }
+}
+.leaflet-container {
+  .leaflet-bar a,
+  .leaflet-control-attribution {
+    border-color: var(--color-sand-3);
+    background: var(--color-card);
+    color: var(--color-ink);
+  }
+  .leaflet-control-attribution a {
+    color: var(--color-turquoise-dark);
+  }
+}
+
 @layer base {
   html {
+    color-scheme: light dark;
     -webkit-tap-highlight-color: transparent;
     accent-color: var(--color-turquoise-dark);
     scroll-padding-top: 1rem;
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
   }
   body {
     @apply min-h-dvh bg-paper font-sans font-medium text-ink antialiased;
@@ -153,17 +230,23 @@
     touch-action: manipulation;
   }
   :focus-visible {
-    outline: 3px solid var(--color-sea);
+    outline: 3px solid var(--color-sea-bright);
     outline-offset: 2px;
   }
   select {
     appearance: none;
     padding-right: 2.75rem !important;
-    background: var(--color-white) no-repeat right 1rem center / 1rem
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234b6478' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    background: var(--color-card) no-repeat right 1rem center / 1rem
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237a93a6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
   }
   ::selection {
     background: var(--color-turquoise-2);
+  }
+
+  @media print {
+    html {
+      color-scheme: light !important;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

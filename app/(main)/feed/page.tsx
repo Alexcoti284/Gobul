@@ -84,7 +84,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
         <div className="sticky top-6 flex flex-col gap-5">
           <BestiaryProgress counts={counts} href="/bestiary" />
           {ranking.length > 0 && (
-            <section className="rounded-3xl border-2 border-sand-2 bg-white p-4">
+            <section className="rounded-3xl border-2 border-sand-2 bg-card p-4">
               <h2 className="text-lg">
                 <Link href="/ranking" className="rounded-lg">
                   {t("ranking.thisMonth")}

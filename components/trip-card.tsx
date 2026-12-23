@@ -14,7 +14,7 @@ export function TripCard({ trip }: { trip: TripSummary }) {
   return (
     <Link
       href={`/trips/${trip.id}`}
-      className="block h-full rounded-3xl border-2 border-sand-2 bg-white p-4 hover:bg-sand-1"
+      className="block h-full rounded-3xl border-2 border-sand-2 bg-card p-4 hover:bg-sand-1"
     >
       <span className="flex items-center gap-2">
         <span className="font-display text-lg font-semibold first-letter:uppercase">

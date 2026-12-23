@@ -23,7 +23,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
   const photos = catches.filter(({ photo }) => photo);
 
   return (
-    <article className="rounded-3xl border-2 border-sand-2 bg-white p-4">
+    <article className="rounded-3xl border-2 border-sand-2 bg-card p-4">
       <Author
         user={post.user}
         detail={format.relativeTime(post.postedAt, now)}

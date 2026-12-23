@@ -34,7 +34,7 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
   return (
     <>
       {!trip.endedAt && (
-        <section className="mt-6 rounded-3xl bg-turquoise p-5 text-center">
+        <section className="mt-6 rounded-3xl bg-turquoise p-5 text-center text-deep">
           <h2 className="font-sans text-base font-extrabold">
             {t("trip.inProgress")}
           </h2>
@@ -75,8 +75,9 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
             description={count > 0 ? undefined : t("trip.blankText")}
             image={
               <Mascot
-                mood={count > 0 ? "happy" : "calm"}
-                className="animate-hop"
+                gesture={count > 0 ? "jump" : "nod"}
+                then={count > 0 ? "cheer" : "idle"}
+                className="-mt-12 size-42"
               />
             }
           >

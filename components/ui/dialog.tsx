@@ -35,7 +35,7 @@ export function DialogContent({
 
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/60 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-shade/65 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
       <DialogPrimitive.Content
         // Radix warns when the dialog has no description.
         {...(description ? {} : { "aria-describedby": undefined })}
@@ -46,7 +46,7 @@ export function DialogContent({
           content.current?.focus();
         }}
         className={cn(
-          "fixed z-50 mx-auto overflow-y-auto bg-white p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+          "fixed z-50 mx-auto overflow-y-auto bg-card p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
           fullScreen
             ? "inset-0 max-w-3xl sm:inset-y-6 sm:rounded-3xl"
             : "inset-x-4 top-1/2 max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 rounded-3xl",

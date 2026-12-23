@@ -59,13 +59,13 @@ export default async function RankingPage({
       {hasPodium && (
         <ol className="mt-8 grid grid-cols-3 items-end gap-3">
           <li className="order-2">
-            <Step row={rows[0]} className="h-32 bg-sun" />
+            <Step row={rows[0]} className="h-32 bg-sun text-deep" />
           </li>
           <li className="order-1">
             <Step row={rows[1]} className="h-24 bg-sea-2" />
           </li>
           <li className="order-3">
-            <Step row={rows[2]} className="h-20 bg-coral" />
+            <Step row={rows[2]} className="h-20 bg-coral text-deep" />
           </li>
         </ol>
       )}
