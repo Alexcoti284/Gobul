@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { run } from "@/lib/action";
 import { requireUser } from "@/lib/auth";
 import { createCatch, deleteCatch, updateCatch } from "@/lib/catches";
+import { flash } from "@/lib/flash";
 
 const fileIn = (value: unknown) =>
   value instanceof File && value.size > 0 ? value : null;
@@ -38,6 +39,7 @@ export async function deleteCatchAction(id: string) {
   return run(async () => {
     const user = await requireUser();
     await deleteCatch(user.id, id);
+    await flash("catchDeleted");
     redirect("/bestiary");
   });
 }

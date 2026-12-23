@@ -18,6 +18,7 @@ import {
 } from "@/lib/accounts";
 import { run } from "@/lib/action";
 import { getCurrentUser, logIn, logOut, requireUser } from "@/lib/auth";
+import { flash } from "@/lib/flash";
 import { isTheme, THEME_COOKIE } from "@/lib/theme";
 
 const preference = {
@@ -40,6 +41,7 @@ export async function registerAction(data: FormData) {
       await clientIp(),
     );
     await logIn(userId);
+    await flash("welcome");
     redirect("/feed");
   });
 }
@@ -47,12 +49,14 @@ export async function registerAction(data: FormData) {
 export async function loginAction(data: FormData) {
   return run(async () => {
     await logIn(await checkLogin(Object.fromEntries(data), await clientIp()));
+    await flash("hello");
     redirect("/feed");
   });
 }
 
 export async function logoutAction() {
   await logOut();
+  await flash("bye");
   redirect("/");
 }
 
@@ -88,6 +92,7 @@ export async function deleteAccountAction(data: FormData) {
     const user = await requireUser();
     await deleteAccount(user.id, String(data.get("password") ?? ""));
     await logOut();
+    await flash("accountDeleted");
     redirect("/");
   });
 }

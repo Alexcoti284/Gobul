@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { addCommentAction } from "@/actions/social";
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
+import { mascotDoes } from "@/components/mascot-toast";
 import type { Target } from "@/db/queries/social";
 
 export function CommentForm({ target }: { target: Target }) {
@@ -16,7 +17,10 @@ export function CommentForm({ target }: { target: Target }) {
     <ActionForm
       key={sent}
       action={(data) => addCommentAction(target, data)}
-      onSuccess={() => setSent(sent + 1)}
+      onSuccess={() => {
+        setSent(sent + 1);
+        mascotDoes("write");
+      }}
       className="gap-3"
     >
       <Field

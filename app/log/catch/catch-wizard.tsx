@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { ExitDialog } from "@/components/wizard/exit-dialog";
 import { WizardFooter } from "@/components/wizard/footer";
 import { WizardHeader } from "@/components/wizard/header";
+import { MascotAsks } from "@/components/wizard/mascot-asks";
 import { OptionCard } from "@/components/wizard/option-card";
 import type { LengthSource, SpeciesId } from "@/data/catalog";
 import type { Result } from "@/lib/action";
@@ -25,6 +26,7 @@ import type { ErrorCode } from "@/lib/errors";
 import { fromLocalInput, toLocalInput } from "@/lib/dates";
 import { parseDecimal } from "@/lib/decimal";
 import { focusOnMount } from "@/lib/focus";
+import { cn } from "@/lib/utils";
 
 import { CatchDone } from "./catch-done";
 import { SpeciesPicker } from "./species-picker";
@@ -217,7 +219,12 @@ function Steps({
         exitHref={exitHref}
       />
 
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-8">
+      <main
+        className={cn(
+          "mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-6 lg:py-8",
+          step === "species" && "lg:max-w-5xl lg:px-10",
+        )}
+      >
         {error && (
           <p
             role="alert"
@@ -228,7 +235,10 @@ function Steps({
         )}
 
         {step === "species" && (
-          <Screen title={t("catchWizard.speciesTitle")}>
+          <Screen
+            title={t("catchWizard.speciesTitle")}
+            answer={draft.speciesId}
+          >
             <SpeciesPicker
               counts={counts}
               value={draft.speciesId}
@@ -241,6 +251,7 @@ function Steps({
           <Screen
             title={t("catchWizard.photoTitle")}
             text={t("catchWizard.photoText")}
+            answer={draft.photo?.url}
           >
             {draft.photo && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -276,6 +287,7 @@ function Steps({
           <Screen
             title={t("catchWizard.lengthTitle")}
             text={t("catchWizard.lengthText")}
+            answer={draft.lengthSource === "photo" ? draft.length : undefined}
             focusTitle={false}
           >
             <BigNumber
@@ -403,6 +415,7 @@ function Steps({
           <Screen
             title={t("catchWizard.whereTitle")}
             text={t("catchWizard.whereText")}
+            answer={draft.spotId}
           >
             {spots.length > 0 && (
               <div className="mb-6 flex flex-col gap-4">
@@ -430,7 +443,7 @@ function Steps({
         )}
 
         {step === "finish" && (
-          <Screen title={t("catchWizard.finishTitle")}>
+          <Screen title={t("catchWizard.finishTitle")} answer={draft.released}>
             <div className="flex flex-col gap-5">
               {(["yes", "no"] as const).map((value) => (
                 <OptionCard
@@ -503,25 +516,29 @@ function Steps({
 function Screen({
   title,
   text,
+  answer,
   focusTitle = true,
   children,
 }: {
   title: string;
   text?: string;
+  answer?: string;
   focusTitle?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className="animate-pop">
-      <h1
-        ref={focusTitle ? focusOnMount : undefined}
-        tabIndex={-1}
-        className="text-3xl outline-none"
-      >
-        {title}
-      </h1>
-      {text && <p className="mt-2 text-pretty text-soft">{text}</p>}
-      <div className="mt-7">{children}</div>
+      <MascotAsks answer={answer}>
+        <h1
+          ref={focusTitle ? focusOnMount : undefined}
+          tabIndex={-1}
+          className="text-2xl outline-none sm:text-3xl"
+        >
+          {title}
+        </h1>
+        {text && <p className="mt-1 text-pretty text-soft">{text}</p>}
+      </MascotAsks>
+      <div className="mt-3">{children}</div>
     </div>
   );
 }

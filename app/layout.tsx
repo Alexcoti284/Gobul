@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTimeZone, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { FlashNotice } from "@/components/flash-notice";
 import { OfflineBanner } from "@/components/offline-banner";
 import { ServiceWorker } from "@/components/service-worker";
 import { TimeZoneSync } from "@/components/time-zone-sync";
@@ -70,6 +71,7 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <OfflineBanner />
           {children}
+          <FlashNotice />
           <Toaster />
         </NextIntlClientProvider>
         <TimeZoneSync current={await getTimeZone()} />

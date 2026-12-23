@@ -3,10 +3,10 @@
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import { toast } from "sonner";
 
 import { saveSpotAction } from "@/actions/spots";
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
+import { mascotSays } from "@/components/mascot-toast";
 import { Switch } from "@/components/switch";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import type { SpotOnMap } from "@/db/queries/spots";
@@ -51,7 +51,7 @@ export function SpotDialog({
           action={(data) => saveSpotAction(spot?.id ?? null, data)}
           onSuccess={(id) => {
             setOpen(false);
-            toast.success(t("spots.saved"));
+            mascotSays(t("spots.saved"), "jump");
             onSaved?.(id);
           }}
         >
