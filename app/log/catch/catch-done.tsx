@@ -1,6 +1,5 @@
 "use client";
 
-import { Trophy } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -8,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Bubbles } from "@/components/bubbles";
 import { Mascot } from "@/components/mascot";
 import { Length, Weight } from "@/components/measures";
+import { PixelIcon } from "@/components/pixel-icon";
 import { SpeciesArt } from "@/components/species-art";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -69,7 +69,7 @@ export function CatchDone({
             className="absolute inset-0 animate-reveal"
           />
         </div>
-        <Mascot mood="happy" className="mt-2 size-28 animate-hop" />
+        <Mascot gesture="jump" then="cheer" className="-mt-12 size-56" />
 
         <h1
           ref={focusOnMount}
@@ -94,9 +94,9 @@ export function CatchDone({
             {records.map((record) => (
               <li
                 key={record}
-                className="flex animate-pop items-center gap-2 rounded-full bg-sun px-4 py-2 font-extrabold"
+                className="flex animate-pop items-center gap-2 rounded-full bg-sun px-4 py-2 font-extrabold text-deep"
               >
-                <Trophy aria-hidden className="size-5" />
+                <PixelIcon name="ranking" />
                 {record}
               </li>
             ))}

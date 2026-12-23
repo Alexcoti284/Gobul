@@ -59,7 +59,7 @@ export default function SpotsMap({
 
   useEffect(() => {
     const markers = spots.map((spot) => {
-      const size = spot.id === selected?.id ? 1.35 : 1;
+      const size = spot.id === selected?.id ? 1.5 : 1;
       const choose = () => onSelect(spot.id);
       return L.marker([spot.lat, spot.lng], {
         alt: spot.name,

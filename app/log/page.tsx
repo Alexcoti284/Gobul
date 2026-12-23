@@ -1,9 +1,9 @@
-import { CalendarPlus, Fish, Sailboat } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { CloseLink } from "@/components/close-link";
+import { PixelIcon, type PixelIconName } from "@/components/pixel-icon";
 import { Timer } from "@/components/timer";
 import { getActiveTrip } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
@@ -29,18 +29,18 @@ export default async function LogPage() {
             <Choice
               main
               href={`/log/catch?trip=${trip.id}`}
-              icon={<Fish />}
+              icon="rod"
               title={t("activeCatch")}
               text={<Timer since={trip.startedAt} />}
             />
             <Choice
               href={`/trips/${trip.id}`}
-              icon={<Sailboat />}
+              icon="trips"
               title={t("activeTrip")}
             />
             <Choice
               href="/log/catch"
-              icon={<Fish />}
+              icon="rod"
               title={t("catch")}
               text={t("catchText")}
             />
@@ -50,13 +50,13 @@ export default async function LogPage() {
             <Choice
               main
               href="/log/catch"
-              icon={<Fish />}
+              icon="rod"
               title={t("catch")}
               text={t("catchText")}
             />
             <Choice
               href="/log/trip"
-              icon={<Sailboat />}
+              icon="trips"
               title={t("start")}
               text={t("startText")}
             />
@@ -64,7 +64,7 @@ export default async function LogPage() {
         )}
         <Choice
           href="/log/past-trip"
-          icon={<CalendarPlus />}
+          icon="calendar"
           title={t("past")}
           text={t("pastText")}
         />
@@ -81,7 +81,7 @@ function Choice<T extends string>({
   main,
 }: {
   href: Route<T>;
-  icon: React.ReactNode;
+  icon: PixelIconName;
   title: string;
   text?: React.ReactNode;
   main?: boolean;
@@ -91,13 +91,13 @@ function Choice<T extends string>({
       <Link
         href={href}
         className={cn(
-          "flex raised items-center gap-4 rounded-3xl p-5 [&_svg]:size-9 [&_svg]:shrink-0",
+          "flex raised items-center gap-4 rounded-3xl p-5",
           main
-            ? "bg-turquoise [--edge:var(--color-turquoise-edge)]"
-            : "border-2 border-sand-3 bg-white [--edge:var(--color-sand-3)] hover:bg-sand-1",
+            ? "bg-turquoise text-deep [--edge:var(--color-turquoise-edge)]"
+            : "border-2 border-sand-3 bg-card [--edge:var(--color-sand-3)] hover:bg-sand-1",
         )}
       >
-        {icon}
+        <PixelIcon name={icon} scale={3} />
         <span>
           <span className="block font-display text-xl font-semibold">
             {title}
