@@ -1,7 +1,6 @@
 // "Photos" of known measures, to check how far off the calculation is: a flat
 // scene in millimetres seen by a phone camera, with its blur, shadows, noise
 // and JPEG compression.
-import { readFileSync } from "node:fs";
 import sharp from "sharp";
 
 import type { SpeciesId } from "@/data/catalog";
@@ -9,6 +8,7 @@ import type { CV } from "@/lib/measure/detect";
 import type { Point } from "@/lib/measure/geometry";
 import { markerRows } from "@/lib/measure/reference";
 import { grounds, type Ground } from "@/scripts/seed/photo";
+import { drawSpecies } from "@/scripts/species/drawings";
 
 export type Shot = {
   reference: keyof typeof things | null;
@@ -116,7 +116,7 @@ const cache = new Map<SpeciesId, Promise<{ snout: Point; tail: Point }>>();
 // The two farthest points of a drawing, in its own units (200 × 120).
 function endsOf(id: SpeciesId) {
   const find = async () => {
-    const { data, info } = await sharp(`public/species/${id}.svg`, {
+    const { data, info } = await sharp(Buffer.from(drawSpecies(id)), {
       density: 288,
     })
       .ensureAlpha()
@@ -174,7 +174,7 @@ export async function takePhoto(cv: CV, shot: Shot) {
   const left = tail.x / 2 - side / 2;
   const top = 40 - side / 2;
   const pixels = Math.min(4200, Math.round(side * 3));
-  const drawing = readFileSync(`public/species/${species}.svg`, "utf8").replace(
+  const drawing = drawSpecies(species).replace(
     "<svg ",
     `<svg x="${-ends.snout.x * zoom}" y="${-ends.snout.y * zoom}" width="${200 * zoom}" height="${120 * zoom}" `,
   );
