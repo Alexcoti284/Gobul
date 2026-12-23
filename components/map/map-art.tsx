@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 const pins = [
-  { x: 40, y: 38, width: 32 },
-  { x: 232, y: 84, width: 32 },
+  { x: 40, y: 38, width: 36 },
+  { x: 232, y: 80, width: 36 },
   { x: 130, y: 62, width: 54 },
 ];
 

@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
 import { GearDialog } from "@/components/gear-dialog";
+import { PixelIcon } from "@/components/pixel-icon";
 import { Button } from "@/components/ui/button";
 import { gearTypes } from "@/data/catalog";
 import { listGear } from "@/db/queries/gear";
@@ -37,7 +38,12 @@ export default async function GearPage() {
         .filter((type) => items.some((item) => item.type === type))
         .map((type) => (
           <section key={type} className="mt-8">
-            <h2 className="text-xl">{t(`gearTypes.${type}`)}</h2>
+            <h2 className="flex items-center gap-3 text-xl">
+              <span className="flex w-8 justify-center">
+                <PixelIcon name={type} />
+              </span>
+              {t(`gearTypes.${type}`)}
+            </h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {items
                 .filter((item) => item.type === type)
@@ -46,7 +52,7 @@ export default async function GearPage() {
                     <GearDialog item={item}>
                       <button
                         type="button"
-                        className="flex size-full cursor-pointer items-start justify-between gap-3 rounded-3xl border-2 border-sand-2 bg-white p-4 text-left hover:bg-sand-1"
+                        className="flex size-full cursor-pointer items-start justify-between gap-3 rounded-3xl border-2 border-sand-2 bg-card p-4 text-left hover:bg-sand-1"
                       >
                         <span className="min-w-0">
                           <span className="block font-extrabold break-words">

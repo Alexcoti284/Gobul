@@ -1,11 +1,11 @@
 "use client";
 
-import { Heart } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { setLikeAction } from "@/actions/social";
+import { PixelIcon } from "@/components/pixel-icon";
 import type { Target } from "@/db/queries/social";
 import { cn } from "@/lib/utils";
 
@@ -37,11 +37,10 @@ export function LikeButton({ target, ...initial }: LikeButtonProps) {
         liked ? "text-coral-dark" : "text-soft",
       )}
     >
-      <Heart
+      <PixelIcon
         key={String(liked)}
-        aria-hidden
-        strokeWidth={2.5}
-        className={cn("size-6", liked && "animate-pop fill-coral")}
+        name={liked ? "heart" : "heartEmpty"}
+        className={cn(liked && "animate-pop")}
       />
       <span className="sr-only">{t("social.like")}</span>
       <span aria-hidden>{format.number(likes)}</span>

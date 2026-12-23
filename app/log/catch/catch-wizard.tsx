@@ -547,7 +547,7 @@ function BigNumber({
         inputMode="decimal"
         autoComplete="off"
         maxLength={8}
-        className="w-44 rounded-3xl border-2 border-field bg-white py-4 text-center font-display text-5xl font-semibold"
+        className="w-44 rounded-3xl border-2 border-field bg-card py-4 text-center font-display text-5xl font-semibold"
       />
       <span className="font-display text-3xl font-semibold text-soft">
         {unit}

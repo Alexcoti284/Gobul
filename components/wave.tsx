@@ -1,18 +1,17 @@
 import { cn } from "@/lib/utils";
 
-// Wavy edge between two flat colours. Takes the current text colour.
-export function Wave({ className }: { className?: string }) {
+type WaveProps = {
+  className?: string; // text colour for the water, background for what is above
+  moving?: boolean;
+};
+
+// Edge of waves between two flat colours.
+export function Wave({ className, moving }: WaveProps) {
   return (
-    <svg
-      viewBox="0 0 1200 40"
-      preserveAspectRatio="none"
-      aria-hidden
-      className={cn("block h-5 w-full", className)}
-    >
-      <path
-        fill="currentColor"
-        d="M0 20C75 0 150 0 225 14S375 34 450 24S600 4 675 12S825 36 900 26S1080 2 1200 20V41H0Z"
+    <div aria-hidden className={cn("h-8", className)}>
+      <div
+        className={cn("h-full bg-current waves", moving && "animate-drift")}
       />
-    </svg>
+    </div>
   );
 }
