@@ -5,6 +5,7 @@
     "cancel": "Cancelar",
     "close": "Cerrar",
     "delete": "Borrar",
+    "deleted": "Borrado",
     "edit": "Editar",
     "add": "Añadir",
     "loading": "Cargando…",
@@ -28,6 +29,17 @@
     "auto": "Automático",
     "dark": "Oscuro",
     "toggle": "Cambiar entre claro y oscuro"
+  },
+  "flash": {
+    "welcome": "Ya formas parte de la tripulación",
+    "hello": "Qué bien verte otra vez",
+    "bye": "Hasta la próxima",
+    "tripStarted": "Salida en marcha. ¡Buena pesca!",
+    "tripSaved": "Salida guardada",
+    "tripUpdated": "Salida actualizada",
+    "tripDeleted": "Salida borrada",
+    "catchDeleted": "Captura borrada",
+    "accountDeleted": "Cuenta borrada. Que vaya bien"
   },
   "meta": {
     "description": "Cuaderno de pesca para la costa y el río: apunta capturas y salidas, guarda tus spots y completa tu bestiario."

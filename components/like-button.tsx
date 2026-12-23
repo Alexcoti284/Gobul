@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { setLikeAction } from "@/actions/social";
+import { mascotDoes } from "@/components/mascot-toast";
 import { PixelIcon } from "@/components/pixel-icon";
 import type { Target } from "@/db/queries/social";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ export function LikeButton({ target, ...initial }: LikeButtonProps) {
   async function toggle() {
     const next = !liked;
     setState({ liked: next, likes: likes + (next ? 1 : -1) });
+    if (next) mascotDoes("love");
     const result = await setLikeAction(target, next);
     if (!result.ok) {
       setState({ liked, likes });

@@ -6,6 +6,7 @@ import { useTransition } from "react";
 import { toast } from "sonner";
 
 import { Mascot } from "@/components/mascot";
+import { mascotSays } from "@/components/mascot-toast";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -60,7 +61,8 @@ export function ConfirmDelete({
             onClick={() =>
               startTransition(async () => {
                 const result = await action();
-                if (!result.ok) toast.error(t(`errors.${result.error}`));
+                if (result.ok) mascotSays(t("common.deleted"), "wave");
+                else toast.error(t(`errors.${result.error}`));
               })
             }
           >

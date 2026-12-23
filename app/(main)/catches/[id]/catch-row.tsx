@@ -3,10 +3,10 @@
 import { Pencil, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import { toast } from "sonner";
 
 import { updateCatchAction } from "@/actions/catches";
 import { ActionForm, SubmitButton } from "@/components/action-form";
+import { mascotSays } from "@/components/mascot-toast";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { fromLocalInput } from "@/lib/dates";
 
@@ -70,7 +70,7 @@ export function CatchRow({
           }}
           onSuccess={() => {
             setOpen(false);
-            toast.success(t("catch.saved"));
+            mascotSays(t("catch.saved"));
           }}
         >
           {children}
