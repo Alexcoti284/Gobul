@@ -48,7 +48,11 @@ export function CatchCard({
             className="size-full object-cover"
           />
         ) : (
-          <SpeciesArt id={c.speciesId} className="p-1.5" />
+          // Its pixels are whole on the screen of a phone.
+          <SpeciesArt
+            id={c.speciesId}
+            className={inPost ? "w-12.5" : "w-18.75"}
+          />
         )}
       </span>
       <span className="min-w-0 flex-1">

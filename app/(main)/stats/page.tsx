@@ -233,8 +233,8 @@ function SpeciesBars({
             href={`/bestiary/${id}`}
             className="-mx-2 flex items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-line/60"
           >
-            <span className="slot flex h-12 w-15 shrink-0 items-center">
-              <SpeciesArt id={id} />
+            <span className="slot flex h-12 w-15 shrink-0 items-center justify-center">
+              <SpeciesArt id={id} className="w-12.5" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">{t(`species.${id}`)}</span>
