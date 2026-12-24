@@ -4,13 +4,17 @@ Cuaderno de pesca para aficionados. Apuntas capturas y salidas desde el móvil, 
 completas un bestiario de 62 especies. Está en español e inglés y se instala como una app.
 
 <p>
-  <img src="docs/pantallas/portada.webp" width="49%" alt="Portada en un ordenador: Gobul, el siluro, saluda con el sombrero desde su barca">
+  <img src="docs/pantallas/portada.webp" width="49%" alt="Portada en un ordenador: Gobul, el siluro, pesca desde su barca frente a un pueblo de la costa">
+  <img src="docs/pantallas/noche.webp" width="49%" alt="La misma portada de noche, con la luna, el faro, el farol de la barca y las ventanas del pueblo">
+</p>
+<p>
+  <img src="docs/pantallas/fondo.webp" width="49%" alt="Final de la portada, en el fondo del mar: Cranc, el cangrejo, junto a un cofre lleno de monedas">
   <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro: una caja de madera con las especies y la ficha de la lubina">
 </p>
 <p>
-  <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio en el móvil: 58 semanas de racha, un cofre por abrir y la salida de otro pescador">
+  <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio en el móvil: 58 semanas de racha, dos cofres por abrir y la salida de otro pescador">
   <img src="docs/pantallas/registro.webp" width="24%" alt="Primer paso del registro guiado: elegir la especie">
-  <img src="docs/pantallas/cofre.webp" width="24%" alt="Un cofre recién abierto: ha tocado el color albino para Gobul">
+  <img src="docs/pantallas/cofre.webp" width="24%" alt="Un cofre recién abierto: ha tocado una corona para Gobul">
   <img src="docs/pantallas/medicion.webp" width="24%" alt="Medición por foto: dos puntos en los extremos del pez y una talla estimada de 42 cm, con un margen de 1 cm">
 </p>
 
@@ -34,7 +38,8 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
 - **Cuatro personajes que reaccionan a lo que haces.** Gobul, el siluro del logo, celebra las capturas; Pop, el
   pulpo, lleva las salidas; Gavina, la gaviota, trae los me gusta y los comentarios, y Cranc, el cangrejo, guarda los
   cofres.
-- **Portada en 3D.** Se baja desde la barca de Gobul hasta el fondo del mar siguiendo el sedal.
+- **Portada en 3D.** Se baja desde la barca de Gobul hasta el fondo del mar siguiendo el sedal. Los peces se apartan del
+  ratón o del dedo y, de noche, las luces responden a su paso.
 - **Modo claro y oscuro**, en el móvil y en el ordenador. De entrada sigue al dispositivo.
 
 ## Arrancarla
