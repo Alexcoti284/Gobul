@@ -7,3 +7,4 @@ public/measure
 test-results
 playwright-report
 *.tsbuildinfo
+*.mp4
