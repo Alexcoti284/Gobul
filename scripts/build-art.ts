@@ -56,8 +56,8 @@ async function write(file: string, content: unknown) {
 
 async function drawCharacters() {
   const page = await open();
-  const { stands, skins } = await page.evaluate(() => ({
-    stands: window.studio.stands,
+  const { cast, skins } = await page.evaluate(() => ({
+    cast: window.studio.cast,
     skins: window.studio.skins,
   }));
   await rm(path.join(data, "moves"), { recursive: true, force: true });
@@ -65,8 +65,13 @@ async function drawCharacters() {
   const hats = await page.evaluate(() => window.studio.cutHats());
   const saved = hats.pictures.map(({ name, png }) => save(`hats/${name}`, png));
   const characters: Record<string, unknown> = {};
-  for (const who of Object.keys(stands) as (keyof typeof stands)[]) {
-    let parts: { name: string; at?: number[]; sheet?: number[] }[] = [];
+  for (const who of Object.keys(cast) as (keyof typeof cast)[]) {
+    let parts: {
+      name: string;
+      hidden: boolean;
+      at?: number[];
+      sheet?: number[];
+    }[] = [];
     for (const skin of who === "gobul" ? skins : [undefined]) {
       const cut = await page.evaluate(
         ([who, skin]) => window.studio.cut(who, skin),
@@ -78,14 +83,17 @@ async function drawCharacters() {
       saved.push(save(`characters/${skin ? `${who}-${skin}` : who}`, cut.png));
     }
     const places = Object.fromEntries(parts.map(({ name, at }) => [name, at!]));
-    for (const gesture of stands[who].gestures) {
+    for (const gesture of cast[who]) {
       const move = await page.evaluate(
         ([who, gesture, places]) => window.studio.move(who, gesture, places),
         [who, gesture, places] as const,
       );
       await write(`moves/${who}-${gesture}.json`, move);
     }
-    characters[who] = { gestures: stands[who].gestures, parts };
+    // The order is from back to front.
+    characters[who] = parts.map(({ hidden, ...part }) =>
+      hidden ? { ...part, hidden } : part,
+    );
   }
   await write("characters.json", characters);
   await Promise.all(saved);
@@ -93,11 +101,8 @@ async function drawCharacters() {
 
 async function drawIcons() {
   const page = await open();
-  const { png, names } = await page.evaluate(() =>
-    window.studio.drawIcons(128),
-  );
+  const png = await page.evaluate(() => window.studio.drawIcons(128));
   await save("icons", png, 88);
-  await write("icons.json", names);
 }
 
 /** Big enough to be looked at: what comes out of the chests, among others. */

@@ -462,6 +462,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
         ...boat().map((shape) =>
           shape.scale(0.86).turn(0, 8).move(4.4, 0.05, 0.7),
         ),
+        ...lantern().map((shape) => shape.move(2.5, 0.68, -1)),
         rock(4, [1.6, 0.9, 1.3]).move(-3.6, 0, -4.6),
         rock(8, [2.4, 1.3, 1.7]).move(-5.3, 0, -5.6),
         cloud(5, 1.2).move(-8, 5.4, -24),
@@ -469,7 +470,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
       ],
       lights: [
         {
-          shape: box([0.18, 0.24, 0.18], warm, 0.03).move(2.5, 1.7, -1),
+          shape: box([0.2, 0.26, 0.2], warm, 0.03).move(2.5, 1.68, -1),
           at: [2.6, 1.9, -0.6],
           reach: 6,
         },
@@ -916,6 +917,23 @@ const places: Record<string, () => Promise<Place> | Place> = {
     };
   },
 };
+
+const lantern = () => [
+  tube(
+    [
+      [-0.3, 0, 0],
+      [-0.3, 1.5, 0],
+      [0, 1.56, 0],
+      [0, 1.32, 0],
+    ],
+    [0.05, 0.045, 0.03, 0.02],
+    6,
+    c.woodDark,
+  ),
+  box([0.2, 0.26, 0.2], c.cream, 0.03).move(0, 1, 0),
+  box([0.28, 0.06, 0.28], c.navy, 0.02).move(0, 1.26, 0),
+  box([0.26, 0.05, 0.26], c.navy, 0.02).move(0, 0.96, 0),
+];
 
 function hatPegs() {
   return [

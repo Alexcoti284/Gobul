@@ -2,6 +2,7 @@
 // units tall.
 import * as THREE from "three";
 
+import type { IconName } from "@/data/icons";
 import { disc, heart as heartShape } from "./face";
 import { hats } from "./hats";
 import {
@@ -685,7 +686,7 @@ function closedChest() {
   return flatten(rig);
 }
 
-export const icons: Record<string, () => Shape[] | Promise<Shape[]>> = {
+export const icons: Record<IconName, () => Shape[] | Promise<Shape[]>> = {
   home: house,
   bestiary: book,
   trips: sail,

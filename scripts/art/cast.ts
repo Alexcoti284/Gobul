@@ -1,6 +1,7 @@
 // The characters with what they carry, ready to move.
 import * as THREE from "three";
 
+import type { Who } from "@/data/characters";
 import { heart } from "./face";
 import { cranc } from "./characters/cranc";
 import { gavina } from "./characters/gavina";
@@ -87,8 +88,6 @@ export const cast = {
     return chest();
   },
 };
-
-export type Who = keyof typeof cast;
 
 /** Shades each character once, at rest and with only what always shows. */
 export async function character(who: Who, skin?: Skin) {

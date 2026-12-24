@@ -1,5 +1,7 @@
 // What the catfish can wear. Each hat stands on the point where it touches the
 // head.
+import type { Hat } from "@/data/rewards";
+
 import { disc } from "./face";
 import {
   ball,
@@ -430,4 +432,4 @@ export const hats = {
   buoy,
   snorkel,
   crown,
-} satisfies Record<string, () => Shape[]>;
+} satisfies Record<Hat, () => Shape[]>;
