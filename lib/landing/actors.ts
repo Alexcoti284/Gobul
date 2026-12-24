@@ -143,8 +143,9 @@ export function crowd(
 
 export type Performer = ReturnType<typeof performer>;
 
-/** Someone of the cast. When nobody asks for anything they rest, and once in a
- *  while they do something of their own, as in components/character.tsx. */
+/** Someone of the cast, already in their place: every pose starts from there.
+ *  When nobody asks for anything they rest, and once in a while they do
+ *  something of their own, as in components/character.tsx. */
 export function performer(who: Who, object: THREE.Object3D) {
   const rig = new Rig(object);
   const rest = who === "chest" ? "ready" : "idle";

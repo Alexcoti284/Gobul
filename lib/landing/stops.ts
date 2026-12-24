@@ -289,20 +289,21 @@ export function createStops({
     // comes near.
     const shy = new THREE.Vector4(0, 1, 0, 1);
     adopt(pop, materials, facets("shy", { ...shared, uSwim: { value: shy } }));
-    const keeper = performer("pop", pop);
     const pin = pick("pin");
     groups.spot.add(
       place(pick("ledge"), [0, 0, 0]),
       place(pin, [1.05, 0.42, -0.25], [0, -0.3, 0], 0.9),
-      place(pop, [-0.42, 0.42, 0.25], [0, 0.18, 0], 0.76),
+      // She leans with the rock, so that her eight arms rest on it.
+      place(pop, [-0.42, 0.46, 0], [0.2, 0.18, 0], 0.76),
       ...[
         [1, -1.85, 0.5, -0.7, 0.74],
-        [2, -2.5, 0.6, -0.2, 0.7],
+        [2, -2.5, 0.58, -0.2, 0.7],
         [3, 0.4, 0.42, -1, 0.62],
-        [0, 1.75, 0.36, -0.5, 0.62],
-        [1, -3.1, 0.7, -1, 0.9],
+        [0, 1.75, 0.23, -0.5, 0.62],
+        [1, -3.1, 0.66, -1, 0.9],
       ].map(([i, x, y, z, size]) => strand(i, [x, y, z], size)),
     );
+    const keeper = performer("pop", pop);
     const head = new THREE.Vector3();
     steps.spot = (t, lapse) => {
       pop.getWorldPosition(head);
