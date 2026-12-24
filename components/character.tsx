@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import parts from "@/data/art/characters.json";
-import type { Act, Who } from "@/data/characters";
+import { whims, type Act, type Who } from "@/data/characters";
 import type { Hat, Skin } from "@/data/rewards";
 import { cn } from "@/lib/utils";
 
@@ -33,14 +33,11 @@ const loadPicture = (url: string) => {
   return image.decode().catch(() => {});
 };
 
-const HIDDEN = [
-  [0, 0, 0, 1, 0, 0, 1, 0],
-  [1, 0, 0, 1, 0, 0, 1, 0],
-];
-
-function start(root: HTMLElement, { seconds, loop, parts }: Move) {
-  return [...root.children].map((part) => {
-    const track = parts[(part as HTMLElement).dataset.part!] ?? HIDDEN;
+function start(root: HTMLElement, { seconds, parts }: Move, times: number) {
+  return ([...root.children] as HTMLElement[]).flatMap((part) => {
+    const track = parts[part.dataset.part!];
+    part.style.display = track ? "" : "none";
+    if (!track) return [];
     return part.animate(
       track.map(([offset, x, y, a, b, c, d, opacity]) => ({
         offset,
@@ -49,7 +46,7 @@ function start(root: HTMLElement, { seconds, loop, parts }: Move) {
       })),
       {
         duration: seconds * 1000,
-        iterations: loop ? Infinity : 1,
+        iterations: times,
         fill: "both",
       },
     );
@@ -79,12 +76,12 @@ export function Character({
 }: CharacterProps) {
   const root = useRef<HTMLSpanElement>(null);
   const playing = useRef<Animation[]>([]);
-  const [ended, setEnded] = useState<Act>();
+  const lastWhim = useRef<Act>(undefined);
+  const [{ given: asked, now }, setNow] = useState({ given: act, now: act });
+  if (asked !== act) setNow({ given: act, now: act });
   const wardrobe = useWardrobe();
 
   const who = act.split(":")[0] as Who;
-  const next = then ?? (who === "chest" ? undefined : (`${who}:idle` as Act));
-  const current = ended === act && next ? next : act;
 
   const sheet = `/art/characters/${who === "gobul" ? `gobul-${skin ?? wardrobe.skin}` : who}.webp`;
   const hatUrl =
@@ -102,20 +99,38 @@ export function Character({
     let isGone = false;
     let observer: IntersectionObserver | undefined;
 
+    const idle = `${who}:idle` as Act;
+    const own = whims[who].map((name) => `${who}:${name}` as Act);
+    const isWhim = own.includes(now);
+    const isIdle = now === idle || isWhim;
+
+    /** What comes after this gesture. An open chest just stays open. */
+    function following() {
+      if (now === act && then && !isIdle && then !== act) return then;
+      if (who === "chest") return;
+      if (now !== idle) return idle;
+      const others = own.filter((one) => one !== lastWhim.current);
+      return others[Math.floor(Math.random() * others.length)];
+    }
+
     async function play() {
       const [move] = await Promise.all([
-        given ?? loadMove(current),
+        given ?? loadMove(now),
         loadPicture(sheet),
         hatUrl && loadPicture(hatUrl),
       ]);
       if (isGone) return;
-      const animations = start(element, move);
+      const times = isWhim ? 1 : now === idle ? 2 : move.loop ? Infinity : 1;
+      const animations = start(element, move, times);
       for (const animation of playing.current) animation.cancel();
       playing.current = animations;
+
+      const next = times < Infinity ? following() : undefined;
       const finish = () => {
-        if (isGone || move.loop) return;
-        end.current?.();
-        if (next) setEnded(act);
+        if (isGone) return;
+        if (isWhim) lastWhim.current = now;
+        if (now === act && !isIdle) end.current?.();
+        if (next) setNow({ given: act, now: next });
       };
 
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -123,11 +138,11 @@ export function Character({
           animation.pause();
           animation.currentTime = move.still * move.seconds * 1000;
         }
-        setTimeout(finish, move.seconds * 1000);
+        if (!isIdle && !move.loop) setTimeout(finish, move.seconds * 1000);
         return;
       }
 
-      if (!move.loop && next) void loadMove(next);
+      if (next) void loadMove(next);
       animations[0].addEventListener("finish", finish);
       // Nobody is looking at what is out of the screen.
       observer = new IntersectionObserver(([entry]) => {
@@ -144,7 +159,7 @@ export function Character({
       isGone = true;
       observer?.disconnect();
     };
-  }, [act, current, next, sheet, hatUrl, given]);
+  }, [act, now, then, who, sheet, hatUrl, given]);
 
   return (
     <span
