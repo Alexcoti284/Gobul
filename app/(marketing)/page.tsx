@@ -43,7 +43,7 @@ export default async function LandingPage() {
 
   return (
     <LiveScene
-      className={cn("-mt-20 flex-1 overflow-x-clip text-white", firstScreen)}
+      className={cn("-mt-20 flex-1 overflow-clip text-white", firstScreen)}
     >
       <div className="relative">
         <Backdrop />
@@ -142,11 +142,11 @@ export default async function LandingPage() {
             </div>
           </section>
 
-          <section className="mx-auto flex max-w-[74rem] flex-col px-4 pt-14 lg:min-h-[96svh] lg:px-10">
+          <section className="mx-auto flex max-w-[74rem] flex-col gap-16 px-4 pt-14 lg:min-h-[96svh] lg:px-10">
             <Words title={t("streakTitle")} text={t("streakText")} />
             <Stage
               name="chest"
-              className="mt-auto w-full max-w-[min(38rem,72svh)] self-center pt-16 lg:mr-14 lg:self-end"
+              className="mt-auto w-full max-w-[min(38rem,72svh)] self-center lg:mr-14 lg:self-end"
             />
           </section>
         </main>

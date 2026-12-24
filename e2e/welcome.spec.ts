@@ -21,6 +21,19 @@ test("the first screen is for the mascot and the way in", async ({ page }) => {
   }
 });
 
+test("nothing comes after the ground of the landing", async ({ page }) => {
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await page.goto("/");
+    const rest = await page.evaluate(
+      () =>
+        document.documentElement.scrollHeight -
+        document.body.getBoundingClientRect().height,
+    );
+    expect(rest).toBeLessThan(1);
+  }
+});
+
 test("without motion, the landing keeps its pictures", async ({ page }) => {
   const models: string[] = [];
   page.on("request", (request) => {
