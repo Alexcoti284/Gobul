@@ -36,7 +36,7 @@ export function SpeciesScene({
     >
       <div className="relative w-[calc(50px*var(--scale))] animate-hop">
         {(!isCaught || isNew) && (
-          <SpeciesArt id={id} silhouette className="bg-deep/55" />
+          <SpeciesArt id={id} silhouette className="bg-missing" />
         )}
         {isCaught && (
           <SpeciesArt
