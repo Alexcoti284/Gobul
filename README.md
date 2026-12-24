@@ -4,13 +4,13 @@ Cuaderno de pesca para aficionados. Apuntas capturas y salidas desde el móvil, 
 completas un bestiario de 62 especies. Está en español e inglés y se instala como una app.
 
 <p>
-  <img src="docs/pantallas/portada.webp" width="49%" alt="Portada en un ordenador: el siluro saluda con el sombrero desde el agua">
-  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro y el menú a la izquierda">
+  <img src="docs/pantallas/portada.webp" width="49%" alt="Portada en un ordenador: Gobul, el siluro, saluda con el sombrero desde su barca">
+  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro: una caja de madera con las especies y la ficha de la lubina">
 </p>
 <p>
-  <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio con la salida de otro pescador: foto, duración, spot privado y captura sin peso apuntado">
+  <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio en el móvil: 58 semanas de racha, un cofre por abrir y la salida de otro pescador">
   <img src="docs/pantallas/registro.webp" width="24%" alt="Primer paso del registro guiado: elegir la especie">
-  <img src="docs/pantallas/bestiario.webp" width="24%" alt="Bestiario con 23 de 62 especies pescadas y el resto en silueta">
+  <img src="docs/pantallas/cofre.webp" width="24%" alt="Un cofre recién abierto: ha tocado el color albino para Gobul">
   <img src="docs/pantallas/medicion.webp" width="24%" alt="Medición por foto: dos puntos en los extremos del pez y una talla estimada de 42 cm, con un margen de 1 cm">
 </p>
 
@@ -21,15 +21,20 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
 - **Registro guiado.** Una captura se apunta con una pregunta por pantalla. Solo hacen falta la especie y la fecha; lo
   demás queda «Sin apuntar» y se añade cuando quieras.
 - **Salidas.** Se empiezan y terminan en el agua, o se añaden después, con spot, modalidad, equipo y notas.
-- **Bestiario.** Cada especie que pescas pasa de silueta a color. Su ficha reúne récords y capturas, y cada perfil
-  tiene el suyo.
+- **Bestiario.** Una caja con un hueco para cada especie. Las que pescas pasan de silueta a color, con su ficha de
+  récords y capturas, y cada perfil tiene la suya.
+- **Racha semanal.** Basta una salida o una captura a la semana. Una semana libre se perdona; dos seguidas la apagan.
+- **Cofres.** Llegan con las capturas y con la racha, y traen doce premios: sombreros y colores para la mascota. No hay
+  nada de pago.
 - **Talla con una foto.** Con el pez junto a un marcador impreso o una tarjeta, la app corrige la perspectiva y calcula
   la talla con su margen. La foto no sale del móvil.
 - **Spots en el mapa**, privados mientras no digas lo contrario.
 - **Equipo y estadísticas**, con récords y evolución por meses.
 - **Otros pescadores.** Seguir, me gusta, comentarios y ranking mensual.
-- **Un siluro que reacciona.** La mascota lanza la caña al empezar una salida, salta con cada captura y se duerme donde
-  aún no hay nada.
+- **Cuatro personajes que reaccionan a lo que haces.** Gobul, el siluro del logo, celebra las capturas; Remo, la
+  nutria, lleva las salidas; Gavina, la gaviota, trae los me gusta y los comentarios, y Cranc, el cangrejo, guarda los
+  cofres.
+- **Portada en 3D.** Se baja desde la barca de Gobul hasta el fondo del mar siguiendo el sedal.
 - **Modo claro y oscuro**, en el móvil y en el ordenador. De entrada sigue al dispositivo.
 
 ## Arrancarla
@@ -65,6 +70,9 @@ La cuenta demo es `demo@example.com`, con contraseña `demo-demo`.
 
 npm 12 avisa de que ha bloqueado unos scripts de instalación. No hacen falta.
 
+Si `db:start` dice que no puede usar el puerto 5433, hay otro PostgreSQL abierto. Ciérralo (en Windows, el proceso
+`postgres.exe`) y repite.
+
 Lo que se ve sin cobertura solo se activa en la versión final: `npm run build && npm start`.
 
 ## Comandos
@@ -77,25 +85,26 @@ Lo que se ve sin cobertura solo se activa en la versión final: `npm run build &
 | `npm run test:e2e`         | Recorridos en Chrome contra la app en marcha. `BASE_URL` los dirige a otra    |
 | `npm run measure:accuracy` | Repite la tabla del error de la medición                                      |
 | `npm run db:generate`      | Crea una migración a partir de los cambios en `db/schema.ts`                  |
+| `npm run build:art`        | Vuelve a dibujar los personajes, los paisajes, los iconos y la portada        |
 | `npm run build:species`    | Vuelve a dibujar las especies de `scripts/species`                            |
-| `npm run build:mascot`     | Vuelve a dibujar los gestos de la mascota                                     |
 | `npm run build:icons`      | Genera los iconos a partir de `design/logo`                                   |
 
 ## Cómo está hecha
 
 Next.js 16, React 19, TypeScript, Tailwind 4, Drizzle, PostgreSQL 18 y next-intl. La medición usa OpenCV.js y ONNX
-Runtime en el navegador, y el mapa, Leaflet.
+Runtime en el navegador; el mapa, Leaflet, y la portada, three.js.
 
 ```
 app/          páginas: portada, acceso, la app y el registro guiado
 actions/      acciones de servidor: leen el formulario y llaman a lib
-lib/          reglas, validación y permisos; en lib/measure, el cálculo de la talla
+lib/          reglas, validación y permisos; en lib/measure, el cálculo de la talla, y en lib/landing, la escena 3D
 db/           esquema y consultas
 components/   interfaz
 messages/     todos los textos, en español e inglés
-data/         catálogo de especies
+data/         catálogo de especies, personajes y premios
 config/       nombre de la app, idiomas y servidor de mapas
-scripts/      migraciones, datos de ejemplo, ilustraciones e iconos
+scripts/      migraciones, datos de ejemplo, dibujos e iconos
+models/       modelos 3D de otros autores y el de la medición
 design/logo/  las tres propuestas de logo y sus versiones
 ```
 
@@ -141,11 +150,18 @@ El nombre de la app se cambia en `config/site.ts`.
 **Interfaz**
 
 - **El idioma no va en la dirección.** Un enlace compartido se abre en el idioma de quien lo recibe.
-- **Los dibujos son pixel art y salen de un script.** Las 62 especies comparten trazo y colores, y corregir una regla
-  las corrige todas. Los iconos pequeños, como el lápiz o la papelera, siguen siendo de línea: a ese tamaño se leen
-  mejor.
-- **La mascota se anima con CSS.** Cada gesto es una tira de fotogramas, sin librerías ni vídeo. Con el movimiento
-  reducido, se queda quieta.
+- **Los personajes, los paisajes y los iconos son modelos 3D escritos en código**, en `scripts/art`. Comparten luz y
+  colores, y un comando los vuelve a dibujar todos. Los iconos pequeños, como el lápiz o la papelera, son de línea: a
+  ese tamaño se leen mejor.
+- **La app enseña imágenes planas, no 3D.** Cada personaje son unas pocas piezas recortadas de su modelo, y cada gesto
+  dice cómo se mueven. Un gesto pesa unos 5 kB y no necesita librerías.
+- **El 3D en directo está solo en la portada.** Mientras llega se ven imágenes de la misma escena, y son las que se
+  quedan si el dispositivo no puede con él, ahorra datos o pide menos movimiento.
+- **Las especies son pixel art.** Las 62 comparten trazo y colores, y corregir una regla las corrige todas.
+- **La racha es semanal y perdona una semana.** Casi nadie puede pescar a diario. Los demás ven la tuya contando solo
+  lo público.
+- **Los cofres van numerados y los decide el servidor.** Pedir dos veces el mismo da el mismo premio. Las capturas
+  privadas también cuentan: nadie tiene que publicar para conseguirlos.
 - **El tema se guarda en una cookie.** El servidor ya envía la página con el tema elegido, y no hay un destello blanco
   al abrirla de noche.
 - **Sin cobertura, el envío espera y se repite al volver.** El móvil no guarda páginas ni fotos: son privadas y los
@@ -240,4 +256,5 @@ docker run --rm -v VOLUMEN_FOTOS:/data -v "$PWD":/copia alpine tar xzf /copia/fo
 ## Licencia
 
 MIT. Una parte viene de duolingo-clone y su aviso tiene que conservarse; la licencia del resto se puede cambiar. Las
-librerías, fuentes y modelos de terceros están en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+librerías, fuentes y modelos de terceros están en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Los autores de los
+modelos 3D salen también en la página de créditos de la app, enlazada desde la portada.
