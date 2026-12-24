@@ -4,7 +4,7 @@
 // the live scene and the still pictures (scripts/art/landing.ts).
 import * as THREE from "three";
 
-import { gestures, type GestureName } from "@/lib/characters/gestures";
+import { gestures, perform, type GestureName } from "@/lib/characters/gestures";
 import { keys, Rig, wave } from "@/lib/characters/rig";
 
 import {
@@ -114,14 +114,12 @@ function performer(object: THREE.Object3D, rest: GestureName) {
     update(t: number) {
       now = t;
       if (t >= until) [name, since, until] = [rest, t, Infinity];
-      const gesture = gestures[name];
+      const { seconds, ...gesture } = gestures[name];
       const age = t - since;
-      rig.rest();
-      gesture.pose(
+      perform(
         rig,
-        "loop" in gesture
-          ? age % gesture.seconds
-          : Math.min(age, gesture.seconds),
+        name,
+        "loop" in gesture ? age % seconds : Math.min(age, seconds),
       );
     },
   };
@@ -145,6 +143,7 @@ export function createWorld() {
   };
   const materials = {
     still: facets("still", shared),
+    mouth: facets("still", shared),
     lamp: facets("lamp", shared),
     fish: facets("fish", shared),
     kelp: facets("kelp", shared),
@@ -247,11 +246,30 @@ export function createWorld() {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(position, 3));
       geometry.setAttribute("color", node.geometry.getAttribute("color"));
+      const [open] = node.geometry.morphAttributes.position ?? [];
+      if (open) {
+        const away = Float32Array.from({ length: open.count * 3 }, (_, i) =>
+          open.getComponent(Math.floor(i / 3), i % 3),
+        );
+        geometry.morphTargetsRelative = node.geometry.morphTargetsRelative;
+        geometry.morphAttributes.position = [
+          new THREE.BufferAttribute(
+            geometry.morphTargetsRelative
+              ? away.map((n) => n * node.scale.x)
+              : away,
+            3,
+          ),
+        ];
+      }
       node.geometry = geometry;
       node.position.set(0, 0, 0);
       node.scale.set(1, 1, 1);
       node.material =
-        node.parent?.name === "glass" ? materials.lamp : materials[motion];
+        node.parent?.name === "glass"
+          ? materials.lamp
+          : open
+            ? materials.mouth
+            : materials[motion];
     });
     return object;
   }

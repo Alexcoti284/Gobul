@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Character } from "@/components/character";
 
 type AsksProps = {
-  who?: "gobul" | "remo";
+  who?: "gobul" | "pop";
   // Whoever asks nods each time this changes to something.
   answer?: string;
   children: ReactNode;

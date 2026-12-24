@@ -31,8 +31,8 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
 - **Spots en el mapa**, privados mientras no digas lo contrario.
 - **Equipo y estadísticas**, con récords y evolución por meses.
 - **Otros pescadores.** Seguir, me gusta, comentarios y ranking mensual.
-- **Cuatro personajes que reaccionan a lo que haces.** Gobul, el siluro del logo, celebra las capturas; Remo, la
-  nutria, lleva las salidas; Gavina, la gaviota, trae los me gusta y los comentarios, y Cranc, el cangrejo, guarda los
+- **Cuatro personajes que reaccionan a lo que haces.** Gobul, el siluro del logo, celebra las capturas; Pop, el
+  pulpo, lleva las salidas; Gavina, la gaviota, trae los me gusta y los comentarios, y Cranc, el cangrejo, guarda los
   cofres.
 - **Portada en 3D.** Se baja desde la barca de Gobul hasta el fondo del mar siguiendo el sedal.
 - **Modo claro y oscuro**, en el móvil y en el ordenador. De entrada sigue al dispositivo.

@@ -31,7 +31,7 @@ export function GearDialog({ item, onSaved, children }: GearDialogProps) {
           action={(data) => saveGearAction(item?.id ?? null, data)}
           onSuccess={(id) => {
             setOpen(false);
-            says(t("gear.saved"), "remo:nod");
+            says(t("gear.saved"), "pop:nod");
             onSaved?.(id);
           }}
         >

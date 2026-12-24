@@ -25,7 +25,7 @@ export default async function StartTripPage() {
     <main className="columns-page pt-6 pb-10 lg:pt-10">
       <Place
         name="pier"
-        act="remo:row"
+        act="pop:row"
         title={t("startTitle")}
         text={t("startText")}
         low

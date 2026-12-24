@@ -369,7 +369,7 @@ function Steps({
         )}
 
         {step === "when" && (
-          <Screen who="remo" title={t("catchWizard.whenTitle")}>
+          <Screen who="pop" title={t("catchWizard.whenTitle")}>
             <div className="flex flex-col gap-5">
               {!trip && (
                 <>
@@ -413,7 +413,7 @@ function Steps({
 
         {step === "where" && (
           <Screen
-            who="remo"
+            who="pop"
             title={t("catchWizard.whereTitle")}
             text={t("catchWizard.whereText")}
             answer={draft.spotId}
@@ -524,7 +524,7 @@ function Screen({
 }: {
   title: string;
   text?: string;
-  who?: "gobul" | "remo";
+  who?: "gobul" | "pop";
   answer?: string;
   focusTitle?: boolean;
   children: ReactNode;

@@ -6,7 +6,7 @@ import { heart } from "./face";
 import { cranc } from "./characters/cranc";
 import { gavina } from "./characters/gavina";
 import { gobul, type Skin } from "./characters/gobul";
-import { remo } from "./characters/remo";
+import { pop } from "./characters/pop";
 import { part, shadeCorners } from "./kit";
 import { rodModel, troutModel } from "./models";
 import { chest, float, letter, line, oar, zed } from "./props";
@@ -42,7 +42,7 @@ export const cast = {
         ],
       ),
     );
-    pole.rotation.set(0.05, 0, -0.34);
+    pole.rotation.set(0.12, 0, -0.62);
     add(rig, "body", pole);
     rig.add(
       hidden(part("line", [0, 0, 0], [line()])),
@@ -63,17 +63,21 @@ export const cast = {
     return rig;
   },
 
-  async remo() {
-    const rig = remo();
-    // It is held at its own zero.
-    const paddle = part(
-      "oar",
-      [-0.74, 0.62, 0.3],
-      oar().map((shape) => shape.move(0, -0.12, 0)),
-      [part("gripL", [0, 0.86, 0], []), part("gripR", [0, 0.3, 0], [])],
-    );
-    paddle.rotation.set(0.04, 0.3, 0.04);
-    add(rig, "body", paddle);
+  async pop() {
+    const rig = pop();
+    // Each oar turns where the arm holds it.
+    for (const name of ["oarL", "oarR"])
+      add(
+        rig,
+        "body",
+        hidden(
+          part(
+            name,
+            [0, 0, 0],
+            oar().map((shape) => shape.move(0, -0.9, 0).scale(0.72)),
+          ),
+        ),
+      );
     rig.add(...thoughts(0.62, 1.85));
     return rig;
   },
@@ -89,15 +93,15 @@ export const cast = {
   },
 };
 
-/** Shades each character once, at rest and with only what always shows. */
-export async function character(who: Who, skin?: Skin) {
-  const rig = who === "gobul" ? await cast.gobul(skin) : await cast[who]();
+export const character = async (who: Who, skin?: Skin) =>
+  shadeBody(who === "gobul" ? await cast.gobul(skin) : await cast[who]());
+
+/** Shades a character once, at rest and with only what always shows. Eyes and
+ *  mouths are always clean. */
+export function shadeBody(rig: THREE.Object3D) {
   const faces: THREE.Object3D[] = [];
   rig.traverse((node) => {
-    if (
-      /^(happy|closed|heart|mouth|pearls|glow)/.test(node.name) &&
-      node.visible
-    )
+    if (/^(eye|mouth|pearls|glow)/.test(node.name) && node.visible)
       faces.push(node);
   });
   for (const face of faces) face.visible = false;

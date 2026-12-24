@@ -20,7 +20,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 const crew: [Act, string][] = [
-  ["remo:hello", "size-24 sm:size-36 lg:size-48"],
+  ["pop:hello", "size-24 sm:size-36 lg:size-48"],
   ["gobul:hello", "size-32 sm:size-48 lg:size-64"],
   ["gavina:hello", "size-26 sm:size-40 lg:size-52"],
   ["cranc:hello", "size-24 sm:size-36 lg:size-44"],

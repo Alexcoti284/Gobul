@@ -1,10 +1,11 @@
 // The catfish of the logo: a wide head that takes itself seriously, whiskers
 // that say what it feels, and a felt hat a little too small.
-import * as THREE from "three";
+import type * as THREE from "three";
 
 import type { Skin as SkinName } from "@/data/rewards";
-import { arc, disc, eye, frontOf, openMouth } from "../face";
+import { disc, eye, frontOf, mouth, onFront } from "../face";
 import {
+  ball,
   fin,
   mix,
   part,
@@ -74,9 +75,10 @@ export function gobul(skin: Skin = skins.river) {
       Math.abs(Math.sin(at.x * 12.9 + at.y * 78.2 + at.z * 37.7) * 43758.5) % 1;
     // The belly: the front, under the lip.
     const front = at.z > 0.12 + Math.abs(at.x) * 0.28;
-    if (front && at.y < 0.94 && normal.z > 0.1) return skin.belly;
+    if (front && at.y < 0.89 && normal.z > 0.1) return skin.belly;
     if (at.y < 0.3) return mix(skin.side, skin.belly, 0.35);
-    if (speckle < skin.spots) return skin.spot;
+    // The face is left clean.
+    if (speckle < skin.spots && (at.y > 1.2 || at.z < 0.2)) return skin.spot;
     return mix(
       skin.side,
       skin.back,
@@ -86,46 +88,32 @@ export function gobul(skin: Skin = skins.river) {
 
   const trunk = tower(
     [
-      { y: 0, x: 0.52, z: 0.46 },
-      { y: 0.09, x: 0.72, z: 0.62 },
-      { y: 0.36, x: 0.88, z: 0.76, at: [0, 0.02] },
-      { y: 0.72, x: 0.98, z: 0.83, at: [0, 0.04] },
-      // The lip juts out over the chin.
-      { y: 0.94, x: 1.2, z: 0.96, at: [0, 0.07], square: 0.14 },
-      { y: 1.14, x: 1.2, z: 0.92, at: [0, 0.03], square: 0.18 },
-      { y: 1.34, x: 1.0, z: 0.72, at: [0, -0.04], square: 0.12 },
-      { y: 1.47, x: 0.68, z: 0.46, at: [0, -0.1] },
-      { y: 1.52, x: 0.3, z: 0.2, at: [0, -0.12] },
+      { y: 0, x: 0.54, z: 0.48 },
+      { y: 0.09, x: 0.76, z: 0.66 },
+      { y: 0.3, x: 0.9, z: 0.82, at: [0, 0.05] },
+      // The chin goes straight up to the lip, so the mouth has where to open.
+      { y: 0.5, x: 0.97, z: 0.87, at: [0, 0.09], square: 0.06 },
+      { y: 0.74, x: 1.03, z: 0.89, at: [0, 0.1], square: 0.1 },
+      { y: 0.89, x: 1.17, z: 0.91, at: [0, 0.09], square: 0.14 },
+      { y: 1.12, x: 1.21, z: 0.91, at: [0, 0.05], square: 0.18 },
+      { y: 1.35, x: 1.01, z: 0.72, at: [0, -0.03], square: 0.12 },
+      { y: 1.48, x: 0.69, z: 0.47, at: [0, -0.09] },
+      { y: 1.53, x: 0.3, z: 0.2, at: [0, -0.12] },
     ],
     14,
     undefined,
     0.5,
   )
-    .jitter(0.018, 3)
+    .jitter(0.01, 3)
     .paint(bodyPaint, 0.03);
-
-  const place = (
-    object: THREE.Object3D,
-    x: number,
-    y: number,
-    out = 0,
-    face = 0.6,
-  ) => {
-    const { at, normal } = frontOf(trunk, x, y);
-    object.position.copy(at).addScaledVector(normal, out);
-    const look = normal.lerp(new THREE.Vector3(0, 0, 1), face).normalize();
-    object.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), look);
-    return object;
-  };
 
   const lidColor = mix(skin.back, skin.lip, 0.55);
   const eyes = ([-1, 1] as const).map((side) =>
-    place(
-      eye(side, { size: 0.19, skin: lidColor, lid: 0.42, pupil: 0.55 }),
-      side * 0.66,
-      1.16,
-      -0.005,
-      0.62,
+    onFront(
+      eye(side, { size: 0.21, skin: lidColor, lid: 16 }),
+      trunk,
+      [side * 0.6, 1.22, -0.03],
+      0.7,
     ),
   );
   const nostrils = [-1, 1].map((side) => {
@@ -134,40 +122,50 @@ export function gobul(skin: Skin = skins.river) {
   });
 
   // The lip follows the front of the head, and each whisker continues it.
+  const LIP = 0.94;
+  const droop = (x: number) =>
+    -0.055 * (1 - Math.cos(Math.min(1, Math.abs(x)) * Math.PI));
   const lipAt = (x: number): Point => {
-    const y =
-      0.95 -
-      0.1 * (1 - Math.cos(Math.min(1, Math.abs(x)) * Math.PI)) * 0.5 -
-      (Math.abs(x) > 0.75 ? 0.02 : 0);
-    const { at } = frontOf(trunk, x, y);
-    return [x, y, at.z + 0.02];
+    const y = LIP + droop(x);
+    return [x, y, frontOf(trunk, x, y).at.z + 0.035];
   };
-  const barbels = [-1, 1].map((side) => {
-    const [x, y, z] = lipAt(side * 0.24);
-    return tube(
-      [
-        [0, 0.02, -0.02],
-        [side * 0.02, -0.12, 0.05],
-        [side * 0.09, -0.24, 0.07],
-      ],
-      [0.034, 0.03, 0.016],
-      5,
-      skin.lip,
-    ).move(x, y - 0.1, z);
-  });
   const lip = part(
     "lip",
     [0, 0, 0],
     [
       tube(
         [-0.98, -0.78, -0.55, -0.3, 0, 0.3, 0.55, 0.78, 0.98].map(lipAt),
-        [0.1, 0.105, 0.09, 0.075, 0.07, 0.075, 0.09, 0.105, 0.1],
-        7,
+        [0.1, 0.105, 0.095, 0.085, 0.08, 0.085, 0.095, 0.105, 0.1],
+        8,
         skin.lip,
       ),
       ...nostrils,
-      ...barbels,
     ],
+  );
+  const jaws = mouth(trunk, {
+    at: LIP,
+    width: 1.3,
+    height: 0.46,
+    line: droop,
+    lip: skin.lip,
+  });
+  // Two short whiskers hang from the lower lip.
+  const chin = part(
+    "chin",
+    [0, LIP, 0],
+    [-1, 1].map((side) => {
+      const x = side * 0.27;
+      return tube(
+        [
+          [0, 0.02, 0],
+          [side * 0.015, -0.11, 0.05],
+          [side * 0.07, -0.22, 0.045],
+        ],
+        [0.036, 0.031, 0.014],
+        6,
+        skin.lip,
+      ).move(x, droop(x), frontOf(trunk, x, LIP).at.z + 0.06);
+    }),
   );
 
   const whisker = (side: -1 | 1) => {
@@ -201,6 +199,8 @@ export function gobul(skin: Skin = skins.river) {
                 7,
                 mix(skin.lip, skin.back, i / 8),
               ),
+              // Rounds off the joint, however much it bends.
+              ball(widths[i] * 0.93, 1, mix(skin.lip, skin.back, i / 8)),
             ],
             inner,
           ),
@@ -232,7 +232,7 @@ export function gobul(skin: Skin = skins.river) {
     const name = side < 0 ? "L" : "R";
     const group = part(
       `arm${name}`,
-      [side * 0.84, 0.62, 0.46],
+      [side * 0.84, 0.56, 0.46],
       [shape],
       [part(`hand${name}`, [side * 0.46, -0.06, 0.04], [])],
     );
@@ -310,23 +310,10 @@ export function gobul(skin: Skin = skins.river) {
     ],
   );
 
-  // Flat on the chin, or a crooked facet would bend the smile.
-  const chin = frontOf(trunk, 0, 0.66).at.z + 0.03;
-  const mouths = [
-    part("mouthOpen", [0, 0.63, chin], openMouth(0.74, 0.44)),
-    part("mouthSmile", [0, 0.72, chin], [arc(0.52, 0.13, 0.03, INK)]),
-    part("mouthSad", [0, 0.62, chin], [arc(0.4, -0.12, 0.03, INK)]),
-    part(
-      "mouthO",
-      [0, 0.66, chin],
-      [slab(disc(0.12, 9, 1.15), 0.05, "#5b2333")],
-    ),
-  ];
-
   const hat = part("hat", [0, 1.47, -0.1], []);
   hat.rotation.set(-0.06, 0, 0.05);
 
-  return part(
+  const fish = part(
     "gobul",
     [0, 0, 0],
     [],
@@ -337,16 +324,20 @@ export function gobul(skin: Skin = skins.river) {
         [trunk],
         [
           ...eyes,
+          jaws,
           lip,
+          chin,
           whisker(-1),
           whisker(1),
           arm(-1),
           arm(1),
           tail,
-          ...mouths,
           hat,
         ],
       ),
     ],
   );
+  // Its fins stay under the whiskers.
+  fish.userData.lift = 0.36;
+  return fish;
 }

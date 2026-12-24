@@ -204,8 +204,8 @@ function OneMoreWeek({ streak }: { streak: Streak }) {
           className="mx-auto size-64 animate-pop sm:size-72"
         />
         <Character
-          act="remo:jump"
-          then="remo:cheer"
+          act="pop:jump"
+          then="pop:cheer"
           className="absolute -right-20 -bottom-2 size-40 max-xs:-right-12"
         />
       </div>

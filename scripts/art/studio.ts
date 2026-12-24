@@ -6,8 +6,8 @@ import * as THREE from "three";
 import { cast, type Who } from "@/data/characters";
 import { iconNames } from "@/data/icons";
 import {
-  carry,
   gestures,
+  perform,
   type Gesture,
   type GestureName,
 } from "@/lib/characters/gestures";
@@ -38,20 +38,50 @@ const STEPS = 30; // poses for each second, before leaving out the needless ones
 const stands: Record<Who, { box: number; shadow: number }> = {
   gobul: { box: 3, shadow: 1.05 },
   gavina: { box: 2.5, shadow: 0.62 },
-  remo: { box: 2.2, shadow: 0.75 },
-  cranc: { box: 2.5, shadow: 1.15 },
+  pop: { box: 2.5, shadow: 1.05 },
+  cranc: { box: 2.8, shadow: 1.2 },
   chest: { box: 2, shadow: 0.95 },
 };
 
-// Pictures go from back to front by how near they are. These need a push.
-const nearer: Record<string, number> = {
-  hat: 1,
-  shadow: -9,
+// These change too much for a single picture, so they have one for each of some
+// poses.
+type Poses = {
+  at: number[];
+  set: (rig: Rig, value: number) => void;
+  now: (rig: Rig) => number;
 };
-// Turns too much for a single picture: one for each of these angles.
-const turns: Record<string, number[]> = {
-  lid: [0, -22, -44, -66, -88, -108],
+const eyelid = (name: string): Poses => ({
+  at: [-0.4, -0.15, 0, 0.3, 0.55, 0.8, 1],
+  set: (rig, closed) => rig.eyes("closed", closed),
+  now: (rig) => rig.get(name)!.userData.closed,
+});
+const poses: Record<string, Poses> = {
+  lidL: eyelid("lidL"),
+  lidR: eyelid("lidR"),
+  mouth: {
+    at: [0, 0.3, 0.6, 1],
+    set: (rig, open) => rig.mouth(open),
+    now: (rig) =>
+      (rig.get("mouth")!.children[0] as THREE.Mesh).morphTargetInfluences![0],
+  },
+  lid: {
+    at: [0, -7, -20, -40, -62, -85, -108],
+    set: (rig, angle) => rig.turn("lid", angle),
+    now: (rig) => THREE.MathUtils.radToDeg(rig.get("lid")!.rotation.x),
+  },
 };
+/** What a part lies on, without ever leaving it. It moves with the last one,
+ *  and what they cover of the part is cut out of its picture. */
+function under(name: string) {
+  const eye = /^(?:lid|pupil)([LR])/.exec(name);
+  if (eye) return ["body", `white${eye[1]}`];
+  if (name === "pearls") return ["body", "glow"];
+  return /^(white|happy|closed|mouth|lip|chin|strap|mask|bag|glow)/.test(name)
+    ? ["body"]
+    : [];
+}
+// A flat picture does not bear that the body turns much.
+const YAW = 0.45;
 
 const renderer = createRenderer(SIZE * PIXELS * 2, SIZE * PIXELS * 2);
 const camera = lookAt(SIZE, [0, SIZE * 0.36, 0], { side: -20, above: 9 });
@@ -78,19 +108,40 @@ async function bytes(element: HTMLCanvasElement) {
 type Flat = {
   name: string;
   mesh: THREE.Mesh;
-  points: THREE.Vector3[];
-  depth: number;
-  angle?: number; // of the ones that need several pictures
+  pose?: number; // of the ones that need several pictures
   hidden: boolean; // at rest
-  at: Point2[]; // where its points are in the picture, at rest
+  at: Point2[]; // where its points are in the picture, as it was drawn
+  weights: number[]; // how much each of them counts
+  matrix: THREE.Matrix4; // of the mesh, then
 };
 type Point2 = [x: number, y: number];
 
-const project = (mesh: THREE.Mesh, points: THREE.Vector3[]) =>
-  points.map((point): Point2 => {
-    const p = point.clone().applyMatrix4(mesh.matrixWorld).project(camera);
-    return [((p.x + 1) / 2) * full, ((1 - p.y) / 2) * full];
+/** Where the corners of a mesh are on the screen. */
+function project(mesh: THREE.Mesh, matrix = mesh.matrixWorld) {
+  const { count } = mesh.geometry.getAttribute("position");
+  const point = new THREE.Vector3();
+  return Array.from({ length: count }, (_, i): Point2 => {
+    mesh.getVertexPosition(i, point);
+    point.applyMatrix4(matrix).project(camera);
+    return [((point.x + 1) / 2) * full, ((1 - point.y) / 2) * full];
   });
+}
+
+/** Which corners are seen: what looks away does not say where a picture goes. */
+function weigh(mesh: THREE.Mesh, points: Point2[]) {
+  const side = -Math.sign(mesh.matrixWorld.determinant());
+  return points.map((_, i) => {
+    const [a, b, c] = points.slice(i - (i % 3), i - (i % 3) + 3);
+    const area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+    return area * side > 0 ? 1 : 0.001;
+  });
+}
+
+const isShown = (mesh: THREE.Object3D) => {
+  let shown = mesh.visible;
+  mesh.traverseAncestors((parent) => (shown &&= parent.visible));
+  return shown;
+};
 
 function shadowOf(radius: number) {
   const mesh = new THREE.Mesh(
@@ -107,7 +158,7 @@ function shadowOf(radius: number) {
 }
 
 /** The character on the stage, with the list of its pictures. */
-async function actor(who: Who, skin?: string) {
+async function actor(who: Who, skin?: string): Promise<Actor> {
   const object = await character(who, skins[(skin ?? "river") as "river"]);
   // Every hat moves like this block.
   const block = part("block", [0, 0, 0], [box([0.8, 0.5, 0.7])]).children[0];
@@ -116,55 +167,118 @@ async function actor(who: Who, skin?: string) {
   const scene = new THREE.Scene();
   scene.add(lights(), object);
   const rig = new Rig(object);
+  rig.yaw = YAW;
 
+  // Everything with a name and a shape is a picture, except the rim of a lid,
+  // which goes with it.
   const flats: Flat[] = [];
-  const repeated = new Map<string, number>();
-  rig.rest();
-  object.updateMatrixWorld(true);
   object.traverse((node) => {
     const mesh = node.children.find((child) => child instanceof THREE.Mesh);
-    if (!node.name || !mesh) return;
-    const times = repeated.get(node.name) ?? 0;
-    repeated.set(node.name, times + 1);
-    const position = mesh.geometry.getAttribute("position");
-    const points = Array.from({ length: position.count }, (_, i) =>
-      new THREE.Vector3().fromBufferAttribute(position, i),
-    );
-    const center = points
-      .reduce((sum, point) => sum.add(point), new THREE.Vector3())
-      .divideScalar(points.length)
-      .applyMatrix4(mesh.matrixWorld);
-    let shown = true;
-    mesh.traverseAncestors((parent) => (shown &&= parent.visible));
-    const flat = {
-      name: times ? `${node.name}-${times}` : node.name,
-      mesh,
-      points,
-      hidden: !shown,
-      depth: -center.distanceTo(camera.position) + (nearer[node.name] ?? 0),
-    };
-    const angles = turns[node.name];
-    if (!angles) return void flats.push({ ...flat, at: project(mesh, points) });
-    for (const angle of angles) {
-      rig.rest();
-      rig.turn(node.name, angle);
-      object.updateMatrixWorld(true);
+    if (!node.name || !mesh || node.name.startsWith("rim")) return;
+    for (const pose of poses[node.name]?.at ?? [undefined]) {
+      rest(rig, node.name, pose);
+      const at = project(mesh);
       flats.push({
-        ...flat,
-        name: `${node.name}${angle}`,
-        angle,
-        hidden: angle !== 0,
-        // A lid is over the rest until it opens.
-        depth: flat.depth + (angle > -40 ? 1 : -1),
-        at: project(mesh, points),
+        name: pose === undefined ? node.name : `${node.name}${pose}`,
+        mesh,
+        pose,
+        hidden: !isShown(mesh) || !!pose,
+        at,
+        weights: weigh(mesh, at),
+        matrix: mesh.matrixWorld.clone(),
       });
     }
-    rig.rest();
-    object.updateMatrixWorld(true);
   });
-  return { rig, scene, object, flats: flats.sort((a, b) => a.depth - b.depth) };
+  const cast = { rig, scene, object, flats };
+  const order = orders.get(who) ?? layers(who, cast);
+  orders.set(who, order);
+  const at = ({ mesh }: Flat) => order.indexOf(mesh.parent!.name);
+  flats.sort((a, b) => at(a) - at(b));
+  return cast;
 }
-type Actor = Awaited<ReturnType<typeof actor>>;
+const orders = new Map<Who, string[]>();
+
+/** At rest, except for one part. */
+function rest(rig: Rig, name: string, pose?: number) {
+  rig.rest();
+  if (pose !== undefined) poses[name].set(rig, pose);
+  rig.finish();
+  rig.object.updateMatrixWorld(true);
+}
+
+/** The order that needs the fewest lies: looks at who covers whom, pixel by
+ *  pixel, all along what the character does. */
+function layers(who: Who, { rig, scene, object, flats }: Actor) {
+  const meshes = [...new Set(flats.map(({ mesh }) => mesh))];
+  const size = 240;
+  const target = new THREE.WebGLRenderTarget(size, size);
+  /** The number of the mesh that is seen in each pixel, or 0. */
+  const look = (some: THREE.Mesh[]) => {
+    for (const mesh of meshes) mesh.layers.set(some.includes(mesh) ? 1 : 2);
+    renderer.render(scene, camera);
+    const pixels = new Uint8Array(size * size * 4);
+    renderer.readRenderTargetPixels(target, 0, 0, size, size, pixels);
+    return pixels;
+  };
+  const own = meshes.map((mesh) => mesh.material);
+  meshes.forEach((mesh, i) => {
+    const number = new THREE.Color((i + 1) / 255, 0, 0);
+    mesh.material = new THREE.MeshBasicMaterial({ color: number });
+  });
+  renderer.setRenderTarget(target);
+  camera.layers.set(1);
+
+  // covers[a][b]: how many pixels of b are behind a.
+  const covers = meshes.map(() => new Float64Array(meshes.length));
+  for (const gesture of cast[who]) {
+    const { seconds } = gestures[gesture];
+    for (let t = 0; t < seconds; t += 0.16) {
+      perform(rig, gesture, t);
+      object.updateMatrixWorld(true);
+      const shown = meshes.filter(isShown);
+      const front = look(shown);
+      for (const mesh of shown) {
+        const b = meshes.indexOf(mesh);
+        const alone = look([mesh]);
+        for (let i = 0; i < alone.length; i += 4)
+          if (alone[i] && front[i] !== b + 1) covers[front[i] - 1][b]++;
+      }
+    }
+  }
+  renderer.setRenderTarget(null);
+  camera.layers.set(0);
+  meshes.forEach((mesh, i) => {
+    mesh.material = own[i];
+    mesh.layers.set(0);
+  });
+
+  const names = meshes.map((mesh) => mesh.parent!.name);
+  names.forEach((name, b) => {
+    for (const below of under(name)) covers[names.indexOf(below)][b] = 0;
+  });
+  // From the back, after the shadow on the ground: whoever has the least of the
+  // others behind goes next.
+  covers[names.indexOf("shadow")].fill(0);
+  const left = meshes.map((_, i) => i);
+  const order: string[] = [];
+  while (left.length) {
+    const wrong = left.map((a) =>
+      left.reduce(
+        (sum, b) => sum + Math.max(0, covers[a][b] - covers[b][a]),
+        0,
+      ),
+    );
+    const [next] = left.splice(wrong.indexOf(Math.min(...wrong)), 1);
+    order.push(names[next]);
+  }
+  return order;
+}
+type Actor = {
+  rig: Rig;
+  scene: THREE.Scene;
+  object: THREE.Object3D;
+  flats: Flat[];
+};
 
 const actors = new Map<string, Promise<Actor>>();
 function get(who: Who, skin?: string) {
@@ -188,25 +302,36 @@ const round = (n: number, digits = 4) => Number(n.toFixed(digits));
 
 type Rect = { x: number; y: number; w: number; h: number };
 
-/** Draws one mesh alone, and says where it is. */
-function shoot(scene: THREE.Scene, only: THREE.Object3D): Rect {
-  const hidden: THREE.Object3D[] = [];
-  const kept = new Set<THREE.Object3D>();
-  only.traverseAncestors((node) => {
-    kept.add(node);
-    if (!node.visible) hidden.push(node);
-    node.visible = true;
-  });
-  const others: THREE.Object3D[] = [];
+const nothing = new THREE.MeshBasicMaterial({ colorWrite: false });
+
+/** Draws one mesh alone, and says where it is. Others can cut it out. */
+function shoot(
+  scene: THREE.Scene,
+  only: THREE.Mesh,
+  cutters: THREE.Mesh[] = [],
+): Rect {
+  const changed: [node: THREE.Object3D, wasVisible: boolean][] = [];
+  const show = (node: THREE.Object3D, visible: boolean) => {
+    changed.push([node, node.visible]);
+    node.visible = visible;
+  };
   scene.traverse((node) => {
-    if (node instanceof THREE.Mesh && node !== only && node.visible) {
-      others.push(node);
-      node.visible = false;
-    }
+    if (!(node instanceof THREE.Mesh) || node === only) return;
+    const isItsRim =
+      node.parent?.name.startsWith("rim") && node.parent.parent === only.parent;
+    if (!cutters.includes(node) && !isItsRim) show(node, false);
   });
+  for (const mesh of [only, ...cutters])
+    mesh.traverseAncestors((node) => show(node, true));
+  // They go first, or what is behind them would already be drawn.
+  const own = cutters.map((mesh) => mesh.material);
+  for (const mesh of cutters)
+    Object.assign(mesh, { material: nothing, renderOrder: -1 });
   renderer.render(scene, camera);
-  for (const node of others) node.visible = true;
-  for (const node of hidden) node.visible = false;
+  cutters.forEach((mesh, i) =>
+    Object.assign(mesh, { material: own[i], renderOrder: 0 }),
+  );
+  for (const [node, visible] of changed.reverse()) node.visible = visible;
 
   frame.context.clearRect(0, 0, full, full);
   frame.context.drawImage(renderer.domElement, 0, 0, full, full);
@@ -225,16 +350,18 @@ function shoot(scene: THREE.Scene, only: THREE.Object3D): Rect {
 
 /** All the pictures of a character on one sheet. */
 async function cut(who: Who, skin?: string) {
-  const { rig, scene, object, flats } = await get(who, skin);
+  const { rig, scene, flats } = await get(who, skin);
   const stand = boxOf(who);
   const pictures: { flat: Flat; rect: Rect; image: HTMLCanvasElement }[] = [];
   for (const flat of flats) {
-    if (flat.name === "hat") continue;
-    rig.rest();
-    if (flat.angle !== undefined)
-      rig.turn(flat.name.slice(0, -String(flat.angle).length), flat.angle);
-    object.updateMatrixWorld(true);
-    const rect = shoot(scene, flat.mesh);
+    const { name } = flat.mesh.parent!;
+    if (name === "hat") continue;
+    rest(rig, name, flat.pose);
+    const rect = shoot(
+      scene,
+      flat.mesh,
+      under(name).map((below) => rig.get(below)!.children[0] as THREE.Mesh),
+    );
     const { element, context } = canvas(rect.w, rect.h);
     context.drawImage(frame.element, -rect.x, -rect.y);
     pictures.push({ flat, rect, image: element });
@@ -286,10 +413,10 @@ async function cut(who: Who, skin?: string) {
 }
 
 /** The matrix that takes the points at rest nearest to where they are now. */
-function fit(from: Point2[], to: Point2[]) {
-  const n = from.length;
+function fit({ at: from, weights }: Flat, to: Point2[]) {
+  const n = weights.reduce((sum, one) => sum + one);
   const mean = (points: Point2[], axis: 0 | 1) =>
-    points.reduce((sum, point) => sum + point[axis], 0) / n;
+    points.reduce((sum, point, i) => sum + point[axis] * weights[i], 0) / n;
   const [fx, fy, tx, ty] = [
     mean(from, 0),
     mean(from, 1),
@@ -299,17 +426,17 @@ function fit(from: Point2[], to: Point2[]) {
   // A little weight on not turning at all, for things as thin as a line.
   let [xx, xy, yy] = [n * 0.02, 0, n * 0.02];
   let [ax, ay, bx, by] = [xx, 0, 0, yy];
-  for (let i = 0; i < n; i++) {
+  weights.forEach((weight, i) => {
     const [x, y] = [from[i][0] - fx, from[i][1] - fy];
-    const [u, v] = [to[i][0] - tx, to[i][1] - ty];
-    xx += x * x;
-    xy += x * y;
-    yy += y * y;
+    const [u, v] = [(to[i][0] - tx) * weight, (to[i][1] - ty) * weight];
+    xx += x * x * weight;
+    xy += x * y * weight;
+    yy += y * y * weight;
     ax += u * x;
     ay += u * y;
     bx += v * x;
     by += v * y;
-  }
+  });
   const det = xx * yy - xy * xy;
   const a = (ax * yy - ay * xy) / det;
   const c = (ay * xx - ax * xy) / det;
@@ -318,7 +445,32 @@ function fit(from: Point2[], to: Point2[]) {
   return { a, b, c, d, e: tx - a * fx - c * fy, f: ty - b * fx - d * fy };
 }
 
-type Pose = number[]; // x and y in parts of the picture, a, b, c, d, and if it shows
+/** Where a picture goes: with what it lies on, plus what it does by its own. */
+function follow(flat: Flat, flats: Flat[]): ReturnType<typeof fit> {
+  const { mesh, pose } = flat;
+  const below = under(mesh.parent!.name).at(-1);
+  const base = flats.find(({ name }) => name === below);
+  if (!base) return fit(flat, project(mesh));
+  const first = follow(base, flats);
+  // A lid turns, but there are pictures of it all the way down.
+  if (pose !== undefined && below !== "body") return first;
+  const still = base.matrix
+    .clone()
+    .multiply(base.mesh.matrixWorld.clone().invert())
+    .multiply(mesh.matrixWorld);
+  const own = fit(flat, project(mesh, still));
+  return {
+    a: first.a * own.a + first.c * own.b,
+    b: first.b * own.a + first.d * own.b,
+    c: first.a * own.c + first.c * own.d,
+    d: first.b * own.c + first.d * own.d,
+    e: first.a * own.e + first.c * own.f + first.e,
+    f: first.b * own.e + first.d * own.f + first.f,
+  };
+}
+
+type Pose = number[]; // x and y in parts of the picture, a, b, c and d
+type Track = { poses: Pose[]; shown: boolean[] };
 
 /** What each picture does during a gesture. */
 async function move(
@@ -327,15 +479,13 @@ async function move(
   rects: Record<string, number[]>,
 ) {
   const { rig, object, flats } = await get(who);
-  const { seconds, loop = false, pose, still } = gestures[gesture] as Gesture;
+  const { seconds, loop = false, still } = gestures[gesture] as Gesture;
   const stand = boxOf(who);
   const count = Math.round(seconds * STEPS);
-  const tracks = new Map(flats.map((flat) => [flat.name, [] as Pose[]]));
+  const tracks = flats.map((): Track => ({ poses: [], shown: [] }));
 
   for (let i = 0; i <= count; i++) {
-    rig.rest();
-    pose(rig, loop && i === count ? 0 : (i / count) * seconds);
-    carry(rig, gesture);
+    perform(rig, gesture, loop && i === count ? 0 : (i / count) * seconds);
     const body = rig.get("body")!;
     const height = Math.max(0, body.position.y);
     const shadow = rig.get("shadow")!;
@@ -343,62 +493,56 @@ async function move(
     shadow.scale.setScalar(Math.max(0.01, 1 - height * 0.4));
     object.updateMatrixWorld(true);
 
-    for (const flat of flats) {
-      const track = tracks.get(flat.name)!;
-      let shown = true;
-      flat.mesh.traverseAncestors((node) => (shown &&= node.visible));
-      if (flat.angle !== undefined) {
-        const name = flat.name.slice(0, -String(flat.angle).length);
-        const now = THREE.MathUtils.radToDeg(rig.get(name)!.rotation.x);
-        const nearest = turns[name].reduce((best, angle) =>
-          Math.abs(angle - now) < Math.abs(best - now) ? angle : best,
-        );
-        shown &&= nearest === flat.angle;
+    flats.forEach((flat, k) => {
+      const { name, mesh, pose } = flat;
+      const track = tracks[k];
+      let shown = isShown(mesh);
+      if (shown && pose !== undefined) {
+        const { now, at: all } = poses[mesh.parent!.name];
+        const away = all.map((one) => Math.abs(one - now(rig)));
+        shown = all[away.indexOf(Math.min(...away))] === pose;
       }
-      if (!shown) {
-        track.push([...(track.at(-1)?.slice(0, 6) ?? [0, 0, 1, 0, 0, 1]), 0]);
-        continue;
-      }
-      const m = fit(flat.at, project(flat.mesh, flat.points));
+      track.shown.push(shown);
+      // What goes away stays where it was.
+      if (!isShown(mesh) && i) return void track.poses.push(track.poses[i - 1]);
+
+      const m = follow(flat, flats);
       // The picture turns around its corner.
-      const [left, top, w, h] = rects[flat.name];
+      const [left, top, w, h] = rects[name];
       const [px, py] = [
         left * stand.side + stand.left,
         top * stand.side + stand.top,
       ];
       const [x, y] = [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f];
-      const now = [
+      track.poses.push([
         ((x - px) / (w * stand.side)) * 100,
         ((y - py) / (h * stand.side)) * 100,
         m.a,
         m.b,
         m.c,
         m.d,
-        1,
-      ];
-      // Nothing flies in from where it was the last time.
-      if (track.length && track.at(-1)![6] === 0)
-        track[track.length - 1] = [...now.slice(0, 6), 0];
-      track.push(now);
-    }
+      ]);
+    });
   }
   return {
     seconds,
     loop,
     still: round((still ?? 0.6 * seconds) / seconds, 3),
     parts: Object.fromEntries(
-      [...tracks]
-        .filter(([, track]) => track.some((one) => one[6]))
-        .map(([name, track]) => [name, simplify(track, rects[name])]),
+      flats
+        .map(({ name }, k) => [name, simplify(tracks[k], rects[name])] as const)
+        .filter(([, track]) => track.length),
     ),
   };
 }
 
-/** Leaves out the poses that are where they would be without saying it. */
-function simplify(track: Pose[], [, , w, h]: number[]) {
+/** Leaves out the poses that are where they would be without saying it. What
+ *  comes or goes does it at once, with two poses at the same moment. */
+function simplify({ poses: track, shown }: Track, [, , w, h]: number[]) {
+  const last = track.length - 1;
   // How far, in thousandths of the box, each number moves the picture.
-  const scale = [w * 10, h * 10, w * 1000, w * 1000, h * 1000, h * 1000, 1e6];
-  const kept = [0];
+  const scale = [w * 10, h * 10, w * 1000, w * 1000, h * 1000, h * 1000];
+  let kept: number[] = [];
   const reduce = (from: number, to: number) => {
     let [worst, at] = [0, -1];
     for (let i = from + 1; i < to; i++) {
@@ -418,11 +562,29 @@ function simplify(track: Pose[], [, , w, h]: number[]) {
       reduce(at, to);
     } else kept.push(to);
   };
-  reduce(0, track.length - 1);
-  return kept.map((i) => [
-    round(i / (track.length - 1), 4),
-    ...track[i].map((n, k) => round(n, k < 2 ? 1 : 3)),
-  ]);
+  const said: number[][] = [];
+  const say = (i: number, opacity: number, at = i) =>
+    said.push([
+      round(at / last, 4),
+      ...track[i].map((n, k) => round(n, k < 2 ? 1 : 3)),
+      opacity,
+    ]);
+  for (let from = 0; from <= last; from++) {
+    if (!shown[from] || shown[from - 1]) continue;
+    let to = from;
+    while (to < last && shown[to]) to++;
+    if (from) {
+      if (!said.length) say(from, 0, 0);
+      say(from, 0);
+    }
+    kept = [from];
+    if (to > from) reduce(from, to);
+    for (const i of kept) say(i, 1);
+    if (shown[to]) continue;
+    say(to, 0);
+    if (to < last && !shown.includes(true, to)) say(to, 0, last);
+  }
+  return said;
 }
 
 /** The hats, each one alone in a picture of the same size. */
@@ -434,7 +596,7 @@ async function cutHats() {
     const hat = part(name, [0, 0, 0], shapes());
     node.add(hat);
     object.updateMatrixWorld(true);
-    const rect = shoot(scene, hat.children[0]);
+    const rect = shoot(scene, hat.children[0] as THREE.Mesh);
     const { element, context } = canvas(full, full);
     context.drawImage(frame.element, 0, 0);
     node.remove(hat);

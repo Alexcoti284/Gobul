@@ -10,7 +10,9 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 import sharp from "sharp";
 
+import { cast, type Who } from "../data/characters";
 import { modelCredits } from "../data/credits";
+import { skins } from "../data/rewards";
 
 const only = process.argv[2];
 const wanted = (group: string) => !only || only === group;
@@ -58,48 +60,54 @@ async function write(file: string, content: unknown) {
 }
 
 async function drawCharacters() {
-  const page = await open();
-  const { cast, skins } = await page.evaluate(() => ({
-    cast: window.studio.cast,
-    skins: window.studio.skins,
-  }));
   await rm(path.join(data, "moves"), { recursive: true, force: true });
+  const all = await Promise.all(
+    (Object.keys(cast) as Who[]).map(
+      async (who) => [who, await drawCharacter(who)] as const,
+    ),
+  );
+  await write("characters.json", Object.fromEntries(all));
+}
 
-  const hats = await page.evaluate(() => window.studio.cutHats());
-  const saved = hats.pictures.map(({ name, png }) => save(`hats/${name}`, png));
-  const characters: Record<string, unknown> = {};
-  for (const who of Object.keys(cast) as (keyof typeof cast)[]) {
-    let parts: {
-      name: string;
-      hidden: boolean;
-      at?: number[];
-      sheet?: number[];
-    }[] = [];
-    for (const skin of who === "gobul" ? skins : [undefined]) {
-      const cut = await page.evaluate(
-        ([who, skin]) => window.studio.cut(who, skin),
-        [who, skin] as const,
-      );
-      parts = cut.parts.map((part) =>
-        part.name === "hat" ? { ...part, at: hats.at } : part,
-      );
-      saved.push(save(`characters/${skin ? `${who}-${skin}` : who}`, cut.png));
-    }
-    const places = Object.fromEntries(parts.map(({ name, at }) => [name, at!]));
-    for (const gesture of cast[who]) {
-      const move = await page.evaluate(
-        ([who, gesture, places]) => window.studio.move(who, gesture, places),
-        [who, gesture, places] as const,
-      );
-      await write(`moves/${who}-${gesture}.json`, move);
-    }
-    // The order is from back to front.
-    characters[who] = parts.map(({ hidden, ...part }) =>
-      hidden ? { ...part, hidden } : part,
-    );
+async function drawCharacter(who: Who) {
+  const page = await open();
+  let hat: number[] | undefined;
+  if (who === "gobul") {
+    const { at, pictures } = await page.evaluate(() => window.studio.cutHats());
+    hat = at;
+    for (const { name, png } of pictures) await save(`hats/${name}`, png);
   }
-  await write("characters.json", characters);
-  await Promise.all(saved);
+  let parts: {
+    name: string;
+    hidden: boolean;
+    at?: number[];
+    sheet?: number[];
+  }[] = [];
+  for (const skin of who === "gobul" ? skins : [undefined]) {
+    const cut = await page.evaluate(
+      ([who, skin]) => window.studio.cut(who, skin),
+      [who, skin] as const,
+    );
+    parts = cut.parts;
+    await save(`characters/${skin ? `${who}-${skin}` : who}`, cut.png);
+  }
+  parts = parts.map((part) =>
+    part.name === "hat" ? { ...part, at: hat } : part,
+  );
+  const places = Object.fromEntries(parts.map(({ name, at }) => [name, at!]));
+  const used = new Set<string>();
+  for (const gesture of cast[who]) {
+    const move = await page.evaluate(
+      ([who, gesture, places]) => window.studio.move(who, gesture, places),
+      [who, gesture, places] as const,
+    );
+    for (const name of Object.keys(move.parts)) used.add(name);
+    await write(`moves/${who}-${gesture}.json`, move);
+  }
+  // The order is from back to front.
+  return parts
+    .filter(({ name }) => used.has(name))
+    .map(({ hidden, ...part }) => (hidden ? { ...part, hidden } : part));
 }
 
 async function drawIcons() {

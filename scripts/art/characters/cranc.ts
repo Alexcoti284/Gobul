@@ -1,9 +1,18 @@
 // The crab that guards the chests. It wears their key and trusts nobody.
 
-import { arc, disc, eye, frontOf, openMouth } from "../face";
-import { fin, mix, part, slab, tower, tube, type Paint } from "../kit";
+import { disc, eye, mouth } from "../face";
+import {
+  ball,
+  fin,
+  mix,
+  part,
+  slab,
+  tower,
+  tube,
+  type Paint,
+  type Point,
+} from "../kit";
 
-const INK = "#2a2230";
 const coral = "#d9674f";
 const light = "#ec8d70";
 const deep = "#b34a3c";
@@ -47,60 +56,33 @@ export function cranc() {
     ),
   );
 
+  // Each eye is a ball at the end of its stalk, with the shell for a lid.
   const eyes = ([-1, 1] as const).map((side) => {
-    const stalk = part(
+    const ball = eye(side, { size: 0.165, skin: deep, lid: 26, pupil: 29 });
+    ball.position.set(side * 0.05, 0.34, 0.03);
+    return part(
       `stalk${side < 0 ? "L" : "R"}`,
-      [side * 0.27, 1.0, 0.16],
+      [side * 0.27, 0.98, 0.16],
       [
         tube(
           [
-            [0, -0.05, 0],
-            [side * 0.03, 0.2, 0.02],
+            [0, -0.06, 0],
+            [side * 0.02, 0.12, 0.01],
+            [side * 0.045, 0.28, 0.02],
           ],
-          [0.075, 0.06],
+          [0.085, 0.066, 0.075],
           7,
           coral,
         ),
       ],
-      [
-        part(
-          "bulb",
-          [side * 0.035, 0.31, 0.03],
-          [
-            tower(
-              [
-                { y: -0.16, x: 0.08 },
-                { y: -0.09, x: 0.155 },
-                { y: 0.07, x: 0.16 },
-                { y: 0.16, x: 0.08 },
-              ],
-              9,
-              coral,
-              0.5,
-            ),
-          ],
-          [
-            (() => {
-              const group = eye(side, {
-                size: 0.145,
-                skin: deep,
-                lid: 0.36,
-                pupil: 0.56,
-              });
-              group.position.set(0, 0, 0.13);
-              return group;
-            })(),
-          ],
-        ),
-      ],
+      [ball],
     );
-    return stalk;
   });
 
   // It hangs from the small claw.
   const key = part(
     "key",
-    [0.0, 0.3, 0.16],
+    [0.0, 0.3, 0.2],
     [
       slab(ring(0.085, 0.045), 0.05, gold).move(0, -0.06, 0),
       slab(
@@ -185,7 +167,7 @@ export function cranc() {
     if (side < 0) hand.scale.x = -1;
     return part(
       `arm${name}`,
-      [side * 0.88, 0.62, 0.3],
+      [side * 0.86, 0.62, 0.36],
       [
         tube(
           [
@@ -202,41 +184,53 @@ export function cranc() {
     );
   };
 
+  // The hips go with the body, and the feet stay on the ground.
+  const shell: Paint = (at) => mix(deep, coral, at.y * 2 + 0.55);
   const legs = ([-1, 1] as const).flatMap((side) =>
-    [0, 1, 2].map((i) => {
-      const reach = 0.42 - i * 0.04;
-      const back = 0.18 - i * 0.26;
-      return part(
-        `leg${side < 0 ? "L" : "R"}${i + 1}`,
-        [side * (0.74 - i * 0.05), 0.42, back],
-        [
-          tube(
-            [
-              [0, 0, 0],
-              [side * reach * 0.6, 0.14, back * 0.4],
-              [side * reach, -0.18, back * 0.7],
-              [side * (reach + 0.05), -0.41, back * 0.8],
-            ],
-            [0.085, 0.08, 0.058, 0.02],
-            6,
-            (at) => mix(deep, coral, at.y * 2 + 0.6),
-          ),
-        ],
-      );
+    [0, 1, 2].flatMap((i) => {
+      const id = `${side < 0 ? "L" : "R"}${i + 1}`;
+      const spread = -0.02 - i * 0.18;
+      const hip: Point = [side * (0.78 - i * 0.05), 0.46, 0.02 - i * 0.19];
+      const knee: Point = [side * (0.48 - i * 0.02), 0.17, spread * 0.5];
+      const foot: Point = [side * 0.2, -0.61, spread * 0.5];
+      return [
+        part(
+          `thigh${id}`,
+          hip,
+          [tube([[0, 0, 0], knee], [0.1, 0.075], 7, shell)],
+          [
+            part(`shin${id}`, knee, [
+              tube(
+                [
+                  [0, 0, 0],
+                  [foot[0] * 0.62, foot[1] * 0.45, foot[2] * 0.5],
+                  foot,
+                ],
+                [0.074, 0.06, 0.014],
+                7,
+                shell,
+              ),
+              ball(0.088, 1, light),
+            ]),
+          ],
+        ),
+        part(
+          `foot${id}`,
+          [
+            hip[0] + knee[0] + foot[0],
+            hip[1] + knee[1] + foot[1],
+            hip[2] + knee[2] + foot[2],
+          ],
+          [],
+        ),
+      ];
     }),
   );
-
-  const chin = frontOf(trunk, 0, 0.66).at.z + 0.02;
-  const mouths = [
-    part("mouthOpen", [0, 0.68, chin], openMouth(0.44, 0.28)),
-    part("mouthSmile", [0, 0.72, chin], [arc(0.36, 0.09, 0.024, INK)]),
-    part("mouthSad", [0, 0.66, chin], [arc(0.32, -0.08, 0.024, INK)]),
-    part(
-      "mouthO",
-      [0, 0.68, chin],
-      [slab(disc(0.08, 8, 1.15), 0.04, "#5b2333")],
-    ),
-  ];
+  const hips = legs
+    .filter(({ name }) => name.startsWith("thigh"))
+    .map(({ name, position }) =>
+      part(name.replace("thigh", "hip"), position.toArray(), []),
+    );
 
   const crab = part(
     "cranc",
@@ -248,7 +242,13 @@ export function cranc() {
         "body",
         [0, 0, 0],
         [trunk, ...spikes],
-        [...eyes, claw(-1), claw(1), ...mouths],
+        [
+          ...hips,
+          ...eyes,
+          claw(-1),
+          claw(1),
+          mouth(trunk, { at: 0.7, width: 0.4, height: 0.27, smile: 0.05 }),
+        ],
       ),
     ],
   );
