@@ -5,6 +5,7 @@ import EmbeddedPostgres from "embedded-postgres";
 
 const dir = ".data/postgres";
 const port = 5433;
+const log: string[] = [];
 
 const pg = new EmbeddedPostgres({
   databaseDir: dir,
@@ -16,12 +17,19 @@ const pg = new EmbeddedPostgres({
   initdbFlags: ["--encoding=UTF8", "--locale=C"],
   // macOS and Linux need some links that npm 12 does not let the package create.
   autoRehydrateSymlinks: true,
-  onLog: () => {},
+  onLog: (message) => log.push(message.trim()),
 });
 
 const firstRun = !existsSync(`${dir}/PG_VERSION`);
 if (firstRun) await pg.initialise();
-await pg.start();
+try {
+  await pg.start();
+} catch {
+  // The library does not say what went wrong; PostgreSQL does.
+  console.error(log.join("\n"));
+  console.error(`\nPostgreSQL could not start on port ${port}.`);
+  process.exit(1);
+}
 if (firstRun) await pg.createDatabase("app");
 
 console.log(`PostgreSQL ready: postgresql://app:app@localhost:${port}/app`);
