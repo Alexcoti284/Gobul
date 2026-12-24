@@ -61,7 +61,7 @@
   "landing": {
     "title": "<line>Log your catches.</line> <line>Fill your bestiary.</line>",
     "signUp": "Create account",
-    "logIn": "I already have an account",
+    "logIn": "Log in",
     "enter": "Back to fishing",
     "bestiaryTitle": "{count} species to discover",
     "bestiaryText": "The ones you’re missing show up as silhouettes. Catch one and it fills with color and keeps your record.",
