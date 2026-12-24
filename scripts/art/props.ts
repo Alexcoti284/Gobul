@@ -418,24 +418,3 @@ export function boat() {
     ...fender(0.55),
   ];
 }
-
-export function rock(
-  seed: number,
-  [width, height, depth]: Point,
-  color = "#6f6a78",
-  top = "#8f8b94",
-) {
-  const random = randomFrom(seed);
-  const spin = random() * 360;
-  return ball(0.5, 1)
-    .each((point) => {
-      const key = Math.round(point.x * 90 + point.y * 170 + point.z * 310);
-      point.multiplyScalar(0.86 + randomFrom(key + seed * 31)() * 0.3);
-      // Flat sides, as if it had been cut.
-      point.y = Math.min(point.y, 0.42);
-    })
-    .turn(0, spin)
-    .scale(width, height, depth)
-    .move(0, height * 0.22, 0)
-    .paint((_, normal) => mix(color, top, normal.y * 0.9 + 0.1), 0.06, seed);
-}
