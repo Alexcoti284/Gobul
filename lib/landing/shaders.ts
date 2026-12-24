@@ -314,7 +314,11 @@ export const haloShader = {
     void main() {
       vLight = aLight;
       vAt = position.xy;
-      gl_Position = projectionMatrix * viewMatrix * instanceMatrix * vec4(position, 1.0);
+      // Three units further on, along the same sight: it looks the same, but it
+      // passes behind whoever is next to the lamp.
+      vec4 seen = viewMatrix * instanceMatrix * vec4(position, 1.0);
+      seen.xyz *= 1.0 - 3.0 / seen.z;
+      gl_Position = projectionMatrix * seen;
     }`,
   fragmentShader: /* glsl */ `
     varying vec4 vLight;

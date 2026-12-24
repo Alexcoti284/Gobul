@@ -432,7 +432,7 @@ export function createWorld() {
       renderer.setScissor(0, size.y * (1 - dry), size.x, size.y * dry);
       shine("air", 0);
       lamp.position.copy(surface.lantern);
-      lamp.position.z += 1;
+      lamp.position.z += 0.4;
       lamp.color.set("#ffd6a0");
       lamp.intensity =
         space.isNight && boat.visible
