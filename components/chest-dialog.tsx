@@ -144,7 +144,7 @@ function Opening({
         <Character
           key={`cranc-${isOut}`}
           act={isOut ? "cranc:cheer" : "cranc:idle"}
-          className="absolute -right-14 bottom-0 size-32 max-xs:-right-6"
+          className="absolute -right-5 bottom-0 size-32 sm:-right-14"
         />
       </div>
 
