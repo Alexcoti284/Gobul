@@ -4,3 +4,5 @@ package-lock.json
 drizzle
 public/measure
 public/species
+public/art
+data/art
