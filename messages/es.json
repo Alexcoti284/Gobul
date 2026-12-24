@@ -130,7 +130,8 @@
     "lengthInvalid": "Escribe la talla en cm, por ejemplo 32,5. Si no la sabes, déjala vacía.",
     "weightInvalid": "Escribe el peso en kg, por ejemplo 1,2. Si no lo sabes, déjalo vacío.",
     "durationInvalid": "La duración va de 1 minuto a 72 horas y no puede acabar en el futuro.",
-    "tripActive": "Ya tienes una salida en curso. Termínala antes de empezar otra."
+    "tripActive": "Ya tienes una salida en curso. Termínala antes de empezar otra.",
+    "noChest": "No te queda ningún cofre por abrir."
   },
   "errorPage": {
     "notFoundTitle": "Aquí no hay pesca",

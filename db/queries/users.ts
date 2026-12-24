@@ -39,6 +39,8 @@ export async function getProfile(username: string) {
       ...person,
       bio: users.bio,
       area: users.area,
+      hat: users.hat,
+      skin: users.skin,
       createdAt: users.createdAt,
     })
     .from(users)

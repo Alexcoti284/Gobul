@@ -130,7 +130,8 @@
     "lengthInvalid": "Enter the length in cm, for example 32.5. If you don’t know it, leave it empty.",
     "weightInvalid": "Enter the weight in kg, for example 1.2. If you don’t know it, leave it empty.",
     "durationInvalid": "Trips last from 1 minute to 72 hours and can’t end in the future.",
-    "tripActive": "You already have a trip in progress. Finish it before starting another."
+    "tripActive": "You already have a trip in progress. Finish it before starting another.",
+    "noChest": "You have no chests left to open."
   },
   "errorPage": {
     "notFoundTitle": "Nothing biting here",
