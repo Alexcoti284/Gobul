@@ -118,6 +118,7 @@
   },
   "errors": {
     "unexpected": "Algo ha fallado y no se ha guardado. Prueba otra vez.",
+    "serverDown": "El servidor no responde. Espera un momento y prueba otra vez.",
     "checkFields": "Revisa los campos marcados.",
     "required": "Este dato hace falta.",
     "tooLong": "Es demasiado largo.",
