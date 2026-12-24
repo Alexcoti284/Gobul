@@ -3,6 +3,7 @@
 // title.
 import * as THREE from "three";
 
+import { disc } from "./face";
 import {
   colors as c,
   cup,
@@ -27,8 +28,21 @@ import {
   type Color,
   type Point,
 } from "./kit";
-import { kingfishModel, lureModel, rodModel, troutModel } from "./models";
-import { boat, chest, kelp, rock, starfish } from "./props";
+import { bream, salema, sardine } from "./fish";
+import { lureModel, rodModel } from "./models";
+import { boat, chest, kelp, starfish } from "./props";
+import {
+  blob,
+  carve,
+  heightAt,
+  hill,
+  joined,
+  range,
+  rock,
+  stony,
+  worn,
+} from "./rocks";
+import { cloud, tree } from "./shore";
 import { createRenderer, lookAt } from "./stage";
 
 type Mood = "light" | "dark";
@@ -121,117 +135,6 @@ export function sand(
   );
 }
 
-/** Land seen from the sea: rock at the bottom and grass on top. */
-export function hill(
-  seed: number,
-  [width, height, depth]: Point,
-  {
-    grass = "#7f9f86",
-    dry = "#a9b08a",
-    stone = "#8c8790",
-    dark = "#6b6775",
-  } = {},
-) {
-  const random = randomFrom(seed);
-  const rings = [
-    { y: 0, r: 1 },
-    { y: 0.16, r: 0.96 },
-    { y: 0.42, r: 0.78 },
-    { y: 0.72, r: 0.5 },
-    { y: 0.95, r: 0.2 },
-    { y: 1, r: 0.03 },
-  ];
-  const sides = 13;
-  const wobble = Array.from({ length: sides }, () => 0.82 + random() * 0.36);
-  const lean = (random() - 0.5) * 0.3;
-  return tower(
-    rings.map(({ y, r }) => ({
-      y: y * height,
-      x: r,
-      z: r,
-      at: [lean * y, 0] as [number, number],
-    })),
-    sides,
-  )
-    .each((point) => {
-      const angle = Math.atan2(point.z, point.x);
-      const i = Math.round(((angle / (Math.PI * 2) + 1) % 1) * sides) % sides;
-      point.x *= wobble[i] * (width / 2);
-      point.z *= wobble[(i + 3) % sides] * (depth / 2);
-    })
-    .jitter(Math.min(width, height) * 0.035, seed)
-    .each((point) => {
-      if (point.y < height * 0.05) point.y = -0.2;
-    })
-    .paint(
-      (at, normal) => {
-        if (at.y < height * 0.2 || normal.y < 0.32)
-          return mix(dark, stone, normal.y + 0.3 + at.y / height / 2);
-        return mix(grass, dry, normal.y * 0.8 - 0.1 + random() * 0.25);
-      },
-      0.05,
-      seed,
-    );
-}
-
-export function cloud(
-  seed: number,
-  size: number,
-  color = "#fbfcfa",
-  under = "#e6eeee",
-) {
-  const random = randomFrom(seed);
-  const shape = new Shape();
-  for (let i = 0; i < 5; i++) {
-    const t = i / 4 - 0.5;
-    const r = 0.62 * (1 - Math.abs(t) * 1.1) + random() * 0.18;
-    shape.add(
-      ball(r, 1)
-        .scale(1.25, 0.72, 0.9)
-        .move(t * 2.5, r * 0.4 + random() * 0.1, (random() - 0.5) * 0.4),
-    );
-  }
-  return shape
-    .each((point) => {
-      point.y = Math.max(point.y, -0.12);
-    })
-    .jitter(0.03, seed)
-    .scale(size)
-    .paint((_, normal) => mix(under, color, normal.y * 0.6 + 0.5), 0.02, seed);
-}
-
-export function pine(seed: number, height: number) {
-  const random = randomFrom(seed);
-  const spin = random();
-  const color = mix("#4f7567", "#6b8f74", random());
-  return [
-    tower(
-      [
-        { y: 0, x: 0.09 },
-        { y: 0.3, x: 0.07 },
-      ],
-      5,
-      c.woodDark,
-    ),
-    ...[0, 1, 2].map((i) =>
-      tower(
-        [
-          { y: 0.22 + i * 0.24, x: 0.36 - i * 0.09 },
-          { y: 0.3 + i * 0.24, x: 0.34 - i * 0.09 },
-          { y: 0.62 + i * 0.24, x: 0.02 },
-        ],
-        7,
-        undefined,
-        spin + i * 0.4,
-      ).paint(
-        (_, normal) => mix(color, "#a5b98c", normal.y * 0.8 - 0.15),
-        0.07,
-        seed + i,
-      ),
-    ),
-  ].map((shape) => shape.scale(height));
-}
-
 /** Goes from x = 0 to the right, over the water. */
 export function pier(length: number, width = 1.5) {
   const planks = Math.round(length / 0.34);
@@ -321,32 +224,40 @@ export const buoy = (color: Color = c.coral) => [
   ball(0.13, 0, "#ffd772").move(0, 1.05, 0),
 ];
 
-/** Fish that are only a shape, far away. */
-const school = (count: number, seed: number, area: Point, color: Color) => {
-  const random = randomFrom(seed);
-  return Array.from({ length: count }, () => {
-    const size = 0.16 + random() * 0.12;
-    return fin(
-      [
-        [-1, 0],
-        [-0.3, 0.34],
-        [0.5, 0.12],
-        [1, 0.4],
-        [1, -0.4],
-        [0.5, -0.12],
-        [-0.3, -0.34],
-      ].map(([x, y]): [number, number] => [x * size, y * size]),
-      size * 0.35,
-      color,
-    )
-      .turn(0, (random() - 0.5) * 30, 0)
+/** The same fish many times, all of them on their way to the left. */
+const school = (
+  fish: Shape,
+  count: number,
+  size: number,
+  [x, y, z]: Point,
+  area: Point,
+  turn = 0,
+) => {
+  const random = randomFrom(count);
+  return Array.from({ length: count }, (_, i) =>
+    fish
+      .copy()
+      .scale(size * (0.85 + random() * 0.3))
+      .turn(0, turn + (random() - 0.5) * 24, (random() - 0.5) * 14)
       .move(
-        (random() - 0.5) * area[0],
-        (random() - 0.5) * area[1],
-        (random() - 0.5) * area[2],
-      );
-  });
+        x + ((i + random()) / count - 0.5) * area[0],
+        y + (random() - 0.5) * area[1],
+        z + (random() - 0.5) * area[2],
+      ),
+  );
 };
+
+/** Things on some land, each one at the height of the ground under it. */
+const grove = (
+  solid: Parameters<typeof heightAt>[0],
+  places: [x: number, z: number, size: number][],
+  seed = 1,
+) =>
+  places.flatMap(([x, z, size], i) =>
+    tree(seed + i, size).map((shape) =>
+      shape.move(x, heightAt(solid, x, z), z),
+    ),
+  );
 
 type Place = {
   shapes: Shape[];
@@ -365,34 +276,56 @@ type Place = {
 
 const warm = "#ffd98a";
 
-const coast = (seed = 1) => [
-  hill(seed + 1, [16, 3.2, 8]).move(-17, 0, -26),
-  hill(seed + 2, [13, 2.2, 7]).move(-6, 0, -30),
-  hill(seed + 3, [18, 4.4, 9]).move(16, 0, -28),
-  hill(seed + 4, [12, 2.6, 7]).move(27, 0, -24),
-];
+const coast = (seed = 1) => {
+  const { shape, solid } = range(
+    [
+      { seed: seed + 1, size: [16, 3.2, 8], at: [-17, 0, -26] },
+      { seed: seed + 2, size: [15, 2.2, 7], at: [-5, 0, -29] },
+      { seed: seed + 3, size: [18, 4.2, 9], at: [15, 0, -28] },
+      { seed: seed + 4, size: [13, 2.6, 7], at: [28, 0, -25] },
+    ],
+    { cell: 1.1 },
+  );
+  const random = randomFrom(seed);
+  const trees = Array.from({ length: 26 }, (_, i): [number, number, number] => [
+    Math.floor(i / 3) * 6 - 24 + random() * 4,
+    -25 - random() * 3.4,
+    0.75 + random() * 0.5,
+  ]).filter(([x, z]) => heightAt(solid, x, z) > 0.7);
+  return [shape, ...grove(solid, trees, seed)];
+};
 
 const places: Record<string, () => Promise<Place> | Place> = {
   // The bay with its lighthouse, and a cabin at the shore.
   bay() {
-    const island = hill(12, [8.5, 1.5, 5]).move(5.4, 0, -7);
+    const { shape: island, solid } = range(
+      [
+        { seed: 12, size: [9.4, 1.15, 5.4], at: [5.8, 0, -7] },
+        { seed: 15, size: [3.6, 1.5, 3], at: [4.6, 0.1, -7.4] },
+      ],
+      { cell: 0.62 },
+    );
+    const top = heightAt(solid, 4.6, -7.4) - 0.42;
+    const yard = heightAt(solid, 7.6, -5.9) - 0.06;
     return {
       shapes: [
         sea([90, 60], { cell: 1.7, height: 0.14, far: 9 }),
         ...coast(),
         island,
-        ...placed(lighthouse(), 4.6, 1.15, -7.4, 1.5),
-        ...placed(house(), 7.2, 0.62, -5.4, 0.62),
-        ...[
-          [2.6, 0.62, -7.2, 1.1],
-          [8.9, 0.5, -6.6, 1.3],
-          [6.3, 1.2, -8, 1.2],
-          [9.7, 0.3, -7.1, 0.9],
-        ].flatMap(([x, y, z, s], i) =>
-          pine(i + 3, s).map((shape) => shape.move(x, y, z)),
+        ...placed(lighthouse().slice(1), 4.6, top, -7.4, 1.5),
+        ...placed(house(), 7.6, yard, -5.9, 0.62),
+        ...grove(
+          solid,
+          [
+            [2.7, -7, 1],
+            [9, -6.8, 1.2],
+            [6.4, -8.2, 1.15],
+            [9.7, -7.4, 0.9],
+          ],
+          6,
         ),
         ...pier(3, 0.8).map((shape) =>
-          shape.scale(0.8).turn(0, -72).move(6.4, 0, -4.8),
+          shape.scale(0.8).turn(0, -72).move(6.2, 0, -4.7),
         ),
         ...placed(boat(), 1.2, 0.02, -2.6, 0.62).map((shape) =>
           shape.turn(0, 0),
@@ -415,17 +348,17 @@ const places: Record<string, () => Promise<Place> | Place> = {
             0.5,
           )
             .scale(1.5)
-            .move(4.6, 1.15, -7.4),
-          at: [4.6, 3.7, -6],
+            .move(4.6, top, -7.4),
+          at: [4.6, top + 2.6, -6],
           reach: 10,
         },
         {
           shape: box([0.4, 0.38, 0.08], warm, 0.02)
             .move(0.38, 0.38, 0.64)
             .scale(0.62)
-            .move(7.2, 0.62, -5.4),
-          at: [7.3, 1.1, -4.4],
-          reach: 4,
+            .move(7.6, yard, -5.9),
+          at: [7.8, yard + 0.6, -4],
+          reach: 5,
         },
       ],
       camera: { size: 7.4, at: [1.6, 2.3, -5], side: -6, above: 9, fov: 24 },
@@ -481,7 +414,71 @@ const places: Record<string, () => Promise<Place> | Place> = {
   },
 
   // Under the water, among the rocks.
-  async reef() {
+  reef() {
+    const cliff = (
+      seed: number,
+      stones: [at: Point, size: Point][],
+      [from, to]: [Point, Point],
+    ) =>
+      carve(
+        worn(
+          joined(
+            stones.map(([at, size]) => blob(at, size)),
+            0.7,
+          ),
+          { rough: 0.26, size: 1, seed },
+        ),
+        [from, to],
+        0.72,
+        seed,
+      ).paint(stony("#6d6273", "#a3949e"), 0.05, seed);
+    const right = cliff(
+      5,
+      [
+        [
+          [5.6, 0.2, -4.6],
+          [1.8, 1.6, 1.4],
+        ],
+        [
+          [8.8, 0.6, -6],
+          [2.6, 2.6, 1.9],
+        ],
+        [
+          [16, 1, -10],
+          [4.8, 5.4, 2.8],
+        ],
+        [
+          [12.4, 0, -7.6],
+          [2.2, 1.7, 1.6],
+        ],
+      ],
+      [
+        [3, -0.9, -14],
+        [22, 7.4, -2.4],
+      ],
+    );
+    const left = cliff(
+      8,
+      [
+        [
+          [-13, 0.6, -9],
+          [3.8, 3.8, 2.3],
+        ],
+        [
+          [-8, 0, -5.4],
+          [1.8, 1.2, 1.3],
+        ],
+        [
+          [-18, 1, -11],
+          [4, 5.4, 3],
+        ],
+      ],
+      [
+        [-23, -0.9, -15],
+        [-5, 7.4, -3],
+      ],
+    );
+    const fishAlone = flatten(bream());
     const random = randomFrom(4);
     const plants = Array.from({ length: 26 }, (_, i) => {
       const x = (random() - 0.5) * 34;
@@ -497,19 +494,14 @@ const places: Record<string, () => Promise<Place> | Place> = {
       shapes: [
         sand([64, 40], { low: "#9d9080", high: "#d9c8a4" }).move(0, 0, 8),
         ...plants,
-        rock(3, [5, 3.2, 3.4], "#66596b", "#a08f98").move(8.6, 0, -6),
-        rock(6, [3.2, 2, 2.6], "#66596b", "#a08f98").move(5.6, 0, -4.6),
-        rock(9, [2, 1.1, 1.7], "#675f73", "#9d8f9b").move(3.4, 0, -3),
-        rock(11, [7, 4.4, 4], "#5d5468", "#8f8393").move(-13, 0, -9),
-        rock(12, [3, 1.5, 2.4], "#675f73", "#9d8f9b").move(-7.8, 0, -5),
-        rock(14, [9, 6, 5], "#5d5468", "#8f8393").move(16.5, 0, -11),
-        starfish(0.34).move(2.4, 0.16, -0.8),
-        starfish(0.24, "#c9675a").move(4.9, 0.2, -1.5),
-        (await troutModel()).scale(0.95).turn(0, 24, 4).move(3.1, 2.3, -3.4),
-        (await kingfishModel()).scale(1.15).turn(0, -14, -3).move(7, 3.6, -7),
-        ...school(16, 5, [7, 2, 4], "#7fb3b8").map((shape) =>
-          shape.move(-1, 4, -10),
-        ),
+        right,
+        left,
+        rock(9, [2, 1.1, 1.7], "#675f73", "#9d8f9b").move(3, 0, -2.6),
+        starfish(0.34).move(2, 0.16, -0.6),
+        starfish(0.24, "#c9675a").move(4.9, 0.2, -1.2),
+        fishAlone.scale(0.95).turn(0, 160, 4).move(2.7, 2.4, -3.2),
+        ...school(salema(), 6, 0.42, [5.4, 3.6, -5.6], [3, 1.4, 1.6], -16),
+        ...school(sardine(), 18, 0.32, [0.8, 3.5, -8], [5.6, 1.9, 3], 14),
       ],
       camera: { size: 6, at: [1.4, 2.2, -4], side: -4, above: 7, fov: 26 },
       haze: [7, 26],
@@ -518,61 +510,71 @@ const places: Record<string, () => Promise<Place> | Place> = {
 
   // The islands from the air, with a pin on each good place.
   islands() {
-    const land = (
-      seed: number,
-      x: number,
-      z: number,
-      w: number,
-      h: number,
-      d: number,
-    ) => [
-      hill(seed + 20, [w * 1.35, 0.16, d * 1.35], {
-        grass: "#d9c9a0",
-        dry: "#e6d8b2",
-        stone: "#cbb98f",
-        dark: "#b8a680",
-      }).move(x, 0.02, z),
-      hill(seed, [w, h, d]).move(x, 0.05, z),
-    ];
+    const { shape: land, solid } = range(
+      [
+        { seed: 3, size: [6.6, 1.5, 4.6], at: [3.6, 0, -4] },
+        { seed: 6, size: [4.2, 1, 3], at: [10.6, 0, -1.4] },
+        { seed: 9, size: [5, 1.2, 3.4], at: [-3.2, 0, -8.5] },
+        { seed: 14, size: [7, 1.9, 5], at: [14.8, 0, -9] },
+        { seed: 17, size: [2.6, 0.55, 2], at: [6.4, 0, 3.4] },
+        { seed: 19, size: [4.4, 1, 3.2], at: [-10.5, 0, -3] },
+        { seed: 23, size: [7, 1.7, 5], at: [-15, 0, -11] },
+      ],
+      { cell: 0.5 },
+    );
+    const shallows = [
+      [3.6, -4, 8.6, 6.2],
+      [10.6, -1.4, 5.7, 4.2],
+      [-3.2, -8.5, 6.6, 4.8],
+      [14.8, -9, 8.8, 6.6],
+      [6.4, 3.4, 3.8, 3],
+      [-10.5, -3, 5.9, 4.6],
+      [-15, -11, 8.8, 6.6],
+    ].map(([x, z, w, d], i) => {
+      const random = randomFrom(i + 40);
+      return fin(
+        disc(0.5, 16).map(([a, b]) => {
+          const far = 0.94 + random() * 0.12;
+          return [a * w * far, b * d * far];
+        }),
+        0.02,
+        "#b9d6cc",
+      )
+        .turn(-90)
+        .move(x, 0.1, z);
+    });
+    const on = (x: number, z: number) => heightAt(solid, x, z);
+    const pins = [
+      [2.7, -3.4, 0.72],
+      [10.4, -1.2, 0.58],
+      [6.4, 3.4, 0.5],
+    ].map(([x, z, size]) => ({ x, y: on(x, z) + 0.02, z, size }));
     return {
       shapes: [
         sea([80, 60], {
           cell: 1.9,
-          height: 0.12,
+          height: 0.08,
           far: 22,
           low: "#58969f",
           high: "#98c2c2",
         }),
-        ...land(3, 3.6, -4, 6.6, 1.5, 4.6),
-        ...land(6, 10.6, -1.4, 4.2, 1, 3),
-        ...land(9, -3.2, -8.5, 5, 1.2, 3.4),
-        ...land(14, 14.8, -9, 7, 1.9, 5),
-        ...land(17, 6.4, 3.4, 2.4, 0.5, 1.8),
-        ...land(19, -10.5, -3, 4.4, 1, 3.2),
-        ...land(23, -15, -11, 7, 1.7, 5),
-        ...placed(pin(), 2.7, 1.2, -3.4, 0.72),
-        ...placed(pin(), 10.4, 0.9, -1.2, 0.58),
-        ...placed(pin(), 6.4, 0.45, 3.4, 0.5),
-        ...[
-          [4.6, 1.2, -5.2, 0.9],
-          [5.4, 0.9, -4.3, 0.8],
-          [1.7, 0.8, -4.9, 0.8],
-          [11.5, 0.7, -2, 0.7],
-          [-3.4, 1, -8.2, 0.9],
-          [-10.3, 0.9, -3, 0.8],
-        ].flatMap(([x, y, z, s], i) =>
-          pine(i + 1, s).map((shape) => shape.move(x, y, z)),
-        ),
+        ...shallows,
+        land,
+        ...pins.flatMap(({ x, y, z, size }) => placed(pin(), x, y, z, size)),
+        ...grove(solid, [
+          [4.9, -4.9, 0.9],
+          [5.5, -3.8, 0.8],
+          [1.5, -4.7, 0.8],
+          [11.7, -1.8, 0.7],
+          [-3.6, -8.2, 0.9],
+          [-10.3, -3, 0.8],
+          [14, -8.4, 1],
+          [15.6, -9.2, 1.1],
+        ]),
         ...placed(boat(), 0.2, 0.05, 1.8, 0.4),
         ...placed(buoy(), 8.4, 0.05, 1.6, 0.42),
       ],
-      lights: (
-        [
-          [2.7, 1.2, -3.4, 0.72],
-          [10.4, 0.9, -1.2, 0.58],
-          [6.4, 0.45, 3.4, 0.5],
-        ] as const
-      ).map(([x, y, z, size]) => ({
+      lights: pins.map(({ x, y, z, size }) => ({
         shape: ball(0.37, 1, warm)
           .scale(1, 1, 0.5)
           .move(0, 1.4, 0.58)
@@ -658,14 +660,14 @@ const places: Record<string, () => Promise<Place> | Place> = {
         sea([90, 60], { cell: 1.7, height: 0.14, far: 9 }),
         ...coast(4),
         ...heights.map((h, i) =>
-          hill(i + 40, [1.7, h, 1.6]).move(
+          hill(i + 40, [1.6, h, 1.5], { cell: 0.32 }).move(
             -2.6 + i * 1.75,
             0,
             -5.5 + Math.sin(i * 2) * 0.5,
           ),
         ),
         ...placed(buoy(), -4.4, 0, -2.4, 0.6),
-        ...placed(lighthouse(), 11.6, 0.1, -6.4, 1.9),
+        ...placed(lighthouse(), 12.6, 0.1, -6.4, 1.9),
         cloud(4, 1.2).move(-11, 5.6, -24),
         cloud(6, 0.8).move(1, 6, -28),
       ],
@@ -681,8 +683,8 @@ const places: Record<string, () => Promise<Place> | Place> = {
             0.5,
           )
             .scale(1.9)
-            .move(11.6, 0.1, -6.4),
-          at: [11, 3.6, -4.6],
+            .move(12.6, 0.1, -6.4),
+          at: [12, 3.6, -4.6],
           reach: 13,
         },
       ],
@@ -745,21 +747,32 @@ const places: Record<string, () => Promise<Place> | Place> = {
 
   // The hiding place of the chests.
   cave() {
-    const stones = Array.from({ length: 22 }, (_, i) => {
-      const angle = (i / 21) * Math.PI;
-      const random = randomFrom(i + 60);
-      const r = 8.6 + random() * 1.6;
-      return rock(
-        i + 60,
-        [4 + random() * 2, 3.4 + random() * 1.6, 4],
-        "#4a4a60",
-        "#7f7a92",
-      ).move(
-        4 + Math.cos(angle) * r * 1.5,
-        Math.sin(angle) * r * 0.68 - 0.9,
-        -5.5 - random() * 2,
-      );
-    });
+    // An arch of rock in one piece, open to the deep.
+    const vault = joined(
+      Array.from({ length: 15 }, (_, i) => {
+        const random = randomFrom(i + 60);
+        const angle = (i / 14) * Math.PI;
+        const r = 9 + random() * 1.4;
+        return blob(
+          [
+            4 + Math.cos(angle) * r * 1.5,
+            Math.sin(angle) * r * 0.68 - 0.6,
+            -6 - random() * 1.4,
+          ],
+          [2.7 + random(), 2.3 + random() * 0.7, 2.4],
+        );
+      }),
+      1.4,
+    );
+    const stones = carve(
+      worn(vault, { rough: 0.5, size: 1.5, seed: 6 }),
+      [
+        [-17, -1, -11],
+        [25, 11, -1.5],
+      ],
+      1.05,
+      6,
+    ).paint(stony("#4c4a61", "#837d96"), 0.06, 6);
     const closed = (() => {
       const rig = chest();
       for (const name of ["pearls", "glow"])
@@ -775,7 +788,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
       water: true,
       shapes: [
         sand([60, 34], { low: "#8d8379", high: "#d5c39d" }).move(0, 0, 8),
-        ...stones,
+        stones,
         opened.scale(1.15).turn(0, -10).move(5.2, 0.05, -2.2),
         closed.copy().scale(0.85).turn(0, 24).move(7.4, 0.05, -2.8),
         closed.copy().scale(0.7).turn(0, 8).move(7.3, 0.86, -3),
@@ -877,7 +890,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
     ].map((shape) => shape.move(5.4, 0.05, -2.6));
     return {
       shapes: [
-        sand([60, 12], { low: "#c9b48c", high: "#eadbb8" }).move(0, 0, 6),
+        sand([60, 17], { low: "#c9b48c", high: "#eadbb8" }).move(0, 0, 6),
         sea([90, 40], {
           cell: 1.6,
           height: 0.1,
