@@ -5,9 +5,9 @@ import type { Act } from "@/data/characters";
 export const flashes = {
   welcome: "gobul:cheer",
   hello: "gobul:hello",
-  tripStarted: "remo:row",
-  tripSaved: "remo:jump",
-  tripUpdated: "remo:nod",
+  tripStarted: "pop:row",
+  tripSaved: "pop:jump",
+  tripUpdated: "pop:nod",
   tripDeleted: "gavina:steal",
   catchDeleted: "gavina:steal",
 } satisfies Record<string, Act>;

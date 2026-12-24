@@ -360,6 +360,29 @@ export function ball(radius: number, detail = 1, paint: Paint = "#ffffff") {
   return fromGeometry(new THREE.IcosahedronGeometry(radius, detail), paint);
 }
 
+/** The part of a ball around its top, down to an angle in degrees. The bottom is
+ *  closed, and 180 is the whole ball. */
+export function dome(
+  radius: number,
+  angle: number,
+  sides: number,
+  steps: number,
+  paint: Paint = "#ffffff",
+) {
+  return tower(
+    Array.from({ length: steps + 1 }, (_, i) => {
+      const turn = ((1 - i / steps) * angle * Math.PI) / 180;
+      return {
+        y: Math.cos(turn) * radius,
+        x: Math.max(1e-4, Math.sin(turn) * radius),
+      };
+    }),
+    sides,
+    undefined,
+    0.5,
+  ).paint(paint, 0.02);
+}
+
 export function fromGeometry(geometry: THREE.BufferGeometry, paint: Paint) {
   const loose = geometry.index ? geometry.toNonIndexed() : geometry;
   const position = loose.getAttribute("position");
@@ -440,11 +463,15 @@ export function shadeCorners(
 
   meshes.forEach((mesh, m) => {
     const color = mesh.geometry.getAttribute("color");
+    // The faces of a mirrored part go round the other way.
+    const outside = Math.sign(mesh.matrixWorld.determinant());
     for (let i = 0; i < corners[m].length; i += 3) {
       const face = new THREE.Triangle(
         ...(corners[m].slice(i, i + 3) as Triple),
       );
-      const normal = face.getNormal(new THREE.Vector3());
+      const normal = face
+        .getNormal(new THREE.Vector3())
+        .multiplyScalar(outside);
       const origin = face
         .getMidpoint(new THREE.Vector3())
         .addScaledVector(normal, 2e-3);

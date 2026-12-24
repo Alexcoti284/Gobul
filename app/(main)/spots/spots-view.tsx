@@ -40,7 +40,7 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
 
   return (
     <>
-      <Place name="islands" act="remo:idle" title={t("spots.title")} low>
+      <Place name="islands" act="pop:idle" title={t("spots.title")} low>
         <SpotDialog start={() => view.current} onSaved={select}>
           <Button>
             <Plus aria-hidden strokeWidth={3} />
@@ -72,7 +72,7 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
         <section className="mt-8 lg:mt-0">
           {own.length === 0 ? (
             <EmptyState
-              act="remo:lost"
+              act="pop:lost"
               title={t("spots.emptyTitle")}
               text={t("spots.emptyText")}
             />

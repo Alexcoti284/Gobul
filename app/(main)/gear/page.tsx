@@ -22,7 +22,7 @@ export default async function GearPage() {
 
   return (
     <>
-      <Place name="deck" act="remo:idle" title={t("gear.title")}>
+      <Place name="deck" act="pop:idle" title={t("gear.title")}>
         <GearDialog>
           <Button>
             <Plus aria-hidden strokeWidth={3} />
@@ -33,7 +33,7 @@ export default async function GearPage() {
 
       {items.length === 0 && (
         <EmptyState
-          act="remo:lost"
+          act="pop:lost"
           title={t("gear.emptyTitle")}
           text={t("gear.emptyText")}
         />

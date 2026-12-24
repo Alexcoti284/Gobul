@@ -21,7 +21,7 @@ export default async function PastTripPage() {
     <main className="columns-page pt-6 pb-10 lg:pt-10">
       <Place
         name="pier"
-        act="remo:idle"
+        act="pop:idle"
         title={t("pastTitle")}
         text={t("pastText")}
         low

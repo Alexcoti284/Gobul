@@ -1,8 +1,6 @@
 // The gull that brings the news, and takes the bait. White and grey like the
 // yellow-legged gulls of the coast, with a bag for the messages.
-import * as THREE from "three";
-
-import { eye, frontOf } from "../face";
+import { eye, onFront, skinAt } from "../face";
 import {
   box,
   fin,
@@ -22,6 +20,7 @@ const dark = "#33475a";
 const yellow = "#eab54e";
 const orange = "#d98f3c";
 const red = "#d9604c";
+const inside = "#7d3038";
 
 export function gavina() {
   const paint: Paint = (at, normal) => {
@@ -49,32 +48,18 @@ export function gavina() {
     .jitter(0.014, 8)
     .paint(paint, 0.025);
 
-  const place = (
-    object: THREE.Object3D,
-    x: number,
-    y: number,
-    out = 0,
-    face = 0.5,
-  ) => {
-    const { at, normal } = frontOf(trunk, x, y);
-    object.position.copy(at).addScaledVector(normal, out);
-    const look = normal.lerp(new THREE.Vector3(0, 0, 1), face).normalize();
-    object.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), look);
-    return object;
-  };
   const eyes = ([-1, 1] as const).map((side) =>
-    place(
+    onFront(
       eye(side, {
-        size: 0.135,
-        skin: "#cfdadf",
-        lid: 0.36,
-        pupil: 0.5,
+        size: 0.15,
+        skin: "#c3d0d6",
+        lid: 30,
+        pupil: 25,
         iris: "#f0c663",
       }),
-      side * 0.27,
-      1.84,
-      0,
-      0.45,
+      trunk,
+      [side * 0.3, 1.9, -0.03],
+      0.55,
     ),
   );
 
@@ -110,14 +95,14 @@ export function gavina() {
       [0.03, 0.02],
     ],
     7,
-    (at) => (at.z > 0.18 ? red : orange),
+    (at, normal) => (normal.y > 0.3 ? inside : at.z > 0.22 ? red : orange),
     [0, 1, 0],
   );
   const beak = part(
     "beak",
     [0, 1.68, 0.5],
     [upper],
-    [part("jaw", [0, -0.09, -0.02], [lower])],
+    [part("jaw", [0, -0.072, -0.02], [lower])],
   );
 
   // A wing: the arm, and the feathers at the tip.
@@ -143,7 +128,7 @@ export function gavina() {
     if (side < 0) shape.scale(-1, 1, 1);
     const group = part(
       `arm${side < 0 ? "L" : "R"}`,
-      [side * 0.52, 1.14, 0],
+      [side * 0.52, 1.14, -0.08],
       [shape],
     );
     group.rotation.set(0.08, side * 0.12, side * -1.28);
@@ -157,7 +142,8 @@ export function gavina() {
       [
         tube(
           [
-            [0, 0.02, 0],
+            // It starts inside the body, which moves up and down.
+            [0, 0.2, 0],
             [0, -0.33, 0],
           ],
           [0.045, 0.036],
@@ -205,32 +191,30 @@ export function gavina() {
 
   // The strap crosses the chest, and the bag hangs at one side.
   const strapAt = (angle: number): Point => {
-    const y = 0.86 + 0.42 * Math.sin(angle + 0.5);
-    const r = 0.67 - Math.max(0, y - 0.95) * 0.32;
-    return [Math.cos(angle) * r, y, Math.sin(angle) * r * 0.94 + 0.03];
+    const y = 0.88 - 0.4 * Math.cos(((angle - 62) * Math.PI) / 180);
+    const { at, normal } = skinAt(trunk, y, angle);
+    return at.addScaledVector(normal, 0.022).toArray();
   };
   const bag = part(
     "bag",
     [0, 0, 0],
     [
       tube(
-        Array.from({ length: 17 }, (_, i) =>
-          strapAt((i / 16) * Math.PI * 2 + 0.9),
-        ),
-        [[0.05, 0.022]],
+        Array.from({ length: 29 }, (_, i) => strapAt(62 + (i / 28) * 360)),
+        [[0.018, 0.05]],
         4,
         "#a8553f",
         [0, 1, 0],
       ),
       box([0.4, 0.34, 0.16], "#cf6d53", 0.035)
         .turn(0, 62, 4)
-        .move(0.66, 0.42, 0.24),
+        .move(0.66, 0.42, 0.27),
       box([0.42, 0.17, 0.18], "#b85a44", 0.03)
         .turn(0, 62, 4)
-        .move(0.665, 0.6, 0.24),
+        .move(0.665, 0.6, 0.27),
       box([0.08, 0.07, 0.04], "#f0cf83", 0.012)
         .turn(0, 62, 4)
-        .move(0.75, 0.57, 0.29),
+        .move(0.75, 0.57, 0.32),
     ],
   );
 

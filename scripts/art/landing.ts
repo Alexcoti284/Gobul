@@ -13,6 +13,7 @@ import {
 import { createWorld, type ModelName, type Page } from "@/lib/landing/world";
 import { markerRows } from "@/lib/measure/reference";
 
+import { shadeBody } from "./cast";
 import { cranc } from "./characters/cranc";
 import { gobul } from "./characters/gobul";
 import { disc, heart } from "./face";
@@ -190,7 +191,7 @@ const models: Record<
   gobul() {
     const rig = gobul();
     rig.getObjectByName("hat")!.add(part("felt", [0, 0, 0], hats.felt()));
-    shadeCorners(rig);
+    shadeBody(rig);
     for (const i of [1, 2, 3])
       rig.add(
         part(`floatHeart${i}`, [0.45 + i * 0.22, 1.75, 0.5], [heart(0.15)]),
@@ -370,8 +371,8 @@ const models: Record<
       ],
     ),
 
-  chest: () => shadeCorners(chest()),
-  cranc: () => shadeCorners(cranc()),
+  chest: () => shadeBody(chest()),
+  cranc: () => shadeBody(cranc()),
 };
 export const modelNames = Object.keys(models) as ModelName[];
 
@@ -415,6 +416,20 @@ export async function exportModel(name: ModelName) {
         true,
       ),
     );
+    // A mouth goes with how far each point is when it is wide open.
+    const [open] = node.geometry.morphAttributes.position ?? [];
+    if (open) {
+      small.morphTargetsRelative = true;
+      small.morphAttributes.position = [
+        new THREE.BufferAttribute(
+          Int16Array.from(open.array as Float32Array, (n, i) =>
+            Math.round(((n - position.array[i]) / reach) * 32767),
+          ),
+          3,
+          true,
+        ),
+      ];
+    }
     node.geometry = small;
     node.position.copy(center);
     node.scale.setScalar(reach);
