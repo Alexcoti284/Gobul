@@ -20,3 +20,8 @@ next-env.d.ts
 
 # reference videos, too big for a repository
 *.mp4
+
+# notes for working on it, only on this computer
+/CLAUDE.md
+/PLAN.md
+/.claude
