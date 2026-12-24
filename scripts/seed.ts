@@ -10,6 +10,7 @@ import {
   follows,
   gear,
   likes,
+  rewards,
   spots,
   tripGear,
   trips,
@@ -114,6 +115,8 @@ async function addAngler(
       locale: angler.locale,
       area: angler.area,
       bio: angler.bio,
+      hat: angler.hat,
+      skin: angler.skin,
       avatar:
         angler.avatar &&
         (await savePhoto(
@@ -245,6 +248,9 @@ async function addAngler(
   await db.insert(trips).values(newTrips);
   await db.insert(tripGear).values(newTripGear);
   await db.insert(catches).values(newCatches);
+  await db
+    .insert(rewards)
+    .values(angler.prizes.map((item, i) => ({ userId, chest: i + 1, item })));
   return { angler, userId, posts };
 }
 

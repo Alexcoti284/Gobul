@@ -2,6 +2,7 @@
 // made up or generic; the coordinates are well-known public places.
 import type { Locale } from "@/config/site";
 import type { GearType, Modality, SpeciesId } from "@/data/catalog";
+import type { Hat, Item, Skin } from "@/data/rewards";
 
 import type { Ground } from "./photo";
 
@@ -27,6 +28,9 @@ export type Angler = {
   bio: string;
   avatar?: { species: SpeciesId; color: string };
   daysBetween: number;
+  prizes: Item[]; // from the chests already open
+  hat?: Hat;
+  skin?: Skin;
   spots: {
     name: string;
     lat: number;
@@ -47,6 +51,19 @@ export const demo: Angler = {
   bio: "Spinning al amanecer y paciencia el resto del día. Casi todo vuelve al agua.",
   avatar: { species: "dicentrarchus-labrax", color: "#b6ebe5" },
   daysBetween: 6,
+  // Two are left, so there are chests to open.
+  prizes: [
+    "beanie",
+    "rain",
+    "mandarin",
+    "straw",
+    "buoy",
+    "captain",
+    "melanic",
+    "bucket",
+    "snorkel",
+    "barretina",
+  ],
   spots: [
     {
       name: "Espigón del Bogatell",
@@ -221,6 +238,8 @@ export const anglers: Angler[] = [
     area: "Cambrils",
     bio: "Rockfishing entre bloques. Si se engancha, es que iba bien.",
     daysBetween: 5,
+    prizes: ["barretina", "bucket"],
+    hat: "barretina",
     spots: [
       {
         name: "Escollera de Cambrils",
@@ -289,6 +308,8 @@ export const anglers: Angler[] = [
     bio: "Came from Bristol for the sea bass. Still learning the local names.",
     avatar: { species: "sepia-officinalis", color: "#cfe0f5" },
     daysBetween: 7,
+    prizes: ["captain", "rain", "mandarin"],
+    hat: "rain",
     spots: [
       {
         name: "Aiguadolç breakwater",
@@ -362,6 +383,9 @@ export const anglers: Angler[] = [
     bio: "Surfcasting de noche, café de madrugada.",
     avatar: { species: "sparus-aurata", color: "#ffe3a1" },
     daysBetween: 8,
+    prizes: ["melanic", "beanie"],
+    hat: "beanie",
+    skin: "melanic",
     spots: [
       { name: "Playa de Riumar", lat: 40.7296, lng: 0.8479, isPublic: true },
       {
@@ -426,6 +450,9 @@ export const anglers: Angler[] = [
     bio: "Carpas y siluros sin muerte. Sacadera grande y moqueta siempre mojada.",
     avatar: { species: "cyprinus-carpio", color: "#ffd2c9" },
     daysBetween: 9,
+    prizes: ["straw", "albino"],
+    hat: "straw",
+    skin: "albino",
     spots: [
       { name: "El Segre en Lleida", lat: 41.6247, lng: 0.6392, isPublic: true },
       {
@@ -493,6 +520,9 @@ export const anglers: Angler[] = [
     area: "Girona",
     bio: "Fly rod in the Pyrenees, jigging when the sea allows it.",
     daysBetween: 8,
+    prizes: ["mandarin", "crown", "captain"],
+    hat: "captain",
+    skin: "mandarin",
     spots: [
       {
         name: "River Ter, upper stretch",
@@ -559,6 +589,8 @@ export const anglers: Angler[] = [
     area: "Roses",
     bio: "Kayak, jigging y mucha crema solar.",
     daysBetween: 7,
+    prizes: ["snorkel", "buoy"],
+    hat: "snorkel",
     spots: [
       { name: "Bahía de Roses", lat: 42.2288, lng: 3.1893, isPublic: true },
       { name: "La boya amarilla", lat: 42.2102, lng: 3.1614, isPublic: false },

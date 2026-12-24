@@ -16,6 +16,7 @@ import {
 
 import { locales } from "../config/site";
 import { gearTypes, lengthSources, modalities } from "../data/catalog";
+import type { Hat, Item, Skin } from "../data/rewards";
 
 // Only identifiers are stored; their names live in messages/*.json.
 export const localeEnum = pgEnum("locale", locales);
@@ -40,6 +41,8 @@ export const users = pgTable("users", {
   bio: text(),
   area: text(),
   avatar: text(),
+  hat: text().$type<Hat>().notNull().default("felt"),
+  skin: text().$type<Skin>().notNull().default("river"),
   locale: localeEnum().notNull(),
   createdAt: createdAt(),
 });
@@ -215,6 +218,22 @@ export const comments = pgTable(
       "comments_one_target",
       sql`num_nonnulls(${t.catchId}, ${t.tripId}) = 1`,
     ),
+  ],
+);
+
+// What came out of each chest. How many someone has earned is worked out from
+// their catches and their streak, so only the ones already open are kept.
+export const rewards = pgTable(
+  "rewards",
+  {
+    userId: userId(),
+    chest: integer().notNull(), // 1 for the first one that was opened, and so on
+    item: text().$type<Item>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.chest] }),
+    uniqueIndex().on(t.userId, t.item),
   ],
 );
 
