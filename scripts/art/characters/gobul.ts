@@ -2,6 +2,7 @@
 // that say what it feels, and a felt hat a little too small.
 import * as THREE from "three";
 
+import type { Skin as SkinName } from "@/data/rewards";
 import { arc, disc, eye, frontOf, openMouth } from "../face";
 import {
   fin,
@@ -63,7 +64,7 @@ export const skins = {
     fin: "#333a4c",
     spots: 0.35,
   },
-} satisfies Record<string, Skin>;
+} satisfies Record<SkinName, Skin>;
 
 const INK = "#173042";
 

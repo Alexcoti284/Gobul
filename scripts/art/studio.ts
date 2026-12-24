@@ -3,6 +3,8 @@
 // becomes the movement of those pictures.
 import * as THREE from "three";
 
+import { cast, type Who } from "@/data/characters";
+import { iconNames } from "@/data/icons";
 import {
   carry,
   gestures,
@@ -11,7 +13,7 @@ import {
 } from "@/lib/characters/gestures";
 import { Rig } from "@/lib/characters/rig";
 
-import { character, type Who } from "./cast";
+import { character } from "./cast";
 import { skins } from "./characters/gobul";
 import { disc } from "./face";
 import { hats } from "./hats";
@@ -26,53 +28,12 @@ const STEPS = 30; // poses for each second, before leaving out the needless ones
 
 // The box is what the layout sees, with the ground at its bottom. The movement
 // can leave it.
-const stands: Record<
-  Who,
-  { box: number; shadow: number; gestures: GestureName[] }
-> = {
-  gobul: {
-    box: 3,
-    shadow: 1.05,
-    gestures: [
-      "idle",
-      "hello",
-      "jump",
-      "cheer",
-      "nod",
-      "love",
-      "lost",
-      "sleep",
-      "wave",
-      "fish",
-    ],
-  },
-  gavina: {
-    box: 2.5,
-    shadow: 0.62,
-    gestures: [
-      "idle",
-      "hello",
-      "jump",
-      "cheer",
-      "nod",
-      "love",
-      "lost",
-      "sleep",
-      "mail",
-      "steal",
-    ],
-  },
-  remo: {
-    box: 2.2,
-    shadow: 0.75,
-    gestures: ["idle", "hello", "jump", "cheer", "nod", "lost", "sleep", "row"],
-  },
-  cranc: {
-    box: 2.5,
-    shadow: 1.15,
-    gestures: ["idle", "hello", "jump", "cheer", "nod", "lost", "sleep"],
-  },
-  chest: { box: 2, shadow: 0.95, gestures: ["ready", "open"] },
+const stands: Record<Who, { box: number; shadow: number }> = {
+  gobul: { box: 3, shadow: 1.05 },
+  gavina: { box: 2.5, shadow: 0.62 },
+  remo: { box: 2.2, shadow: 0.75 },
+  cranc: { box: 2.5, shadow: 1.15 },
+  chest: { box: 2, shadow: 0.95 },
 };
 
 // Pictures go from back to front by how near they are. These need a push.
@@ -113,6 +74,7 @@ type Flat = {
   points: THREE.Vector3[];
   depth: number;
   angle?: number; // of the ones that need several pictures
+  hidden: boolean; // at rest
   at: Point2[]; // where its points are in the picture, at rest
 };
 type Point2 = [x: number, y: number];
@@ -165,10 +127,13 @@ async function actor(who: Who, skin?: string) {
       .reduce((sum, point) => sum.add(point), new THREE.Vector3())
       .divideScalar(points.length)
       .applyMatrix4(mesh.matrixWorld);
+    let shown = true;
+    mesh.traverseAncestors((parent) => (shown &&= parent.visible));
     const flat = {
       name: times ? `${node.name}-${times}` : node.name,
       mesh,
       points,
+      hidden: !shown,
       depth: -center.distanceTo(camera.position) + (nearer[node.name] ?? 0),
     };
     const angles = turns[node.name];
@@ -181,6 +146,7 @@ async function actor(who: Who, skin?: string) {
         ...flat,
         name: `${node.name}${angle}`,
         angle,
+        hidden: angle !== 0,
         // A lid is over the rest until it opens.
         depth: flat.depth + (angle > -40 ? 1 : -1),
         at: project(mesh, points),
@@ -293,11 +259,12 @@ async function cut(who: Who, skin?: string) {
     png: await bytes(element),
     parts: flats.map((flat) => {
       const picture = pictures.find((one) => one.flat === flat);
-      if (!picture) return { name: flat.name };
+      if (!picture) return { name: flat.name, hidden: flat.hidden };
       const { rect } = picture;
       const [sx, sy] = spots.get(flat.name)!;
       return {
         name: flat.name,
+        hidden: flat.hidden,
         at: place(rect),
         // In the way that CSS wants them: size and position of the background.
         sheet: [
@@ -492,13 +459,12 @@ async function cutHats() {
 
 /** All the icons on one sheet, in rows of eight. */
 async function drawIcons(size: number) {
-  const list = Object.entries(icons);
   const { element, context } = canvas(
     size * 8,
-    size * Math.ceil(list.length / 8),
+    size * Math.ceil(iconNames.length / 8),
   );
-  for (const [i, [name, make]] of list.entries()) {
-    const object = shadeCorners(part(name, [0, 0, 0], await make()), {
+  for (const [i, name] of iconNames.entries()) {
+    const object = shadeCorners(part(name, [0, 0, 0], await icons[name]()), {
       ground: false,
     });
     const bounds = new THREE.Box3().setFromObject(object);
@@ -521,7 +487,7 @@ async function drawIcons(size: number) {
       size,
     );
   }
-  return { png: await bytes(element), names: list.map(([name]) => name) };
+  return bytes(element);
 }
 
 /** One thing alone, for the wardrobe and the big pictures. */
@@ -537,7 +503,7 @@ async function drawAlone(
     camera = lookAt(3.7, [0.02, 0.98, 0], { side: -20, above: 9 });
   } else {
     const shapes =
-      kind === "hat" ? hats[name as "felt"]() : await icons[name]();
+      kind === "hat" ? hats[name as "felt"]() : await icons[name as "streak"]();
     object = shadeCorners(part(name, [0, 0, 0], shapes), { ground: false });
     const bounds = new THREE.Box3().setFromObject(object);
     const { x, y } = bounds.getSize(new THREE.Vector3());
@@ -555,7 +521,7 @@ async function drawAlone(
 }
 
 const drawScene = async (name: string, mood: "light" | "dark") =>
-  bytes(await drawPlace(name, mood, 1800, 420));
+  bytes(await drawPlace(name, mood, 2400, 560));
 
 const studio = {
   drawIcons,
@@ -563,7 +529,7 @@ const studio = {
   drawScene,
   places: placeNames,
   hats: Object.keys(hats),
-  stands,
+  cast,
   skins: Object.keys(skins),
   cut,
   cutHats,
