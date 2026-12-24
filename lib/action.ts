@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 
@@ -6,6 +7,11 @@ import { AppError, type ErrorCode } from "./errors";
 export type Result<T = unknown> =
   | { ok: true; data: T }
   | { ok: false; error: ErrorCode; fields?: Record<string, ErrorCode> };
+
+// For changes that the menu shows too: a trip, a chest, the profile. refresh()
+// leaves alone the pages that the browser has already fetched ahead, and those
+// bring their own copy of the menu.
+export const refreshMenu = () => revalidatePath("/", "layout");
 
 // Runs the body of a server action and turns failures into a result that forms
 // can show without losing what was typed.
