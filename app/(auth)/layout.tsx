@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { Backdrop, Boat, Panorama, Rays } from "@/components/landing/stills";
+import { Afloat, Backdrop, Panorama, Rays } from "@/components/landing/stills";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-switcher";
@@ -35,7 +35,10 @@ export default async function AuthLayout({
           <Backdrop />
           <Rays />
           <Panorama name="sea" className="top-(--water)" />
-          <Boat className="left-1/2 -ml-[calc(var(--boat)*0.47)] animate-rock" />
+          <Afloat
+            name="boat"
+            className="left-1/2 -ml-[calc(var(--boat)*0.47)] w-(--boat) animate-rock"
+          />
         </div>
       </div>
     </div>

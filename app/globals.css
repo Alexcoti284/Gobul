@@ -13,6 +13,15 @@
   }
 }
 
+/* The home page: the boat goes next to the title, also on a phone lying down, or
+   under it. On a long phone there is more room for the title. */
+@custom-variant aside {
+  @media (width >= 64rem) or ((width >= 40rem) and (height < 30rem)) {
+    @slot;
+  }
+}
+@custom-variant long (@media (max-aspect-ratio: 1/2));
+
 /* "inline" writes the colours where they are used, so that a part of the page
    with its own data-theme takes the ones of that theme. For the same reason, use
    --theme(--color-…) here and in classes, not var(). */

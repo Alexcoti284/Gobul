@@ -76,8 +76,6 @@
     "logText": "Log the trip, the gear and every catch, one step at a time. Only the species and the date are required. The rest can wait.",
     "streakTitle": "Come back each week and open chests",
     "streakText": "One trip or one catch keeps your streak going all week, and it survives a week off. Along the way there are chests with hats and colors for your catfish. All of it is free.",
-    "crewTitle": "They’re waiting on the shore",
-    "crewText": "Gobul, Gavina, Pop and Cranc come along on every trip.",
     "models": "Credits"
   },
   "auth": {
@@ -660,7 +658,7 @@
   },
   "credits": {
     "title": "Credits",
-    "text": "Five of the 3D models on the home page were made by other people. Thank you for sharing them.",
+    "text": "Five of the 3D models in this app were made by other people. Thank you for sharing them.",
     "author": "Author",
     "license": "License",
     "original": "Original",
