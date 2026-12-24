@@ -135,9 +135,8 @@ export function sand(
   );
 }
 
-/** Goes from x = 0 to the right, over the water. "first" is the first pair of
- *  posts: on land there are none. */
-export function pier(length: number, width = 1.5, first = 0) {
+/** Goes from x = 0 to the right, over the water. */
+export function pier(length: number, width = 1.5) {
   const planks = Math.round(length / 0.34);
   const random = randomFrom(9);
   return [
@@ -155,7 +154,7 @@ export function pier(length: number, width = 1.5, first = 0) {
         side * width * 0.36,
       ),
     ),
-    ...Array.from({ length: Math.floor(length / 1.7) + 1 - first }, (_, i) =>
+    ...Array.from({ length: Math.floor(length / 1.7) + 1 }, (_, i) =>
       [-1, 1].map((side) =>
         tower(
           [
@@ -164,7 +163,7 @@ export function pier(length: number, width = 1.5, first = 0) {
           ],
           7,
           mix(c.woodDark, "#6d5241", random()),
-        ).move(0.2 + (first + i) * 1.7, 0, side * width * 0.5),
+        ).move(0.2 + i * 1.7, 0, side * width * 0.5),
       ),
     ).flat(),
   ];
@@ -325,9 +324,6 @@ const places: Record<string, () => Promise<Place> | Place> = {
             [9.7, -7.4, 0.9],
           ],
           6,
-        ),
-        ...pier(3, 0.8, 1).map((shape) =>
-          shape.scale(0.8).turn(0, 8).move(9.5, 0, -6.2),
         ),
         ...placed(boat(), -3.4, 0.02, -12.4, 0.8),
         rock(3, [1.8, 1, 1.4]).move(-8.4, 0, -10.4),
