@@ -74,13 +74,14 @@ export function createSurface({
   ) {
     for (const model of [vessel, catfish, rod]) adopt(model, materials);
     vessel.add(
-      place(catfish, [-0.3, 0.2, -0.2], [0, -0.22, 0]),
+      place(catfish, [-0.3, 0.22, -0.4], [0, -0.22, 0]),
       place(rod, [0.92, 0.36, 0.3]),
     );
     catfish.traverse((node) => {
       if (node.name.startsWith("floatHeart")) node.visible = false;
     });
     gobul = performer("gobul", catfish);
+    const body = catfish.getObjectByName("body")!;
     const tip = place(new THREE.Object3D(), [0, 2.7, 0]);
     rod.add(tip);
     const float = vessel.getObjectByName("float")!;
@@ -116,6 +117,8 @@ export function createSurface({
       lamp.rotation.z = swing.at + wave(t, 2.9) * 0.05;
 
       gobul!.update(t);
+      // The side of the boat leaves him no room to get wider to the front.
+      body.scale.z = 1;
       if (finger.here && gobul!.isResting) {
         // He follows it with his eyes.
         space.onGlass(spot.set(x - 0.3, 1.4, z), look);

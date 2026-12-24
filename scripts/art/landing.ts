@@ -46,11 +46,12 @@ import { boat, chest, float, kelp, starfish } from "./props";
 import { amphora, buried, coast, ledge, reefs } from "./shore";
 import { createRenderer, lights, lookAt } from "./stage";
 
-/** Hangs from a hook, so it swings with the boat. */
+/** Hangs from a hook, so it swings with the boat. It is next to the side: any
+ *  further in, the whiskers would go through it. */
 const lantern = () =>
   part(
     "lantern",
-    [-1.7, 1.66, -0.1],
+    [-1.7, 1.66, 0.5],
     [
       tube(
         [
@@ -182,7 +183,7 @@ const models: Record<
   boat() {
     const pole = tube(
       [
-        [0, 0, 0],
+        [0, -0.36, 0],
         [0, 1.02, 0],
         [0.16, 1.1, 0],
         [0.16, 0.98, 0],
@@ -197,7 +198,7 @@ const models: Record<
       [
         ...boat(),
         ...placed(tackle(), -1.42, 0.3, 0.12, 0.36),
-        pole.move(-1.86, 0.66, -0.1),
+        pole.move(-1.86, 0.66, 0.5),
       ],
     );
     shadeCorners(hull, { ground: false, strength: 0.45 });
@@ -488,7 +489,21 @@ export async function drawPicture(name: Picture, mood: Mood, pixels: number) {
   const renderer = createRenderer(pixels * 2, (pixels * 2 * height) / width);
   world.render(renderer, view);
 
-  return copy(renderer, pixels, Math.round((pixels * height) / width));
+  const picture = copy(renderer, pixels, Math.round((pixels * height) / width));
+  return name === "boat" ? fadeLeft(picture) : picture;
+}
+
+/** The halo of the lantern is wider than the picture, and would look cut. It
+ *  fades before the boat starts. */
+function fadeLeft(picture: HTMLCanvasElement) {
+  const context = picture.getContext("2d")!;
+  const edge = context.createLinearGradient(0, 0, picture.width * 0.032, 0);
+  edge.addColorStop(0, "transparent");
+  edge.addColorStop(1, "#000");
+  context.globalCompositeOperation = "destination-in";
+  context.fillStyle = edge;
+  context.fillRect(0, 0, picture.width, picture.height);
+  return picture;
 }
 
 const originals: Record<string, () => Promise<THREE.Object3D>> = {
