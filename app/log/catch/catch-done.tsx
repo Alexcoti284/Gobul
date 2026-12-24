@@ -243,7 +243,7 @@ function Won({ chest }: { chest: number }) {
         <Character
           act="cranc:jump"
           then="cranc:cheer"
-          className="absolute -right-16 bottom-0 size-32 max-xs:-right-8"
+          className="absolute -right-8 bottom-0 size-32 sm:-right-16"
         />
       </div>
       <h1 ref={focusOnMount} tabIndex={-1} className={titleClass}>
