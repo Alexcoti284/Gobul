@@ -30,10 +30,29 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## 3D models
+
+They come from [Poly Pizza](https://poly.pizza) and are in `models/` as they were downloaded, with other file names. The
+home page uses adapted versions, in `public/models/`: softer colours, sharper facets and a few changes of shape. The
+rest of the scene, the characters, the scenery and the icons were made for this app.
+
+- [Kingfish](https://poly.pizza/m/e_Lkl7E-Tc8) by Poly by Google,
+  [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), modified
+- [Trout](https://poly.pizza/m/0HCLwTdxvz5) by Poly by Google,
+  [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), modified
+- [Fishing Rod](https://poly.pizza/m/lDlWQjn9Zg) by Quaternius,
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), modified
+- [Lure](https://poly.pizza/m/JknXyvHxtD) by Quaternius,
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), modified
+- [Worm](https://poly.pizza/m/KiNAaBa4cK) by Quaternius,
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), modified
+
 ## Fonts
 
-- Fredoka, © 2016 The Fredoka Project Authors, SIL Open Font License 1.1 (`app/fonts/fredoka-OFL.txt`)
-- Nunito, © 2014 The Nunito Project Authors, SIL Open Font License 1.1 (`app/fonts/nunito-OFL.txt`)
+- Gabarito, © 2023 The Gabarito Project Authors, SIL Open Font License 1.1 (`app/fonts/gabarito-OFL.txt`)
+- Figtree, © 2022 The Figtree Project Authors, SIL Open Font License 1.1 (`app/fonts/figtree-OFL.txt`)
+- Fredoka, © 2016 The Fredoka Project Authors, SIL Open Font License 1.1 (`app/fonts/fredoka-OFL.txt`), only with the
+  letters of the logo
 
 ## Measuring by photo
 
@@ -54,11 +73,11 @@ SOFTWARE.
 
 ## Other libraries that reach the browser
 
-- MIT: React and Scheduler (© Meta Platforms, Inc. and affiliates), Next.js (© Vercel, Inc.), next-intl and use-intl
-  (© Jan Amann), FormatJS (© FormatJS), Radix UI (© WorkOS), react-remove-scroll, react-remove-scroll-bar,
-  react-style-singleton, use-callback-ref, use-sidecar and get-nonce (© Anton Korzunov), detect-node-es (© Ilya
-  Kantor), clsx (© Luke Edwards), tailwind-merge (© Dany Castillo), Sonner (© Emil Kowalski), Tailwind CSS
-  (© Tailwind Labs, Inc.), tw-animate-css (© Wombosvideo)
+- MIT: React and Scheduler (© Meta Platforms, Inc. and affiliates), Next.js (© Vercel, Inc.), three.js (© three.js
+  authors), next-intl and use-intl (© Jan Amann), FormatJS (© FormatJS), Radix UI (© WorkOS), react-remove-scroll,
+  react-remove-scroll-bar, react-style-singleton, use-callback-ref, use-sidecar and get-nonce (© Anton Korzunov),
+  detect-node-es (© Ilya Kantor), clsx (© Luke Edwards), tailwind-merge (© Dany Castillo), Sonner (© Emil Kowalski),
+  Tailwind CSS (© Tailwind Labs, Inc.), tw-animate-css (© Wombosvideo)
 - Apache License 2.0: class-variance-authority (© Joe Bell), SWC helpers (© SWC contributors)
 - BSD 3-Clause: intl-messageformat (© Oath Inc.)
 - ISC: [Lucide](https://lucide.dev/) icons (© Lucide Icons and Contributors, Cole Bemis)

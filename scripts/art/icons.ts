@@ -726,14 +726,14 @@ export const icons: Record<IconName, () => Shape[] | Promise<Shape[]>> = {
   camera,
   scale,
   catch: async () => [
-    (await kingfishModel()).scale(1.12).turn(0, 0, -16).move(0, 1, 0),
+    (await kingfishModel()).scale(1.2, 1.6, 1.4).turn(0, 0, -32).move(0, 1, 0),
   ],
   bait: async () => [(await wormModel()).scale(1.9).move(0, 0.9, 0)],
   released: async () => [
-    (await troutModel()).scale(1.12).turn(0, 0, -30).move(0, 1, 0),
+    (await troutModel()).scale(1.2, 1.4, 1.3).turn(0, 0, -36).move(0, 1, 0),
   ],
   letter: () => placed(letter(), 0, 1, 0, 3.4),
-  boat: () => placed(boat(), 0, 0.5, 0, 0.55),
+  boat: () => placed(boat(), 0, 0, 0, 0.62).map((shape) => shape.turn(14, 34)),
   gold: () => medal(c.gold, c.goldDark),
   silver: () => medal("#c3d0d6", "#8fa1ab"),
   bronze: () => medal("#cf9264", "#a56b45"),

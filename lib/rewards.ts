@@ -57,7 +57,8 @@ export async function wear(userId: string, input: unknown) {
     .where(eq(users.id, userId));
 }
 
-// What a catch has just brought: one more week, a chest, both or nothing.
+// What a catch has just brought: one more week, a chest (its number), both or
+// nothing.
 export async function newsOf(
   userId: string,
   catchId: string,
@@ -66,7 +67,7 @@ export async function newsOf(
   const before = await getChests(userId, timeZone, catchId);
   const after = await getChests(userId, timeZone);
   return {
-    streak: after.streak.weeks > before.streak.weeks ? after.streak.weeks : 0,
-    chest: after.waiting > before.waiting,
+    streak: after.streak.weeks > before.streak.weeks ? after.streak : null,
+    chest: after.waiting > before.waiting ? after.owned.length + 1 : 0,
   };
 }

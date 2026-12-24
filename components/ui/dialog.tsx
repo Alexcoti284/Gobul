@@ -13,12 +13,14 @@ export const DialogClose = DialogPrimitive.Close;
 
 type DialogContentProps = {
   title: string;
-  description?: string;
+  description?: ReactNode;
   image?: ReactNode;
   // For dialogs that only ask for one thing. The rest focus the dialog itself,
   // so that the keyboard of a phone does not cover it right away.
   focusField?: boolean;
   fullScreen?: boolean; // on phones; on larger screens, as tall as they are
+  sheet?: boolean; // comes up from the bottom
+  wide?: boolean; // with room for two columns on computers
   children: ReactNode;
 };
 
@@ -28,6 +30,8 @@ export function DialogContent({
   image,
   focusField,
   fullScreen,
+  sheet,
+  wide,
   children,
 }: DialogContentProps) {
   const t = useTranslations("common");
@@ -46,15 +50,20 @@ export function DialogContent({
           content.current?.focus();
         }}
         className={cn(
-          "fixed z-50 mx-auto overflow-y-auto bg-card p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-          fullScreen
-            ? "inset-0 max-w-3xl sm:inset-y-6 sm:rounded-3xl"
-            : "inset-x-4 top-1/2 max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 rounded-3xl",
+          "fixed z-50 mx-auto overflow-y-auto bg-card p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+          sheet
+            ? "inset-x-0 bottom-0 max-h-[88dvh] max-w-lg rounded-t-3xl pb-[calc(env(safe-area-inset-bottom)+1.5rem)] data-[state=closed]:slide-out-to-bottom-24 data-[state=open]:slide-in-from-bottom-24"
+            : "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+          fullScreen && "inset-0 max-w-3xl sm:inset-y-6 sm:rounded-3xl",
+          !sheet &&
+            !fullScreen &&
+            "inset-x-4 top-1/2 max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 rounded-3xl",
+          wide && "lg:max-w-4xl lg:p-8",
         )}
       >
         {image && <div className="mb-4 flex justify-center">{image}</div>}
         <DialogPrimitive.Title
-          className={`font-display text-2xl font-semibold text-balance ${image ? "text-center" : "pr-10"}`}
+          className={`font-display text-2xl font-bold text-balance ${image ? "text-center" : "pr-10"}`}
         >
           {title}
         </DialogPrimitive.Title>
@@ -68,7 +77,7 @@ export function DialogContent({
         <div className="mt-5">{children}</div>
         <DialogPrimitive.Close
           aria-label={t("close")}
-          className="absolute top-4 right-4 flex size-11 cursor-pointer items-center justify-center rounded-full text-soft hover:bg-sand-1"
+          className="absolute top-4 right-4 flex size-11 cursor-pointer items-center justify-center rounded-full text-soft hover:bg-mist"
         >
           <X className="size-5" strokeWidth={3} />
         </DialogPrimitive.Close>

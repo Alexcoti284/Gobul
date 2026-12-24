@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Toaster as Sonner } from "sonner";
 
-import { Mascot } from "@/components/mascot";
+import { Character } from "@/components/character";
 
 export function Toaster() {
   const t = useTranslations("common");
@@ -15,15 +15,15 @@ export function Toaster() {
       offset={{ bottom: "7rem" }}
       mobileOffset={{ bottom: "calc(7rem + env(safe-area-inset-bottom))" }}
       visibleToasts={1}
-      icons={{ error: <Mascot gesture="lost" /> }}
+      icons={{ error: <Character act="gobul:lost" /> }}
       containerAriaLabel={t("notices")}
       toastOptions={{
         unstyled: true,
         classNames: {
           toast:
-            "flex w-full items-center gap-3 rounded-2xl border-2 border-sand-3 bg-card py-4 pr-5 pl-3 font-sans font-bold text-ink shadow-lg shadow-shade/20",
+            "flex w-full items-center gap-3 rounded-2xl border-2 border-edge bg-card py-4 pr-5 pl-3 font-sans font-semibold text-ink shadow-lg shadow-shade/20",
           icon: "-mt-16 -mb-4 shrink-0",
-          success: "!border-turquoise !bg-turquoise-1",
+          success: "!border-teal !bg-teal-1",
           error: "!border-coral !bg-coral-1",
         },
       }}

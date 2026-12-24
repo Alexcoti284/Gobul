@@ -16,11 +16,11 @@ export default async function MarkerPage() {
   const t = await getTranslations("measure.marker");
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-8 lg:grid-cols-2 lg:items-center print:block print:p-0">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-8 lg:grid-cols-2 lg:items-center print:block print:p-0">
       <div className="print:hidden">
         <h1 className="text-4xl">{t("title")}</h1>
         <p className="mt-3 text-lg text-pretty text-soft">{t("text")}</p>
-        <ol className="mt-6 list-decimal space-y-3 pl-6 font-semibold text-pretty marker:font-extrabold marker:text-turquoise-dark">
+        <ol className="mt-6 list-decimal space-y-3 pl-6 font-semibold text-pretty marker:font-bold marker:text-teal-dark">
           <li>{t("stepPrint")}</li>
           <li>{t("stepCheck")}</li>
           <li>{t("stepCut")}</li>

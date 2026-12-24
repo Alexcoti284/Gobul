@@ -6,6 +6,7 @@ export const navLinks = [
   { key: "bestiary", href: "/bestiary", onProfile: false },
   { key: "trips", href: "/trips", onProfile: true },
   { key: "spots", href: "/spots", onProfile: false },
+  { key: "chest", href: "/rewards", onProfile: true },
   { key: "gear", href: "/gear", onProfile: true },
   { key: "stats", href: "/stats", onProfile: true },
   { key: "ranking", href: "/ranking", onProfile: true },

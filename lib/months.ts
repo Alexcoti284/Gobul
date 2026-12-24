@@ -4,12 +4,15 @@ import { defaultTimeZone } from "@/config/site";
 export const isMonth = (value: unknown): value is string =>
   typeof value === "string" && /^20\d\d-(0[1-9]|1[0-2])$/.test(value);
 
-export const currentMonth = (timeZone = defaultTimeZone) =>
+export const monthOf = (date: Date, timeZone = defaultTimeZone) =>
   new Intl.DateTimeFormat("en-CA", {
     timeZone,
     year: "numeric",
     month: "2-digit",
-  }).format(new Date());
+  }).format(date);
+
+export const currentMonth = (timeZone?: string) =>
+  monthOf(new Date(), timeZone);
 
 export function addMonths(month: string, amount: number) {
   const [year, number] = month.split("-").map(Number);

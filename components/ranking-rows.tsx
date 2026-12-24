@@ -20,19 +20,19 @@ export function RankingRows({ rows, viewerId }: RankingRowsProps) {
             href={`/u/${row.username}`}
             aria-current={row.id === viewerId ? "true" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-2xl px-2 py-2 hover:bg-sand-1",
-              row.id === viewerId && "bg-turquoise-1 hover:bg-turquoise-1",
+              "flex items-center gap-3 rounded-2xl px-2 py-2 hover:bg-mist",
+              row.id === viewerId && "bg-teal-1 hover:bg-teal-1",
             )}
           >
-            <span className="w-7 shrink-0 text-center font-display text-lg font-semibold text-turquoise-dark">
+            <span className="w-7 shrink-0 text-center font-display text-lg font-bold text-teal-dark">
               <span className="sr-only">{t("ranking.position")} </span>
               {format.number(row.position)}
             </span>
             <UserAvatar user={row} />
-            <span className="line-clamp-2 min-w-0 flex-1 leading-tight font-extrabold break-words">
+            <span className="line-clamp-2 min-w-0 flex-1 leading-tight font-bold break-words">
               {row.name}
             </span>
-            <span className="shrink-0 font-display text-lg font-semibold">
+            <span className="shrink-0 font-display text-lg font-bold">
               <span aria-hidden>{format.number(row.catches)}</span>
               <span className="sr-only">
                 {t("ranking.catches", { count: row.catches })}

@@ -89,7 +89,7 @@ export function ActionForm<T>({
         {failure && !failure.fields && (
           <p
             role="alert"
-            className="col-span-full flex items-center gap-3 rounded-2xl bg-coral-1 p-4 font-bold text-coral-dark"
+            className="col-span-full flex items-center gap-3 rounded-2xl bg-coral-1 p-4 font-semibold text-coral-dark"
           >
             <CircleAlert aria-hidden className="size-5 shrink-0" />
             {t(failure.error)}
@@ -142,7 +142,7 @@ export function Field({ label, hint, render, ...input }: FieldProps) {
 
   return (
     <div>
-      <label htmlFor={props.id} className="mb-1.5 block font-extrabold">
+      <label htmlFor={props.id} className="mb-1.5 block font-bold">
         {label}
       </label>
       {render ? render(props) : <input {...input} {...props} />}

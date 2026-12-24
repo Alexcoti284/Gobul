@@ -7,7 +7,8 @@ import { useTranslations } from "next-intl";
 
 import { Timer } from "./timer";
 
-// Keeps the trip in progress one tap away from anywhere.
+// On phones, keeps the trip in progress one tap away from anywhere. Larger
+// screens have it in the side panel.
 export function ActiveTripBar({
   trip,
 }: {
@@ -19,15 +20,15 @@ export function ActiveTripBar({
   return (
     <Link
       href={`/trips/${trip.id}`}
-      className="mb-6 flex min-h-12 items-center gap-3 rounded-2xl bg-turquoise-1 px-4 font-extrabold text-turquoise-dark hover:bg-turquoise-2"
+      className="flex min-h-11 items-center gap-3 bg-navy px-4 text-sm font-semibold text-white"
     >
       <span
         aria-hidden
-        className="size-3 animate-pulse rounded-full bg-turquoise-dark"
+        className="size-2.5 animate-pulse rounded-full bg-teal"
       />
       <span className="flex-1">{t("inProgress")}</span>
       <Timer since={trip.startedAt} />
-      <ChevronRight aria-hidden className="size-5" strokeWidth={3} />
+      <ChevronRight aria-hidden className="size-5" strokeWidth={2.5} />
     </Link>
   );
 }

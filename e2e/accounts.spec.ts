@@ -28,7 +28,9 @@ test("register, edit the profile, change language, log in again and delete", asy
 
   // The page changes at once, and the profile remembers it on another device.
   await page.getByRole("button", { name: "English" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Settings");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Settings", exact: true }),
+  ).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
   await page.getByRole("button", { name: "Log out" }).click();

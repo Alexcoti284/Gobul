@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 
 import { deleteGearAction, saveGearAction } from "@/actions/gear";
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
-import { mascotSays } from "@/components/mascot-toast";
+import { says } from "@/components/notice";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { Pill, PillGroup } from "@/components/pill";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
@@ -31,7 +31,7 @@ export function GearDialog({ item, onSaved, children }: GearDialogProps) {
           action={(data) => saveGearAction(item?.id ?? null, data)}
           onSuccess={(id) => {
             setOpen(false);
-            mascotSays(t("gear.saved"), "cast");
+            says(t("gear.saved"), "remo:nod");
             onSaved?.(id);
           }}
         >

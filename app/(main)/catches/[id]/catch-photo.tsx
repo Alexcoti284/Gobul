@@ -5,9 +5,9 @@ import { useTransition } from "react";
 import { toast } from "sonner";
 
 import { updateCatchAction } from "@/actions/catches";
-import { mascotSays } from "@/components/mascot-toast";
+import { says } from "@/components/notice";
 import { PhotoButton } from "@/components/photo-button";
-import { SpeciesArt } from "@/components/species-art";
+import { SpeciesScene } from "@/components/species-scene";
 import { Button } from "@/components/ui/button";
 import type { SpeciesId } from "@/data/catalog";
 
@@ -32,7 +32,7 @@ export function CatchPhoto({
       const data = new FormData();
       data.set("photo", value);
       const result = await updateCatchAction(catchId, data);
-      if (result.ok) mascotSays(t("catch.saved"), "love");
+      if (result.ok) says(t("catch.saved"), "gobul:love");
       else toast.error(t(`errors.${result.error}`));
     });
 
@@ -43,12 +43,14 @@ export function CatchPhoto({
         <img
           src={`/api/photos/${photo}`}
           alt={t("catch.photoAlt", { species: t(`species.${speciesId}`) })}
-          className="aspect-[auto_4/3] max-h-[70vh] w-full rounded-3xl bg-sand-2 object-contain"
+          className="aspect-[auto_4/3] max-h-[70vh] w-full rounded-3xl bg-line object-contain"
         />
       ) : (
-        <div className="flex justify-center rounded-3xl bg-sea-1 py-8 lg:py-20">
-          <SpeciesArt id={speciesId} className="w-75" />
-        </div>
+        <SpeciesScene
+          id={speciesId}
+          isCaught
+          className="h-60 rounded-3xl [--scale:6] lg:h-90"
+        />
       )}
       {isMine && (
         <div className="mt-3 flex flex-wrap gap-3">

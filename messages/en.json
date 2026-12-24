@@ -55,11 +55,11 @@
     "ranking": "Leaderboard",
     "people": "Anglers",
     "profile": "Profile",
-    "settings": "Settings"
+    "settings": "Settings",
+    "chest": "Chests"
   },
   "landing": {
     "title": "<line>Log your catches.</line> <line>Fill your bestiary.</line>",
-    "text": "A fishing journal for coast and river: trips, spots, gear, and a page for every species you land.",
     "signUp": "Create account",
     "logIn": "I already have an account",
     "enter": "Back to fishing",
@@ -69,9 +69,16 @@
     "measureText": "Lay a card or a printed marker next to it and the app works out the length. You check the points before saving.",
     "privacyTitle": "Your spots stay yours",
     "privacyText": "They start out private. Nobody else sees where they are, on the map or in your catches.",
-    "credits": "Made with care for people who get up early.",
+    "credits": "Made for people who get up early.",
     "licenses": "Licenses",
-    "mascot": "Wave at the catfish"
+    "mascot": "Wave at the catfish",
+    "logTitle": "A journal for coast and river",
+    "logText": "Log the trip, the gear and every catch, one step at a time. Only the species and the date are required. The rest can wait.",
+    "streakTitle": "Come back each week and open chests",
+    "streakText": "One trip or one catch keeps your streak going all week, and it survives a week off. Along the way there are chests with hats and colors for your catfish. All of it is free.",
+    "crewTitle": "They’re waiting on the shore",
+    "crewText": "Gobul, Gavina, Remo and Cranc come along on every trip.",
+    "models": "Credits"
   },
   "auth": {
     "registerTitle": "Create your account",
@@ -106,7 +113,8 @@
     "deleteText": "Your catches, trips, spots, gear, photos and comments will be deleted. This can’t be undone.",
     "deleteConfirm": "Enter your password to confirm",
     "deleteAction": "Delete forever",
-    "save": "Save profile"
+    "save": "Save profile",
+    "about": "About the app"
   },
   "errors": {
     "unexpected": "Something went wrong and nothing was saved. Try again.",
@@ -256,7 +264,8 @@
     "hours": "{hours} h",
     "minutes": "{minutes} min",
     "catches": "{count, plural, =0 {No catches} one {# catch} other {# catches}}",
-    "species": "{count, plural, one {# species} other {# species}}"
+    "species": "{count, plural, one {# species} other {# species}}",
+    "trips": "{count, plural, one {# trip} other {# trips}}"
   },
   "log": {
     "title": "What are we logging?",
@@ -407,7 +416,13 @@
     "averageLength": "Average length",
     "averageWeight": "Average weight",
     "logged": "{count} of {total} logged",
-    "allCatches": "All catches"
+    "allCatches": "All catches",
+    "box": "Species box",
+    "slot": "{name}, {caught}",
+    "places": "Where",
+    "open": "Open its page",
+    "water": "Habitat",
+    "text": "A slot for every species. The ones you’re missing wait in silhouette."
   },
   "map": {
     "label": "Map",
@@ -466,7 +481,8 @@
     "emptyText": "Your public trips and catches show up here, along with those of the people you follow.",
     "find": "Find anglers",
     "everyoneTitle": "Nothing here yet",
-    "everyoneText": "Log a public catch and get things started."
+    "everyoneText": "Log a public catch and get things started.",
+    "hello": "Hi, {name}"
   },
   "social": {
     "like": "Like",
@@ -580,5 +596,76 @@
     },
     "markerTooFar": "This photo can’t give a reliable length: the marker looks too small or is too far from the fish. Take it again with the marker beside the middle of the fish.",
     "cardTooFar": "This photo can’t give a reliable length: the card looks too small or is too far from the fish. Take it again with the card beside the middle of the fish or, if it’s a big fish, with the marker."
+  },
+  "streak": {
+    "title": "Streak",
+    "weeks": "{count, plural, one {week in a row} other {weeks in a row}}",
+    "off": "The lighthouse is dark",
+    "offText": "Go fishing once this week to light it.",
+    "done": "This week is in the bag.",
+    "pending": "Get out by Sunday to add another.",
+    "lastChance": "You took last week off. Get out by Sunday or the light goes out.",
+    "rule": "Any trip or catch counts, even a blank. One week off is forgiven; two in a row put the light out.",
+    "best": "{count, plural, one {Your best streak: # week} other {Your best streak: # weeks}}",
+    "recent": "Your last eight weeks",
+    "fished": "Week of {date}: you went fishing",
+    "free": "Week of {date}: off",
+    "short": "{count, plural, one {# week} other {# weeks}}"
+  },
+  "rewards": {
+    "title": "Chests",
+    "text": "Your catches and your streak bring in chests. Private catches count too.",
+    "waiting": "To open:",
+    "ready": "{count, plural, one {You have a chest to open} other {You have # chests to open}}",
+    "open": "Open the chest",
+    "opening": "Opening…",
+    "next": "Next chest",
+    "first": "Your first catch brings a chest.",
+    "left": "{count, plural, one {# catch to go} other {# catches to go}}",
+    "byStreak": "{count, plural, one {Or # more week of streak} other {Or # more weeks of streak}}",
+    "complete": "Collection complete",
+    "completeText": "You have found everything the chests were hiding.",
+    "wardrobe": "Wardrobe",
+    "wardrobeText": "Your Gobul wears whatever you pick all over the app, and on your profile.",
+    "progress": "{owned} of {total} found",
+    "hats": "Hats",
+    "skins": "Colours",
+    "hidden": "Inside a chest",
+    "won": "You got",
+    "wear": "Put it on",
+    "worn": "Wearing it",
+    "wearDone": "Looking sharp",
+    "another": "Open another",
+    "keep": "Save it for later",
+    "earned": "You’ve earned a chest",
+    "earnedText": "There’s something inside for Gobul to wear.",
+    "wardrobeHint": "Find it in the wardrobe, under Chests."
+  },
+  "items": {
+    "felt": "Felt hat",
+    "rain": "Sou’wester",
+    "beanie": "Beanie",
+    "captain": "Captain’s cap",
+    "straw": "Straw hat",
+    "bucket": "Bucket hat",
+    "barretina": "Barretina",
+    "buoy": "Buoy",
+    "snorkel": "Mask and snorkel",
+    "crown": "Crown",
+    "river": "River catfish",
+    "albino": "Albino catfish",
+    "mandarin": "Mandarin catfish",
+    "melanic": "Melanistic catfish"
+  },
+  "credits": {
+    "title": "Credits",
+    "text": "Five of the 3D models on the home page were made by other people. Thank you for sharing them.",
+    "author": "Author",
+    "license": "License",
+    "original": "Original",
+    "site": "See it on Poly Pizza",
+    "changes": "We’ve adapted them: softer colors, sharper facets and a few changes of shape so they fit in with the rest of the scene.",
+    "own": "The characters, scenery, icons and species drawings were made for this app.",
+    "rest": "Fonts, software and maps by other people are listed under <link>Licenses</link>."
   }
 }

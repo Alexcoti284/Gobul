@@ -41,6 +41,12 @@ test("measures a fish with a photo, and gives no number without a reference", as
   expect(Math.abs(parseFloat(value.replace(",", ".")) - 42.3)).toBeLessThan(2);
 
   await page.getByRole("button", { name: "Guardar ya" }).click();
+  // Without a trip, it is the catch that starts the streak.
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "1 semana de racha" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByRole("link", { name: "Ver captura" }).click();
   await expect(page.getByText("Talla estimada")).toBeVisible();
   await expect(page.getByText(`${value} cm`)).toBeVisible();

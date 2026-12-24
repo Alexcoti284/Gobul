@@ -19,6 +19,13 @@ import { disc } from "./face";
 import { hats } from "./hats";
 import { icons } from "./icons";
 import { box, part, shadeCorners, triangles } from "./kit";
+import {
+  drawModel,
+  drawPicture,
+  exportModel,
+  modelNames,
+  pictureNames,
+} from "./landing";
 import { drawPlace, placeNames } from "./scenes";
 import { createRenderer, lights, lookAt } from "./stage";
 
@@ -527,6 +534,13 @@ const studio = {
   drawIcons,
   drawAlone,
   drawScene,
+  drawModel: async (...args: Parameters<typeof drawModel>) =>
+    bytes(await drawModel(...args)),
+  drawPicture: async (...args: Parameters<typeof drawPicture>) =>
+    bytes(await drawPicture(...args)),
+  exportModel,
+  models: modelNames,
+  pictures: pictureNames,
   places: placeNames,
   hats: Object.keys(hats),
   cast,

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { Mascot } from "@/components/mascot";
+import { Character } from "@/components/character";
 import { PhotoButton } from "@/components/photo-button";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
@@ -182,7 +182,7 @@ function Measure({
         <PhotoPreview url={state.url} className="animate-pulse" />
         <p
           role="status"
-          className="flex flex-col items-center gap-3 font-display text-2xl font-semibold text-balance"
+          className="flex flex-col items-center gap-3 font-display text-2xl font-bold text-balance"
         >
           <LoaderCircle aria-hidden className="size-6 animate-spin" />
           {t("searching")}
@@ -209,7 +209,7 @@ function Measure({
       {"url" in state ? (
         <PhotoPreview url={state.url} />
       ) : (
-        <Mascot gesture="lost" className="-mt-8" />
+        <Character act="gobul:lost" className="-mt-4 size-40" />
       )}
       <div>
         <h3 className="text-2xl">{t(`${state.step}Title`)}</h3>
@@ -218,7 +218,7 @@ function Measure({
         </p>
       </div>
       {state.step === "noReference" && (
-        <ul className="max-w-md list-disc space-y-1.5 pl-5 text-left text-pretty marker:text-turquoise">
+        <ul className="max-w-md list-disc space-y-1.5 pl-5 text-left text-pretty marker:text-teal">
           {(["tipWhole", "tipFlat", "tipAbove"] as const).map((tip) => (
             <li key={tip}>{t(tip)}</li>
           ))}
@@ -250,17 +250,17 @@ function Guide({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto flex max-w-lg flex-col gap-6">
       <MeasureArt />
-      <ol className="list-decimal space-y-2 pl-6 font-semibold text-pretty marker:font-extrabold marker:text-turquoise-dark">
+      <ol className="list-decimal space-y-2 pl-6 font-semibold text-pretty marker:font-bold marker:text-teal-dark">
         <li>{t("guideFish")}</li>
         <li>{t("guideReference")}</li>
         <li>{t("guidePhoto")}</li>
       </ol>
       <div className="flex flex-col gap-4">{children}</div>
-      <div className="space-y-4 rounded-2xl bg-sand-1 p-4 text-pretty">
+      <div className="space-y-4 rounded-2xl bg-mist p-4 text-pretty">
         <p className="flex gap-3">
           <Printer
             aria-hidden
-            className="mt-0.5 size-5 shrink-0 text-turquoise-dark"
+            className="mt-0.5 size-5 shrink-0 text-teal-dark"
           />
           <span>
             {t.rich("markerInfo", {
@@ -268,7 +268,7 @@ function Guide({ children }: { children: ReactNode }) {
                 <Link
                   href="/marker"
                   target="_blank"
-                  className="font-extrabold text-turquoise-dark underline underline-offset-4"
+                  className="font-bold text-teal-dark underline underline-offset-4"
                 >
                   {text}
                 </Link>
@@ -283,9 +283,7 @@ function Guide({ children }: { children: ReactNode }) {
           />
           <span>
             {t.rich("cardInfo", {
-              strong: (text) => (
-                <strong className="font-extrabold">{text}</strong>
-              ),
+              strong: (text) => <strong className="font-bold">{text}</strong>,
             })}
           </span>
         </p>
@@ -330,22 +328,22 @@ function Adjust({
 
       <div aria-live="polite" className="min-h-24 text-center">
         {isSearching ? (
-          <p className="flex items-center justify-center gap-3 pt-6 font-display text-2xl font-semibold">
+          <p className="flex items-center justify-center gap-3 pt-6 font-display text-2xl font-bold">
             <LoaderCircle aria-hidden className="size-6 animate-spin" />
             {t("searchingFish")}
           </p>
         ) : estimate ? (
           <>
-            <p className="font-bold text-soft">{t("estimated")}</p>
-            <p className="font-display text-5xl font-semibold tabular-nums">
+            <p className="font-semibold text-soft">{t("estimated")}</p>
+            <p className="font-display text-5xl font-bold tabular-nums">
               {t("centimetres", { value: centimetres(estimate.length) })}
             </p>
-            <p className="mt-1 font-bold text-soft tabular-nums">
+            <p className="mt-1 font-semibold text-soft tabular-nums">
               {t("margin", { value: centimetres(estimate.margin) })}
             </p>
           </>
         ) : (
-          <p className="mx-auto max-w-md rounded-2xl bg-coral-1 p-4 font-bold text-pretty text-coral-dark">
+          <p className="mx-auto max-w-md rounded-2xl bg-coral-1 p-4 font-semibold text-pretty text-coral-dark">
             {t(`${reference.kind}TooFar`)}
           </p>
         )}

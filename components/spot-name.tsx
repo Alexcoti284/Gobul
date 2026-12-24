@@ -22,7 +22,7 @@ export function SpotName({ spot, link }: { spot: SpotRef; link?: boolean }) {
       {link ? (
         <Link
           href={`/spots?spot=${spot.id}`}
-          className="truncate text-turquoise-dark underline underline-offset-4"
+          className="truncate text-teal-dark underline underline-offset-4"
         >
           {spot.name}
         </Link>

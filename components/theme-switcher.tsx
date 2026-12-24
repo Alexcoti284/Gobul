@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 
 import { setThemeAction } from "@/actions/account";
-import { PixelIcon } from "@/components/pixel-icon";
+import { Icon } from "@/components/icon";
 import { themes, type Theme } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ export function ThemeSwitcher({ current }: { current: Theme }) {
     <div
       role="group"
       aria-label={t("label")}
-      className="flex w-fit flex-wrap rounded-2xl border-2 border-sand-3 bg-card p-1"
+      className="flex w-fit flex-wrap rounded-2xl border-2 border-edge bg-card p-1"
     >
       {themes.map((theme) => (
         <button
@@ -35,9 +35,9 @@ export function ThemeSwitcher({ current }: { current: Theme }) {
           type="button"
           aria-pressed={theme === current}
           onClick={() => setTheme(theme)}
-          className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-extrabold text-soft aria-pressed:bg-turquoise-1 aria-pressed:text-turquoise-dark max-sm:flex-col max-sm:gap-1 max-sm:py-2"
+          className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-bold text-soft aria-pressed:bg-teal-1 aria-pressed:text-teal-dark max-sm:flex-col max-sm:gap-1 max-sm:py-2"
         >
-          <PixelIcon name={icons[theme]} />
+          <Icon name={icons[theme]} className="size-7" />
           {t(theme)}
         </button>
       ))}
@@ -66,12 +66,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={t("toggle")}
       title={t("toggle")}
       className={cn(
-        "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-2xl border-2 border-sand-3 bg-card hover:bg-sand-1",
+        "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-2xl border-2 border-edge bg-card hover:bg-mist",
         className,
       )}
     >
-      <PixelIcon name="moon" className="dark:hidden" />
-      <PixelIcon name="sun" className="hidden dark:block" />
+      <Icon name="moon" className="dark:hidden" />
+      <Icon name="sun" className="hidden dark:block" />
     </button>
   );
 }

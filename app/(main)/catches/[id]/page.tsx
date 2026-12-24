@@ -83,7 +83,7 @@ export default async function CatchPage({
           <h1 className="mt-6 text-3xl lg:mt-3 lg:text-4xl">{name}</h1>
           <p className="text-soft italic">{scientificName(c.speciesId)}</p>
 
-          <div className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
+          <div className="mt-6 overflow-hidden card">
             <CatchRow
               {...row}
               label={t(
@@ -147,7 +147,7 @@ export default async function CatchPage({
               value={<SpotName spot={c.spot} link={!c.isMine} />}
               missing={c.spot === null}
             >
-              <label className="font-extrabold">
+              <label className="font-bold">
                 {t("catch.spot")}
                 <select
                   name="spotId"
@@ -209,7 +209,7 @@ export default async function CatchPage({
                     ) : (
                       <Link
                         href={`/trips/${c.trip.id}`}
-                        className="text-turquoise-dark underline underline-offset-4"
+                        className="text-teal-dark underline underline-offset-4"
                       >
                         {shortDate(c.trip.startedAt)}
                       </Link>
@@ -219,7 +219,7 @@ export default async function CatchPage({
                   )
                 }
               >
-                <label className="font-extrabold">
+                <label className="font-bold">
                   {t("catch.trip")}
                   <select
                     name="tripId"
@@ -245,7 +245,7 @@ export default async function CatchPage({
             {c.isMine && (
               <>
                 <CatchRow {...row} label={t("catch.species")} value={name}>
-                  <label className="font-extrabold">
+                  <label className="font-bold">
                     {t("catch.species")}
                     <select
                       name="speciesId"
@@ -287,7 +287,7 @@ export default async function CatchPage({
               {c.trip && (
                 <Link
                   href={`/trips/${c.trip.id}`}
-                  className="inline-flex min-h-11 items-center gap-1 font-extrabold text-turquoise-dark"
+                  className="inline-flex min-h-11 items-center gap-1 font-bold text-teal-dark"
                 >
                   {t("catch.seeTrip")}
                   <ChevronRight

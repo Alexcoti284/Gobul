@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { toast } from "sonner";
 
-import { Mascot } from "@/components/mascot";
-import { mascotSays } from "@/components/mascot-toast";
+import { Character } from "@/components/character";
+import { says } from "@/components/notice";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -51,7 +51,7 @@ export function ConfirmDelete({
       <DialogContent
         title={title}
         description={text}
-        image={<Mascot gesture="lost" className="-mt-8" />}
+        image={<Character act="cranc:lost" className="-mt-4 size-36" />}
       >
         <div className="flex flex-col gap-4">
           <Button
@@ -61,7 +61,7 @@ export function ConfirmDelete({
             onClick={() =>
               startTransition(async () => {
                 const result = await action();
-                if (result.ok) mascotSays(t("common.deleted"), "wave");
+                if (result.ok) says(t("common.deleted"), "gavina:steal");
                 else toast.error(t(`errors.${result.error}`));
               })
             }

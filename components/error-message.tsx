@@ -14,7 +14,7 @@ export function ErrorMessage({ error, retry }: ErrorProps) {
 
   return (
     <EmptyState
-      gesture="lost"
+      act="gobul:lost"
       heading="h1"
       title={t("errorPage.errorTitle")}
       text={t("errorPage.errorText")}

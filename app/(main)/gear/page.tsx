@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
 import { GearDialog } from "@/components/gear-dialog";
-import { PixelIcon } from "@/components/pixel-icon";
+import { Icon } from "@/components/icon";
+import { Place } from "@/components/place";
 import { Button } from "@/components/ui/button";
 import { gearTypes } from "@/data/catalog";
 import { listGear } from "@/db/queries/gear";
@@ -21,30 +22,34 @@ export default async function GearPage() {
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl">{t("gear.title")}</h1>
+      <Place name="deck" act="remo:idle" title={t("gear.title")}>
         <GearDialog>
           <Button>
             <Plus aria-hidden strokeWidth={3} />
             {t("common.add")}
           </Button>
         </GearDialog>
-      </div>
+      </Place>
 
       {items.length === 0 && (
-        <EmptyState title={t("gear.emptyTitle")} text={t("gear.emptyText")} />
+        <EmptyState
+          act="remo:lost"
+          title={t("gear.emptyTitle")}
+          text={t("gear.emptyText")}
+        />
       )}
       {gearTypes
         .filter((type) => items.some((item) => item.type === type))
         .map((type) => (
-          <section key={type} className="mt-8">
-            <h2 className="flex items-center gap-3 text-xl">
-              <span className="flex w-8 justify-center">
-                <PixelIcon name={type} />
-              </span>
+          <section
+            key={type}
+            className="mt-8 gap-6 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]"
+          >
+            <h2 className="flex items-center gap-3 text-xl lg:flex-col lg:items-start lg:gap-1 lg:text-2xl">
+              <Icon name={type} className="size-10 lg:size-20" />
               {t(`gearTypes.${type}`)}
             </h2>
-            <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-0">
               {items
                 .filter((item) => item.type === type)
                 .map((item) => (
@@ -52,10 +57,10 @@ export default async function GearPage() {
                     <GearDialog item={item}>
                       <button
                         type="button"
-                        className="flex size-full cursor-pointer items-start justify-between gap-3 rounded-3xl border-2 border-sand-2 bg-card p-4 text-left hover:bg-sand-1"
+                        className="group flex size-full cursor-pointer items-start justify-between gap-3 card p-4 text-left transition-colors hover:border-teal"
                       >
                         <span className="min-w-0">
-                          <span className="block font-extrabold break-words">
+                          <span className="block font-bold break-words">
                             {item.name}
                           </span>
                           {item.brand && (
@@ -72,12 +77,12 @@ export default async function GearPage() {
                             {t("gear.used", { count: item.trips })}
                           </span>
                         </span>
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-turquoise-1 text-turquoise-dark">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl text-soft group-hover:bg-teal-1 group-hover:text-teal-dark">
                           <Pencil
                             role="img"
                             aria-label={t("common.edit")}
                             className="size-4"
-                            strokeWidth={3}
+                            strokeWidth={2.5}
                           />
                         </span>
                       </button>

@@ -36,7 +36,7 @@ export default async function LoginPage() {
           link: (text) => (
             <Link
               href="/register"
-              className="text-turquoise-dark underline underline-offset-4"
+              className="text-teal-dark underline underline-offset-4"
             >
               {text}
             </Link>

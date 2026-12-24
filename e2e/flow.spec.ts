@@ -49,7 +49,9 @@ test("from signing up to completing a catch days later, keeping the spot secret"
   await page.getByRole("button", { name: "Empezar" }).click();
   await page.waitForURL(/\/trips\/[0-9a-f-]{36}$/);
   const tripUrl = page.url();
-  await expect(page.getByText("Salida en curso").first()).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Salida en curso" }),
+  ).toBeVisible();
 
   // A catch with a photo and without its weight.
   await page.getByRole("link", { name: "Apuntar captura" }).first().click();
@@ -64,15 +66,24 @@ test("from signing up to completing a catch days later, keeping the spot secret"
   await skip.click();
   await page.getByText("Sí, la solté").click();
   await page.getByRole("button", { name: "Guardar captura" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Nueva en tu bestiario: Lubina",
-  );
+  const title = (name: string) =>
+    page.getByRole("heading", { level: 1, name, exact: true });
+  await expect(title("Nueva en tu bestiario: Lubina")).toBeVisible();
+
+  // The first one brings a chest.
+  await next.click();
+  await expect(title("Te has ganado un cofre")).toBeVisible();
+  await page.getByRole("button", { name: "Abrir cofre" }).click();
+  await expect(dialog).toContainText("Te ha tocado");
+  await dialog.getByRole("button", { name: "Ponérselo" }).click();
+  await expect(dialog).toBeHidden();
   await page.getByRole("link", { name: "Ir a la salida" }).click();
 
   // The end of the day.
   await page.getByRole("button", { name: "Terminar salida" }).click();
   await dialog.getByRole("button", { name: "Terminar salida" }).click();
   await expect(dialog).toContainText("Buena jornada");
+  await expect(dialog).toContainText("1 semana de racha");
   await dialog.getByRole("button", { name: "Ver la salida" }).click();
   await expect(page.getByText("Salida en curso")).toHaveCount(0);
 
@@ -97,7 +108,9 @@ test("from signing up to completing a catch days later, keeping the spot secret"
   await expect(
     page.getByText(/^1 de \d+ especies pescadas$/).first(),
   ).toBeVisible();
-  await page.getByRole("link", { name: /^Lubina/ }).click();
+  await page.getByRole("button", { name: "Lubina, 1 captura" }).click();
+  await dialog.getByRole("link", { name: "Ver su ficha" }).click();
+  await page.waitForURL("**/bestiary/dicentrarchus-labrax");
   await expect(fact(page, "Veces pescada")).toHaveText("1");
   await expect(fact(page, "Récord de talla")).toHaveText("42,5 cm");
   await expect(fact(page, "Récord de peso")).toContainText("Sin apuntar");

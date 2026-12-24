@@ -76,7 +76,7 @@ export function AdjustEnds({
     const { x, y } = ends[active];
     const side =
       (magnifierSide / zoom) * (width / (box.current?.clientWidth || width));
-    context.fillStyle = "#15324a";
+    context.fillStyle = "#0f2836";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(
       photo,
@@ -96,7 +96,7 @@ export function AdjustEnds({
   return (
     <div
       ref={box}
-      className="relative mx-auto touch-none overflow-hidden rounded-2xl bg-sand-2 select-none"
+      className="relative mx-auto touch-none overflow-hidden rounded-2xl bg-line select-none"
       style={{
         aspectRatio: `${width} / ${height}`,
         width: `min(100%, ${(56 * width) / height}dvh)`,
@@ -121,11 +121,7 @@ export function AdjustEnds({
           <polygon points={outline} />
           <path d={line} />
         </g>
-        <polygon
-          points={outline}
-          className="stroke-turquoise"
-          strokeWidth="3"
-        />
+        <polygon points={outline} className="stroke-teal" strokeWidth="3" />
         <path d={line} className="stroke-white" strokeWidth="3" />
       </svg>
 
@@ -151,13 +147,13 @@ export function AdjustEnds({
             onKeyDown(event, i);
           }}
           onBlur={() => setActive(undefined)}
-          className="absolute flex size-13 -translate-1/2 cursor-grab touch-none items-center justify-center rounded-full border-3 border-white bg-coral/15 shadow-[0_0_0_2px_var(--color-deep)] active:cursor-grabbing"
+          className="absolute flex size-13 -translate-1/2 cursor-grab touch-none items-center justify-center rounded-full border-3 border-white bg-coral/15 shadow-[0_0_0_2px_--theme(--color-deep)] active:cursor-grabbing"
           style={{
             left: `${(100 * ends[i].x) / width}%`,
             top: `${(100 * ends[i].y) / height}%`,
           }}
         >
-          <span className="size-1.5 rounded-full bg-white shadow-[0_0_0_1.5px_var(--color-deep)]" />
+          <span className="size-1.5 rounded-full bg-white shadow-[0_0_0_1.5px_--theme(--color-deep)]" />
         </button>
       ))}
 
@@ -175,7 +171,7 @@ export function AdjustEnds({
             height={2 * magnifierSide}
             className="size-full"
           />
-          <span className="absolute inset-0 m-auto size-2.5 rounded-full border-2 border-white shadow-[0_0_0_1.5px_var(--color-deep)]" />
+          <span className="absolute inset-0 m-auto size-2.5 rounded-full border-2 border-white shadow-[0_0_0_1.5px_--theme(--color-deep)]" />
         </div>
       )}
     </div>
