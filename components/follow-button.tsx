@@ -21,6 +21,7 @@ export function FollowButton({ username, isFollowed }: FollowButtonProps) {
     <Button
       size="sm"
       variant={followed ? "secondary" : "primary"}
+      className="max-[22rem]:[&>svg]:hidden"
       onClick={() =>
         startTransition(async () => {
           setFollowed(!followed);

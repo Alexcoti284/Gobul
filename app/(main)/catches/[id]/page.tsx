@@ -62,7 +62,7 @@ export default async function CatchPage({
   const row = { catchId: id, isMine: c.isMine };
 
   return (
-    <div className="mx-auto max-w-2xl lg:max-w-none">
+    <div className="mx-auto w-full max-w-2xl lg:max-w-none">
       {c.isMine ? (
         <BackLink href={`/bestiary/${c.speciesId}`}>{name}</BackLink>
       ) : (

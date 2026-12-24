@@ -39,7 +39,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
   const { weeks } = await getStreak(user.id, user.id, await getTimeZone());
 
   return (
-    <div className="mx-auto max-w-2xl lg:max-w-none">
+    <div className="mx-auto w-full max-w-2xl lg:max-w-none">
       {trip.isMine ? (
         <BackLink href="/trips">{t("trip.title")}</BackLink>
       ) : (

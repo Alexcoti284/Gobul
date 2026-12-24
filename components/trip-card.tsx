@@ -18,7 +18,7 @@ export function TripCard({ trip }: { trip: TripSummary }) {
       <Day date={trip.startedAt} />
       <span className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
         <span className="flex items-center gap-2">
-          <span className="min-w-0 truncate font-bold">
+          <span className="min-w-0 font-bold">
             <SpotName spot={trip.spot} />
           </span>
           {!trip.isPublic && (
