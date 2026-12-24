@@ -69,7 +69,10 @@ export default async function LandingPage() {
               />
             </Afloat>
             <div className="relative mx-auto max-w-[74rem] px-4 pt-[calc(5rem+2.5svh)] lg:px-10">
-              <h1 className="text-(length:--title) leading-[1.04]">
+              <h1
+                data-words
+                className="w-fit text-(length:--title) leading-[1.04]"
+              >
                 {t.rich("title", {
                   line: (text) => (
                     <span className="block">
@@ -78,7 +81,10 @@ export default async function LandingPage() {
                   ),
                 })}
               </h1>
-              <div className="mt-6 flex gap-3 sm:gap-4 lg:mt-9">
+              <div
+                data-words
+                className="mt-6 flex gap-3 sm:w-fit sm:gap-4 lg:mt-9"
+              >
                 {user ? (
                   <Button size="lg" asChild>
                     <Link href="/feed">{t("enter")}</Link>

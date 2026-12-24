@@ -263,7 +263,14 @@ export function createSurface({
     };
 
     // ---- The gulls, only by day ----
-    const birds = crowd(meshOf(coast, "gull").geometry, "gull", shared, 5);
+    // Where each one starts its round. In the picture, none is behind the text.
+    const rounds = [0, 1.35, 0.26, 4.05, 5.4];
+    const birds = crowd(
+      meshOf(coast, "gull").geometry,
+      "gull",
+      shared,
+      rounds.length,
+    );
     coast.getObjectByName("gull")!.visible = false;
     groups.gulls.add(birds.mesh);
     const [matrix, spin] = [new THREE.Matrix4(), new THREE.Quaternion()];
@@ -271,8 +278,8 @@ export function createSurface({
     steps.gulls = (t) => {
       birds.mesh.visible = !space.isNight;
       if (space.isNight) return;
-      for (let i = 0; i < 5; i++) {
-        const a = t * (0.15 + i * 0.012) + i * 1.35;
+      rounds.forEach((start, i) => {
+        const a = t * (0.15 + i * 0.012) + start;
         const wide = 4.6 + i * 1.1;
         at.set(
           Math.cos(a) * wide - 1.4 + i * 0.7,
@@ -295,8 +302,14 @@ export function createSurface({
           -0.2,
           0.4,
         );
-        birds.swim.setXYZW(i, t * 9 + i * 2, 0.12 + effort * 0.7, 0, 1);
-      }
+        birds.swim.setXYZW(
+          i,
+          t * 9 + i * 2,
+          0.12 + effort * 0.7,
+          0,
+          space.isClear(at, 36),
+        );
+      });
       birds.mesh.instanceMatrix.needsUpdate = birds.swim.needsUpdate = true;
     };
   }
