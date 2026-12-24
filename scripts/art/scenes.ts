@@ -29,7 +29,7 @@ import {
   type Point,
 } from "./kit";
 import { bream, salema, sardine } from "./fish";
-import { lureModel, rodModel } from "./models";
+import { rodModel } from "./models";
 import { boat, chest, kelp, starfish } from "./props";
 import {
   blob,
@@ -135,8 +135,9 @@ export function sand(
   );
 }
 
-/** Goes from x = 0 to the right, over the water. */
-export function pier(length: number, width = 1.5) {
+/** Goes from x = 0 to the right, over the water. "first" is the first pair of
+ *  posts: on land there are none. */
+export function pier(length: number, width = 1.5, first = 0) {
   const planks = Math.round(length / 0.34);
   const random = randomFrom(9);
   return [
@@ -154,7 +155,7 @@ export function pier(length: number, width = 1.5) {
         side * width * 0.36,
       ),
     ),
-    ...Array.from({ length: Math.floor(length / 1.7) + 1 }, (_, i) =>
+    ...Array.from({ length: Math.floor(length / 1.7) + 1 - first }, (_, i) =>
       [-1, 1].map((side) =>
         tower(
           [
@@ -163,7 +164,7 @@ export function pier(length: number, width = 1.5) {
           ],
           7,
           mix(c.woodDark, "#6d5241", random()),
-        ).move(0.2 + i * 1.7, 0, side * width * 0.5),
+        ).move(0.2 + (first + i) * 1.7, 0, side * width * 0.5),
       ),
     ).flat(),
   ];
@@ -264,6 +265,7 @@ type Place = {
   /** They shine at night, when they are lit. */
   lights?: { shape: Shape; at: Point; reach: number }[];
   water?: boolean; // under the sea
+  fish?: Shape[]; // without a shadow, which on a rock looks like a stain
   camera: {
     size: number;
     at: Point;
@@ -324,14 +326,12 @@ const places: Record<string, () => Promise<Place> | Place> = {
           ],
           6,
         ),
-        ...pier(3, 0.8).map((shape) =>
-          shape.scale(0.8).turn(0, -72).move(6.2, 0, -4.7),
+        ...pier(3, 0.8, 1).map((shape) =>
+          shape.scale(0.8).turn(0, 8).move(9.5, 0, -6.2),
         ),
-        ...placed(boat(), 1.2, 0.02, -2.6, 0.62).map((shape) =>
-          shape.turn(0, 0),
-        ),
-        rock(3, [1.8, 1, 1.4]).move(-3.2, 0, -5.4),
-        rock(5, [1, 0.7, 0.9]).move(-1.9, 0, -5.9),
+        ...placed(boat(), -3.4, 0.02, -12.4, 0.8),
+        rock(3, [1.8, 1, 1.4]).move(-8.4, 0, -10.4),
+        rock(5, [1, 0.7, 0.9]).move(-7.1, 0, -10.9),
         cloud(3, 1.3).move(-13, 5.2, -24),
         cloud(7, 1).move(13.5, 5.6, -24),
         cloud(9, 0.7).move(1.5, 6, -28),
@@ -393,7 +393,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
         ...barrel().map((shape) => shape.move(8.6, 0.68, -2.5)),
         ...crate(0.6).map((shape) => shape.turn(0, 20).move(7.6, 0.68, -2.4)),
         ...boat().map((shape) =>
-          shape.scale(0.86).turn(0, 8).move(4.4, 0.05, 0.7),
+          shape.scale(0.86).turn(0, 8).move(-0.95, 0.05, -4.7),
         ),
         ...lantern().map((shape) => shape.move(2.5, 0.68, -1)),
         rock(4, [1.6, 0.9, 1.3]).move(-3.6, 0, -4.6),
@@ -499,6 +499,8 @@ const places: Record<string, () => Promise<Place> | Place> = {
         rock(9, [2, 1.1, 1.7], "#675f73", "#9d8f9b").move(3, 0, -2.6),
         starfish(0.34).move(2, 0.16, -0.6),
         starfish(0.24, "#c9675a").move(4.9, 0.2, -1.2),
+      ],
+      fish: [
         fishAlone.scale(0.95).turn(0, 160, 4).move(2.7, 2.4, -3.2),
         ...school(salema(), 6, 0.42, [5.4, 3.6, -5.6], [3, 1.4, 1.6], -16),
         ...school(sardine(), 18, 0.32, [0.8, 3.5, -8], [5.6, 1.9, 3], 14),
@@ -516,7 +518,6 @@ const places: Record<string, () => Promise<Place> | Place> = {
         { seed: 6, size: [4.2, 1, 3], at: [10.6, 0, -1.4] },
         { seed: 9, size: [5, 1.2, 3.4], at: [-3.2, 0, -8.5] },
         { seed: 14, size: [7, 1.9, 5], at: [14.8, 0, -9] },
-        { seed: 17, size: [2.6, 0.55, 2], at: [6.4, 0, 3.4] },
         { seed: 19, size: [4.4, 1, 3.2], at: [-10.5, 0, -3] },
         { seed: 23, size: [7, 1.7, 5], at: [-15, 0, -11] },
       ],
@@ -527,7 +528,6 @@ const places: Record<string, () => Promise<Place> | Place> = {
       [10.6, -1.4, 5.7, 4.2],
       [-3.2, -8.5, 6.6, 4.8],
       [14.8, -9, 8.8, 6.6],
-      [6.4, 3.4, 3.8, 3],
       [-10.5, -3, 5.9, 4.6],
       [-15, -11, 8.8, 6.6],
     ].map(([x, z, w, d], i) => {
@@ -547,7 +547,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
     const pins = [
       [2.7, -3.4, 0.72],
       [10.4, -1.2, 0.58],
-      [6.4, 3.4, 0.5],
+      [-2.2, -8.3, 0.62],
     ].map(([x, z, size]) => ({ x, y: on(x, z) + 0.02, z, size }));
     return {
       shapes: [
@@ -571,8 +571,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
           [14, -8.4, 1],
           [15.6, -9.2, 1.1],
         ]),
-        ...placed(boat(), 0.2, 0.05, 1.8, 0.4),
-        ...placed(buoy(), 8.4, 0.05, 1.6, 0.42),
+        ...placed(boat(), -3.4, 0.05, -3.9, 0.44),
       ],
       lights: pins.map(({ x, y, z, size }) => ({
         shape: ball(0.37, 1, warm)
@@ -603,12 +602,12 @@ const places: Record<string, () => Promise<Place> | Place> = {
         0.02,
       ).move(-15.4 + i * 0.75, 0, -1.4),
     );
-    const floor = Array.from({ length: 12 }, (_, i) =>
+    const floor = Array.from({ length: 13 }, (_, i) =>
       box(
         [42, 0.1, 0.435],
         mix(c.wood, "#cfae83", randomFrom(i + 7)()),
         0.02,
-      ).move(3, -0.1, -1.1 + i * 0.44),
+      ).move(3, -0.1, -1.54 + i * 0.44),
     );
     const rods = await Promise.all(
       [0, 1, 2, 3].map(async (i) =>
@@ -628,10 +627,8 @@ const places: Record<string, () => Promise<Place> | Place> = {
         ...placed(tackle(), 3.3, 0, 0.1, 0.86).map((shape) => shape),
         ...placed(tackle(), 11.2, 0, 0, 0.7),
         ...barrel().map((shape) => shape.scale(1.35).move(5.5, 0, -0.35)),
-        (await lureModel()).scale(0.95).turn(0, 30, 80).move(4.9, 0.16, 1.0),
-        (await lureModel()).scale(0.8).turn(0, -30, 80).move(1.9, 0.14, 1.1),
         ...crate(0.9).map((shape) => shape.turn(0, -14).move(-0.4, 0, -0.5)),
-        ...placed(buoy(), -0.4, 1.0, -0.5, 0.5),
+        ...placed(buoy(), -0.4, 0.87, -0.5, 0.5),
         box([5.2, 0.12, 0.4], c.woodDark, 0.03).move(-6.4, 2.2, -1.2),
         ...[-8, -6.9, -5.6, -4.6].flatMap((x, i) =>
           crate(0.42 + (i % 2) * 0.1).map((shape) =>
@@ -666,7 +663,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
             -5.5 + Math.sin(i * 2) * 0.5,
           ),
         ),
-        ...placed(buoy(), -4.4, 0, -2.4, 0.6),
+        ...placed(buoy(), -6.5, 0, -13.1, 0.85),
         ...placed(lighthouse(), 12.6, 0.1, -6.4, 1.9),
         cloud(4, 1.2).move(-11, 5.6, -24),
         cloud(6, 0.8).move(1, 6, -28),
@@ -727,15 +724,15 @@ const places: Record<string, () => Promise<Place> | Place> = {
         ...placed(cup(), 4.6, 2.72, -4.4, 0.62),
         ...placed(cup("#c3d0d6", "#8fa1ab"), 2.4, 1.92, -4.4, 0.48),
         ...placed(cup("#cf9264", "#a56b45"), 6.8, 1.42, -4.4, 0.42),
-        rock(4, [1.4, 0.8, 1.1]).move(9, 0, -3),
-        rock(2, [1.2, 0.7, 1]).move(0, 0, -2.6),
-        ...placed(buoy(), 9.8, 0, -5.4, 0.6),
+        rock(4, [1.4, 0.8, 1.1]).move(10, 0, -7),
+        rock(2, [1.2, 0.7, 1]).move(-3.6, 0, -9.6),
+        ...placed(buoy(), -1.4, 0, -11, 0.8),
         cloud(8, 1.2).move(-10, 5.2, -24),
         cloud(3, 0.9).move(14, 5.6, -24),
       ],
       lights: [
         {
-          shape: ball(0.13, 0, warm).scale(0.6).move(9.8, 0.63, -5.4),
+          shape: ball(0.13, 0, warm).scale(0.8).move(-1.4, 0.84, -11),
           at: [4.4, 4.4, -2.2],
           reach: 7,
         },
@@ -864,9 +861,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
         [0.09],
         6,
         c.woodDark,
-      )
-        .turn(0, angle)
-        .move(5.4, 0.05, -2.6),
+      ).turn(0, angle),
     );
     const flame = [
       tower(
@@ -887,7 +882,9 @@ const places: Record<string, () => Promise<Place> | Place> = {
         6,
         "#ffd98a",
       ).move(0.03, 0, 0.13),
-    ].map((shape) => shape.move(5.4, 0.05, -2.6));
+    ];
+    const fire: Point = [6.9, 0.1, -6.6];
+    const [lit] = placed(flame[1].copy(), ...fire, 1.4);
     return {
       shapes: [
         sand([60, 17], { low: "#c9b48c", high: "#eadbb8" }).move(0, 0, 6),
@@ -901,17 +898,16 @@ const places: Record<string, () => Promise<Place> | Place> = {
         ...coast(12),
         ...umbrella(8.4, -2.6, c.coral, c.cream),
         ...umbrella(1.7, -3.4, c.teal, c.cream),
-        ...logs,
-        ...flame,
-        box([0.7, 0.42, 0.44], c.blue, 0.05).move(7.3, 0, -1.9),
-        box([0.74, 0.12, 0.48], c.cream, 0.03).move(7.3, 0.42, -1.9),
+        ...placed([...logs, ...flame], ...fire, 1.35),
+        box([0.8, 0.48, 0.5], c.blue, 0.05).move(8.7, 0.14, -5),
+        box([0.85, 0.14, 0.55], c.cream, 0.03).move(8.7, 0.62, -5),
         ...boat().map((shape) =>
           shape.scale(0.8).turn(0, 24, 9).move(11.6, 0.35, -3.8),
         ),
         tube(
           [
-            [4.1, 0.14, -1.5],
-            [5.2, 0.14, -1.1],
+            [5, 0.32, -5.8],
+            [6.1, 0.32, -5.3],
           ],
           [0.16],
           8,
@@ -922,9 +918,7 @@ const places: Record<string, () => Promise<Place> | Place> = {
         cloud(4, 1.2).move(-12, 4.9, -24),
         cloud(6, 0.8).move(12, 5.4, -28),
       ],
-      lights: [
-        { shape: flame[1].copy().scale(1.01), at: [5.4, 0.9, -2.2], reach: 7 },
-      ],
+      lights: [{ shape: lit, at: [6.9, 1.2, -6], reach: 7 }],
       camera: { size: 5.6, at: [2.8, 1.7, -3], side: -6, above: 9, fov: 24 },
       haze: [14, 58],
     };
@@ -1012,7 +1006,7 @@ export const placeNames = Object.keys(places);
 
 const built = new Map<
   string,
-  Promise<{ place: Place; mesh: THREE.Object3D }>
+  Promise<{ place: Place; mesh: THREE.Object3D; fish: THREE.Object3D }>
 >();
 const build = (name: string) => {
   if (!built.has(name))
@@ -1026,7 +1020,7 @@ const build = (name: string) => {
           ground: false,
           rays: 72,
         });
-        return { place, mesh };
+        return { place, mesh, fish: part("fish", [0, 0, 0], place.fish ?? []) };
       })(),
     );
   return built.get(name)!;
@@ -1039,17 +1033,18 @@ export async function drawPlace(
   width: number,
   height: number,
 ) {
-  const { place, mesh } = await build(name);
+  const { place, mesh, fish } = await build(name);
   const { sky, haze } = airs[place.water ? (`${mood}Water` as const) : mood];
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(haze, ...place.haze);
   scene.add(lightsOf(mood, place.water));
-  mesh.traverse((node) => {
-    if (!(node instanceof THREE.Mesh)) return;
-    node.material = facets;
-    node.castShadow = node.receiveShadow = true;
-  });
-  scene.add(mesh);
+  for (const object of [mesh, fish])
+    object.traverse((node) => {
+      if (!(node instanceof THREE.Mesh)) return;
+      node.material = facets;
+      node.castShadow = node.receiveShadow = object === mesh;
+    });
+  scene.add(mesh, fish);
   if (mood === "dark" && place.lights)
     for (const { shape, at, reach } of place.lights) {
       scene.add(
