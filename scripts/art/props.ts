@@ -150,6 +150,46 @@ export const zed = (size = 0.17, color = "#8fc3d4") =>
     color,
   );
 
+/** A heap of coins, with some pearls among them. */
+function treasure() {
+  const random = randomFrom(8);
+  const [wide, deep] = [0.7, 0.42];
+  const height = (x: number, z: number) =>
+    0.24 * Math.max(0, 1 - (x / wide) ** 2 - (z / deep) ** 2) ** 0.7 - 0.03;
+  // Spread around, from the middle to the edge.
+  const spot = (i: number, count: number) => {
+    const [turn, r] = [i * 2.4, Math.sqrt((i + 0.4) / count) * 0.86];
+    return [Math.cos(turn) * r * wide, Math.sin(turn) * r * deep];
+  };
+  const coins = Array.from({ length: 24 }, (_, i) => {
+    const [x, z] = spot(i, 24);
+    return slab(disc(0.125, 8), 0.04, i % 4 ? "#ecc161" : "#d8a045")
+      .turn(-90, random() * 90)
+      .turn((z / deep) * 34 + (random() - 0.5) * 26, 0, (x / wide) * -30)
+      .move(x, height(x, z) + 0.02, z);
+  });
+  const pearls = [3, 8, 13, 17, 22].map((i) => {
+    const [x, z] = spot(i, 24);
+    return ball(0.075 + random() * 0.02, 1, pearl).move(
+      x + 0.05,
+      height(x, z) + 0.08,
+      z + 0.03,
+    );
+  });
+  const heap = tower(
+    [
+      { y: -0.06, x: wide, z: deep },
+      { y: 0.07, x: wide * 0.8, z: deep * 0.8 },
+      { y: 0.18, x: wide * 0.4, z: deep * 0.4 },
+    ],
+    10,
+    "#c98f3b",
+  );
+  // It covers what shines through the crack when the lid moves.
+  const base = box([wide * 2 - 0.04, 0.05, deep * 2 - 0.02], "#b98032", 0.01);
+  return [base, heap, ...coins, ...pearls];
+}
+
 /** The lid opens from behind. */
 export function chest() {
   const [w, h, d] = [1.5, 0.62, 0.96];
@@ -190,46 +230,13 @@ export function chest() {
     [0, h - 0.02, 0],
     [box([w - 0.16, 0.05, d - 0.16], "#ffe9a8", 0.01)],
   );
-  const pearls = part(
-    "pearls",
-    [0, h - 0.06, 0],
-    Array.from({ length: 9 }, (_, i) => {
-      const random = randomFrom(i + 3);
-      return ball(0.1 + random() * 0.05, 0, i % 3 ? pearl : "#f0c663").move(
-        (random() - 0.5) * 1.1,
-        random() * 0.06,
-        (random() - 0.5) * 0.6,
-      );
-    }),
-  );
+  const pearls = part("pearls", [0, h, 0], treasure());
   return part(
     "chest",
     [0, 0, 0],
     [],
     [part("body", [0, 0, 0], [...planks, ...bands], [lid, inside, pearls])],
   );
-}
-
-/** A stone with the bottom under the ground. */
-export function rock(
-  seed: number,
-  [width, height, depth]: Point,
-  color = "#6f6a78",
-  top = "#8f8b94",
-) {
-  const random = randomFrom(seed);
-  const spin = random() * 360;
-  return ball(0.5, 1)
-    .each((point) => {
-      const key = Math.round(point.x * 90 + point.y * 170 + point.z * 310);
-      point.multiplyScalar(0.86 + randomFrom(key + seed * 31)() * 0.3);
-      // Flat sides, as if it had been cut.
-      point.y = Math.min(point.y, 0.42);
-    })
-    .turn(0, spin)
-    .scale(width, height, depth)
-    .move(0, height * 0.22, 0)
-    .paint((_, normal) => mix(color, top, normal.y * 0.9 + 0.1), 0.06, seed);
 }
 
 /** A ribbon of seaweed, about one unit tall. It waves in the scene. */
@@ -410,4 +417,25 @@ export function boat() {
     ...fender(-0.95),
     ...fender(0.55),
   ];
+}
+
+export function rock(
+  seed: number,
+  [width, height, depth]: Point,
+  color = "#6f6a78",
+  top = "#8f8b94",
+) {
+  const random = randomFrom(seed);
+  const spin = random() * 360;
+  return ball(0.5, 1)
+    .each((point) => {
+      const key = Math.round(point.x * 90 + point.y * 170 + point.z * 310);
+      point.multiplyScalar(0.86 + randomFrom(key + seed * 31)() * 0.3);
+      // Flat sides, as if it had been cut.
+      point.y = Math.min(point.y, 0.42);
+    })
+    .turn(0, spin)
+    .scale(width, height, depth)
+    .move(0, height * 0.22, 0)
+    .paint((_, normal) => mix(color, top, normal.y * 0.9 + 0.1), 0.06, seed);
 }

@@ -3,23 +3,38 @@
 import * as THREE from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 
+import type { ModelName } from "@/lib/landing/actors";
 import {
+  LOW,
   panoramas,
   stages,
+  START,
   type Mood,
   type PanoramaName,
   type StageName,
 } from "@/lib/landing/layout";
-import { createWorld, type ModelName, type Page } from "@/lib/landing/world";
+import type { Page } from "@/lib/landing/space";
+import { createWorld } from "@/lib/landing/world";
 import { markerRows } from "@/lib/measure/reference";
 
 import { shadeBody } from "./cast";
 import { cranc } from "./characters/cranc";
 import { gobul } from "./characters/gobul";
+import { pop } from "./characters/pop";
 import { disc, heart } from "./face";
+import {
+  bass,
+  bream,
+  jellyfish,
+  mackerel,
+  ray,
+  salema,
+  sardine,
+  sunfish,
+} from "./fish";
 import { hats } from "./hats";
-import { colors as c, lighthouse, pin, placed, tackle } from "./icons";
-import { box, mix, part, shadeCorners, slab, tower, tube } from "./kit";
+import { colors as c, pin, placed, tackle } from "./icons";
+import { box, mix, part, shadeCorners, slab, tube, type Shape } from "./kit";
 import {
   kingfishModel,
   lureModel,
@@ -27,25 +42,30 @@ import {
   troutModel,
   wormModel,
 } from "./models";
-import { boat, chest, float, kelp, rock, starfish } from "./props";
-import { cloud, hill, pine } from "./scenes";
+import { boat, chest, float, kelp, starfish } from "./props";
+import { amphora, buried, coast, ledge, reefs } from "./shore";
 import { createRenderer, lights, lookAt } from "./stage";
 
-const lantern = () => [
-  tube(
+/** Hangs from a hook, so it swings with the boat. */
+const lantern = () =>
+  part(
+    "lantern",
+    [-1.7, 1.66, -0.1],
     [
-      [0, 0, 0],
-      [0, 1.02, 0],
-      [0.16, 1.1, 0],
-      [0.16, 0.98, 0],
+      tube(
+        [
+          [0, 0.02, 0],
+          [0, -0.07, 0],
+        ],
+        [0.012],
+        4,
+        c.navy,
+      ),
+      box([0.2, 0.05, 0.2], c.navy, 0.015).move(0, -0.11, 0),
+      box([0.2, 0.05, 0.2], c.navy, 0.015).move(0, -0.35, 0),
     ],
-    [0.032, 0.028, 0.02, 0.012],
-    6,
-    c.woodDark,
-  ),
-  box([0.2, 0.05, 0.2], c.navy, 0.015).move(0.16, 0.94, 0),
-  box([0.2, 0.05, 0.2], c.navy, 0.015).move(0.16, 0.7, 0),
-];
+    [part("glass", [0, -0.3, 0], [box([0.15, 0.2, 0.15], "#ffdf96", 0.02)])],
+  );
 
 /** A plank that hangs from the line, with the marker of the app and the size of
  *  the fish that lies on it. */
@@ -154,21 +174,30 @@ const hook = () =>
     "#aebdc4",
   );
 
-const stone = ["#5f5568", "#a3929b"] as const;
-
 /** Everything that the scene needs, already shaded. */
 const models: Record<
   ModelName,
   () => THREE.Object3D | Promise<THREE.Object3D>
 > = {
   boat() {
+    const pole = tube(
+      [
+        [0, 0, 0],
+        [0, 1.02, 0],
+        [0.16, 1.1, 0],
+        [0.16, 0.98, 0],
+      ],
+      [0.032, 0.028, 0.02, 0.012],
+      6,
+      c.woodDark,
+    );
     const hull = part(
       "hull",
       [0, 0, 0],
       [
         ...boat(),
         ...placed(tackle(), -1.42, 0.3, 0.12, 0.36),
-        ...lantern().map((shape) => shape.move(-1.86, 0.66, -0.1)),
+        pole.move(-1.86, 0.66, -0.1),
       ],
     );
     shadeCorners(hull, { ground: false, strength: 0.45 });
@@ -176,15 +205,7 @@ const models: Record<
       "boat",
       [0, 0, 0],
       [],
-      [
-        hull,
-        part(
-          "glass",
-          [-1.7, 1.41, -0.1],
-          [box([0.15, 0.2, 0.15], "#ffdf96", 0.02)],
-        ),
-        part("float", [0, 0, 0], float()),
-      ],
+      [hull, lantern(), part("float", [0, 0, 0], float())],
     );
   },
 
@@ -204,59 +225,7 @@ const models: Record<
     return shadeCorners(part("rod", [0, 0, 0], [rod]), { ground: false });
   },
 
-  coast() {
-    const land = [
-      hill(2, [15, 3, 7]).move(-15, 0, -27),
-      hill(3, [11, 1.9, 6]).move(-4.6, 0, -31),
-      hill(4, [17, 4.2, 8]).move(15, 0, -28),
-      hill(5, [12, 2.5, 6]).move(27, 0, -25),
-      hill(6, [14, 2.6, 7]).move(-29, 0, -26),
-      hill(12, [6.4, 1.15, 3.6]).move(-6.6, 0, -13),
-      ...placed(lighthouse(), -7.4, 0.86, -13.2, 1.3),
-      ...[
-        [-5.2, 0.7, -12.8, 0.9],
-        [-4.6, 0.5, -13.2, 0.75],
-        [-8.6, 0.6, -12.6, 0.8],
-      ].flatMap(([x, y, z, s], i) =>
-        pine(i + 3, s).map((shape) => shape.move(x, y, z)),
-      ),
-      rock(3, [1.2, 0.7, 0.9]).move(-3, 0, -11.4),
-    ];
-    const glass = tower(
-      [
-        { y: 1.525, x: 0.235 },
-        { y: 1.845, x: 0.235 },
-      ],
-      8,
-      "#ffdf96",
-      0.5,
-    ).scale(1.3);
-    return part(
-      "coast",
-      [0, 0, 0],
-      [],
-      [
-        shadeCorners(part("land", [0, 0, 0], land), {
-          ground: false,
-          reach: 1.4,
-          strength: 0.4,
-          rays: 90,
-        }),
-        part("glass", [-7.4, 0.86, -13.2], [glass]),
-        part(
-          "clouds",
-          [0, 0, 0],
-          [
-            cloud(3, 1.5).move(-17, 4.6, -25),
-            cloud(7, 1.1).move(1.5, 6.6, -27),
-            cloud(9, 0.8).move(12.5, 5.2, -25),
-            cloud(5, 1.2).move(25, 6.4, -26),
-            cloud(4, 1).move(-27, 6.6, -26),
-          ],
-        ),
-      ],
-    );
-  },
+  coast,
 
   lure: async () =>
     shadeCorners(part("lure", [0, 0, 0], [(await lureModel()).scale(1.55)]), {
@@ -288,11 +257,23 @@ const models: Record<
       reach: 0.5,
     }),
 
-  trout: async () =>
-    shadeCorners(part("trout", [0, 0, 0], [await troutModel()]), {
-      ground: false,
-      reach: 0.5,
-    }),
+  /** Those of the schools, those that go alone and those that bite. */
+  shoal: () =>
+    part(
+      "shoal",
+      [0, 0, 0],
+      [],
+      [
+        part("sardine", [0, 0, 0], [sardine()]),
+        part("mackerel", [0, 0, 0], [mackerel()]),
+        part("salema", [0, 0, 0], [salema()]),
+        part("sunfish", [0, 0, 0], [sunfish()]),
+        part("ray", [0, 0, 0], [ray()]),
+        part("jellyfish", [0, 0, 0], [jellyfish()]),
+        bass(),
+        bream(),
+      ],
+    ),
 
   board: () =>
     shadeCorners(part("board", [0, 0, 0], board()), {
@@ -302,47 +283,31 @@ const models: Record<
     }),
 
   reef() {
-    const ledge = [
-      rock(6, [3.4, 1.5, 2.2], ...stone).move(0.1, -0.42, 0),
-      rock(9, [2, 1.7, 1.8], ...stone).move(-1.7, -0.5, -0.4),
-      rock(14, [3.4, 2.6, 2.4], ...stone).move(-3.2, -1.1, -0.9),
-      rock(3, [1.3, 1, 1.2], ...stone).move(1.6, -0.45, 0.2),
-      rock(11, [4.6, 4.6, 3], ...stone).move(-5.4, -1.6, -1.2),
-      starfish(0.24, "#c9675a").turn(16, 0, -6).move(1.02, 0.2, 0.72),
-    ];
-    const left = [
-      rock(11, [5.4, 4.2, 3.4], ...stone).move(-1.6, 0, -1.4),
-      rock(4, [2.6, 1.9, 2.2], ...stone).move(1.5, 0, 0),
-      rock(8, [1.5, 0.8, 1.2], ...stone).move(3.1, 0, 0.9),
-    ];
-    const right = [
-      rock(14, [6, 5.2, 3.8], ...stone).move(2, 0, -1.8),
-      rock(6, [3, 2.3, 2.4], ...stone).move(-1.4, 0, -0.3),
-      rock(12, [1.3, 0.7, 1.1], ...stone).move(-3.2, 0, 0.8),
-    ];
-    const shade = { reach: 1.2, strength: 0.45, rays: 90 };
+    const { left, right } = reefs();
+    const shade = { reach: 1.2, strength: 0.34, rays: 90 };
+    const old = amphora().map((shape) =>
+      shape.turn(24, 0, 58).move(0.1, 0.12, 0),
+    );
     return part(
       "reef",
       [0, 0, 0],
       [],
       [
-        shadeCorners(part("ledge", [0, 0, 0], ledge), {
-          ...shade,
-          ground: false,
-        }),
-        shadeCorners(part("left", [0, 0, 0], left), shade),
-        shadeCorners(part("right", [0, 0, 0], right), shade),
         shadeCorners(
           part(
-            "pin",
+            "ledge",
             [0, 0, 0],
             [
-              pin()[0],
-              slab(disc(0.33, 10), 0.2, c.cream, 0.04).move(0, 1.36, 0.66),
+              ledge(),
+              starfish(0.22, "#c9675a").turn(8, 0, -4).move(-1.75, 0.56, 0.55),
             ],
           ),
-          { ground: false },
+          { ...shade, ground: false },
         ),
+        shadeCorners(part("left", [0, 0, 0], [left]), shade),
+        shadeCorners(part("right", [0, 0, 0], [right]), shade),
+        shadeCorners(part("pin", [0, 0, 0], pin()), { ground: false }),
+        part("amphora", [0, 0, 0], old),
         part(
           "starfish",
           [0, 0, 0],
@@ -351,6 +316,7 @@ const models: Record<
             starfish(0.2, "#c9675a").turn(0, 40, 0).move(0.62, 0.02, 0.3),
           ],
         ),
+        part("buried", [0, 0, 0], buried()),
       ],
     );
   },
@@ -373,6 +339,7 @@ const models: Record<
 
   chest: () => shadeBody(chest()),
   cranc: () => shadeBody(cranc()),
+  pop: () => shadeBody(pop()),
 };
 export const modelNames = Object.keys(models) as ModelName[];
 
@@ -453,6 +420,7 @@ const frames = { ...stages, ...panoramas };
 /** How far down each one is, from 0 to 1. */
 const depths: Record<Picture, number> = {
   sea: 0,
+  cape: 0,
   boat: 0,
   lure: 0.12,
   worm: 0.32,
@@ -463,7 +431,11 @@ const depths: Record<Picture, number> = {
 };
 export const pictureNames = Object.keys(depths) as Picture[];
 /** The second that looks best, if it is not the one of the greeting. */
-const moments: Partial<Record<Picture, number>> = { worm: 5.2, chest: 1.6 };
+const moments: Partial<Record<Picture, number>> = {
+  lure: 2.4,
+  worm: 2.4,
+  chest: 1.6,
+};
 
 export async function drawPicture(name: Picture, mood: Mood, pixels: number) {
   const world = createWorld();
@@ -496,36 +468,49 @@ export async function drawPicture(name: Picture, mood: Mood, pixels: number) {
   world.only(name);
   if (name === "boat") world.greet("hello");
   if (name === "chest") world.seeChest(true);
-  world.update(0);
-  world.update(moments[name] ?? 1.1);
 
-  const renderer = createRenderer(pixels * 2, (pixels * 2 * height) / width);
   // From above the water, from above the sand, or face to face.
   const eye =
     depth === 0
-      ? y - 0.62 * UNIT
+      ? y - LOW * UNIT
       : depth === 1
         ? y - 1.9 * UNIT
         : top + height / 2;
-  world.render(renderer, {
+  const view = {
     left,
     top,
     width,
     height,
-    eye: [page.width / 2, eye],
-  });
+    eye: [page.width / 2, eye] as [number, number],
+  };
+  world.update(0, view);
+  world.update(moments[name] ?? START, view);
+  const renderer = createRenderer(pixels * 2, (pixels * 2 * height) / width);
+  world.render(renderer, view);
 
   return copy(renderer, pixels, Math.round((pixels * height) / width));
 }
 
-/** One model alone, for the page of credits. */
-export async function drawModel(
-  name: ModelName,
-  width: number,
-  height: number,
-) {
-  const object = (await build(name)).clone();
-  object.rotation.set(...turned[name]!);
+const originals: Record<string, () => Promise<THREE.Object3D>> = {
+  kingfish: async () => turned(await kingfishModel(), 0, -0.4),
+  trout: async () => turned(await troutModel(), 0, -0.4),
+  "fishing-rod": async () =>
+    turned((await rodModel()).scale(1.25, 2.75, 1.25), 0, 0.3, -1.25),
+  lure: async () => turned((await lureModel()).scale(1.55), 0, 0.5, 1.35),
+  worm: async () => turned((await wormModel()).turn(78), 0),
+};
+function turned(shape: Shape, ...[x, y = 0, z = 0]: number[]) {
+  const model = shadeCorners(part("model", [0, 0, 0], [shape]), {
+    ground: false,
+    reach: 0.5,
+  });
+  model.rotation.set(x, y, z);
+  return model;
+}
+
+/** A model of someone else alone, for the page of credits. */
+export async function drawModel(name: string, width: number, height: number) {
+  const object = await originals[name]();
   const scene = new THREE.Scene();
   scene.add(lights(), object);
   const bounds = new THREE.Box3().setFromObject(object);
@@ -537,16 +522,8 @@ export async function drawModel(
   );
   const renderer = createRenderer(width * 2, height * 2);
   renderer.render(scene, camera);
-  const element = copy(renderer, width, height);
-  return element;
+  return copy(renderer, width, height);
 }
-const turned: Partial<Record<ModelName, [number, number, number]>> = {
-  kingfish: [0, -0.4, 0],
-  trout: [0, -0.4, 0],
-  "fishing-rod": [0, 0.3, -1.25],
-  lure: [0, 0.5, 1.35],
-  worm: [0, 0, 0],
-};
 
 /** The drawing at half its size, which softens the edges. */
 function copy(renderer: THREE.WebGLRenderer, width: number, height: number) {

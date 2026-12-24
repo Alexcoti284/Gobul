@@ -76,8 +76,6 @@
     "logText": "Apunta la salida, el equipo y cada captura paso a paso. Solo hacen falta la especie y la fecha; lo demás puede esperar.",
     "streakTitle": "Vuelve cada semana y abre cofres",
     "streakText": "Una salida o una captura mantiene la racha toda la semana, y si un fin de semana no puedes, te espera. Por el camino hay cofres con sombreros y colores para tu siluro. Todo gratis.",
-    "crewTitle": "Te esperan en la orilla",
-    "crewText": "Gobul, Gavina, Pop y Cranc te acompañan en cada salida.",
     "models": "Créditos"
   },
   "auth": {
@@ -660,7 +658,7 @@
   },
   "credits": {
     "title": "Créditos",
-    "text": "Cinco modelos 3D de la portada son obra de otras personas. Gracias por compartirlos.",
+    "text": "Cinco modelos 3D de la app son obra de otras personas. Gracias por compartirlos.",
     "author": "Autoría",
     "license": "Licencia",
     "original": "Original",

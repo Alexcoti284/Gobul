@@ -6,7 +6,8 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { expect, it } from "vitest";
 
-import { createWorld, type Page } from "@/lib/landing/world";
+import type { Page } from "@/lib/landing/space";
+import { createWorld, type View } from "@/lib/landing/world";
 
 const [width, height] = [1280, 800];
 const page: Page = {
@@ -16,6 +17,7 @@ const page: Page = {
   ground: 5600,
   bottom: 5800,
   boxes: {
+    cape: { left: 60, top: 460, width: 240 },
     boat: { left: 340, top: 120, width: 600 },
     lure: { left: 100, top: 1100, width: 440 },
     worm: { left: 700, top: 1900, width: 440 },
@@ -24,6 +26,7 @@ const page: Page = {
     chest: { left: 640, top: 5000, width: 480 },
   },
   words: [{ left: 640, top: 1200, width: 480, bottom: 1500 }],
+  moon: { x: 1000, y: 160 },
 };
 
 async function load(file: string) {
@@ -53,10 +56,18 @@ it("moves every part of the landing without losing any", async () => {
   // Down to the bottom, where the chest opens.
   for (let t = 0; t <= 25; t += 0.5) {
     const top = t * 200;
-    const eye: [number, number] = [width / 2, top + height / 2];
+    const view: View = {
+      left: 0,
+      top,
+      width,
+      height,
+      eye: [width / 2, top + height / 2],
+      // A finger that comes and goes.
+      finger: t % 6 < 4 ? { x: 200 + t * 30, y: top + 400 } : undefined,
+    };
     world.seeChest(t > 20);
-    world.update(t, { top, height });
-    world.render(renderer, { left: 0, top, width, height, eye });
+    world.update(t, view);
+    world.render(renderer, view);
     scene.updateMatrixWorld(true);
     scene.traverse((node) => {
       const numbers = [...node.matrixWorld.elements];

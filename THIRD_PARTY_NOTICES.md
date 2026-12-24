@@ -33,8 +33,8 @@ SOFTWARE.
 ## 3D models
 
 They come from [Poly Pizza](https://poly.pizza) and are in `models/` as they were downloaded, with other file names. The
-home page uses adapted versions, in `public/models/`: softer colours, sharper facets and a few changes of shape. The
-rest of the scene, the characters, the scenery and the icons were made for this app.
+home page and the pictures of the app use adapted versions: softer colours, sharper facets and a few changes of shape.
+The rest of the scene, the characters, the scenery and the icons were made for this app.
 
 - [Kingfish](https://poly.pizza/m/e_Lkl7E-Tc8) by Poly by Google,
   [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), modified

@@ -6,19 +6,22 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import type { GestureName } from "@/lib/characters/gestures";
 import { smooth } from "@/lib/characters/rig";
 
-import type { StageName } from "./layout";
-import { createWorld, type ModelName, type Page } from "./world";
+import type { ModelName } from "./actors";
+import { LOW, START, type StageName } from "./layout";
+import type { Page } from "./space";
+import { createWorld, type View } from "./world";
 
 // The first screen, and what waits under the water.
 const surface: ModelName[] = ["boat", "gobul", "fishing-rod", "coast"];
 const depths: ModelName[] = [
   "lure",
   "worm",
+  "shoal",
   "kingfish",
-  "trout",
   "board",
   "reef",
   "kelp",
+  "pop",
   "chest",
   "cranc",
 ];
@@ -43,7 +46,7 @@ async function load(names: ModelName[]) {
   );
 }
 
-/** The page has boxes with data-stage, data-sea and data-ground, and shows its
+/** The page has boxes with data-stage, data-sea and data-moon, and shows its
  *  still pictures until "onShow" says which part is alive. */
 export async function run(
   root: HTMLElement,
@@ -81,13 +84,14 @@ export async function run(
       return { left, top: y - top, bottom: bottom - top, width };
     };
     const sea = rect(root.querySelector("[data-sea]")!);
+    const moon = rect(root.querySelector("[data-moon]")!);
     screen = canvas.clientHeight - MARGIN * 2;
     page = {
       width: root.clientWidth,
       height: screen,
       water: sea.top,
-      bottom: sea.bottom,
-      ground: rect(root.querySelector("[data-ground]")!).top,
+      ground: sea.bottom,
+      bottom: root.clientHeight,
       boxes: Object.fromEntries(
         [...root.querySelectorAll<HTMLElement>("[data-stage]")].map((box) => [
           box.dataset.stage as StageName,
@@ -95,6 +99,10 @@ export async function run(
         ]),
       ),
       words: [...root.querySelectorAll("[data-words]")].map(rect),
+      // By day it is not there.
+      moon: moon.width
+        ? { x: moon.left + moon.width / 2, y: (moon.top + moon.bottom) / 2 }
+        : undefined,
     };
     const [width, height] = [canvas.clientWidth, canvas.clientHeight];
     const most = Math.sqrt(PIXELS / (width * height));
@@ -111,21 +119,59 @@ export async function run(
     world.setMood(isDark ? "dark" : "light");
   };
   setMood();
-  dark.addEventListener("change", setMood, { signal });
-  const themes = new MutationObserver(setMood);
+  const turnTheme = () => {
+    setMood();
+    measure();
+  };
+  dark.addEventListener("change", turnTheme, { signal });
+  const themes = new MutationObserver(turnTheme);
   themes.observe(documentElement, { attributeFilter: ["data-theme"] });
 
-  // The point of view moves a little with the mouse.
+  // What the mouse or a finger touches, also while it moves the page. With the
+  // mouse, the point of view follows it a little.
+  let pointer: { x: number; y: number } | undefined;
   let [aim, lean] = [0, 0];
+  const feel = ({ clientX, clientY }: { clientX: number; clientY: number }) =>
+    (pointer = { x: clientX, y: clientY });
+  const leave = () => (pointer = undefined);
+  const passive = { signal, passive: true };
+  addEventListener("pointerdown", feel, passive);
   addEventListener(
     "pointermove",
-    ({ pointerType, clientX }) => {
-      if (pointerType === "mouse") aim = clientX / innerWidth - 0.5;
+    (event) => {
+      if (event.pointerType !== "mouse") return;
+      feel(event);
+      aim = event.clientX / innerWidth - 0.5;
     },
-    { signal, passive: true },
+    passive,
   );
+  addEventListener("touchmove", ({ touches }) => feel(touches[0]), passive);
+  addEventListener("touchend", leave, passive);
+  addEventListener("touchcancel", leave, passive);
+  documentElement.addEventListener("mouseleave", leave, passive);
 
   // ---- Each frame ----
+  const scrolled = () => -root.getBoundingClientRect().top;
+  /** What is seen now. At first the eye is just above the water, and then in
+   *  the middle. */
+  function look(): View {
+    const height = canvas.clientHeight;
+    const scroll = scrolled();
+    const down = smooth(Math.min(1, Math.max(0, scroll) / (screen * 0.9)));
+    const low = page.water - LOW * world.unit;
+    return {
+      left: 0,
+      top: Math.max(0, Math.min(page.bottom - height, scroll - MARGIN)),
+      width: page.width,
+      height,
+      eye: [
+        page.width * (0.5 + lean * 0.09),
+        low + (scroll + screen / 2 - low) * down,
+      ],
+      finger: pointer && { x: pointer.x, y: pointer.y + scroll },
+    };
+  }
+
   const start = performance.now();
   let last = start;
   let [frames, spent] = [0, 0];
@@ -135,25 +181,10 @@ export async function run(
     last = now;
     lean += (aim - lean) * Math.min(1, lapse / 250);
 
-    const height = canvas.clientHeight;
-    const scroll = -root.getBoundingClientRect().top;
-    const top = Math.max(0, Math.min(page.bottom - height, scroll - MARGIN));
-    canvas.style.transform = `translate3d(0, ${top}px, 0)`;
-    // At first the eye is just above the water, and then in the middle.
-    const down = smooth(Math.min(1, Math.max(0, scroll) / (screen * 0.9)));
-    const view = {
-      left: 0,
-      top,
-      width: page.width,
-      height,
-      eye: [
-        page.width * (0.5 + lean * 0.09),
-        scroll + screen * (0.7 - down * 0.2),
-      ] as [number, number],
-    };
-    const chest = page.boxes.chest;
-    world.seeChest(!!chest && scroll + screen * 0.55 > chest.top);
-    world.update((now - start) / 1000, view);
+    const view = look();
+    world.seeChest(scrolled() + screen > page.ground + 40);
+    canvas.style.transform = `translate3d(0, ${view.top}px, 0)`;
+    world.update(START + (now - start) / 1000, view);
     world.render(renderer, view);
     adapt(lapse);
   }
@@ -186,9 +217,9 @@ export async function run(
     },
     { signal },
   );
-  // Goes on from the gesture of the still picture.
-  world.update(0);
-  world.greet("hello", 1, 1.1);
+  // Goes on from the moment of the still pictures.
+  world.greet("hello");
+  world.update(START, look());
   const watcher = new IntersectionObserver(([{ isIntersecting }]) => {
     cancelAnimationFrame(frame);
     last = performance.now();
@@ -212,6 +243,7 @@ export async function run(
     greet() {
       const [gesture, times] = greetings[greeted++ % greetings.length];
       world.greet(gesture, times);
+      world.shake();
     },
   };
 }

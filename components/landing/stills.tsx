@@ -5,6 +5,7 @@ import {
   panoramas,
   seaStops,
   stages,
+  stars,
   type Mood,
   type PanoramaName,
   type StageName,
@@ -12,8 +13,8 @@ import {
 import { cn } from "@/lib/utils";
 
 // The pictures of the landing, drawn from the same scene that then comes alive.
-// Whoever uses them sets --water, where the sea starts, and --boat, the width
-// of the boat. "group/live" is the LiveScene around, if there is one.
+// Whoever uses them sets --water, where the sea starts, and --boat, the width of
+// the boat. "group/live" is the LiveScene around, if there is one.
 const moods = ["light", "dark"] as const;
 
 /** Both go in, and the theme chooses. */
@@ -23,17 +24,7 @@ const themed = "bg-(image:--day) dark:bg-(image:--night)";
 const picture = (name: StageName | PanoramaName) =>
   both((mood) => `url(/art/landing/${name}-${mood}.webp)`);
 
-const stars = Array.from({ length: 42 }, (_, i) => {
-  const chance = (n: number) => Math.abs(Math.sin((i + 1) * n) * 9973) % 1;
-  return {
-    x: Math.round(chance(12.9) * 1600),
-    y: Math.round(chance(78.2) ** 1.4 * 560),
-    size: 1.6 + Math.round(chance(37.7) * 3) * 0.7,
-    opacity: 0.35 + Math.round(chance(4.1) * 6) / 10,
-  };
-});
-
-/** The sky down to --water, and from there the sea. */
+/** The sky down to --water, and from there the sea to the end of the box. */
 export function Backdrop() {
   return (
     <>
@@ -53,16 +44,14 @@ export function Backdrop() {
           className="hidden size-full fill-white dark:block"
         >
           {stars.map(({ x, y, size, opacity }) => (
-            <rect
+            <path
               key={x}
-              x={x}
-              y={y}
-              width={size}
-              height={size}
+              d={`M${x} ${y - size}l${size} ${size}-${size} ${size}-${size}-${size}z`}
               opacity={opacity}
             />
           ))}
         </svg>
+        <Moon className="absolute top-[calc(var(--water)-var(--boat)*0.64)] left-[8%] hidden w-[calc(var(--boat)*0.13)] dark:block aside:top-[max(17%,5.5rem)] aside:right-[13%] aside:left-auto" />
       </div>
       <div
         aria-hidden
@@ -79,6 +68,34 @@ export function Backdrop() {
         })}
       />
     </>
+  );
+}
+
+/** With its seas. Its light on the water needs to know where it is. */
+function Moon({ className }: { className: string }) {
+  return (
+    <svg data-moon viewBox="-50 -50 100 100" className={className}>
+      <path
+        fill="#dfe6df"
+        d="M-15-48 18-47 42-26 49 5 37 33 9 49-23 44-44 23-49-8-38-33Z"
+      />
+      <path
+        fill="#f1f3ea"
+        d="M-15-48 18-47 6-20-22-14-38-33ZM-38-33-22-14-49-8Z"
+      />
+      <path
+        fill="#c3cfd0"
+        d="M49 5 37 33 9 49 22 19ZM9 49-23 44-6 26 22 19ZM42-26 49 5 28-3Z"
+      />
+      <path
+        fill="#b9c7c9"
+        d="M-27-1-15-9-1-6 4 5-6 15-19 13ZM6-23 16-28 23-21 15-15ZM-30 21-22 22-23 30-31 28Z"
+      />
+      <path
+        fill="#a9babf"
+        d="M-27-1-15-9-1-6-14-3ZM6-23 16-28 23-21 14-24ZM-30 21-22 22-25 24Z"
+      />
+    </svg>
   );
 }
 
@@ -149,22 +166,21 @@ export function Panorama({
   );
 }
 
-/** Gobul in his boat, at the height of --water. */
-export function Boat({
+/** What is at the height of --water: Gobul in his boat, and the cape. */
+export function Afloat({
+  name,
   className,
   children,
 }: {
+  name: "boat" | "cape";
   className?: string;
   children?: ReactNode;
 }) {
   return (
     <div
-      data-stage="boat"
-      className={cn(
-        "absolute top-(--water) w-(--boat) -translate-y-full",
-        className,
-      )}
-      style={{ aspectRatio: stages.boat.size.join(" / ") }}
+      data-stage={name}
+      className={cn("absolute top-(--water) -translate-y-full", className)}
+      style={{ aspectRatio: stages[name].size.join(" / ") }}
     >
       <div
         aria-hidden
@@ -172,7 +188,7 @@ export function Boat({
           "absolute inset-0 -z-10 bg-size-[100%_100%] transition-opacity delay-500 group-data-live/live:opacity-0",
           themed,
         )}
-        style={picture("boat")}
+        style={picture(name)}
       />
       {children}
     </div>
@@ -208,7 +224,7 @@ export function Stage({
           className={cn(
             "size-full group-data-[live=all]/live:hidden",
             mood === "light" ? "dark:hidden" : "hidden dark:block",
-            name === "spot" && "mask-b-from-60%",
+            name === "spot" && "mask-t-from-85% mask-b-from-60%",
           )}
         />
       ))}
@@ -220,6 +236,27 @@ export function Stage({
           style={{ left: `${zero[0] * 100}%` }}
         />
       )}
+      {children}
+    </div>
+  );
+}
+
+/** Where the sea ends: the sand and, under it, the end of the page. */
+export function Ground({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative pt-[calc(var(--boat)*0.275)]">
+      <div
+        aria-hidden
+        className={cn("absolute inset-0 -z-20", themed)}
+        style={both((mood) => {
+          const color = columns[mood].soil.at(-1);
+          return `linear-gradient(${color}, ${color})`;
+        })}
+      />
+      <Panorama
+        name="seabed"
+        className="top-0 group-data-[live=all]/live:opacity-0"
+      />
       {children}
     </div>
   );

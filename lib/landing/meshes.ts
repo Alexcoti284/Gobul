@@ -2,6 +2,9 @@
 // sand and the fishing line.
 import * as THREE from "three";
 
+import { EYE } from "./layout";
+import { beamShader, haloShader } from "./shaders";
+
 /** The same numbers every time, or the scene and its pictures would differ. */
 export function randomFrom(seed: number) {
   let state = seed;
@@ -15,7 +18,6 @@ export function randomFrom(seed: number) {
  *  same size. It starts at the glass. */
 export function carpet(
   half: number,
-  eye: number,
   cell: number,
   far: number,
   height: (x: number, z: number) => number = () => 0,
@@ -25,11 +27,11 @@ export function carpet(
   const rows = [0];
   while (rows[rows.length - 1] < far) {
     const d = rows[rows.length - 1];
-    rows.push(d + cell * (0.8 + (d / eye) * 1.1));
+    rows.push(d + cell * (0.8 + (d / EYE) * 1.1));
   }
   const [position, own, index]: number[][] = [[], [], []];
   rows.forEach((d, r) => {
-    const grow = 1 + d / eye;
+    const grow = 1 + d / EYE;
     for (let i = 0; i <= count; i++) {
       const x = ((i / count) * 2 - 1) * half * grow;
       const shift = (random() - 0.5) * cell * 0.5 * grow;
@@ -112,6 +114,92 @@ export function curtain(
 export const ripples = (x: number, z: number) =>
   Math.sin(z * 2.1 + Math.sin(x * 0.7) * 1.1 + x * 0.24) * 0.07 +
   Math.sin(x * 0.45 + z * 0.3) * 0.14 * Math.min(1, -z / 2);
+
+/** Light around some lamps. */
+export function halos(count: number) {
+  const square = new THREE.PlaneGeometry(2, 2);
+  const light = new THREE.InstancedBufferAttribute(
+    new Float32Array(count * 4),
+    4,
+  );
+  square.setAttribute("aLight", light);
+  const mesh = new THREE.InstancedMesh(
+    square,
+    new THREE.ShaderMaterial({
+      ...haloShader,
+      transparent: true,
+      depthWrite: false,
+    }),
+    count,
+  );
+  mesh.frustumCulled = false;
+  const matrix = new THREE.Matrix4();
+  const tone = new THREE.Color();
+  return {
+    mesh,
+    shine(
+      i: number,
+      at: THREE.Vector3,
+      size: number,
+      color: string,
+      power: number,
+    ) {
+      mesh.setMatrixAt(
+        i,
+        matrix.makeScale(size, size, 1).setPosition(at.x, at.y, at.z),
+      );
+      tone.setStyle(color, THREE.LinearSRGBColorSpace);
+      light.setXYZW(i, tone.r, tone.g, tone.b, power);
+      mesh.instanceMatrix.needsUpdate = light.needsUpdate = true;
+    },
+  };
+}
+
+/** Two long triangles that start at a lamp. */
+export function beam() {
+  const position = new THREE.Float32BufferAttribute(18, 3);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", position);
+  geometry.setAttribute(
+    "aFar",
+    new THREE.Float32BufferAttribute([0, 1, 1, 0, 1, 1], 1),
+  );
+  const power = { value: 0 };
+  const mesh = new THREE.Mesh(
+    geometry,
+    new THREE.ShaderMaterial({
+      ...beamShader,
+      uniforms: { uPower: power },
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    }),
+  );
+  mesh.frustumCulled = false;
+  const [end, aside] = [new THREE.Vector3(), new THREE.Vector3()];
+  return {
+    mesh,
+    power,
+    /** Always seen from its wide side. */
+    point(from: THREE.Vector3, way: THREE.Vector3, eye: THREE.Vector3) {
+      const long = 15;
+      end.copy(from).addScaledVector(way, long);
+      aside.copy(from).sub(eye).cross(way).normalize();
+      [0.075, 0.035].forEach((wide, i) => {
+        const w = long * wide;
+        position.setXYZ(i * 3, from.x, from.y, from.z);
+        for (const side of [1, -1])
+          position.setXYZ(
+            i * 3 + (side > 0 ? 1 : 2),
+            end.x + aside.x * w * side,
+            end.y + aside.y * w * side,
+            end.z + aside.z * w * side,
+          );
+      });
+      position.needsUpdate = true;
+    },
+  };
+}
 
 const LINE = 0.016; // its width
 
