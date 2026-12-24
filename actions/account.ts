@@ -16,7 +16,7 @@ import {
   register,
   updateProfile,
 } from "@/lib/accounts";
-import { run } from "@/lib/action";
+import { refreshMenu, run } from "@/lib/action";
 import { getCurrentUser, logIn, logOut, requireUser } from "@/lib/auth";
 import { flash } from "@/lib/flash";
 import { isTheme, THEME_COOKIE } from "@/lib/theme";
@@ -83,6 +83,7 @@ export async function updateProfileAction(data: FormData) {
           ? "remove"
           : null;
     await updateProfile(user, fields, photo);
+    refreshMenu();
   });
 }
 

@@ -20,6 +20,8 @@ test("register, edit the profile, change language, log in again and delete", asy
   await page.locator("input[type=file]").setInputFiles(await photo());
   await page.getByRole("button", { name: "Guardar" }).click();
   await expect(page.getByText("Perfil guardado")).toBeVisible();
+  // The menu knows before the page is loaded again.
+  await expect(page.getByText("Marta Ribera")).toHaveCount(1);
   await page.reload();
   await expect(page.locator("[name=name]")).toHaveValue("Marta Ribera");
   await expect(

@@ -1,9 +1,8 @@
 "use server";
 
-import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { run } from "@/lib/action";
+import { refreshMenu, run } from "@/lib/action";
 import { requireUser } from "@/lib/auth";
 import { flash } from "@/lib/flash";
 import {
@@ -50,7 +49,7 @@ export async function finishTripAction(id: string, data: FormData) {
   return run(async () => {
     const user = await requireUser();
     await finishTrip(user.id, id, Object.fromEntries(data));
-    refresh();
+    refreshMenu();
   });
 }
 
