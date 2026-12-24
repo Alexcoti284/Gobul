@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "npm run build:measure && next dev",
+    "dev": "npm run build:measure && tsx --env-file-if-exists=.env scripts/dev.ts",
     "build": "npm run build:measure && next build",
     "start": "next start",
     "build:measure": "tsx scripts/build-measure.ts",
@@ -21,7 +21,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "measure:accuracy": "tsx scripts/measure-accuracy.ts",
-    "db:start": "tsx scripts/dev-db.ts",
+    "db:start": "tsx --env-file-if-exists=.env scripts/dev.ts db",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
     "db:seed": "tsx --conditions=react-server --env-file-if-exists=.env scripts/seed.ts"

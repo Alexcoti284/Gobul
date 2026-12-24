@@ -118,6 +118,7 @@
   },
   "errors": {
     "unexpected": "Something went wrong and nothing was saved. Try again.",
+    "serverDown": "The server isn't responding. Wait a moment and try again.",
     "checkFields": "Check the highlighted fields.",
     "required": "This is required.",
     "tooLong": "That’s too long.",

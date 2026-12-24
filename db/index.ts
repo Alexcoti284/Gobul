@@ -14,7 +14,13 @@ Object.assign(DrizzleQueryError.prototype, {
 });
 
 function createPool() {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    // Opening a connection takes longer than most queries, so they stay open.
+    idleTimeoutMillis: 10 * 60_000,
+    // Nobody waits forever for a database that does not answer.
+    connectionTimeoutMillis: 5000,
+  });
   // Without this, PostgreSQL restarting would stop the app too.
   pool.on("error", (error) => console.error("Database:", error.message));
   return pool;

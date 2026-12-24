@@ -60,20 +60,17 @@ Hace falta Node 24 o posterior. PostgreSQL 18 viene con las dependencias.
 ```bash
 npm install
 cp .env.example .env
-npm run db:start      # déjalo abierto y sigue en otra terminal
-npm run db:migrate
-npm run db:seed       # opcional: datos de ejemplo
 npm run dev           # http://localhost:3000
+npm run db:seed       # opcional, en otra terminal: datos de ejemplo
 ```
 
-La cuenta demo es `demo@example.com`, con contraseña `demo-demo`.
+`npm run dev` arranca también la base de datos y aplica las migraciones. La cuenta demo es `demo@example.com`, con
+contraseña `demo-demo`.
 
 npm 12 avisa de que ha bloqueado unos scripts de instalación. No hacen falta.
 
-Si `db:start` dice que no puede usar el puerto 5433, hay otro PostgreSQL abierto. Ciérralo (en Windows, el proceso
-`postgres.exe`) y repite.
-
-Lo que se ve sin cobertura solo se activa en la versión final: `npm run build && npm start`.
+Lo que se ve sin cobertura solo se activa en la versión final: `npm run build && npm start`, con la base de datos
+abierta en otra terminal mediante `npm run db:start`.
 
 ## Comandos
 
