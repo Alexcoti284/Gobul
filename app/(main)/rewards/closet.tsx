@@ -128,7 +128,7 @@ function Choice({ name, item, isOwned, isWorn, onChoose }: ChoiceProps) {
         loading="lazy"
         className={cn(
           "h-auto w-full max-w-36",
-          !isOwned && "opacity-15 brightness-0 dark:opacity-45",
+          !isOwned && "opacity-15 brightness-0 dark:opacity-20 dark:invert",
         )}
       />
       {isOwned ? (
