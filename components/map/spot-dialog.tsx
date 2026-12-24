@@ -6,22 +6,22 @@ import { useState, type ReactNode } from "react";
 
 import { saveSpotAction } from "@/actions/spots";
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
-import { mascotSays } from "@/components/mascot-toast";
+import { says } from "@/components/notice";
 import { Switch } from "@/components/switch";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import type { SpotOnMap } from "@/db/queries/spots";
 
-import type { Place } from "./pick-map";
+import type { MapView } from "./pick-map";
 
 // Leaflet only works in the browser, and only these screens need it.
 const PickMap = dynamic(() => import("./pick-map"), {
   ssr: false,
-  loading: () => <div className="h-64 rounded-3xl bg-sea-1 sm:h-72" />,
+  loading: () => <div className="h-64 rounded-3xl bg-sea-1 sm:h-72 lg:h-96" />,
 });
 
 type SpotDialogProps = {
   spot?: SpotOnMap;
-  start?: () => Place | undefined; // where the map is already looking
+  start?: () => MapView | undefined; // where the map is already looking
   onSaved?: (id: string) => void;
   children: ReactNode; // the button that opens it
 };
@@ -35,7 +35,7 @@ export function SpotDialog({
 }: SpotDialogProps) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
-  const [place, setPlace] = useState<Place>();
+  const [place, setPlace] = useState<MapView>();
 
   return (
     <Dialog
@@ -46,44 +46,48 @@ export function SpotDialog({
       }}
     >
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent title={t(spot ? "spots.edit" : "spots.new")}>
+      <DialogContent wide title={t(spot ? "spots.edit" : "spots.new")}>
         <ActionForm
           action={(data) => saveSpotAction(spot?.id ?? null, data)}
           onSuccess={(id) => {
             setOpen(false);
-            mascotSays(t("spots.saved"), "jump");
+            says(t("spots.saved"), "remo:jump");
             onSaved?.(id);
           }}
         >
-          <PickMap start={place} />
-          <Field
-            name="name"
-            label={t("spots.name")}
-            maxLength={60}
-            autoComplete="off"
-            defaultValue={spot?.name}
-          />
-          <Field
-            name="notes"
-            label={t("spots.notes")}
-            hint={t("spots.notesHint")}
-            render={(props) => (
-              <textarea
-                {...props}
-                rows={2}
-                maxLength={500}
-                defaultValue={spot?.notes ?? ""}
-                className={`${props.className} py-3`}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-8">
+            <PickMap start={place} />
+            <div className="flex flex-col gap-5">
+              <Field
+                name="name"
+                label={t("spots.name")}
+                maxLength={60}
+                autoComplete="off"
+                defaultValue={spot?.name}
               />
-            )}
-          />
-          <Switch
-            name="isPublic"
-            label={t("spots.public")}
-            hint={t("spots.publicText")}
-            defaultChecked={spot?.isPublic ?? false}
-          />
-          <SubmitButton>{t("spots.save")}</SubmitButton>
+              <Field
+                name="notes"
+                label={t("spots.notes")}
+                hint={t("spots.notesHint")}
+                render={(props) => (
+                  <textarea
+                    {...props}
+                    rows={2}
+                    maxLength={500}
+                    defaultValue={spot?.notes ?? ""}
+                    className={`${props.className} py-3`}
+                  />
+                )}
+              />
+              <Switch
+                name="isPublic"
+                label={t("spots.public")}
+                hint={t("spots.publicText")}
+                defaultChecked={spot?.isPublic ?? false}
+              />
+              <SubmitButton>{t("spots.save")}</SubmitButton>
+            </div>
+          </div>
         </ActionForm>
       </DialogContent>
     </Dialog>

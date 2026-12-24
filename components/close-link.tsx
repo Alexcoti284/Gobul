@@ -3,13 +3,20 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-export function CloseLink({ href }: { href: Route }) {
+import { cn } from "@/lib/utils";
+
+type CloseLinkProps = { href: Route; className?: string };
+
+export function CloseLink({ href, className }: CloseLinkProps) {
   const t = useTranslations("wizard");
   return (
     <Link
       href={href}
       aria-label={t("exit")}
-      className="flex size-11 items-center justify-center rounded-full text-soft hover:bg-sand-1"
+      className={cn(
+        "flex size-11 items-center justify-center rounded-full text-soft hover:bg-mist",
+        className,
+      )}
     >
       <X aria-hidden className="size-7" strokeWidth={3} />
     </Link>

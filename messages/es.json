@@ -55,11 +55,11 @@
     "ranking": "Ranking",
     "people": "Pescadores",
     "profile": "Perfil",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "chest": "Cofres"
   },
   "landing": {
     "title": "<line>Apunta tus capturas.</line> <line>Completa tu bestiario.</line>",
-    "text": "Un cuaderno de pesca para la costa y el río: salidas, spots, equipo y una ficha para cada especie que saques.",
     "signUp": "Crear cuenta",
     "logIn": "Ya tengo cuenta",
     "enter": "Seguir pescando",
@@ -69,9 +69,16 @@
     "measureText": "Pon una tarjeta o un marcador al lado y la app calcula la talla. Tú revisas los puntos antes de guardar.",
     "privacyTitle": "Tus spots son tuyos",
     "privacyText": "Nacen privados. Nadie más ve dónde están, ni en el mapa ni en tus capturas.",
-    "credits": "Hecho con cariño para gente que madruga.",
+    "credits": "Hecho para gente que madruga.",
     "licenses": "Licencias",
-    "mascot": "Saludar al siluro"
+    "mascot": "Saludar al siluro",
+    "logTitle": "Un cuaderno para la costa y el río",
+    "logText": "Apunta la salida, el equipo y cada captura paso a paso. Solo hacen falta la especie y la fecha; lo demás puede esperar.",
+    "streakTitle": "Vuelve cada semana y abre cofres",
+    "streakText": "Una salida o una captura mantiene la racha toda la semana, y si un fin de semana no puedes, te espera. Por el camino hay cofres con sombreros y colores para tu siluro. Todo gratis.",
+    "crewTitle": "Te esperan en la orilla",
+    "crewText": "Gobul, Gavina, Remo y Cranc te acompañan en cada salida.",
+    "models": "Créditos"
   },
   "auth": {
     "registerTitle": "Crea tu cuenta",
@@ -106,7 +113,8 @@
     "deleteText": "Se borran tus capturas, salidas, spots, equipo, fotos y comentarios. No se puede deshacer.",
     "deleteConfirm": "Escribe tu contraseña para confirmar",
     "deleteAction": "Borrar para siempre",
-    "save": "Guardar perfil"
+    "save": "Guardar perfil",
+    "about": "Sobre la app"
   },
   "errors": {
     "unexpected": "Algo ha fallado y no se ha guardado. Prueba otra vez.",
@@ -256,7 +264,8 @@
     "hours": "{hours} h",
     "minutes": "{minutes} min",
     "catches": "{count, plural, =0 {Sin capturas} one {# captura} other {# capturas}}",
-    "species": "{count, plural, one {# especie} other {# especies}}"
+    "species": "{count, plural, one {# especie} other {# especies}}",
+    "trips": "{count, plural, one {# salida} other {# salidas}}"
   },
   "log": {
     "title": "¿Qué apuntamos?",
@@ -407,7 +416,13 @@
     "averageLength": "Talla media",
     "averageWeight": "Peso medio",
     "logged": "{count} de {total} con el dato",
-    "allCatches": "Todas las capturas"
+    "allCatches": "Todas las capturas",
+    "box": "Caja de especies",
+    "slot": "{name}, {caught}",
+    "places": "Dónde",
+    "open": "Ver su ficha",
+    "water": "Hábitat",
+    "text": "Cada especie tiene su hueco. Las que te faltan esperan en silueta."
   },
   "map": {
     "label": "Mapa",
@@ -466,7 +481,8 @@
     "emptyText": "Aquí salen tus salidas y capturas públicas, y las de la gente que sigas.",
     "find": "Buscar pescadores",
     "everyoneTitle": "Todavía no hay nada",
-    "everyoneText": "Apunta una captura pública y estrena la portada."
+    "everyoneText": "Apunta una captura pública y estrena la portada.",
+    "hello": "Hola, {name}"
   },
   "social": {
     "like": "Me gusta",
@@ -580,5 +596,76 @@
     },
     "markerTooFar": "Con esta foto la talla no sería fiable: el marcador se ve muy pequeño o queda lejos del pez. Repítela con el marcador junto al centro del pez.",
     "cardTooFar": "Con esta foto la talla no sería fiable: la tarjeta se ve muy pequeña o queda lejos del pez. Repítela con la tarjeta junto al centro del pez o, si el pez es grande, con el marcador."
+  },
+  "streak": {
+    "title": "Racha",
+    "weeks": "{count, plural, one {semana de racha} other {semanas de racha}}",
+    "off": "El faro está apagado",
+    "offText": "Sal a pescar una vez esta semana y se enciende.",
+    "done": "Esta semana ya cuenta.",
+    "pending": "Sal antes del domingo y sumas otra.",
+    "lastChance": "La semana pasada fue libre. Sal antes del domingo o el faro se apaga.",
+    "rule": "Vale cualquier salida o captura, aunque no pique nada. Una semana libre se perdona; dos seguidas apagan el faro.",
+    "best": "{count, plural, one {Tu mejor racha: # semana} other {Tu mejor racha: # semanas}}",
+    "recent": "Tus últimas ocho semanas",
+    "fished": "Semana del {date}: saliste a pescar",
+    "free": "Semana del {date}: libre",
+    "short": "{count, plural, one {# semana} other {# semanas}}"
+  },
+  "rewards": {
+    "title": "Cofres",
+    "text": "Tus capturas y tu racha traen cofres. Las capturas privadas también cuentan.",
+    "waiting": "Por abrir:",
+    "ready": "{count, plural, one {Tienes un cofre por abrir} other {Tienes # cofres por abrir}}",
+    "open": "Abrir cofre",
+    "opening": "Abriendo…",
+    "next": "Próximo cofre",
+    "first": "Tu primera captura trae un cofre.",
+    "left": "{count, plural, one {Falta # captura} other {Faltan # capturas}}",
+    "byStreak": "{count, plural, one {O # semana más de racha} other {O # semanas más de racha}}",
+    "complete": "Colección completa",
+    "completeText": "Has encontrado todo lo que había en los cofres.",
+    "wardrobe": "Vestuario",
+    "wardrobeText": "Lo que elijas lo lleva tu Gobul en toda la app. También se ve en tu perfil.",
+    "progress": "{owned} de {total} encontrados",
+    "hats": "Sombreros",
+    "skins": "Colores",
+    "hidden": "Está en un cofre",
+    "won": "Te ha tocado",
+    "wear": "Ponérselo",
+    "worn": "Puesto",
+    "wearDone": "Le queda de maravilla",
+    "another": "Abrir otro",
+    "keep": "Guardar para luego",
+    "earned": "Te has ganado un cofre",
+    "earnedText": "Dentro hay algo para vestir a Gobul.",
+    "wardrobeHint": "Lo tienes en el vestuario, dentro de Cofres."
+  },
+  "items": {
+    "felt": "Sombrero de fieltro",
+    "rain": "Gorro de lluvia",
+    "beanie": "Gorro de lana",
+    "captain": "Gorra de capitán",
+    "straw": "Sombrero de paja",
+    "bucket": "Gorro de pescador",
+    "barretina": "Barretina",
+    "buoy": "Boya",
+    "snorkel": "Gafas y tubo",
+    "crown": "Corona",
+    "river": "Siluro de río",
+    "albino": "Siluro albino",
+    "mandarin": "Siluro mandarín",
+    "melanic": "Siluro melánico"
+  },
+  "credits": {
+    "title": "Créditos",
+    "text": "Cinco modelos 3D de la portada son obra de otras personas. Gracias por compartirlos.",
+    "author": "Autoría",
+    "license": "Licencia",
+    "original": "Original",
+    "site": "Ver en Poly Pizza",
+    "changes": "Los hemos adaptado: colores más apagados, facetas marcadas y algún cambio de forma para que encajen con el resto de la escena.",
+    "own": "Los personajes, los paisajes, los iconos y los dibujos de las especies se han hecho para esta app.",
+    "rest": "Las tipografías, los programas y los mapas de otras personas están en <link>Licencias</link>."
   }
 }

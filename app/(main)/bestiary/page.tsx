@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { Bestiary } from "@/components/bestiary";
-import { getSpeciesCounts } from "@/db/queries/bestiary";
+import { Place } from "@/components/place";
+import { getBestiary } from "@/db/queries/bestiary";
 import { requireUser } from "@/lib/auth";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,10 +16,11 @@ export default async function BestiaryPage() {
 
   return (
     <>
-      <h1 className="text-3xl">{t("title")}</h1>
+      <Place name="reef" act="gobul:wave" title={t("title")} text={t("text")} />
       <Bestiary
-        counts={await getSpeciesCounts(user.id, user.id)}
+        entries={await getBestiary(user.id, user.id)}
         basePath="/bestiary"
+        isMine
       />
     </>
   );

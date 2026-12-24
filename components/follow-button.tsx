@@ -6,7 +6,7 @@ import { useOptimistic, useTransition } from "react";
 import { toast } from "sonner";
 
 import { setFollowAction } from "@/actions/social";
-import { mascotDoes } from "@/components/mascot-toast";
+import { does } from "@/components/notice";
 import { Button } from "@/components/ui/button";
 
 type FollowButtonProps = { username: string; isFollowed: boolean };
@@ -24,7 +24,7 @@ export function FollowButton({ username, isFollowed }: FollowButtonProps) {
       onClick={() =>
         startTransition(async () => {
           setFollowed(!followed);
-          if (!followed) mascotDoes("wave");
+          if (!followed) does("gavina:hello");
           const result = await setFollowAction(username, !followed);
           if (!result.ok) toast.error(t(`errors.${result.error}`));
         })

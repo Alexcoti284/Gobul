@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { BackLink } from "@/components/back-link";
 import { Bestiary } from "@/components/bestiary";
-import { getSpeciesCounts } from "@/db/queries/bestiary";
+import { getBestiary } from "@/db/queries/bestiary";
 import { getProfile } from "@/db/queries/users";
 import { requireUser } from "@/lib/auth";
 
@@ -26,12 +26,12 @@ export default async function UserBestiaryPage({ params }: Props) {
   return (
     <>
       <BackLink href={`/u/${profile.username}`}>{profile.name}</BackLink>
-      <h1 className="mt-1 text-3xl break-words">
+      <h1 className="mt-1 text-3xl break-words lg:text-4xl">
         {t("titleOf", { name: profile.name })}
       </h1>
       <p className="mt-1 text-soft">{t("onlyPublic")}</p>
       <Bestiary
-        counts={await getSpeciesCounts(user.id, profile.id)}
+        entries={await getBestiary(user.id, profile.id)}
         basePath={`/u/${profile.username}/bestiary`}
       />
     </>

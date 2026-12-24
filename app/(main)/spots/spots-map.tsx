@@ -5,14 +5,14 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
 import { createMap, DEFAULT_VIEW } from "@/components/map/create-map";
-import type { Place } from "@/components/map/pick-map";
+import type { MapView } from "@/components/map/pick-map";
 import type { SpotOnMap } from "@/db/queries/spots";
 
 type SpotsMapProps = {
   spots: SpotOnMap[];
   selected?: SpotOnMap;
   onSelect: (id: string) => void;
-  onMove: (view: Place) => void;
+  onMove: (view: MapView) => void;
 };
 
 const pinOf = (spot: SpotOnMap) =>

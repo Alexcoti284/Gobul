@@ -29,10 +29,8 @@ export function CatchCard({
     <Link
       href={`/catches/${c.id}`}
       className={cn(
-        "flex items-center hover:bg-sand-1",
-        inPost
-          ? "gap-3 rounded-2xl py-3"
-          : "gap-4 rounded-3xl border-2 border-sand-2 bg-card p-3",
+        "flex items-center",
+        inPost ? "gap-3 py-3 hover:bg-mist" : "gap-4 card p-3",
       )}
     >
       <span
@@ -55,7 +53,7 @@ export function CatchCard({
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="truncate font-display text-lg font-semibold">
+          <span className="truncate font-display text-lg font-bold">
             {showSpecies ? t(`species.${c.speciesId}`) : date}
           </span>
           {!c.isPublic && (
@@ -69,24 +67,24 @@ export function CatchCard({
         {showSpecies && !inPost && (
           <span className="block text-sm font-semibold text-soft">{date}</span>
         )}
-        <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-          <span className="min-w-20 flex-1">
-            <span className="block text-xs font-bold text-soft">
+        <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm *:min-w-20 *:flex-auto">
+          <span>
+            <span className="block text-xs font-semibold text-soft">
               {t(
                 c.lengthSource === "photo"
                   ? "catch.lengthEstimated"
                   : "catch.length",
               )}
             </span>
-            <span className="font-extrabold whitespace-nowrap">
+            <span className="font-bold whitespace-nowrap">
               <Length mm={c.lengthMm} />
             </span>
           </span>
-          <span className="min-w-20 flex-1">
-            <span className="block text-xs font-bold text-soft">
+          <span>
+            <span className="block text-xs font-semibold text-soft">
               {t("catch.weight")}
             </span>
-            <span className="font-extrabold whitespace-nowrap">
+            <span className="font-bold whitespace-nowrap">
               <Weight grams={c.weightG} />
             </span>
           </span>

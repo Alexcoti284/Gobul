@@ -11,7 +11,10 @@ type TabsProps = {
 // Links that switch what a page shows. The choice lives in the address.
 export function Tabs({ label, tabs }: TabsProps) {
   return (
-    <nav aria-label={label} className="flex flex-wrap gap-2">
+    <nav
+      aria-label={label}
+      className="flex w-fit flex-wrap gap-1 rounded-2xl border-[1.5px] border-line bg-card p-1"
+    >
       {tabs.map((tab) => (
         <Link
           key={tab.href}
@@ -19,10 +22,10 @@ export function Tabs({ label, tabs }: TabsProps) {
           scroll={false}
           aria-current={tab.active ? "page" : undefined}
           className={cn(
-            "inline-flex min-h-11 items-center rounded-full border-2 px-4 text-sm font-extrabold",
+            "inline-flex min-h-10 items-center rounded-xl px-4 text-sm",
             tab.active
-              ? "border-turquoise-edge bg-turquoise-1 text-turquoise-dark"
-              : "border-sand-3 bg-card hover:bg-sand-1",
+              ? "bg-teal-1 font-bold text-teal-dark"
+              : "font-semibold text-soft hover:bg-mist hover:text-ink",
           )}
         >
           {tab.label}

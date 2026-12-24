@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-[60dvh] items-center">
       <EmptyState
-        gesture="lost"
+        act="gobul:lost"
         heading="h1"
         title={t("notFoundTitle")}
         text={t("notFoundText")}

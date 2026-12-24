@@ -13,96 +13,105 @@
   }
 }
 
-/* Room enough for bigger drawings. */
-@custom-variant tall (@media (min-width: 40rem) and (min-height: 50rem));
-
-@theme {
-  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
-  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
-
-  /* Marine palette, by day and by night: light-dark(light, dark). Tailwind's own
+/* "inline" writes the colours where they are used, so that a part of the page
+   with its own data-theme takes the ones of that theme. For the same reason, use
+   --theme(--color-…) here and in classes, not var(). */
+@theme inline {
+  /* A calm sea, by day and by night: light-dark(light, dark). Tailwind's own
      colours are removed so nothing strays from it. Text pairs were checked at
      4.5:1 or better in both. */
   --color-*: initial;
-  --color-paper: light-dark(#fffbf2, #0f2132); /* the page */
-  --color-card: light-dark(#ffffff, #182f44); /* cards, fields and dialogs */
-  --color-ink: light-dark(#15324a, #f4ecdc);
-  --color-soft: light-dark(#4b6478, #a9bdcd); /* secondary text */
-  --color-field: light-dark(#7c909e, #7a93a6); /* borders of fields, 3:1 */
+  --color-paper: light-dark(#eaf1f3, #0d1c27); /* the page */
+  --color-card: light-dark(#ffffff, #152b39); /* cards, fields and dialogs */
+  --color-ink: light-dark(#16303f, #e8f1f3);
+  --color-soft: light-dark(#4b6777, #9fb6c2); /* secondary text */
+  --color-field: light-dark(#718d9a, #708c9a); /* borders of fields, 3:1 */
+
+  /* Hovers, borders of cards and borders of what can be pressed. */
+  --color-mist: light-dark(#eff5f6, #1c3747);
+  --color-line: light-dark(#d8e4e8, #26434f);
+  --color-edge: light-dark(#bccfd6, #355868);
 
   /* The same by day and by night, for what goes on bright colours. */
   --color-white: #ffffff;
-  --color-deep: #15324a;
+  --color-deep: #0f2836;
   --color-shade: #06101a; /* behind dialogs and in shadows */
 
-  /* Around the icons, so they stand out from the cards. */
-  --color-outline: light-dark(#15324a, #050d15);
+  /* Where the sky of the places starts, for what goes on top of them. */
+  --color-sky: light-dark(#bad9df, #0e1d2f);
 
-  /* Borders and hovers. */
-  --color-sand-1: light-dark(#faf1df, #20394f);
-  --color-sand-2: light-dark(#f0e3c8, #2a465e);
-  --color-sand-3: light-dark(#e0cfa8, #3a5a75);
+  /* The side panel, and what is written on pictures. */
+  --color-navy: light-dark(#12303f, #0a1721);
+  --color-navy-2: light-dark(#1f4658, #16303f);
+  --color-navy-soft: light-dark(#a9c3ce, #9fb6c2);
 
   /* Main colour: buttons carry deep text, links use the dark tone. */
-  --color-turquoise-1: light-dark(#ddf5f1, #143f47);
-  --color-turquoise-2: light-dark(#b5e9e3, #1b575b);
-  --color-turquoise: #2fc6bc;
-  --color-turquoise-edge: #1a9f98;
-  --color-turquoise-dark: light-dark(#0b7672, #62ddd3);
+  --color-teal-1: light-dark(#dcf0ef, #143f47);
+  --color-teal-2: light-dark(#b2dedd, #1e5a61);
+  --color-teal: #36abae;
+  --color-teal-edge: #21797f;
+  --color-teal-dark: light-dark(#0f6a70, #7ad4d2);
 
-  --color-sea-1: light-dark(#ddedf9, #1d3f5c);
-  --color-sea-2: light-dark(#b7d8f1, #2f5f88);
-  --color-sea: #2a6fb0;
-  --color-sea-edge: #1e5a94;
-  --color-sea-dark: light-dark(#17486f, #b3d7f5);
-  --color-sea-bright: light-dark(#2a6fb0, #6fb3ec); /* focus and charts */
+  --color-sea-1: light-dark(#dfebf1, #1b3f54);
+  --color-sea-2: light-dark(#b5cfdc, #2f5e78);
+  --color-sea: #39748f;
+  --color-sea-edge: #265569;
+  --color-sea-dark: light-dark(#1d4c65, #a9d1e5);
+  --color-sea-bright: light-dark(#2c7294, #6db5d8); /* focus and charts */
 
   /* Accent and errors. */
-  --color-coral-1: light-dark(#ffe6df, #4b2a2c);
-  --color-coral: #ff8872;
-  --color-coral-edge: #de5f4a;
-  --color-coral-dark: light-dark(#b53a28, #ffb0a0);
+  --color-coral-1: light-dark(#fbe7e0, #472b2a);
+  --color-coral: #e67a5e;
+  --color-coral-edge: #b4523a;
+  --color-coral-dark: light-dark(#a63d25, #f6b09e);
 
-  --color-sun: #ffcb57; /* records */
+  /* Records, streak and chests. */
+  --color-sun-1: light-dark(#fbf0d6, #40361f);
+  --color-sun: #eebc56;
+  --color-sun-edge: #b98630;
+  --color-sun-dark: light-dark(#7a540e, #f3d08a);
 
-  /* The water of the welcome page, from the surface down. */
-  --color-water: light-dark(#2fc6bc, #12666b);
-  --color-water-far: light-dark(#8fded7, #174a57);
-  --color-depth: light-dark(#2a6fb0, #143c60);
+  /* The box where the bestiary keeps its species. */
+  --color-wood: light-dark(#a97a52, #4e3b2d);
+  --color-wood-1: light-dark(#c79a6d, #64503f);
+  --color-wood-2: light-dark(#8a6040, #3a2b21);
+  --color-slot: light-dark(#e5d3b8, #2b2723);
+  --color-slot-1: light-dark(#f0e3cd, #35302b);
+  --color-slot-2: light-dark(
+    #c0a486,
+    #51463c
+  ); /* the shape of what is missing */
+}
+
+@theme {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-gabarito), ui-sans-serif, system-ui, sans-serif;
+  /* Only the name in the logo. */
+  --font-logo: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.8125rem; /* buttons and fields */
+  --radius-3xl: 1.125rem; /* cards and dialogs */
 
   --breakpoint-xs: 23rem;
 
   --animate-bob: bob 1.6s ease-in-out infinite;
-  --animate-rise: rise 2.4s ease-out both;
-  --animate-reveal: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
   --animate-pop: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-drift: drift 9s steps(48) infinite;
-  --animate-pass: pass 120s linear infinite;
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-letter: letter 0.42s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+  --animate-fly: fly 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-turn: turn 24s linear infinite;
+  --animate-fill: fill 0.9s steps(15) 0.7s both;
+  --animate-hop: hop 1.1s steps(1) infinite; /* what is made of pixels */
+  --animate-aim: aim 0.9s steps(1) infinite;
+  --animate-shard: shard 2.2s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+  --animate-shimmer: shimmer 7s ease-in-out infinite alternate;
+  --animate-rock: rock 3.4s ease-in-out infinite alternate;
 
   @keyframes bob {
     50% {
       transform: translateY(6px) rotate(-6deg);
-    }
-  }
-  @keyframes rise {
-    from {
-      transform: translateY(0) scale(0.4);
-      opacity: 0;
-    }
-    30% {
-      opacity: 1;
-    }
-    to {
-      transform: translateY(-70vh) scale(1);
-      opacity: 0;
-    }
-  }
-  @keyframes reveal {
-    from {
-      clip-path: circle(0% at 50% 60%);
-    }
-    to {
-      clip-path: circle(120% at 50% 60%);
     }
   }
   @keyframes pop {
@@ -111,35 +120,86 @@
       opacity: 0;
     }
   }
-  /* One wave to the side, a drawn pixel at a time. */
-  @keyframes drift {
-    to {
-      mask-position: 192px bottom;
-    }
-  }
-  /* A cloud, from one side of the sky to the other. */
-  @keyframes pass {
+  @keyframes rise {
     from {
-      transform: translateX(-20vw);
+      transform: translateY(1rem);
+      opacity: 0;
+    }
+  }
+  @keyframes letter {
+    from {
+      transform: translateY(0.5em) rotate(8deg);
+      opacity: 0;
+    }
+  }
+  /* What comes out of a chest. */
+  @keyframes fly {
+    from {
+      transform: translateY(9rem) scale(0.15) rotate(-30deg);
+      opacity: 0;
+    }
+    45% {
+      transform: translateY(-1.5rem) scale(1.12) rotate(6deg);
+      opacity: 1;
+    }
+  }
+  /* A species that gets its colours, one row of pixels after another. */
+  @keyframes fill {
+    from {
+      clip-path: inset(100% 0 0);
     }
     to {
-      transform: translateX(110vw);
+      clip-path: inset(0);
+    }
+  }
+  @keyframes hop {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes aim {
+    50% {
+      inset: -4px;
+    }
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      opacity: 0.35;
+    }
+  }
+  /* A boat on calm water. */
+  @keyframes rock {
+    from {
+      transform: translateY(-2px) rotate(-0.7deg);
+    }
+    to {
+      transform: translateY(2px) rotate(0.7deg);
+    }
+  }
+  /* A chip of colour that flies out of a celebration: --x and --y say where. */
+  @keyframes shard {
+    from {
+      transform: translate(0, 0) scale(0.2);
+      opacity: 1;
+    }
+    45% {
+      transform: translate(var(--x), var(--y)) rotate(200deg);
+      opacity: 1;
+    }
+    to {
+      transform: translate(calc(var(--x) * 1.15), calc(var(--y) + 14rem))
+        rotate(460deg);
+      opacity: 0;
     }
   }
 }
 
-/* The frames of a gesture of the mascot, which are side by side. Out of the
-   theme, where Tailwind drops the keyframes that no class uses. */
-@keyframes strip {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 100% 0;
-  }
-}
-
-/* Chunky relief for anything pressable. Set --edge to the darker tone. */
+/* Relief for anything pressable. Set --edge to the darker tone. */
 @utility raised {
   box-shadow: 0 4px 0 var(--edge);
   transition:
@@ -153,38 +213,109 @@
   }
 }
 
-/* Keeps the pixels of small drawings sharp when they grow. */
+/* Flat light on one side and flat shade on the other, as on any other piece of
+   the scenery. */
+@utility faceted {
+  background-image: linear-gradient(
+    112deg,
+    rgb(255 255 255 / 0.17) 0 34%,
+    transparent 34.3% 70%,
+    rgb(8 32 45 / 0.07) 70.3%
+  );
+}
+
+/* A sheet with a thin edge under it. */
+@utility card {
+  border: 1.5px solid --theme(--color-line);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-3xl);
+  background: --theme(--color-card);
+
+  a& {
+    transition:
+      border-color 150ms,
+      background-color 150ms;
+
+    &:hover {
+      border-color: --theme(--color-teal);
+    }
+  }
+}
+
+/* Letters that come up while the page goes down: --n is the place of each one.
+   Where the browser cannot do it, they are just there. */
+@utility surfacing {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: letter linear both;
+      animation-timeline: view();
+      animation-range: cover calc(4% + var(--n) * 0.5%) cover
+        calc(14% + var(--n) * 0.5%);
+    }
+  }
+}
+
+/* Keeps the pixels of the species sharp when they grow. */
 @utility pixelated {
   image-rendering: pixelated;
 }
 
-/* Waves of 48 × 8 pixels, each one four of the screen. They take the colour of
-   the background. */
-@utility waves {
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 8' width='192' height='32' shape-rendering='crispEdges'%3E%3Cpath d='M0 5H3V6H7V5H12V4H18V5H26V4H29V3H31V2H33V1H35V0H40V1H42V2H44V3H46V4H48V8H0z'/%3E%3C/svg%3E")
-    0 bottom / 192px 32px repeat-x;
+/* A wooden frame around the box, as thick as a pixel of the species and without
+   its corners. --px changes the pixel. */
+@utility framed {
+  margin: var(--px, 4px);
+  box-shadow:
+    0 calc(-1 * var(--px, 4px)) --theme(--color-wood-2),
+    calc(-1 * var(--px, 4px)) 0 --theme(--color-wood-2),
+    var(--px, 4px) 0 --theme(--color-wood-2),
+    0 var(--px, 4px) --theme(--color-wood-2);
 }
 
-/* River pebble, the shape every species sits on. */
-@utility pebble {
-  border-radius: 46% 54% 51% 49% / 54% 47% 53% 46%;
-
-  li:nth-child(3n + 2) & {
-    border-radius: 53% 47% 46% 54% / 47% 55% 45% 53%;
-  }
-  li:nth-child(3n) & {
-    border-radius: 49% 51% 55% 45% / 52% 45% 55% 48%;
-  }
+/* A hole in the box of the bestiary: dark above, lit below. */
+@utility slot {
+  margin: var(--px, 4px);
+  background-color: --theme(--color-slot);
+  box-shadow:
+    0 calc(-1 * var(--px, 4px)) --theme(--color-wood-2),
+    calc(-1 * var(--px, 4px)) 0 --theme(--color-wood-2),
+    var(--px, 4px) 0 --theme(--color-wood-1),
+    0 var(--px, 4px) --theme(--color-wood-1),
+    inset 0 var(--px, 4px) rgb(0 0 0 / 0.09);
 }
 
-/* Fills in while it scrolls into view. Where browsers cannot do it, or people
-   prefer less motion, it is already full. */
-@utility fill-in-view {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: reveal linear both;
-      animation-timeline: view();
-    }
+/* The corners of a square, for what is chosen in that box. */
+@utility brackets {
+  border: 4px solid --theme(--color-white);
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 16px 16px no-repeat,
+    linear-gradient(#000 0 0) 100% 0 / 16px 16px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 16px 16px no-repeat,
+    linear-gradient(#000 0 0) 100% 100% / 16px 16px no-repeat;
+}
+
+/* The page: a column with room at the sides, which the scenery ignores. */
+@utility columns-page {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(1rem, 1fr)
+    [page-start] minmax(0, 68rem)
+    [page-end] minmax(1rem, 1fr)
+    [full-end];
+  align-content: start;
+
+  @media (width >= 64rem) {
+    grid-template-columns:
+      [full-start] minmax(2.5rem, 1fr)
+      [page-start] minmax(0, 74rem)
+      [page-end] minmax(2.5rem, 1fr)
+      [full-end];
+  }
+
+  & > * {
+    grid-column: page;
+  }
+  & > [data-full] {
+    grid-column: full;
   }
 }
 
@@ -199,12 +330,12 @@
 html .leaflet-container {
   .leaflet-bar a,
   .leaflet-control-attribution {
-    border-color: var(--color-sand-3);
-    background: var(--color-card);
-    color: var(--color-ink);
+    border-color: --theme(--color-edge);
+    background: --theme(--color-card);
+    color: --theme(--color-ink);
   }
   .leaflet-control-attribution a {
-    color: var(--color-turquoise-dark);
+    color: --theme(--color-teal-dark);
   }
 }
 
@@ -212,7 +343,7 @@ html .leaflet-container {
   html {
     color-scheme: light dark;
     -webkit-tap-highlight-color: transparent;
-    accent-color: var(--color-turquoise-dark);
+    accent-color: --theme(--color-teal-dark);
     scroll-padding-top: 1rem;
   }
   [data-theme="light"] {
@@ -227,7 +358,7 @@ html .leaflet-container {
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold text-balance;
+    @apply font-display font-bold tracking-[-0.01em] text-balance;
   }
   button,
   a,
@@ -236,17 +367,17 @@ html .leaflet-container {
     touch-action: manipulation;
   }
   :focus-visible {
-    outline: 3px solid var(--color-sea-bright);
+    outline: 3px solid --theme(--color-sea-bright);
     outline-offset: 2px;
   }
   select {
     appearance: none;
     padding-right: 2.75rem !important;
-    background: var(--color-card) no-repeat right 1rem center / 1rem
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237a93a6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    background: --theme(--color-card) no-repeat right 1rem center / 1rem
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23708c9a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
   }
   ::selection {
-    background: var(--color-turquoise-2);
+    background: --theme(--color-teal-2);
   }
 
   @media print {

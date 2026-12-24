@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import { speciesIds } from "@/data/catalog";
-import { getSpeciesCounts, getSpeciesSummary } from "@/db/queries/bestiary";
+import {
+  getBestiary,
+  getSpeciesCounts,
+  getSpeciesSummary,
+} from "@/db/queries/bestiary";
 import { listCatches } from "@/db/queries/catches";
+import { addPastTrip, startTrip } from "@/lib/trips";
 
-import { hoursAgo, newCatch, newUser } from "./helpers";
+import { hoursAgo, newCatch, newSpot, newUser, tripInput } from "./helpers";
 
 const bass = "dicentrarchus-labrax";
 
@@ -102,6 +107,83 @@ describe("bestiary", () => {
     expect(await getSpeciesCounts(owner.id, owner.id)).toEqual({
       [bass]: 2,
       "sparus-aurata": 1,
+    });
+  });
+
+  it("sums up each species for the box", async () => {
+    const user = await newUser();
+    const [pier, beach] = [await newSpot(user.id), await newSpot(user.id)];
+    const first = hoursAgo(50);
+    const last = hoursAgo(10);
+    expect(await getBestiary(user.id, user.id)).toEqual({});
+
+    await newCatch(user.id, {
+      caughtAt: first.toISOString(),
+      length: "50",
+      spotId: pier.id,
+    });
+    for (const spot of [beach, beach])
+      await newCatch(user.id, {
+        caughtAt: last.toISOString(),
+        weight: "1,5",
+        spotId: spot.id,
+      });
+    await newCatch(user.id, { speciesId: "sparus-aurata" });
+
+    expect(await getBestiary(user.id, user.id)).toEqual({
+      [bass]: {
+        count: 3,
+        first,
+        last,
+        longest: 500,
+        heaviest: 1500,
+        places: [beach.name, pier.name], // the usual one first
+      },
+      "sparus-aurata": expect.objectContaining({
+        count: 1,
+        longest: null,
+        heaviest: null,
+        places: [],
+      }),
+    });
+  });
+
+  it("never names a private place in someone else's box", async () => {
+    const [owner, other] = [await newUser(), await newUser()];
+    const secret = await newSpot(owner.id);
+    const shared = await newSpot(owner.id, true);
+    const past = {
+      startedAt: hoursAgo(5).toISOString(),
+      hours: "2",
+      minutes: "0",
+      spotId: shared.id,
+    };
+    const privateTrip = await addPastTrip(
+      owner.id,
+      tripInput({ ...past, isPublic: "" }),
+    );
+    const inProgress = await startTrip(
+      owner.id,
+      tripInput({ spotId: shared.id }),
+    );
+
+    await newCatch(owner.id, { spotId: secret.id });
+    await newCatch(owner.id, { tripId: privateTrip });
+    await newCatch(owner.id, { tripId: inProgress });
+    await newCatch(owner.id, { isPublic: "", spotId: shared.id });
+    expect((await getBestiary(owner.id, owner.id))[bass]).toMatchObject({
+      count: 4,
+      places: [shared.name, secret.name],
+    });
+    expect((await getBestiary(other.id, owner.id))[bass]).toMatchObject({
+      count: 3,
+      places: [],
+    });
+
+    await newCatch(owner.id, { spotId: shared.id });
+    expect((await getBestiary(other.id, owner.id))[bass]).toMatchObject({
+      count: 4,
+      places: [shared.name],
     });
   });
 });

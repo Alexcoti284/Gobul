@@ -22,11 +22,8 @@ export function BestiaryProgress({ counts, href }: BestiaryProgressProps) {
   });
 
   return (
-    <Link
-      href={href as Route}
-      className="block rounded-3xl border-2 border-sand-2 bg-card p-4 hover:bg-sand-1"
-    >
-      <span className="flex items-center justify-between gap-3 font-display text-lg font-semibold">
+    <Link href={href as Route} className="block card p-4">
+      <span className="flex items-center justify-between gap-3 font-display text-lg font-bold">
         {t("title")}
         <ChevronRight aria-hidden className="size-5" strokeWidth={3} />
       </span>
@@ -34,13 +31,17 @@ export function BestiaryProgress({ counts, href }: BestiaryProgressProps) {
         {[...caught.slice(-3), ...next].slice(0, 4).map((id) => (
           <span
             key={id}
-            className={`flex flex-1 items-center pebble p-1.5 ${counts[id] ? "bg-turquoise-2" : "bg-sea-1"}`}
+            className="slot flex aspect-square flex-1 items-center p-1"
           >
-            <SpeciesArt id={id} silhouette={!counts[id]} />
+            <SpeciesArt
+              id={id}
+              silhouette={!counts[id]}
+              className={counts[id] ? undefined : "bg-slot-2"}
+            />
           </span>
         ))}
       </span>
-      <span className="mt-3 mb-2 block text-sm font-bold text-soft">
+      <span className="mt-3 mb-2 block text-sm font-semibold text-soft">
         {label}
       </span>
       <Progress

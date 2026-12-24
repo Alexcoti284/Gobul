@@ -31,7 +31,7 @@ export async function Reactions({ viewerId, target }: ReactionsProps) {
           {comments.map((comment) => (
             <li
               key={comment.id}
-              className="rounded-3xl border-2 border-sand-2 bg-card p-4"
+              className="rounded-3xl border-2 border-line bg-card p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <Author

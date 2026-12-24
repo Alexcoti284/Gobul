@@ -124,7 +124,7 @@ export function TripForm({
 
       <div className="flex flex-col gap-7">
         <div>
-          <h2 className="mb-3 font-sans text-base font-extrabold">
+          <h2 className="mb-3 font-sans text-base font-bold">
             {t("trip.gear")}
           </h2>
           <div className="flex flex-col gap-4 not-empty:mb-4">
@@ -196,7 +196,7 @@ export function DurationFields({ minutes }: { minutes?: number }) {
   const t = useTranslations("trip");
   return (
     <fieldset>
-      <legend className="mb-1.5 font-extrabold">{t("duration")}</legend>
+      <legend className="mb-1.5 font-bold">{t("duration")}</legend>
       <div className="grid grid-cols-2 gap-4">
         <Field
           name="hours"

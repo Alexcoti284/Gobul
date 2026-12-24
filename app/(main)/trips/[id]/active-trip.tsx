@@ -7,14 +7,15 @@ import { useState } from "react";
 
 import { finishTripAction } from "@/actions/trips";
 import { ActionForm, SubmitButton } from "@/components/action-form";
-import { Mascot } from "@/components/mascot";
+import { Character } from "@/components/character";
+import { Icon } from "@/components/icon";
 import { Duration } from "@/components/measures";
+import { Scenery } from "@/components/place";
 import { Switch } from "@/components/switch";
 import { Timer } from "@/components/timer";
 import { DurationFields, NotesField } from "@/components/trip-form";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
-import { Wave } from "@/components/wave";
 import { ResultCard } from "@/components/wizard/result-card";
 import type { CatchSummary } from "@/db/queries/catches";
 import type { TripDetail } from "@/db/queries/trips";
@@ -22,9 +23,13 @@ import type { TripDetail } from "@/db/queries/trips";
 // After this long, it was probably left running by mistake.
 const FORGOTTEN = 16 * 3_600_000;
 
-type ActiveTripProps = { trip: TripDetail; catches: CatchSummary[] };
+type ActiveTripProps = {
+  trip: TripDetail;
+  catches: CatchSummary[];
+  weeks: number; // of the streak
+};
 
-export function ActiveTrip({ trip, catches }: ActiveTripProps) {
+export function ActiveTrip({ trip, catches, weeks }: ActiveTripProps) {
   const t = useTranslations();
   const format = useFormatter();
   const [open, setOpen] = useState(false);
@@ -35,36 +40,28 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
   return (
     <>
       {!trip.endedAt && (
-        <section className="relative isolate mt-6 overflow-hidden rounded-3xl bg-turquoise-1 p-5 pb-10 text-center lg:flex lg:items-end lg:gap-8 lg:px-8 lg:pt-6 lg:text-left">
-          <Mascot
-            gesture="fish"
-            className="mx-auto -mt-10 mb-1 size-42 lg:mx-0 lg:-mb-6"
-          />
-          <div className="absolute inset-x-0 bottom-0 -z-10 text-turquoise">
-            <Wave moving />
+        <section className="relative isolate mt-6 overflow-hidden rounded-3xl bg-navy p-5 pb-7 text-white lg:flex lg:items-end lg:gap-6 lg:px-8 lg:py-7">
+          <Scenery name="pier" className="-z-10 opacity-35" />
+          <div className="flex items-end justify-between gap-2 lg:flex-1 lg:flex-row-reverse lg:justify-end lg:gap-6">
+            <div className="pb-3">
+              <h2 className="font-sans text-base font-semibold">
+                {t("trip.inProgress")}
+              </h2>
+              <p className="font-display text-5xl font-bold lg:text-7xl">
+                <Timer since={trip.startedAt} />
+              </p>
+            </div>
+            <Character act="remo:row" className="-mr-3 size-36 lg:size-48" />
           </div>
-          <div className="lg:mb-4 lg:flex-1">
-            <h2 className="font-sans text-base font-extrabold">
-              {t("trip.inProgress")}
-            </h2>
-            <p className="font-display text-5xl font-semibold lg:text-6xl">
-              <Timer since={trip.startedAt} />
-            </p>
-          </div>
-          <div className="mt-5 flex flex-col gap-4 sm:flex-row lg:mb-4">
-            <Button
-              variant="secondary"
-              size="lg"
-              className="whitespace-nowrap sm:flex-1"
-              asChild
-            >
+          <div className="mt-3 flex flex-col gap-4 sm:flex-row lg:mb-3">
+            <Button size="lg" className="whitespace-nowrap sm:flex-1" asChild>
               <Link href={`/log/catch?trip=${trip.id}`}>
                 <Fish aria-hidden />
                 {t("trip.addCatch")}
               </Link>
             </Button>
             <Button
-              variant="sea"
+              variant="secondary"
               size="lg"
               className="whitespace-nowrap sm:flex-1"
               onClick={() => {
@@ -84,28 +81,33 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
             title={t(count > 0 ? "trip.doneTitle" : "trip.blankTitle")}
             description={count > 0 ? undefined : t("trip.blankText")}
             image={
-              <Mascot
-                gesture={count > 0 ? "jump" : "nod"}
-                then={count > 0 ? "cheer" : "idle"}
-                className="-mt-12 size-42"
+              <Character
+                act={count > 0 ? "remo:cheer" : "remo:nod"}
+                className="-mt-6 size-44"
               />
             }
           >
             <div className="flex gap-3">
-              <ResultCard tone="turquoise" label={t("trip.duration")}>
+              <ResultCard icon="boat" label={t("trip.duration")}>
                 <Duration from={trip.startedAt} to={trip.endedAt} />
               </ResultCard>
               {count > 0 && (
                 <>
-                  <ResultCard tone="coral" label={t("trip.catches")}>
+                  <ResultCard icon="catch" label={t("trip.catches")}>
                     {format.number(count)}
                   </ResultCard>
-                  <ResultCard tone="sun" label={t("trip.speciesCount")}>
+                  <ResultCard icon="bestiary" label={t("trip.speciesCount")}>
                     {format.number(species)}
                   </ResultCard>
                 </>
               )}
             </div>
+            {weeks > 0 && (
+              <p className="mt-3 flex items-center justify-center gap-2 rounded-3xl bg-sun-1 px-4 py-2 font-display text-lg font-bold text-sun-dark">
+                <Icon name="streak" className="size-10" />
+                {format.number(weeks)} {t("streak.weeks", { count: weeks })}
+              </p>
+            )}
             <DialogClose asChild>
               <Button size="lg" className="mt-6 w-full">
                 {t("trip.doneClose")}
@@ -125,7 +127,7 @@ export function ActiveTrip({ trip, catches }: ActiveTripProps) {
                 defaultChecked={trip.isPublic}
               />
               <details open={forgotten}>
-                <summary className="mb-3 cursor-pointer rounded-lg font-extrabold text-turquoise-dark">
+                <summary className="mb-3 cursor-pointer rounded-lg font-bold text-teal-dark">
                   {t("trip.fixDuration")}
                 </summary>
                 <DurationFields />

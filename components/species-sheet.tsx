@@ -12,7 +12,7 @@ import { EmptyState } from "./empty-state";
 import { Fact } from "./fact";
 import { Length, Weight } from "./measures";
 import { ShowMore } from "./show-more";
-import { SpeciesArt } from "./species-art";
+import { SpeciesScene } from "./species-scene";
 import { Button } from "./ui/button";
 
 const PAGE = 40;
@@ -56,22 +56,18 @@ export async function SpeciesSheet({
 
   return (
     <article>
-      <div className="mt-2 grid items-center gap-6 sm:grid-cols-[1.2fr_1fr] lg:grid-cols-[25rem_1fr] lg:gap-10">
-        <div
-          className={`flex aspect-3/2 items-center justify-center pebble p-6 ${summary.count > 0 ? "bg-turquoise-2" : "bg-sea-1"}`}
-        >
-          <SpeciesArt
-            id={speciesId}
-            silhouette={summary.count === 0}
-            className="w-75"
-          />
-        </div>
-        <div className="text-center sm:text-left">
+      <div className="mt-2 grid grid-cols-1 items-end gap-6 md:grid-cols-[1.3fr_1fr] lg:gap-10">
+        <SpeciesScene
+          id={speciesId}
+          isCaught={summary.count > 0}
+          className="framed h-60 bg-sea-2 [--scale:5] lg:h-80 lg:[--scale:7]"
+        />
+        <div>
           <h1 className="text-4xl lg:text-5xl">{name}</h1>
           <p className="mt-1 text-lg text-soft italic">
             {scientificName(speciesId)}
           </p>
-          <p className="mt-3 inline-block rounded-full bg-sand-2 px-3 py-1 text-sm font-extrabold">
+          <p className="mt-3 inline-block rounded-xl bg-line px-3 py-1 text-sm font-semibold">
             {t(`bestiary.habitats.${habitatOf(speciesId)}`)}
           </p>
         </div>
@@ -79,6 +75,7 @@ export async function SpeciesSheet({
 
       {!summary.first || !summary.last ? (
         <EmptyState
+          act="gobul:fish"
           title={t("bestiary.missingTitle")}
           text={t(isMine ? "bestiary.missingText" : "bestiary.missingOther")}
         >
@@ -137,7 +134,7 @@ export async function SpeciesSheet({
             <h2 className="text-2xl">{t("bestiary.allCatches")}</h2>
             {isMine && logCatch}
           </div>
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {list.slice(0, show).map((item) => (
               <li key={item.id}>
                 <CatchCard catch={item} showSpecies={false} />
@@ -165,7 +162,7 @@ function Record({
   return (
     <Link
       href={`/catches/${catchId}`}
-      className="text-turquoise-dark underline underline-offset-4"
+      className="text-teal-dark underline underline-offset-4"
     >
       {children}
     </Link>

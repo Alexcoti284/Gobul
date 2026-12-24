@@ -1,13 +1,16 @@
 // Draws everything that is low poly: characters, hats, icons and places. The
 // models are in scripts/art and are rendered by the Chrome of this computer.
 //   npm run build:art            all of it
-//   npm run build:art -- icons   only one group: characters, icons, alone or
-//                                places
+//   npm run build:art -- icons   only one group: characters, icons, alone,
+//                                places, habitats, models or landing
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import sharp from "sharp";
+
+import { modelCredits } from "../data/credits";
 
 const only = process.argv[2];
 const wanted = (group: string) => !only || only === group;
@@ -101,7 +104,7 @@ async function drawCharacters() {
 
 async function drawIcons() {
   const page = await open();
-  const png = await page.evaluate(() => window.studio.drawIcons(128));
+  const png = await page.evaluate(() => window.studio.drawIcons(192));
   await save("icons", png, 88);
 }
 
@@ -147,10 +150,95 @@ async function drawPlaces() {
   );
 }
 
+// What is behind a species in the bestiary: corners of the reef without other
+// fish, turned into pixels like the ones of the species. The river is the same
+// water with less blue.
+const RIVER = [
+  [0.82, 0.12, 0],
+  [0.05, 0.92, 0],
+  [0.12, 0.34, 0.36],
+] as [
+  [number, number, number],
+  [number, number, number],
+  [number, number, number],
+];
+async function drawHabitats() {
+  await mkdir(path.join(pictures, "habitats"), { recursive: true });
+  for (const mood of ["light", "dark"]) {
+    const reef = path.join(pictures, `places/reef-${mood}.webp`);
+    const corner = (left: number, top: number, width: number) =>
+      sharp(reef)
+        .extract({ left, top, width, height: (width * 5) / 8 })
+        .resize(96, 60)
+        .removeAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true })
+        .then(({ data, info }) => sharp(data, { raw: info }));
+    const pictureOf = {
+      sea: await corner(0, 0, 896),
+      fresh: (await corner(1680, 110, 720)).recomb(RIVER),
+    };
+    for (const [habitat, picture] of Object.entries(pictureOf))
+      await picture
+        .png({ palette: true, colours: 20, dither: 0, effort: 10 })
+        .toFile(path.join(pictures, `habitats/${habitat}-${mood}.png`));
+  }
+}
+
+// The 3D of the landing travels as GLB, and those of other people have their
+// picture in the credits.
+async function exportModels() {
+  const page = await open();
+  await mkdir(path.join(root, "public/models"), { recursive: true });
+  for (const name of await page.evaluate(() => window.studio.models)) {
+    const { base64, faces } = await page.evaluate(
+      (name) => window.studio.exportModel(name),
+      name,
+    );
+    const file = Buffer.from(base64, "base64");
+    await writeFile(path.join(root, `public/models/${name}.glb`), file);
+    const sent = gzipSync(file).length;
+    console.log(
+      `${name}.glb ${faces} faces, ${(file.length / 1024).toFixed(0)} KB, ${(sent / 1024).toFixed(0)} KB gzipped`,
+    );
+  }
+  for (const { file } of modelCredits)
+    await save(
+      `models/${file}`,
+      await page.evaluate(
+        (name) => window.studio.drawModel(name, 640, 400),
+        file,
+      ),
+    );
+}
+
+// What the landing shows until the 3D arrives, and to those who do without it.
+async function drawLanding() {
+  const names = await (await open()).evaluate(() => window.studio.pictures);
+  await Promise.all(
+    (["light", "dark"] as const).map(async (mood) => {
+      const page = await open();
+      for (const name of names)
+        await save(
+          `landing/${name}-${mood}`,
+          await page.evaluate(
+            ([name, mood, pixels]) =>
+              window.studio.drawPicture(name, mood, pixels),
+            [name, mood, name.startsWith("sea") ? 2400 : 1000] as const,
+          ),
+          80,
+        );
+    }),
+  );
+}
+
 await Promise.all([
   wanted("characters") && drawCharacters(),
   wanted("icons") && drawIcons(),
   wanted("alone") && drawAlone(),
   wanted("places") && drawPlaces(),
+  wanted("models") && exportModels(),
+  wanted("landing") && drawLanding(),
 ]);
 await browser.close();
+if (wanted("habitats")) await drawHabitats();

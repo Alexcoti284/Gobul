@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { deleteAccountAction } from "@/actions/account";
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
-import { Mascot } from "@/components/mascot";
+import { Character } from "@/components/character";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
@@ -19,7 +19,7 @@ export function DeleteAccount() {
       <DialogContent
         title={t("deleteTitle")}
         description={t("deleteText")}
-        image={<Mascot gesture="lost" className="-mt-8" />}
+        image={<Character act="gobul:lost" className="-mt-4 size-36" />}
         focusField
       >
         <ActionForm action={deleteAccountAction}>

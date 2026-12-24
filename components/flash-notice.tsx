@@ -6,7 +6,7 @@ import { useEffect } from "react";
 
 import { FLASH_COOKIE, flashes, type Flash } from "@/config/flash";
 
-import { mascotSays } from "./mascot-toast";
+import { says } from "./notice";
 
 // Shows the notice that an action left before changing page.
 export function FlashNotice() {
@@ -19,7 +19,7 @@ export function FlashNotice() {
     )?.[1];
     if (!name) return;
     document.cookie = `${FLASH_COOKIE}=; path=/; max-age=0`;
-    if (name in flashes) mascotSays(t(name as Flash), flashes[name as Flash]);
+    if (name in flashes) says(t(name as Flash), flashes[name as Flash]);
   }, [pathname, t]);
 
   return null;

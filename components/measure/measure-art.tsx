@@ -10,9 +10,9 @@ export function MeasureArt({ className }: { className?: string }) {
       aria-hidden
       className={cn("h-auto w-full rounded-3xl text-deep", className)}
     >
-      <path className="fill-sand-2" d="M0 0H320V210H0Z" />
+      <path className="fill-line" d="M0 0H320V210H0Z" />
       <path
-        className="stroke-sand-3"
+        className="stroke-edge"
         d="M0 52H320M0 105H320M0 158H320"
         fill="none"
         strokeWidth="3"

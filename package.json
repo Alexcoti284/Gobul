@@ -13,7 +13,6 @@
     "build:measure": "tsx scripts/build-measure.ts",
     "build:species": "tsx scripts/build-species.ts",
     "build:art": "tsx scripts/build-art.ts",
-    "build:mascot": "tsx scripts/build-mascot.ts",
     "build:icons": "tsx scripts/build-icons.ts",
     "build:scripts": "tsx scripts/build-scripts.ts",
     "lint": "eslint .",

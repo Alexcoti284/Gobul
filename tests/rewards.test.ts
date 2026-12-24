@@ -193,14 +193,14 @@ describe("chests", () => {
   it("are announced by the catch that brings them", async () => {
     const user = await newUser();
     const first = await newCatch(user.id);
-    expect(await newsOf(user.id, first, madrid)).toEqual({
-      streak: 1,
-      chest: true,
+    expect(await newsOf(user.id, first, madrid)).toMatchObject({
+      streak: { weeks: 1 },
+      chest: 1,
     });
     const second = await newCatch(user.id);
     expect(await newsOf(user.id, second, madrid)).toEqual({
-      streak: 0,
-      chest: false,
+      streak: null,
+      chest: 0,
     });
   });
 });

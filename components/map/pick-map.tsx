@@ -10,11 +10,11 @@ import { Button } from "@/components/ui/button";
 
 import { createMap, DEFAULT_VIEW } from "./create-map";
 
-export type Place = { lat: number; lng: number; zoom?: number };
+export type MapView = { lat: number; lng: number; zoom?: number };
 
 // The pin stays in the middle and the map moves under it: easy with a thumb,
 // and with the arrow keys too.
-export default function PickMap({ start }: { start?: Place }) {
+export default function PickMap({ start }: { start?: MapView }) {
   const t = useTranslations("map");
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<Map>(null);
@@ -71,7 +71,7 @@ export default function PickMap({ start }: { start?: Place }) {
           role="application"
           aria-label={t("label")}
           aria-describedby="pick-map-hint"
-          className="h-64 bg-sea-1 font-sans! sm:h-72"
+          className="h-64 bg-sea-1 font-sans! sm:h-72 lg:h-96"
         />
         {/* eslint-disable-next-line @next/next/no-img-element -- a tiny SVG */}
         <img

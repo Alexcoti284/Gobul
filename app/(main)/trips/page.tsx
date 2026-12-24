@@ -1,14 +1,16 @@
 import { Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTimeZone, getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
+import { Place } from "@/components/place";
 import { ShowMore } from "@/components/show-more";
 import { TripCard } from "@/components/trip-card";
 import { Button } from "@/components/ui/button";
 import { listTrips } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
+import { middleOf, monthOf } from "@/lib/months";
 
 const PAGE = 30;
 
@@ -19,37 +21,61 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
   const user = await requireUser();
   const t = await getTranslations();
+  const format = await getFormatter();
+  const timeZone = await getTimeZone();
   const show = Math.min(Number((await searchParams).show) || PAGE, 1000);
   // One more than needed tells whether there are others left.
   const trips = await listTrips(user.id, user.id, { limit: show + 1 });
+  const months = Object.entries(
+    Object.groupBy(trips.slice(0, show), ({ startedAt }) =>
+      monthOf(startedAt, timeZone),
+    ),
+  );
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl">{t("trip.title")}</h1>
+      <Place name="pier" act="remo:idle" title={t("trip.title")}>
         <Button asChild>
           <Link href="/log">
             <Plus aria-hidden strokeWidth={3} />
             {t("common.add")}
           </Link>
         </Button>
-      </div>
+      </Place>
 
-      {trips.length === 0 ? (
-        <EmptyState title={t("trip.emptyTitle")} text={t("trip.emptyText")}>
+      {trips.length === 0 && (
+        <EmptyState
+          act="remo:sleep"
+          title={t("trip.emptyTitle")}
+          text={t("trip.emptyText")}
+        >
           <Button size="lg" asChild>
             <Link href="/log/trip">{t("trip.startTitle")}</Link>
           </Button>
         </EmptyState>
-      ) : (
-        <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {trips.slice(0, show).map((trip) => (
-            <li key={trip.id}>
-              <TripCard trip={trip} />
-            </li>
-          ))}
-        </ul>
       )}
+      {months.map(([month, trips = []]) => (
+        <section key={month} className="mt-8">
+          <h2 className="flex items-baseline justify-between gap-4 text-xl">
+            <span className="first-letter:uppercase">
+              {format.dateTime(middleOf(month), {
+                month: "long",
+                year: "numeric",
+              })}
+            </span>
+            <span className="font-sans text-sm font-semibold tracking-normal text-soft">
+              {t("units.trips", { count: trips.length })}
+            </span>
+          </h2>
+          <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {trips.map((trip) => (
+              <li key={trip.id}>
+                <TripCard trip={trip} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       {trips.length > show && <ShowMore href={`/trips?show=${show + PAGE}`} />}
     </>
   );

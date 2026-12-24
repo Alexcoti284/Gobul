@@ -4,7 +4,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { Mascot } from "@/components/mascot";
+import { Character } from "@/components/character";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 
@@ -22,7 +22,7 @@ export function ExitDialog({ open, onOpenChange, exitHref }: ExitDialogProps) {
       <DialogContent
         title={t("exitTitle")}
         description={t("exitText")}
-        image={<Mascot gesture="lost" className="-mt-8" />}
+        image={<Character act="cranc:lost" className="-mt-4 size-36" />}
       >
         <div className="flex flex-col gap-4">
           <DialogClose asChild>

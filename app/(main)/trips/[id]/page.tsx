@@ -2,7 +2,7 @@ import { Pencil, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getTimeZone, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { deleteTripAction } from "@/actions/trips";
@@ -11,10 +11,12 @@ import { BackLink } from "@/components/back-link";
 import { CatchCard } from "@/components/catch-card";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { Duration, NotLogged } from "@/components/measures";
+import { Scenery } from "@/components/place";
 import { Reactions } from "@/components/reactions";
 import { SpotName } from "@/components/spot-name";
 import { Button } from "@/components/ui/button";
 import { listCatches } from "@/db/queries/catches";
+import { getStreak } from "@/db/queries/rewards";
 import { getTrip } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
 import { isId } from "@/lib/validation";
@@ -34,6 +36,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
   const t = await getTranslations();
   const format = await getFormatter();
   const caught = await listCatches(user.id, { tripId: id }, { limit: 200 });
+  const { weeks } = await getStreak(user.id, user.id, await getTimeZone());
 
   return (
     <div className="mx-auto max-w-2xl lg:max-w-none">
@@ -43,52 +46,59 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
         <Author user={trip.user} />
       )}
 
-      <h1 className="mt-3 text-3xl first-letter:uppercase">
+      <h1 className="mt-3 text-3xl first-letter:uppercase lg:text-4xl">
         {format.dateTime(trip.startedAt, { dateStyle: "full" })}
       </h1>
 
-      {trip.isMine && <ActiveTrip trip={trip} catches={caught} />}
+      {trip.isMine && <ActiveTrip trip={trip} catches={caught} weeks={weeks} />}
 
       <div className="gap-8 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[24rem_minmax(0,1fr)]">
         <div className="lg:sticky lg:top-10">
-          <dl className="mt-6 overflow-hidden rounded-3xl border-2 border-sand-2 bg-card">
-            <Row label={t("trip.startedAt")}>
-              {format.dateTime(trip.startedAt, { timeStyle: "short" })}
-            </Row>
+          <div className="mt-6 overflow-hidden card">
             {trip.endedAt && (
-              <Row label={t("trip.duration")}>
-                <Duration from={trip.startedAt} to={trip.endedAt} />
-              </Row>
+              <div className="relative h-36">
+                <Scenery name="bay" />
+              </div>
             )}
-            <Row label={t("trip.spot")}>
-              <SpotName spot={trip.spot} link />
-            </Row>
-            <Row label={t("trip.modality")}>
-              {trip.modality ? t(`modality.${trip.modality}`) : <NotLogged />}
-            </Row>
-            <Row label={t("trip.gear")}>
-              {trip.gear.length > 0 ? (
-                <ul>
-                  {trip.gear.map((item) => (
-                    <li key={item.id}>
-                      {[item.name, item.brand].filter(Boolean).join(" · ")}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <NotLogged />
+            <dl>
+              <Row label={t("trip.startedAt")}>
+                {format.dateTime(trip.startedAt, { timeStyle: "short" })}
+              </Row>
+              {trip.endedAt && (
+                <Row label={t("trip.duration")}>
+                  <Duration from={trip.startedAt} to={trip.endedAt} />
+                </Row>
               )}
-            </Row>
-            <Row label={t("trip.notes")} wide={!!trip.notes}>
-              {trip.notes ? (
-                <span className="font-semibold whitespace-pre-line">
-                  {trip.notes}
-                </span>
-              ) : (
-                <NotLogged />
-              )}
-            </Row>
-          </dl>
+              <Row label={t("trip.spot")}>
+                <SpotName spot={trip.spot} link />
+              </Row>
+              <Row label={t("trip.modality")}>
+                {trip.modality ? t(`modality.${trip.modality}`) : <NotLogged />}
+              </Row>
+              <Row label={t("trip.gear")}>
+                {trip.gear.length > 0 ? (
+                  <ul>
+                    {trip.gear.map((item) => (
+                      <li key={item.id}>
+                        {[item.name, item.brand].filter(Boolean).join(" · ")}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <NotLogged />
+                )}
+              </Row>
+              <Row label={t("trip.notes")} wide={!!trip.notes}>
+                {trip.notes ? (
+                  <span className="font-medium whitespace-pre-line">
+                    {trip.notes}
+                  </span>
+                ) : (
+                  <NotLogged />
+                )}
+              </Row>
+            </dl>
+          </div>
 
           {trip.isMine && (
             <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -122,7 +132,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
               )}
             </div>
             {caught.length > 0 ? (
-              <ul className="mt-4 grid gap-4 xl:grid-cols-2">
+              <ul className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
                 {caught.map((item) => (
                   <li key={item.id}>
                     <CatchCard catch={item} />
@@ -157,11 +167,11 @@ function Row({
 }) {
   return (
     <div
-      className={`flex min-h-14 gap-x-6 gap-y-1 border-b-2 border-sand-1 px-4 py-3 last:border-0 ${wide ? "flex-col" : "items-center justify-between"}`}
+      className={`flex min-h-14 gap-x-6 gap-y-1 border-b-[1.5px] border-line px-4 py-3 last:border-0 ${wide ? "flex-col" : "items-center justify-between"}`}
     >
-      <dt className="shrink-0 font-bold text-soft">{label}</dt>
+      <dt className="shrink-0 font-semibold text-soft">{label}</dt>
       <dd
-        className={`min-w-0 font-extrabold break-words ${wide ? "" : "text-right"}`}
+        className={`min-w-0 font-bold break-words ${wide ? "" : "text-right"}`}
       >
         {children}
       </dd>

@@ -6,7 +6,7 @@ import { useState, type ReactNode } from "react";
 
 import { updateCatchAction } from "@/actions/catches";
 import { ActionForm, SubmitButton } from "@/components/action-form";
-import { mascotSays } from "@/components/mascot-toast";
+import { says } from "@/components/notice";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { fromLocalInput } from "@/lib/dates";
 
@@ -20,7 +20,7 @@ type CatchRowProps = {
 };
 
 const rowClass =
-  "flex min-h-14 w-full items-center justify-between gap-6 border-b-2 border-sand-1 px-4 py-3 text-left last:border-0";
+  "flex min-h-14 w-full items-center justify-between gap-6 border-b-[1.5px] border-line px-4 py-3 text-left last:border-0";
 
 export function CatchRow({
   catchId,
@@ -35,8 +35,8 @@ export function CatchRow({
 
   const content = (
     <>
-      <span className="shrink-0 font-bold text-soft">{label}</span>
-      <span className="ml-auto min-w-0 text-right font-extrabold break-words">
+      <span className="shrink-0 font-semibold text-soft">{label}</span>
+      <span className="ml-auto min-w-0 text-right font-bold break-words">
         {value}
       </span>
     </>
@@ -47,10 +47,10 @@ export function CatchRow({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
-        className={`${rowClass} cursor-pointer gap-3 hover:bg-sand-1 focus-visible:-outline-offset-3`}
+        className={`${rowClass} cursor-pointer gap-3 hover:bg-mist focus-visible:-outline-offset-3`}
       >
         {content}
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-turquoise-1 text-turquoise-dark">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-teal-1 text-teal-dark">
           <Icon
             role="img"
             aria-label={t(missing ? "common.add" : "common.edit")}
@@ -70,7 +70,7 @@ export function CatchRow({
           }}
           onSuccess={() => {
             setOpen(false);
-            mascotSays(t("catch.saved"));
+            says(t("catch.saved"));
           }}
         >
           {children}

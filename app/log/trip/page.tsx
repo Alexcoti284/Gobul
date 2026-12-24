@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { startTripAction } from "@/actions/trips";
 import { CloseLink } from "@/components/close-link";
+import { Place } from "@/components/place";
 import { TripForm } from "@/components/trip-form";
 import { listGear } from "@/db/queries/gear";
 import { getOwnSpots } from "@/db/queries/spots";
@@ -21,16 +22,26 @@ export default async function StartTripPage() {
   if (active) redirect(`/trips/${active.id}`);
 
   return (
-    <main className="mx-auto w-full max-w-xl px-4 pt-4 pb-10 lg:max-w-5xl lg:px-10 lg:pt-10">
-      <CloseLink href="/log" />
-      <h1 className="mt-4 text-3xl">{t("startTitle")}</h1>
-      <p className="mt-2 mb-8 text-soft">{t("startText")}</p>
-      <TripForm
-        spots={await getOwnSpots(user.id)}
-        gear={await listGear(user.id)}
-        action={startTripAction}
-        submitLabel={t("start")}
+    <main className="columns-page pt-6 pb-10 lg:pt-10">
+      <Place
+        name="pier"
+        act="remo:row"
+        title={t("startTitle")}
+        text={t("startText")}
+        low
       />
+      <CloseLink
+        href="/log"
+        className="absolute top-4 left-4 bg-card text-ink lg:top-8 lg:left-8"
+      />
+      <div className="mt-8 w-full max-w-xl lg:max-w-none">
+        <TripForm
+          spots={await getOwnSpots(user.id)}
+          gear={await listGear(user.id)}
+          action={startTripAction}
+          submitLabel={t("start")}
+        />
+      </div>
     </main>
   );
 }

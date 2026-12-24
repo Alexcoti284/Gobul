@@ -1,12 +1,13 @@
 "use client";
 
+import { Heart } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { setLikeAction } from "@/actions/social";
-import { mascotDoes } from "@/components/mascot-toast";
-import { PixelIcon } from "@/components/pixel-icon";
+import { Icon } from "@/components/icon";
+import { does } from "@/components/notice";
 import type { Target } from "@/db/queries/social";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ export function LikeButton({ target, ...initial }: LikeButtonProps) {
   async function toggle() {
     const next = !liked;
     setState({ liked: next, likes: likes + (next ? 1 : -1) });
-    if (next) mascotDoes("love");
+    if (next) does("gavina:love");
     const result = await setLikeAction(target, next);
     if (!result.ok) {
       setState({ liked, likes });
@@ -35,15 +36,15 @@ export function LikeButton({ target, ...initial }: LikeButtonProps) {
       aria-pressed={liked}
       onClick={toggle}
       className={cn(
-        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 font-extrabold hover:bg-coral-1",
+        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl px-3 font-bold hover:bg-coral-1",
         liked ? "text-coral-dark" : "text-soft",
       )}
     >
-      <PixelIcon
-        key={String(liked)}
-        name={liked ? "heart" : "heartEmpty"}
-        className={cn(liked && "animate-pop")}
-      />
+      {liked ? (
+        <Icon name="heart" className="-mx-0.5 size-7 animate-pop" />
+      ) : (
+        <Heart aria-hidden className="size-6" strokeWidth={2.2} />
+      )}
       <span className="sr-only">{t("social.like")}</span>
       <span aria-hidden>{format.number(likes)}</span>
       <span className="sr-only">{t("social.likes", { count: likes })}</span>

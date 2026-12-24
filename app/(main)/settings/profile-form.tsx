@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { updateProfileAction } from "@/actions/account";
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
-import { mascotSays } from "@/components/mascot-toast";
+import { says } from "@/components/notice";
 import { PhotoButton } from "@/components/photo-button";
 import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,7 @@ export function ProfileForm({ user }: { user: CurrentUser }) {
       }}
       onSuccess={() => {
         setPhoto(undefined);
-        mascotSays(t("saved"), "hello");
+        says(t("saved"), "gobul:hello");
       }}
     >
       <div className="flex items-center gap-4">

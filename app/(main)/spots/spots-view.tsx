@@ -9,8 +9,9 @@ import { useCallback, useRef, useState } from "react";
 import { deleteSpotAction } from "@/actions/spots";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { EmptyState } from "@/components/empty-state";
-import type { Place } from "@/components/map/pick-map";
+import type { MapView } from "@/components/map/pick-map";
 import { SpotDialog } from "@/components/map/spot-dialog";
+import { Place } from "@/components/place";
 import { Button } from "@/components/ui/button";
 import type { SpotOnMap } from "@/db/queries/spots";
 import { focusOnMount } from "@/lib/focus";
@@ -26,33 +27,32 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
   const selected = spots.find((spot) => spot.id === selectedId);
   const own = spots.filter((spot) => spot.isMine);
   const mapBox = useRef<HTMLDivElement>(null);
-  const view = useRef<Place>(undefined);
+  const view = useRef<MapView>(undefined);
 
   const select = useCallback((id?: string) => {
     setSelectedId(id);
     // Going back to this page opens the same spot.
     window.history.replaceState(null, "", id ? `?spot=${id}` : "/spots");
   }, []);
-  const onMove = useCallback((place: Place) => {
-    view.current = place;
+  const onMove = useCallback((moved: MapView) => {
+    view.current = moved;
   }, []);
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl">{t("spots.title")}</h1>
+      <Place name="islands" act="remo:idle" title={t("spots.title")} low>
         <SpotDialog start={() => view.current} onSaved={select}>
           <Button>
             <Plus aria-hidden strokeWidth={3} />
             {t("common.add")}
           </Button>
         </SpotDialog>
-      </div>
+      </Place>
 
       <div className="mt-5 gap-6 lg:grid lg:grid-cols-[1fr_17rem] xl:grid-cols-[1fr_20rem]">
         <div
           ref={mapBox}
-          className="relative isolate h-[56dvh] min-h-96 scroll-mt-4 overflow-hidden rounded-3xl border-2 border-sand-3 bg-sea-1 lg:h-[calc(100dvh-10rem)]"
+          className="relative isolate h-[56dvh] min-h-96 scroll-mt-4 overflow-hidden rounded-3xl border-[1.5px] border-edge bg-sea-1 lg:h-[calc(100dvh-17.5rem)]"
         >
           <SpotsMap
             spots={spots}
@@ -72,13 +72,14 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
         <section className="mt-8 lg:mt-0">
           {own.length === 0 ? (
             <EmptyState
+              act="remo:lost"
               title={t("spots.emptyTitle")}
               text={t("spots.emptyText")}
             />
           ) : (
             <>
               <h2 className="text-xl">{t("spots.yours")}</h2>
-              <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {own.map((spot) => (
                   <li key={spot.id}>
                     <button
@@ -88,9 +89,9 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
                         select(spot.id);
                         mapBox.current?.scrollIntoView({ block: "nearest" });
                       }}
-                      className="w-full cursor-pointer rounded-3xl border-2 border-sand-2 bg-card px-4 py-3 text-left hover:bg-sand-1 aria-pressed:border-turquoise-edge aria-pressed:bg-turquoise-1"
+                      className="w-full cursor-pointer card px-4 py-3 text-left transition-colors hover:border-teal aria-pressed:border-teal-edge aria-pressed:bg-teal-1"
                     >
-                      <span className="block font-extrabold break-words">
+                      <span className="block font-bold break-words">
                         {spot.name}
                       </span>
                       <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm font-semibold text-soft">
@@ -125,7 +126,7 @@ function Visibility({ isPublic }: { isPublic: boolean }) {
 function Details({ spot, onClose }: { spot: SpotOnMap; onClose: () => void }) {
   const t = useTranslations();
   return (
-    <div className="absolute inset-x-3 bottom-6 z-[1000] max-h-[calc(100%-2.25rem)] animate-pop overflow-y-auto rounded-3xl border-2 border-sand-3 bg-card p-4 sm:right-auto sm:w-80">
+    <div className="absolute inset-x-3 bottom-6 z-[1000] max-h-[calc(100%-2.25rem)] animate-pop overflow-y-auto rounded-3xl bg-card p-4 shadow-lg shadow-shade/30 sm:right-auto sm:w-80">
       <h2
         ref={focusOnMount}
         tabIndex={-1}
@@ -139,7 +140,7 @@ function Details({ spot, onClose }: { spot: SpotOnMap; onClose: () => void }) {
         ) : (
           <Link
             href={`/u/${spot.user.username}`}
-            className="text-turquoise-dark underline underline-offset-4"
+            className="text-teal-dark underline underline-offset-4"
           >
             {spot.user.name}
           </Link>
@@ -169,7 +170,7 @@ function Details({ spot, onClose }: { spot: SpotOnMap; onClose: () => void }) {
         type="button"
         onClick={onClose}
         aria-label={t("common.close")}
-        className="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-full text-soft hover:bg-sand-1"
+        className="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-full text-soft hover:bg-mist"
       >
         <X className="size-5" strokeWidth={3} />
       </button>

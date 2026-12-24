@@ -15,9 +15,14 @@ import {
 
 import type { SpeciesId } from "@/data/catalog";
 import { db } from "@/db";
-import { catches } from "@/db/schema";
+import { catches, spots, trips } from "@/db/schema";
 
-import { visibleCatches } from "./visibility";
+import {
+  placeOfCatch,
+  visibleCatches,
+  visibleSpots,
+  visibleTrips,
+} from "./visibility";
 
 // Everything here is counted over the catches the viewer may see: all of them
 // in your own bestiary, only the public ones in someone else's.
@@ -36,6 +41,62 @@ export async function getSpeciesCounts(
     .where(seenBy(viewerId, ownerId))
     .groupBy(catches.speciesId);
   return Object.fromEntries(rows.map(({ id, count }) => [id, count]));
+}
+
+export type SpeciesEntry = {
+  count: number;
+  first: Date;
+  last: Date;
+  longest: number | null;
+  heaviest: number | null;
+  places: string[]; // the usual ones first
+};
+export type BestiaryEntries = Partial<Record<SpeciesId, SpeciesEntry>>;
+
+const PLACES = 3;
+
+// What the box of the bestiary says of each species caught.
+export async function getBestiary(
+  viewerId: string,
+  ownerId: string,
+): Promise<BestiaryEntries> {
+  const rows = await db
+    .select({
+      id: catches.speciesId,
+      count: count(),
+      first: min(catches.caughtAt),
+      last: max(catches.caughtAt),
+      longest: max(catches.lengthMm),
+      heaviest: max(catches.weightG),
+    })
+    .from(catches)
+    .where(seenBy(viewerId, ownerId))
+    .groupBy(catches.speciesId);
+
+  // As everywhere, a private spot or trip simply does not join for others.
+  const places = await db
+    .select({ id: catches.speciesId, name: spots.name })
+    .from(catches)
+    .leftJoin(trips, and(eq(trips.id, catches.tripId), visibleTrips(viewerId)))
+    .innerJoin(spots, and(eq(spots.id, placeOfCatch), visibleSpots(viewerId)))
+    .where(seenBy(viewerId, ownerId))
+    .groupBy(catches.speciesId, spots.id)
+    .orderBy(desc(count()), asc(spots.name));
+
+  return Object.fromEntries(
+    rows.map(({ id, first, last, ...row }) => [
+      id,
+      {
+        ...row,
+        first: first!,
+        last: last!,
+        places: places
+          .filter((place) => place.id === id)
+          .slice(0, PLACES)
+          .map(({ name }) => name),
+      },
+    ]),
+  );
 }
 
 // SQL aggregates skip nulls, so what was not logged never counts as a zero.

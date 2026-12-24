@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { inputClass } from "@/components/ui/input";
 import { EmptyState } from "@/components/empty-state";
 import { PersonRow } from "@/components/person-row";
+import { Place } from "@/components/place";
 import { Button } from "@/components/ui/button";
 import {
   getFollowed,
@@ -29,12 +30,12 @@ export default async function PeoplePage({
   const found = query ? await searchPeople(user.id, query) : null;
 
   return (
-    <div className="mx-auto max-w-2xl lg:max-w-none">
-      <h1 className="text-3xl">{t("title")}</h1>
+    <>
+      <Place name="beach" act="gavina:idle" title={t("title")} />
       <Form
         action="/people"
         role="search"
-        className="mt-4 flex max-w-2xl gap-3"
+        className="mt-6 flex max-w-2xl gap-3"
       >
         <div className="relative flex-1">
           <Search
@@ -57,7 +58,7 @@ export default async function PeoplePage({
 
       {found?.length === 0 && (
         <EmptyState
-          gesture="lost"
+          act="gavina:lost"
           title={t("noneTitle")}
           text={t("noneText")}
         />
@@ -73,16 +74,16 @@ export default async function PeoplePage({
           />
         </>
       )}
-    </div>
+    </>
   );
 }
 
 function People({ title, people }: { title?: string; people: Person[] }) {
   if (people.length === 0) return null;
   return (
-    <section className="mt-6 lg:mt-10">
+    <section className="mt-8">
       {title && <h2 className="mb-3 text-xl">{title}</h2>}
-      <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {people.map((person) => (
           <li key={person.id}>
             <PersonRow person={person} />

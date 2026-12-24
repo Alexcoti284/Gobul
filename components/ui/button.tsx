@@ -5,20 +5,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl text-center leading-tight font-extrabold select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl text-center leading-tight font-bold select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "raised bg-turquoise text-deep [--edge:var(--color-turquoise-edge)] hover:bg-turquoise/85",
+          "raised bg-teal faceted text-deep [--edge:--theme(--color-teal-edge)] hover:brightness-108",
         secondary:
-          "raised border-2 border-sand-3 bg-card text-ink [--edge:var(--color-sand-3)] hover:bg-sand-1",
-        sea: "raised bg-sea text-white [--edge:var(--color-sea-edge)] hover:bg-sea/90",
+          "raised border-2 border-edge bg-card text-ink [--edge:--theme(--color-edge)] hover:bg-mist",
+        sea: "raised bg-sea text-white [--edge:--theme(--color-sea-edge)] hover:brightness-110",
+        dark: "raised bg-deep text-white [--edge:--theme(--color-shade)] hover:brightness-125",
         coral:
-          "raised bg-coral text-deep [--edge:var(--color-coral-edge)] hover:bg-coral/85",
+          "raised bg-coral faceted text-deep [--edge:--theme(--color-coral-edge)] hover:brightness-106",
         danger:
-          "raised border-2 border-coral bg-card text-coral-dark [--edge:var(--color-coral)] hover:bg-coral-1",
-        ghost: "text-turquoise-dark transition-colors hover:bg-turquoise-1",
+          "raised border-2 border-coral bg-card text-coral-dark [--edge:--theme(--color-coral)] hover:bg-coral-1",
+        ghost: "text-teal-dark transition-colors hover:bg-teal-1",
       },
       size: {
         sm: "min-h-10 px-4 text-sm [&_svg]:size-4",

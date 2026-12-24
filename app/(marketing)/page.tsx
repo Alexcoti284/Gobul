@@ -2,231 +2,208 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { MapArt } from "@/components/map/map-art";
-import { MeasureArt } from "@/components/measure/measure-art";
-import { PixelIcon } from "@/components/pixel-icon";
-import { SpeciesArt } from "@/components/species-art";
+import { Greeter } from "@/components/greeter";
+import { GreetButton, LiveScene } from "@/components/landing/live-scene";
+import {
+  Backdrop,
+  Boat,
+  Panorama,
+  Rays,
+  Stage,
+} from "@/components/landing/stills";
+import { Letters } from "@/components/letters";
+import { Scenery, Shore } from "@/components/place";
 import { Button } from "@/components/ui/button";
-import { Wave } from "@/components/wave";
-import { WelcomeMascot } from "@/components/welcome-mascot";
-import { speciesIds, type SpeciesId } from "@/data/catalog";
+import { speciesIds } from "@/data/catalog";
+import type { Act } from "@/data/characters";
 import { getCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
-// A bestiary halfway: the species and whether each has been caught.
-const examples: [SpeciesId, boolean][] = [
-  ["dicentrarchus-labrax", true],
-  ["esox-lucius", false],
-  ["octopus-vulgaris", true],
-  ["silurus-glanis", false],
-  ["sparus-aurata", true],
-  ["salmo-trutta", true],
-  ["lepomis-gibbosus", true],
-  ["scorpaena-scrofa", true],
-  ["balistes-capriscus", false],
+const crew: [Act, string][] = [
+  ["remo:hello", "size-24 sm:size-36 lg:size-48"],
+  ["gobul:hello", "size-32 sm:size-48 lg:size-64"],
+  ["gavina:hello", "size-26 sm:size-40 lg:size-52"],
+  ["cranc:hello", "size-24 sm:size-36 lg:size-44"],
 ];
 
-// left (%), top (%), scale and delay (s) of each cloud
-const clouds = [
-  [2, 40, 6, -30],
-  [5, 3, 8, -95],
-  [8, 52, 5, -72],
-];
-// left (%) and top (%)
-const stars = [
-  [6, 14],
-  [15, 38],
-  [22, 7],
-  [31, 55],
-  [68, 48],
-  [74, 9],
-  [83, 40],
-  [94, 58],
-];
-
+// A dive: from the boat of Gobul, down its line, to the bottom of the sea.
 export default async function LandingPage() {
-  const t = await getTranslations();
+  const t = await getTranslations("landing");
+  const units = await getTranslations("measure");
   const format = await getFormatter();
   const user = await getCurrentUser();
 
   return (
     <>
-      {/* Just the sky, the water and the mascot fit in the first screen. */}
-      <section className="relative isolate flex h-[calc(100svh-5rem)] min-h-136 flex-col items-center overflow-hidden px-4 pt-[4svh] text-center">
-        <Sky />
-        <h1 className="text-[min(2.25rem,8.6vw)] leading-tight sm:text-6xl">
-          {t.rich("landing.title", {
-            line: (text) => <span className="block">{text}</span>,
-          })}
-        </h1>
-        <div className="mt-7 flex w-full max-w-xs flex-col gap-4 sm:mt-9 sm:max-w-none sm:flex-row sm:justify-center">
-          {user ? (
-            <Button size="lg" asChild>
-              <Link href="/feed">{t("landing.enter")}</Link>
-            </Button>
-          ) : (
-            <>
-              <Button size="lg" asChild>
-                <Link href="/register">{t("landing.signUp")}</Link>
-              </Button>
-              <Button size="lg" variant="secondary" asChild>
-                <Link href="/login">{t("landing.logIn")}</Link>
-              </Button>
-            </>
-          )}
-        </div>
-        <div className="mt-auto -mb-9 tall:-mb-13">
-          <WelcomeMascot />
-        </div>
-        <Wave
-          moving
-          className="absolute inset-x-0 bottom-[calc(14svh-0.75rem)] -z-10 text-water-far"
+      <LiveScene className="-mt-20 overflow-x-clip text-white [--boat:max(18rem,min(104vw,62svh))] [--floor:calc(max(100vw,var(--boat)*3.184)/15)] [--screen:max(100svh,36rem)] [--water:calc(var(--screen)*0.81)] lg:[--boat:min(50vw,82svh,58rem)]">
+        <Backdrop />
+        <Rays />
+
+        {/* Only the sky, a bit of water and Gobul fit in the first screen. */}
+        <section className="h-(--screen) text-ink">
+          <Panorama
+            name="sea"
+            className="top-(--water) group-data-live/live:opacity-0"
+          />
+          <div className="mx-auto max-w-[74rem] px-4 pt-[calc(5rem+2svh)] lg:px-10 lg:pt-[calc(5rem+4svh)]">
+            <h1 className="text-[min(2.6rem,9vw)] leading-[1.04] sm:text-6xl lg:text-[min(5.4vw,10.4svh,6.25rem)]">
+              {t.rich("title", {
+                line: (text) => (
+                  <span className="block">
+                    <Letters step={14}>{String(text)}</Letters>
+                  </span>
+                ),
+              })}
+            </h1>
+            <Ways className="mt-6 lg:mt-9" isMember={!!user} />
+          </div>
+          <Boat className="left-1/2 -ml-[calc(var(--boat)*0.47)] lg:right-[max(1.5rem,calc((100%-74rem)/2))] lg:left-auto lg:ml-0">
+            <GreetButton
+              label={t("mascot")}
+              className="absolute bottom-[12%] left-[8%] h-[58%] w-[62%]"
+            />
+          </Boat>
+        </section>
+
+        <Beat
+          stage={<Stage name="lure" />}
+          title={t("logTitle")}
+          text={t("logText")}
         />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-[calc(14svh-0.75rem)] bg-water-far" />
-        <div className="relative -mx-4 self-stretch text-water">
-          <Wave moving className="-mb-px" />
-          <div className="h-[calc(14svh-2rem)] bg-water" />
+        <Beat
+          flip
+          stage={<Stage name="worm" />}
+          title={t("bestiaryTitle", { count: speciesIds.length })}
+          text={t("bestiaryText")}
+        />
+        <Beat
+          stage={
+            <Stage name="board">
+              <p className="absolute top-[63.5%] left-[39%] -translate-x-1/2 rounded-lg bg-white px-[0.5em] font-display text-[clamp(1.05rem,2.6cqw,1.6rem)] font-bold text-deep">
+                {units("centimetres", { value: format.number(42.5) })}
+              </p>
+            </Stage>
+          }
+          title={t("measureTitle")}
+          text={t("measureText")}
+        />
+
+        <section className="grid grid-cols-1 items-center gap-y-6 pt-14 pb-20 lg:min-h-[80svh] lg:grid-cols-[57vw_1fr]">
+          <Stage name="spot" />
+          <div className="px-4 lg:pr-[max(2.5rem,calc((100vw-74rem)/2+2.5rem))] lg:pl-10">
+            <Words title={t("privacyTitle")} text={t("privacyText")} />
+          </div>
+        </section>
+
+        <section className="relative flex flex-col lg:min-h-[112svh]">
+          <div data-ground className="absolute inset-x-0 bottom-0 h-(--floor)">
+            <Panorama
+              name="seabed"
+              className="top-0 group-data-[live=all]/live:opacity-0"
+            />
+            <Shore className="h-12 lg:h-16" />
+          </div>
+          <div className="mx-auto w-full max-w-[74rem] px-4 pt-14 lg:px-10">
+            <Words title={t("streakTitle")} text={t("streakText")} />
+          </div>
+          <div className="mx-auto mt-auto flex w-full max-w-[74rem] justify-center px-4 pt-16 pb-(--floor) lg:justify-end lg:px-24">
+            <Stage name="chest" className="w-full max-w-[min(38rem,72svh)]" />
+          </div>
+        </section>
+      </LiveScene>
+
+      <section className="relative -mt-px overflow-x-clip bg-linear-to-b from-paper to-sky pt-10 text-center lg:pt-16">
+        <div className="mx-auto max-w-[74rem] px-4">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl">
+            <Letters onScroll>{t("crewTitle")}</Letters>
+          </h2>
+          <p className="mt-3 text-lg lg:text-xl">{t("crewText")}</p>
+          <Ways className="mt-7 justify-center" isMember={!!user} />
+        </div>
+        <div className="relative h-72 sm:h-96 lg:h-124">
+          <Scenery name="beach" className="mask-t-from-80%" />
+          <div className="absolute inset-x-0 bottom-2 flex items-end justify-center lg:bottom-6">
+            {crew.map(([act, size]) => (
+              <Greeter key={act} act={act} className={cn("-mx-1.5", size)} />
+            ))}
+          </div>
         </div>
       </section>
-
-      <p className="bg-water px-4 pt-14 text-center font-display text-2xl font-semibold text-balance sm:pt-20 sm:text-3xl">
-        <span className="mx-auto block max-w-3xl">{t("landing.text")}</span>
-      </p>
-      <Band
-        className="bg-water"
-        title={t("landing.bestiaryTitle", { count: speciesIds.length })}
-        text={t("landing.bestiaryText")}
-        art={
-          <ul
-            aria-hidden
-            className="mx-auto grid w-full max-w-md grid-cols-3 gap-4 sm:gap-5"
-          >
-            {examples.map(([id, isCaught], i) => (
-              <li key={id} className="relative">
-                <span className="flex aspect-6/5 items-center pebble bg-turquoise-2 p-2 sm:p-3">
-                  <SpeciesArt
-                    id={id}
-                    silhouette
-                    className="bg-turquoise-edge/50"
-                  />
-                </span>
-                {isCaught && (
-                  <span
-                    className="absolute inset-0 flex fill-in-view items-center pebble bg-card p-2 sm:p-3"
-                    style={{
-                      animationRange: `cover ${20 + 3 * i}% cover ${36 + 3 * i}%`,
-                    }}
-                  >
-                    <SpeciesArt id={id} />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        }
-      />
-
-      <Wave className="bg-water text-depth" />
-      <Band
-        className="bg-depth text-white"
-        flip
-        title={t("landing.measureTitle")}
-        text={t("landing.measureText")}
-        art={
-          <div aria-hidden className="relative">
-            <MeasureArt />
-            <p className="absolute right-[7%] bottom-[14%] rounded-full bg-card px-4 py-1 font-display text-xl font-semibold text-ink">
-              {t("measure.centimetres", { value: format.number(42.5) })}
-            </p>
-          </div>
-        }
-      />
-
-      <Wave className="bg-depth text-sand-2" />
-      <Band
-        className="bg-sand-2"
-        title={t("landing.privacyTitle")}
-        text={t("landing.privacyText")}
-        art={<MapArt />}
-      >
-        {!user && (
-          <Button size="lg" className="mt-8" asChild>
-            <Link href="/register">{t("landing.signUp")}</Link>
-          </Button>
-        )}
-      </Band>
-      <Wave className="bg-sand-2 text-sand-1" />
     </>
   );
+
+  function Ways({
+    className,
+    isMember,
+  }: {
+    className: string;
+    isMember: boolean;
+  }) {
+    return (
+      <div className={cn("flex gap-3 sm:gap-4", className)}>
+        {isMember ? (
+          <Button size="lg" asChild>
+            <Link href="/feed">{t("enter")}</Link>
+          </Button>
+        ) : (
+          <>
+            <Button size="lg" className="max-sm:flex-1 max-sm:px-3" asChild>
+              <Link href="/register">{t("signUp")}</Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              className="max-sm:flex-1 max-sm:px-3"
+              asChild
+            >
+              <Link href="/login">{t("logIn")}</Link>
+            </Button>
+          </>
+        )}
+      </div>
+    );
+  }
 }
 
-// Clouds that go by and, at night, the moon and a few stars. On phones, none of
-// them behind the words.
-function Sky() {
+function Words({ title, text }: { title: string; text: string }) {
   return (
-    <div aria-hidden className="absolute inset-0 -z-20">
-      <PixelIcon
-        name="moon"
-        scale={5}
-        className="absolute top-[45%] right-[6%] hidden sm:top-[9%] sm:right-[8%] dark:block"
-      />
-      <div className="hidden dark:block">
-        {stars.map(([left, top]) => (
-          <span
-            key={left}
-            className={cn(
-              "absolute size-1 bg-sun",
-              top < 40 && "max-sm:hidden",
-            )}
-            style={{ left: `${left}%`, top: `${top}%` }}
-          />
-        ))}
-      </div>
-      {clouds.map(([left, top, scale, delay]) => (
-        <PixelIcon
-          key={left}
-          name="cloud"
-          scale={scale}
-          className={cn("absolute animate-pass", top < 40 && "max-sm:hidden")}
-          style={{
-            left: `${left}%`,
-            top: `${top}%`,
-            animationDelay: `${delay}s`,
-          }}
-        />
-      ))}
+    <div data-words className="max-w-xl">
+      <h2 className="text-4xl leading-[1.06] sm:text-5xl lg:text-6xl">
+        <Letters onScroll>{title}</Letters>
+      </h2>
+      <p className="mt-4 text-lg text-pretty lg:mt-6 lg:text-xl">{text}</p>
     </div>
   );
 }
 
-function Band({
-  title,
-  text,
-  art,
+/** A stop on the way down, with its text at one side. */
+function Beat({
+  stage,
   flip,
-  className,
-  children,
+  ...words
 }: {
+  stage: ReactNode;
+  flip?: boolean;
   title: string;
   text: string;
-  art: ReactNode;
-  flip?: boolean; // the picture first, on large screens
-  className: string;
-  children?: ReactNode;
 }) {
   return (
-    <section className={cn("py-10 sm:py-14", className)}>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2 lg:gap-20">
-        <div
-          className={cn("text-center lg:text-left", flip && "lg:order-last")}
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
-          <p className="mx-auto mt-4 max-w-md text-lg font-semibold text-pretty lg:mx-0">
-            {text}
-          </p>
-          {children}
-        </div>
-        {art}
+    <section className="mx-auto grid max-w-[74rem] grid-cols-1 items-center gap-y-6 px-4 py-14 lg:min-h-[84svh] lg:grid-cols-12 lg:gap-x-10 lg:px-10">
+      <div
+        className={cn(
+          "@container lg:row-start-1",
+          flip ? "lg:col-span-7" : "lg:col-span-7 lg:col-start-6",
+        )}
+      >
+        {stage}
+      </div>
+      <div
+        className={cn(
+          "lg:row-start-1",
+          flip ? "lg:col-span-5" : "lg:col-span-5 lg:col-start-1",
+        )}
+      >
+        <Words {...words} />
       </div>
     </section>
   );

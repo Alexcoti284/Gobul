@@ -15,10 +15,10 @@ import { PhotoButton } from "@/components/photo-button";
 import { Pill, PillGroup } from "@/components/pill";
 import { Switch } from "@/components/switch";
 import { Button } from "@/components/ui/button";
+import { Asks } from "@/components/wizard/asks";
 import { ExitDialog } from "@/components/wizard/exit-dialog";
 import { WizardFooter } from "@/components/wizard/footer";
 import { WizardHeader } from "@/components/wizard/header";
-import { MascotAsks } from "@/components/wizard/mascot-asks";
 import { OptionCard } from "@/components/wizard/option-card";
 import type { LengthSource, SpeciesId } from "@/data/catalog";
 import type { Result } from "@/lib/action";
@@ -228,7 +228,7 @@ function Steps({
         {error && (
           <p
             role="alert"
-            className="mb-5 rounded-2xl bg-coral-1 p-4 font-bold text-coral-dark"
+            className="mb-5 rounded-2xl bg-coral-1 p-4 font-semibold text-coral-dark"
           >
             {t(`errors.${error}`)}
           </p>
@@ -258,7 +258,7 @@ function Steps({
               <img
                 src={draft.photo.url}
                 alt={t("catch.photo")}
-                className="mb-6 max-h-[45vh] w-full rounded-3xl bg-sand-1 object-contain"
+                className="mb-6 max-h-[45vh] w-full rounded-3xl bg-mist object-contain"
               />
             )}
             <div className="flex flex-wrap justify-center gap-4">
@@ -369,7 +369,7 @@ function Steps({
         )}
 
         {step === "when" && (
-          <Screen title={t("catchWizard.whenTitle")}>
+          <Screen who="remo" title={t("catchWizard.whenTitle")}>
             <div className="flex flex-col gap-5">
               {!trip && (
                 <>
@@ -395,7 +395,7 @@ function Steps({
                 </>
               )}
               {!draft.isNow && (
-                <label className="block font-extrabold">
+                <label className="block font-bold">
                   {t("catchWizard.dateLabel")}
                   <input
                     type="datetime-local"
@@ -413,6 +413,7 @@ function Steps({
 
         {step === "where" && (
           <Screen
+            who="remo"
             title={t("catchWizard.whereTitle")}
             text={t("catchWizard.whereText")}
             answer={draft.spotId}
@@ -516,19 +517,21 @@ function Steps({
 function Screen({
   title,
   text,
+  who,
   answer,
   focusTitle = true,
   children,
 }: {
   title: string;
   text?: string;
+  who?: "gobul" | "remo";
   answer?: string;
   focusTitle?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className="animate-pop">
-      <MascotAsks answer={answer}>
+      <Asks who={who} answer={answer}>
         <h1
           ref={focusTitle ? focusOnMount : undefined}
           tabIndex={-1}
@@ -537,7 +540,7 @@ function Screen({
           {title}
         </h1>
         {text && <p className="mt-1 text-pretty text-soft">{text}</p>}
-      </MascotAsks>
+      </Asks>
       <div className="mt-3">{children}</div>
     </div>
   );
@@ -564,11 +567,9 @@ function BigNumber({
         inputMode="decimal"
         autoComplete="off"
         maxLength={8}
-        className="w-44 rounded-3xl border-2 border-field bg-card py-4 text-center font-display text-5xl font-semibold"
+        className="w-44 rounded-3xl border-2 border-field bg-card py-4 text-center font-display text-5xl font-bold"
       />
-      <span className="font-display text-3xl font-semibold text-soft">
-        {unit}
-      </span>
+      <span className="font-display text-3xl font-bold text-soft">{unit}</span>
     </div>
   );
 }
