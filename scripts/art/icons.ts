@@ -466,7 +466,7 @@ export const pin = (): Shape[] => [
     undefined,
     0.5,
   ).paint((at) => mix(c.coralDark, c.coral, at.y * 0.8), 0.06),
-  ball(0.36, 1, c.cream).scale(1, 1, 0.5).move(0, 1.4, 0.58),
+  cut(disc(0.35, 12), 0.2, c.cream, 0.03).move(0, 1.38, 0.63),
 ];
 
 const book = (): Shape[] => {
