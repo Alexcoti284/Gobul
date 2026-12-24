@@ -46,9 +46,9 @@ async function answers() {
  *  asleep that keeps the port. Only the ones of this folder are closed. */
 function clearLeftovers() {
   const script = `
-    $own = Join-Path (Get-Location) 'node_modules\\@embedded-postgres'
+    $own = (Join-Path (Get-Location) 'node_modules\\@embedded-postgres').ToLower()
     Get-CimInstance Win32_Process -Filter "Name='postgres.exe'" |
-      Where-Object { "$($_.CommandLine)".Replace('/', '\\').Contains($own) } |
+      Where-Object { "$($_.CommandLine)".Replace('/', '\\').ToLower().Contains($own) } |
       ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`;
   execFileSync("powershell", ["-NoProfile", "-Command", script]);
 }
