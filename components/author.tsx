@@ -15,7 +15,9 @@ export function Author({ user, detail }: AuthorProps) {
     >
       <UserAvatar user={user} />
       <span className="min-w-0">
-        <span className="block truncate font-bold">{user.name}</span>
+        <span className="line-clamp-2 font-bold wrap-break-word">
+          {user.name}
+        </span>
         <span className="block truncate text-sm text-soft">
           {detail ?? `@${user.username}`}
         </span>

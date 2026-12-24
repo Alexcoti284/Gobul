@@ -53,7 +53,7 @@ export function CatchCard({
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="truncate font-display text-lg font-bold">
+          <span className="line-clamp-2 min-w-0 font-display text-lg leading-snug font-bold">
             {showSpecies ? t(`species.${c.speciesId}`) : date}
           </span>
           {!c.isPublic && (

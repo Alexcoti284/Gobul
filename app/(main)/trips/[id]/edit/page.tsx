@@ -25,7 +25,7 @@ export default async function EditTripPage({
   const t = await getTranslations();
 
   return (
-    <div className="mx-auto max-w-xl lg:max-w-none">
+    <div className="mx-auto w-full max-w-xl lg:max-w-none">
       <BackLink href={`/trips/${id}`}>{t("trip.one")}</BackLink>
       <h1 className="mt-2 mb-8 text-3xl">{t("trip.editTitle")}</h1>
       <TripForm

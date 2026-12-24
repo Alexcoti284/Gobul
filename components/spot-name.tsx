@@ -18,16 +18,16 @@ export function SpotName({ spot, link }: { spot: SpotRef; link?: boolean }) {
     );
   }
   return (
-    <span className="inline-flex min-w-0 items-center gap-1.5">
+    <span className="inline-flex max-w-full min-w-0 items-center gap-1.5">
       {link ? (
         <Link
           href={`/spots?spot=${spot.id}`}
-          className="truncate text-teal-dark underline underline-offset-4"
+          className="min-w-0 wrap-break-word text-teal-dark underline underline-offset-4"
         >
           {spot.name}
         </Link>
       ) : (
-        <span className="truncate">{spot.name}</span>
+        <span className="min-w-0 wrap-break-word">{spot.name}</span>
       )}
       {!spot.isPublic && (
         <Lock
