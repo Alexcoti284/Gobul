@@ -96,6 +96,8 @@ export class Shape {
   /** Paints every face, each one slightly lighter or darker than the next. */
   paint(paint: Paint, variety = 0.05, seed = 1) {
     const random = randomFrom(seed * 97 + 13);
+    const faces = flatFaces(this.points);
+    const shifts = faces.map(() => (random() - 0.5) * 2 * variety);
     this.colors = [];
     for (let i = 0; i < this.points.length; i += 3) {
       const face = new THREE.Triangle(
@@ -109,8 +111,7 @@ export class Shape {
               face.getNormal(new THREE.Vector3()),
             ),
       );
-      const shift = (random() - 0.5) * 2 * variety;
-      this.colors.push(color.multiplyScalar(1 + shift));
+      this.colors.push(color.multiplyScalar(1 + shifts[faces[i / 3]]));
     }
     return this;
   }
@@ -138,6 +139,47 @@ export class Shape {
 }
 
 type Triple = [THREE.Vector3, THREE.Vector3, THREE.Vector3];
+
+/** Calls back with every two triangles that share an edge. */
+export function eachEdge(
+  points: THREE.Vector3[],
+  found: (one: number, other: number) => void,
+) {
+  const name = (point: THREE.Vector3) =>
+    point
+      .toArray()
+      .map((n) => Math.round(n * 1e4))
+      .join();
+  const names = points.map(name);
+  const edges = new Map<string, number[]>();
+  for (let i = 0; i < points.length; i++) {
+    const triangle = Math.floor(i / 3);
+    const next = triangle * 3 + ((i + 1) % 3);
+    const key = [names[i], names[next]].sort().join(" ");
+    const others = edges.get(key);
+    others?.forEach((other) => found(triangle, other));
+    if (others) others.push(triangle);
+    else edges.set(key, [triangle]);
+  }
+}
+
+/** The flat face that each triangle is part of, so that it gets one tone and
+ *  nobody sees how it is cut. */
+function flatFaces(points: THREE.Vector3[]) {
+  const normals = Array.from({ length: points.length / 3 }, (_, i) =>
+    new THREE.Triangle(...(points.slice(i * 3, i * 3 + 3) as Triple)).getNormal(
+      new THREE.Vector3(),
+    ),
+  );
+  const faces = normals.map((_, i) => i);
+  const first = (i: number): number =>
+    faces[i] === i ? i : (faces[i] = first(faces[i]));
+  eachEdge(points, (one, other) => {
+    if (normals[one].dot(normals[other]) > 0.9999)
+      faces[first(one)] = first(other);
+  });
+  return faces.map((_, i) => first(i));
+}
 
 const v = (point: Point) => new THREE.Vector3(...point);
 
@@ -439,18 +481,21 @@ export function shadeCorners(
     if (object instanceof THREE.Mesh) meshes.push(object);
   });
   // Every triangle in the space of the world, to look for what is in the way.
-  const point = new THREE.Vector3();
   const corners = meshes.map((mesh) => {
     const position = mesh.geometry.getAttribute("position");
-    return Array.from({ length: position.count }, (_, i) =>
-      point
+    const points = Array.from({ length: position.count }, (_, i) =>
+      new THREE.Vector3()
         .fromBufferAttribute(position, i)
-        .applyMatrix4(mesh.matrixWorld)
-        .clone(),
+        .applyMatrix4(mesh.matrixWorld),
     );
+    // The faces of a mirrored part go round the other way.
+    return mesh.matrixWorld.determinant() < 0
+      ? new Shape(points).flip().points
+      : points;
   });
-  const world = new THREE.BufferGeometry().setFromPoints(corners.flat());
-  const tree = new MeshBVH(world);
+  const tree = new MeshBVH(
+    new THREE.BufferGeometry().setFromPoints(corners.flat()),
+  );
 
   const random = randomFrom(5);
   const directions = Array.from({ length: rays }, () =>
@@ -460,41 +505,78 @@ export function shadeCorners(
       random() * Math.PI * 2,
     ),
   );
+  /** From 0 to 1, or nothing if the point is inside of something else. */
+  const coverAt = (at: THREE.Vector3, normal: THREE.Vector3) => {
+    const origin = at.clone().addScaledVector(normal, 2e-3);
+    let [covered, inside] = [0, 0];
+    for (const direction of directions) {
+      const ray = new THREE.Ray(origin, direction.clone());
+      if (ray.direction.dot(normal) < 0) ray.direction.negate();
+      const hit = tree.raycastFirst(ray, THREE.DoubleSide, 0, reach);
+      if (hit && hit.face!.normal.dot(ray.direction) > 0) inside++;
+      let distance = hit?.distance ?? reach;
+      if (ground && ray.direction.y < -1e-4)
+        distance = Math.min(distance, -origin.y / ray.direction.y);
+      covered +=
+        Math.max(0, 1 - distance / reach) * ray.direction.dot(normal) * 2;
+    }
+    return inside > rays * 0.6 ? undefined : Math.min(1, covered / rays);
+  };
 
   meshes.forEach((mesh, m) => {
-    const color = mesh.geometry.getAttribute("color");
-    // The faces of a mirrored part go round the other way.
-    const outside = Math.sign(mesh.matrixWorld.determinant());
-    for (let i = 0; i < corners[m].length; i += 3) {
-      const face = new THREE.Triangle(
-        ...(corners[m].slice(i, i + 3) as Triple),
+    const points = corners[m];
+    const faces = flatFaces(points);
+    const cover = faces.map(() => 0);
+    const size = faces.map(() => 0);
+    faces.forEach((face, i) => {
+      const triangle = new THREE.Triangle(
+        ...(points.slice(i * 3, i * 3 + 3) as Triple),
       );
-      const normal = face
-        .getNormal(new THREE.Vector3())
-        .multiplyScalar(outside);
-      const origin = face
-        .getMidpoint(new THREE.Vector3())
-        .addScaledVector(normal, 2e-3);
-      let covered = 0;
-      for (const direction of directions) {
-        const ray = new THREE.Ray(origin, direction.clone());
-        if (ray.direction.dot(normal) < 0) ray.direction.negate();
-        let distance =
-          tree.raycastFirst(ray, THREE.DoubleSide, 0, reach)?.distance ?? reach;
-        if (ground && ray.direction.y < -1e-4)
-          distance = Math.min(distance, -origin.y / ray.direction.y);
-        covered +=
-          Math.max(0, 1 - distance / reach) * ray.direction.dot(normal) * 2;
+      const normal = triangle.getNormal(new THREE.Vector3());
+      const middle = triangle.getMidpoint(new THREE.Vector3());
+      const { a, b, c } = triangle;
+      const isBig = Math.max(a.distanceTo(b), a.distanceTo(c)) > reach * 0.2;
+      const spots = isBig
+        ? [middle, ...[a, b, c].map((end) => middle.clone().lerp(end, 0.6))]
+        : [middle];
+      for (const spot of spots) {
+        const covered = coverAt(spot, normal);
+        if (covered === undefined) continue;
+        const weight = (triangle.getArea() + 1e-9) / spots.length;
+        cover[face] += covered * weight;
+        size[face] += weight;
       }
-      const light = 1 - strength * Math.min(1, covered / rays);
-      for (let k = i; k < i + 3; k++)
-        // Shadows are bluish, as under the sky.
-        color.setXYZ(
-          k,
-          color.getX(k) * light ** 1.1,
-          color.getY(k) * light,
-          color.getZ(k) * light ** 0.85,
-        );
+    });
+    const tones = faces.map((face) =>
+      size[face] ? cover[face] / size[face] : 1,
+    );
+    // A dark one alone among light ones looks like a hole.
+    const around = faces.map(() => [0, 0]);
+    eachEdge(points, (one, other) => {
+      if (faces[one] === faces[other]) return;
+      for (const [i, k] of [
+        [one, other],
+        [other, one],
+      ]) {
+        around[faces[i]][0] += tones[k];
+        around[faces[i]][1]++;
+      }
+    });
+    const color = mesh.geometry.getAttribute("color");
+    for (let i = 0; i < points.length; i++) {
+      const triangle = Math.floor(i / 3);
+      const [sum, count] = around[faces[triangle]];
+      const covered = count
+        ? Math.min(tones[triangle], sum / count + 0.1)
+        : tones[triangle];
+      const light = 1 - strength * covered;
+      // Shadows are bluish, as under the sky.
+      color.setXYZ(
+        i,
+        color.getX(i) * light ** 1.1,
+        color.getY(i) * light,
+        color.getZ(i) * light ** 0.85,
+      );
     }
   });
   return root;
