@@ -90,6 +90,10 @@
     #c0a486,
     #51463c
   ); /* the shape of what is missing */
+  --color-missing: light-dark(
+    #0f28368c,
+    #e8f1f338
+  ); /* the same, in the water */
 }
 
 @theme {
