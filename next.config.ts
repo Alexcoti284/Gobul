@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
   headers: async () => [
     { source: "/:path*", headers: securityHeaders },
     {
-      source: "/:folder(species|icons|art|models)/:path*",
+      source: "/:folder(species|icons|art)/:path*",
       headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
     },
     {

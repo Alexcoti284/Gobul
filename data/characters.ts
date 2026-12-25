@@ -1,5 +1,4 @@
-// Who appears in the app and what each one can do. scripts/build-art.ts draws
-// their pictures and works out their movements from the 3D models.
+// Who appears in the app and what each one can do.
 export const cast = {
   // The catfish of the logo: your host, and the one who celebrates a catch.
   gobul: [
@@ -57,7 +56,6 @@ export const cast = {
     "lost",
     "sleep",
   ],
-  chest: ["ready", "open"],
 } as const;
 
 // What each one does once in a while when nobody asks for anything, so that
@@ -67,7 +65,6 @@ export const whims = {
   gavina: ["call", "stretch"],
   pop: ["hide", "curl"],
   cranc: ["snap", "scuttle", "key"],
-  chest: [],
 } as const;
 
 export type Who = keyof typeof cast;
