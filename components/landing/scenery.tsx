@@ -72,7 +72,7 @@ export function Cape({ className }: { className?: string }) {
           data-beam
           className="group/beam absolute -top-20 block h-40 w-[42rem] origin-left transition-[rotate] duration-500"
         >
-          <span className="block size-full origin-left animate-beam bg-sun/20 [clip-path:polygon(0_46%,100%_0,100%_100%,0_54%)] group-data-aimed/beam:animate-none" />
+          <span className="block size-full origin-left animate-beam bg-sun/20 [mask-image:linear-gradient(to_right,#000_40%,transparent)] [clip-path:polygon(0_46%,100%_0,100%_100%,0_54%)] group-data-aimed/beam:animate-none" />
         </span>
       </span>
       <Lighthouse isLit={false} className="absolute h-[86%] w-[84%]" />
