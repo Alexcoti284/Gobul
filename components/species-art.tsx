@@ -9,24 +9,24 @@ type SpeciesArtProps = {
 
 // Decorative: the name of the species is always written next to it.
 export function SpeciesArt({ id, silhouette, className }: SpeciesArtProps) {
-  const src = `/species/${id}.png`;
+  const src = `/species/${id}.svg`;
   if (!silhouette) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element -- half a kilobyte
+      // eslint-disable-next-line @next/next/no-img-element -- a tiny SVG
       <img
         src={src}
         alt=""
-        width={50}
-        height={30}
+        width={200}
+        height={120}
         loading="lazy"
-        className={cn("h-auto w-full pixelated", className)}
+        className={cn("h-auto w-full", className)}
       />
     );
   }
   return (
     <span
       aria-hidden
-      className={cn("block aspect-5/3 w-full bg-sea-2 pixelated", className)}
+      className={cn("block aspect-5/3 w-full bg-sea-2", className)}
       style={{ mask: `url(${src}) center / contain no-repeat` }}
     />
   );

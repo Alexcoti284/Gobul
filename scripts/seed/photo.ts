@@ -1,6 +1,7 @@
 // "Photos" for the demo data, made with the app's own drawings so that no
 // pictures of other people are needed.
-import sharp, { type OverlayOptions } from "sharp";
+import { readFileSync } from "node:fs";
+import sharp from "sharp";
 
 import type { SpeciesId } from "@/data/catalog";
 
@@ -52,45 +53,34 @@ export const grounds: Record<Ground, (random: Random) => string> = {
     }),
 };
 
-// Everything in a photo has pixels of the same size: this many screen ones.
-const pixel = 15;
+const drawing = (id: SpeciesId, box: string) =>
+  readFileSync(`public/species/${id}.svg`, "utf8").replace(
+    "<svg ",
+    `<svg ${box} `,
+  );
 
-async function toFile(
-  background: string,
-  scene: { width: number; height: number },
-  layers: OverlayOptions[],
-) {
-  const small = await sharp(Buffer.from(background))
-    .resize(scene.width, scene.height)
-    .composite(layers)
-    .png({ palette: true, dither: 0 })
-    .toBuffer();
-  const image = await sharp(small)
-    .resize(scene.width * pixel, scene.height * pixel, { kernel: "nearest" })
-    .webp({ lossless: true })
-    .toBuffer();
+async function toFile(svg: string) {
+  const image = await sharp(Buffer.from(svg)).webp({ quality: 92 }).toBuffer();
   return new File([new Uint8Array(image)], "photo.webp");
 }
 
 export function catchPhoto(id: SpeciesId, ground: Ground, random: Random) {
-  const left = 11 + Math.round(random() * 8);
-  const top = 11 + Math.round(random() * 8);
-  const shadow = `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="30">
-    <ellipse cx="25" cy="21" rx="21" ry="6" fill="#22384a" opacity=".2"/>
-  </svg>`;
+  const tilt = random() * 26 - 13;
   return toFile(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${grounds[ground](random)}</svg>`,
-    { width: width / pixel, height: height / pixel },
-    [
-      { input: Buffer.from(shadow), left, top: top + 2 },
-      { input: `public/species/${id}.png`, left, top },
-    ],
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+      ${grounds[ground](random)}
+      <g transform="rotate(${tilt} 600 450)">
+        <ellipse cx="600" cy="520" rx="430" ry="95" fill="#22384a" opacity=".16"/>
+        ${drawing(id, 'x="70" y="132" width="1060" height="636"')}
+      </g>
+    </svg>`,
   );
 }
 
 export const avatarPhoto = (id: SpeciesId, color: string) =>
   toFile(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="54" height="54"><rect width="54" height="54" fill="${color}"/></svg>`,
-    { width: 54, height: 54 },
-    [{ input: `public/species/${id}.png`, left: 2, top: 12 }],
+    `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480">
+      <rect width="480" height="480" fill="${color}"/>
+      ${drawing(id, 'x="20" y="108" width="440" height="264"')}
+    </svg>`,
   );
