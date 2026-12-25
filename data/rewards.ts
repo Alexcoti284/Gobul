@@ -1,5 +1,5 @@
-// What the mascot can wear. The names live in messages/*.json and the pictures
-// come from scripts/build-art.ts. Never rename or remove one that is in use.
+// What the mascot can wear. The names live in messages/*.json. Never rename or
+// remove one that is in use.
 // The first of each list is what everybody starts with; the rest are in chests.
 export const hats = [
   "felt",
