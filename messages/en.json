@@ -75,8 +75,7 @@
     "logTitle": "A journal for coast and river",
     "logText": "Log the trip, the gear and every catch, one step at a time. Only the species and the date are required. The rest can wait.",
     "streakTitle": "Come back each week and open chests",
-    "streakText": "One trip or one catch keeps your streak going all week, and it survives a week off. Along the way there are chests with hats and colors for your catfish. All of it is free.",
-    "models": "Credits"
+    "streakText": "One trip or one catch keeps your streak going all week, and it survives a week off. Along the way there are chests with hats and colors for your catfish. All of it is free."
   },
   "auth": {
     "registerTitle": "Create your account",
@@ -416,8 +415,8 @@
     "averageWeight": "Average weight",
     "logged": "{count} of {total} logged",
     "allCatches": "All catches",
-    "box": "Species box",
-    "slot": "{name}, {caught}",
+    "box": "Species",
+    "slot": "{name}<hidden>, {caught}</hidden>",
     "places": "Where",
     "open": "Open its page",
     "water": "Habitat",
@@ -655,16 +654,5 @@
     "albino": "Albino catfish",
     "mandarin": "Mandarin catfish",
     "melanic": "Melanistic catfish"
-  },
-  "credits": {
-    "title": "Credits",
-    "text": "Five of the 3D models in this app were made by other people. Thank you for sharing them.",
-    "author": "Author",
-    "license": "License",
-    "original": "Original",
-    "site": "See it on Poly Pizza",
-    "changes": "We’ve adapted them: softer colors, sharper facets and a few changes of shape so they fit in with the rest of the scene.",
-    "own": "The characters, scenery, icons and species drawings were made for this app.",
-    "rest": "Fonts, software and maps by other people are listed under <link>Licenses</link>."
   }
 }

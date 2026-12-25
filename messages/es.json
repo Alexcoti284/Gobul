@@ -75,8 +75,7 @@
     "logTitle": "Un cuaderno para la costa y el río",
     "logText": "Apunta la salida, el equipo y cada captura paso a paso. Solo hacen falta la especie y la fecha; lo demás puede esperar.",
     "streakTitle": "Vuelve cada semana y abre cofres",
-    "streakText": "Una salida o una captura mantiene la racha toda la semana, y si un fin de semana no puedes, te espera. Por el camino hay cofres con sombreros y colores para tu siluro. Todo gratis.",
-    "models": "Créditos"
+    "streakText": "Una salida o una captura mantiene la racha toda la semana, y si un fin de semana no puedes, te espera. Por el camino hay cofres con sombreros y colores para tu siluro. Todo gratis."
   },
   "auth": {
     "registerTitle": "Crea tu cuenta",
@@ -416,8 +415,8 @@
     "averageWeight": "Peso medio",
     "logged": "{count} de {total} con el dato",
     "allCatches": "Todas las capturas",
-    "box": "Caja de especies",
-    "slot": "{name}, {caught}",
+    "box": "Especies",
+    "slot": "{name}<hidden>, {caught}</hidden>",
     "places": "Dónde",
     "open": "Ver su ficha",
     "water": "Hábitat",
@@ -655,16 +654,5 @@
     "albino": "Siluro albino",
     "mandarin": "Siluro mandarín",
     "melanic": "Siluro melánico"
-  },
-  "credits": {
-    "title": "Créditos",
-    "text": "Cinco modelos 3D de la app son obra de otras personas. Gracias por compartirlos.",
-    "author": "Autoría",
-    "license": "Licencia",
-    "original": "Original",
-    "site": "Ver en Poly Pizza",
-    "changes": "Los hemos adaptado: colores más apagados, facetas marcadas y algún cambio de forma para que encajen con el resto de la escena.",
-    "own": "Los personajes, los paisajes, los iconos y los dibujos de las especies se han hecho para esta app.",
-    "rest": "Las tipografías, los programas y los mapas de otras personas están en <link>Licencias</link>."
   }
 }
