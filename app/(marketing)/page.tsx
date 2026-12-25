@@ -37,7 +37,7 @@ export default async function LandingPage() {
       <main>
         {/* The first screen has only the sky, a bit of water and Gobul. */}
         <section
-          data-part
+          data-scene
           className="relative flex h-svh min-h-[36rem] flex-col bg-sky aside:min-h-80"
         >
           <div className="relative mx-auto grid min-h-0 w-full max-w-[74rem] flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 px-4 pt-[calc(5rem+2.5svh)] lg:px-10 aside:grid-cols-[1.1fr_1fr] aside:gap-x-10">

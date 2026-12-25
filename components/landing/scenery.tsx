@@ -67,10 +67,7 @@ export function Gulls() {
 export function Cape({ className }: { className?: string }) {
   return (
     <div aria-hidden className={cn("relative aspect-6/5", className)}>
-      <span
-        data-lamp
-        className="absolute top-[24%] left-[42%] hidden dark:block"
-      >
+      <span className="absolute top-[24%] left-[42%] hidden dark:block">
         <span
           data-beam
           className="group/beam absolute -top-20 block h-40 w-[42rem] origin-left transition-[rotate] duration-500"
@@ -202,7 +199,7 @@ export function Water({
   children?: ReactNode;
 }) {
   return (
-    <div data-part className={cn("relative h-36 lg:h-44", className)}>
+    <div data-scene className={cn("relative h-36 lg:h-44", className)}>
       <Plankton />
       {children}
     </div>
@@ -226,7 +223,7 @@ export function Lure() {
   return (
     <div
       aria-hidden
-      data-part
+      data-scene
       className="relative aspect-5/3 w-full max-lg:-scale-x-100"
     >
       <Knot className="left-0 lg:left-[8%]" />
@@ -266,7 +263,7 @@ export function Lure() {
 /** And a bream that makes up its mind little by little. */
 export function Worm() {
   return (
-    <div aria-hidden data-part className="relative aspect-5/3 w-full">
+    <div aria-hidden data-scene className="relative aspect-5/3 w-full">
       <Knot className="left-full lg:left-[92%]" />
       <div className="absolute top-0 right-0 w-[18%] origin-top-right animate-sway lg:right-[8%]">
         <svg
@@ -327,7 +324,7 @@ export function Picture({
   children: ReactNode;
 }) {
   return (
-    <div aria-hidden data-knot data-part className={className}>
+    <div aria-hidden data-knot data-scene className={className}>
       <div className="origin-top animate-swing">
         <span className="mx-auto -mb-1 block size-5 rounded-full border-4 border-white" />
         <div className="relative rounded-4xl border-8 border-white">

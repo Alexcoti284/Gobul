@@ -97,13 +97,13 @@ export function Dive({
         else seen.delete(target);
       }
     });
-    for (const part of element.querySelectorAll("[data-part]"))
-      observer.observe(part);
+    for (const scene of element.querySelectorAll("[data-scene]"))
+      observer.observe(scene);
 
     function feel() {
-      const things = [...seen].flatMap((part) =>
+      const things = [...seen].flatMap((scene) =>
         [
-          ...part.querySelectorAll<HTMLElement>(
+          ...scene.querySelectorAll<HTMLElement>(
             "[data-near], [data-shy], [data-beam]",
           ),
         ].map((thing) => ({ thing, box: thing.getBoundingClientRect() })),
@@ -112,7 +112,7 @@ export function Dive({
         if ("beam" in thing.dataset) {
           thing.toggleAttribute("data-aimed", Boolean(finger));
           if (!finger) continue;
-          const lamp = thing.parentElement!.querySelector("[data-lamp]")!;
+          const lamp = thing.parentElement!;
           const { left, top } = lamp.getBoundingClientRect();
           thing.style.rotate = `${Math.atan2(finger.y - top, finger.x - left)}rad`;
           continue;
