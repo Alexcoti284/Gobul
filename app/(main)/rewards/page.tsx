@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTimeZone, getTranslations } from "next-intl/server";
 
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { StreakCard } from "@/components/streak-card";
 import { getChests } from "@/db/queries/rewards";
 import { requireUser } from "@/lib/auth";
@@ -21,8 +21,7 @@ export default async function RewardsPage() {
 
   return (
     <>
-      <Place
-        name="cave"
+      <PageHeader
         act="cranc:idle"
         title={t("rewards.title")}
         text={t("rewards.text")}
@@ -31,7 +30,7 @@ export default async function RewardsPage() {
         <ChestPanel chests={chests} />
         <StreakCard streak={chests.streak}>
           {best > 0 && (
-            <p className="font-semibold">{t("streak.best", { count: best })}</p>
+            <p className="font-bold">{t("streak.best", { count: best })}</p>
           )}
           <p>{t("streak.rule")}</p>
         </StreakCard>

@@ -1,13 +1,15 @@
 "use client";
 
+import { Trophy } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Celebration } from "@/components/celebration";
 import { Character } from "@/components/character";
+import { Chest } from "@/components/chest";
 import { ChestDialog } from "@/components/chest-dialog";
-import { Icon } from "@/components/icon";
+import { Lighthouse } from "@/components/lighthouse";
 import { Letters } from "@/components/letters";
 import { Length, Weight } from "@/components/measures";
 import { SpeciesScene } from "@/components/species-scene";
@@ -21,7 +23,6 @@ import type { Item } from "@/data/rewards";
 import { parseDecimal } from "@/lib/decimal";
 import { focusOnMount } from "@/lib/focus";
 import type { Streak } from "@/lib/streak";
-import { cn } from "@/lib/utils";
 
 import type { SavedCatch } from "./catch-wizard";
 
@@ -51,14 +52,8 @@ export function CatchDone({
   ].filter(Boolean);
 
   return (
-    <div
-      data-theme={step > 0 ? "dark" : undefined}
-      className={cn(
-        "flex flex-1 flex-col overflow-x-clip",
-        step > 0 && "bg-navy text-white",
-      )}
-    >
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 py-8 text-center">
+    <div className="flex flex-1 flex-col overflow-x-clip">
+      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 py-8 text-center *:relative">
         {screens[step]}
       </main>
 
@@ -132,12 +127,7 @@ function Caught({
     <>
       <div className="relative isolate mt-6 mb-10 w-full max-w-80">
         <Celebration />
-        <SpeciesScene
-          id={speciesId}
-          isCaught
-          isNew={isNew}
-          className="framed h-48"
-        />
+        <SpeciesScene id={speciesId} isCaught isNew={isNew} className="h-52" />
         <Character
           act="gobul:jump"
           then="gobul:cheer"
@@ -166,9 +156,9 @@ function Caught({
           {records.map((record) => (
             <li
               key={record}
-              className="flex animate-pop items-center gap-2 rounded-2xl bg-sun faceted py-1.5 pr-4 pl-2 font-bold text-deep [animation-delay:700ms]"
+              className="flex animate-pop items-center gap-2 rounded-full bg-sun px-4 py-2 font-extrabold text-deep [animation-delay:700ms]"
             >
-              <Icon name="gold" className="size-9" />
+              <Trophy aria-hidden className="size-5" />
               {record}
             </li>
           ))}
@@ -176,13 +166,13 @@ function Caught({
       )}
 
       <div className="mt-6 flex w-full gap-3">
-        <ResultCard icon="measure" label={t("catch.length")}>
+        <ResultCard tone="teal" label={t("catch.length")}>
           <Length mm={length ? parseDecimal(length) * 10 : null} />
         </ResultCard>
-        <ResultCard icon="scale" label={t("catch.weight")}>
+        <ResultCard tone="sun" label={t("catch.weight")}>
           <Weight grams={weight ? parseDecimal(weight) * 1000 : null} />
         </ResultCard>
-        <ResultCard icon="catch" label={t("catchWizard.count")}>
+        <ResultCard tone="coral" label={t("catchWizard.count")}>
           {format.number(saved.count)}
         </ResultCard>
       </div>
@@ -196,13 +186,8 @@ function OneMoreWeek({ streak }: { streak: Streak }) {
   return (
     <>
       <div className="relative isolate">
-        <Celebration className="text-sun/20" />
-        {/* eslint-disable-next-line @next/next/no-img-element -- already small */}
-        <img
-          src="/art/alone/streak.webp"
-          alt=""
-          className="mx-auto size-64 animate-pop sm:size-72"
-        />
+        <Celebration />
+        <Lighthouse isLit className="mx-auto size-56 animate-pop" />
         <Character
           act="pop:jump"
           then="pop:cheer"
@@ -210,7 +195,7 @@ function OneMoreWeek({ streak }: { streak: Streak }) {
         />
       </div>
       <h1 ref={focusOnMount} tabIndex={-1} className={titleClass}>
-        <span className="block animate-pop text-8xl leading-none text-sun">
+        <span className="block animate-pop text-8xl leading-none text-sun-dark">
           {format.number(streak.weeks)}
         </span>{" "}
         <Letters delay={250}>{t("weeks", { count: streak.weeks })}</Letters>
@@ -229,7 +214,7 @@ function Won({ chest }: { chest: number }) {
   return (
     <>
       <div className="relative isolate">
-        <Celebration className="text-sun/25" />
+        <Celebration />
         {prize ? (
           // eslint-disable-next-line @next/next/no-img-element -- already small
           <img
@@ -238,7 +223,7 @@ function Won({ chest }: { chest: number }) {
             className="size-64 sm:size-72"
           />
         ) : (
-          <Character act="chest:ready" className="size-64 sm:size-72" />
+          <Chest className="size-56" />
         )}
         <Character
           act="cranc:jump"

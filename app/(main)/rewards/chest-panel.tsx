@@ -3,10 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { Character } from "@/components/character";
+import { Chest } from "@/components/chest";
 import { NextChest } from "@/components/chest-card";
 import { ChestDialog } from "@/components/chest-dialog";
-import { Icon } from "@/components/icon";
 import { Button } from "@/components/ui/button";
 import { prizes } from "@/data/rewards";
 import type { Chests } from "@/db/queries/rewards";
@@ -22,11 +21,8 @@ export function ChestPanel({ chests }: { chests: Chests }) {
   return (
     <div className="@container">
       {waiting > 0 ? (
-        <section className="flex h-full flex-col items-center justify-center overflow-hidden rounded-3xl bg-sun faceted px-5 pb-7 text-center text-deep @lg:flex-row @lg:gap-6 @lg:py-4 @lg:pr-8 @lg:text-left">
-          <Character
-            act="chest:ready"
-            className="-mt-8 mb-3 size-56 @lg:my-0 @2xl:-mt-6 @2xl:size-72"
-          />
+        <section className="flex h-full flex-col items-center justify-center rounded-3xl bg-sun px-5 py-7 text-center text-deep @lg:flex-row @lg:gap-6 @lg:py-4 @lg:pr-8 @lg:text-left">
+          <Chest className="mb-4 size-40 @lg:mb-0 @2xl:size-48" />
           <div>
             <h2 className="mb-5 text-2xl leading-tight @lg:text-3xl">
               {t("ready", { count: waiting })}
@@ -38,7 +34,7 @@ export function ChestPanel({ chests }: { chests: Chests }) {
         </section>
       ) : (
         <section className="flex h-full items-center gap-5 card p-5 @lg:gap-8 @lg:p-8">
-          <Icon name="chest" className="size-24 @lg:size-40" />
+          <Chest isStill className="size-24 @lg:size-32" />
           <div className="min-w-0 flex-1">
             <h2 className="mb-1 text-2xl leading-tight">
               {t(isComplete ? "complete" : "next")}

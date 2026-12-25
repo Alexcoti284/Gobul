@@ -5,8 +5,7 @@ import { CATCHES_PER_CHEST, prizes, WEEKS_PER_CHEST } from "@/data/rewards";
 import type { Chests } from "@/db/queries/rewards";
 import { cn } from "@/lib/utils";
 
-import { Character } from "./character";
-import { Icon } from "./icon";
+import { Chest } from "./chest";
 import { Button } from "./ui/button";
 import { Progress } from "./ui/progress";
 
@@ -24,7 +23,7 @@ export function NextChest({ chests }: { chests: Chests }) {
   const weeks = WEEKS_PER_CHEST - (streak.best % WEEKS_PER_CHEST);
   return (
     <>
-      <span className="block font-semibold">{left}</span>
+      <span className="block font-bold">{left}</span>
       <Progress
         value={(done / CATCHES_PER_CHEST) * 100}
         label={left}
@@ -49,11 +48,11 @@ export function ChestCard({ chests, className }: ChestCardProps) {
     return (
       <section
         className={cn(
-          "flex items-center gap-3 overflow-hidden rounded-3xl bg-sun faceted p-4 text-deep",
+          "flex items-center gap-3 rounded-3xl bg-sun p-4 text-deep",
           className,
         )}
       >
-        <Character act="chest:ready" className="-my-5 -ml-3 size-32" />
+        <Chest className="-mt-1 size-24" />
         <div className="min-w-0 flex-1">
           <h2 className="mb-3 text-lg leading-tight">
             {t("ready", { count: waiting })}
@@ -67,9 +66,9 @@ export function ChestCard({ chests, className }: ChestCardProps) {
   }
   return (
     <Link href="/rewards" className={cn("flex gap-4 card p-4", className)}>
-      <Icon name="chest" className="size-16" />
+      <Chest isStill className="size-16" />
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-lg leading-tight font-bold">
+        <span className="block font-display text-lg leading-tight font-semibold">
           {t(isComplete ? "complete" : "next")}
         </span>
         {isComplete ? (
