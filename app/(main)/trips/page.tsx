@@ -34,7 +34,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
 
   return (
     <>
-      <PageHeader act="pop:idle" title={t("trip.title")}>
+      <PageHeader act="rumbo:idle" title={t("trip.title")}>
         <Button asChild>
           <Link href="/log">
             <Plus aria-hidden strokeWidth={3} />
@@ -45,7 +45,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
 
       {trips.length === 0 && (
         <EmptyState
-          act="pop:sleep"
+          act="pua:empty"
           title={t("trip.emptyTitle")}
           text={t("trip.emptyText")}
         >

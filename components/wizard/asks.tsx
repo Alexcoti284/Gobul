@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Character } from "@/components/character";
 
 type AsksProps = {
-  who?: "gobul" | "pop";
+  who?: "gobul" | "rumbo";
   // Whoever asks nods each time this changes to something.
   answer?: string;
   children: ReactNode;
@@ -15,7 +15,7 @@ export function Asks({ who = "gobul", answer, children }: AsksProps) {
     <div className="flex items-end gap-4 sm:gap-6">
       <Character
         key={answer}
-        act={answer ? `${who}:nod` : `${who}:idle`}
+        act={answer ? `${who}:catch` : `${who}:idle`}
         className="-ml-1 size-28 sm:size-36"
       />
       <div className="relative mb-6 min-w-0 rounded-2xl border-2 border-line bg-card px-5 py-4 max-sm:flex-1">

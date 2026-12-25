@@ -44,7 +44,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
   return (
     <>
       <PageHeader
-        act="gobul:fish"
+        act="gobul:idle"
         title={t("feed.hello", { name: user.name })}
       />
 
@@ -82,7 +82,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
 
           {posts.length === 0 ? (
             <EmptyState
-              act="gavina:lost"
+              act="gavina:empty"
               title={t(everyone ? "feed.everyoneTitle" : "feed.emptyTitle")}
               text={t(everyone ? "feed.everyoneText" : "feed.emptyText")}
             >

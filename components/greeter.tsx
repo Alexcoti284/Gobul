@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 
 import type { Act, Who } from "@/data/characters";
 import type { Hat, Skin } from "@/data/rewards";
@@ -15,20 +16,33 @@ type GreeterProps = {
   className?: string;
 };
 
-// Someone who reacts when touched. It is only a wink: keyboards and screen
-// readers pass by.
+const reactions = ["hello", "catch", "record"] as const;
+
+// Someone who reacts when touched, and has something to say. It is only a wink:
+// keyboards and screen readers pass by.
 export function Greeter({ act, className, ...outfit }: GreeterProps) {
+  const t = useTranslations("cast");
   const [touches, setTouches] = useState(0);
+  const [isTalking, setTalking] = useState(false);
   const who = act.split(":")[0] as Who;
-  const reaction = (["hello", "jump", "cheer"] as const)[(touches - 1) % 3];
+  const reaction = reactions[(touches - 1) % reactions.length];
+
+  useEffect(() => {
+    if (!isTalking) return;
+    const timer = setTimeout(() => setTalking(false), 3500);
+    return () => clearTimeout(timer);
+  }, [isTalking, touches]);
 
   return (
     <button
       type="button"
       tabIndex={-1}
       aria-hidden
-      onClick={() => setTouches(touches + 1)}
-      className={cn("block cursor-pointer", className)}
+      onClick={() => {
+        setTouches(touches + 1);
+        setTalking(true);
+      }}
+      className={cn("relative block cursor-pointer", className)}
     >
       <Character
         key={touches}
@@ -37,6 +51,14 @@ export function Greeter({ act, className, ...outfit }: GreeterProps) {
         className="size-full"
         {...outfit}
       />
+      {isTalking && (
+        <span
+          key={`says-${touches}`}
+          className="pointer-events-none absolute top-full right-0 z-10 mt-2 w-max max-w-52 origin-top-right animate-pop rounded-2xl rounded-tr-md border-2 border-edge bg-card px-3.5 py-2 text-left text-sm font-bold"
+        >
+          {t(`${who}.${reaction}`)}
+        </span>
+      )}
     </button>
   );
 }

@@ -16,7 +16,7 @@ export default async function BestiaryPage() {
 
   return (
     <>
-      <PageHeader act="gobul:wave" title={t("title")} text={t("text")} />
+      <PageHeader act="gobul:idle" title={t("title")} text={t("text")} />
       <Bestiary
         entries={await getBestiary(user.id, user.id)}
         basePath="/bestiary"

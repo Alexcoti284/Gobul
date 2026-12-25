@@ -22,7 +22,7 @@ export function ExitDialog({ open, onOpenChange, exitHref }: ExitDialogProps) {
       <DialogContent
         title={t("exitTitle")}
         description={t("exitText")}
-        image={<Character act="cranc:lost" className="-mt-4 size-36" />}
+        image={<Character act="cranc:empty" className="-mt-4 size-36" />}
       >
         <div className="flex flex-col gap-4">
           <DialogClose asChild>

@@ -147,7 +147,7 @@ export function Bestiary({ entries, basePath, isMine }: BestiaryProps) {
         </p>
         {found.length === 0 ? (
           <EmptyState
-            act="gobul:lost"
+            act="pua:empty"
             title={t("bestiary.noneTitle")}
             text={t("bestiary.noneText")}
           >

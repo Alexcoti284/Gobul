@@ -49,7 +49,7 @@ export function ActiveTrip({ trip, catches, weeks }: ActiveTripProps) {
                 <Timer since={trip.startedAt} />
               </p>
             </div>
-            <Character act="pop:row" className="-mr-3 size-36 lg:size-48" />
+            <Character act="rumbo:idle" className="-mr-3 size-36 lg:size-48" />
           </div>
           <div className="mt-3 flex flex-col gap-4 sm:flex-row lg:mb-3">
             <Button
@@ -85,8 +85,8 @@ export function ActiveTrip({ trip, catches, weeks }: ActiveTripProps) {
             description={count > 0 ? undefined : t("trip.blankText")}
             image={
               <Character
-                act={count > 0 ? "pop:cheer" : "pop:nod"}
-                className="-mt-6 size-44"
+                act={count > 0 ? "rumbo:record" : "rumbo:catch"}
+                className="-mt-2 size-44"
               />
             }
           >

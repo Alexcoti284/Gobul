@@ -184,7 +184,7 @@ function Measure({
           role="status"
           className="flex flex-col items-center gap-3 font-display text-2xl font-semibold text-balance"
         >
-          <LoaderCircle aria-hidden className="size-6 animate-spin" />
+          <Character act="gobul:wait" className="size-24" />
           {t("searching")}
         </p>
         <p className="max-w-sm text-pretty text-soft">{t("download")}</p>
@@ -209,7 +209,7 @@ function Measure({
       {"url" in state ? (
         <PhotoPreview url={state.url} />
       ) : (
-        <Character act="gobul:lost" className="-mt-4 size-40" />
+        <Character act="gobul:error" className="-mt-4 size-40" />
       )}
       <div>
         <h3 className="text-2xl">{t(`${state.step}Title`)}</h3>

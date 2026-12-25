@@ -9,8 +9,9 @@ import { Celebration } from "@/components/celebration";
 import { Character } from "@/components/character";
 import { Chest } from "@/components/chest";
 import { ChestDialog } from "@/components/chest-dialog";
-import { Lighthouse } from "@/components/lighthouse";
+import { ItemArt } from "@/components/item-art";
 import { Letters } from "@/components/letters";
+import { Lighthouse } from "@/components/lighthouse";
 import { Length, Weight } from "@/components/measures";
 import { SpeciesScene } from "@/components/species-scene";
 import { StreakWeeks } from "@/components/streak-card";
@@ -129,8 +130,7 @@ function Caught({
         <Celebration />
         <SpeciesScene id={speciesId} isCaught isNew={isNew} className="h-52" />
         <Character
-          act="gobul:jump"
-          then="gobul:cheer"
+          act={records.length > 0 ? "gobul:record" : "gobul:catch"}
           className="absolute -right-4 -bottom-16 size-44 sm:-right-24 sm:size-52"
         />
       </div>
@@ -165,6 +165,8 @@ function Caught({
         </ul>
       )}
 
+      {records.length > 0 && <Crew />}
+
       <div className="mt-6 flex w-full gap-3">
         <ResultCard tone="teal" label={t("catch.length")}>
           <Length mm={length ? parseDecimal(length) * 10 : null} />
@@ -180,6 +182,39 @@ function Caught({
   );
 }
 
+const crew = ["gavina", "pua", "cranc", "rumbo"] as const;
+
+// What the others make of a record, one after another.
+function Crew() {
+  const t = useTranslations("cast");
+  const [turn, setTurn] = useState(0);
+  useEffect(() => {
+    if (turn === crew.length - 1) return;
+    const timeout = setTimeout(() => setTurn(turn + 1), 2800);
+    return () => clearTimeout(timeout);
+  }, [turn]);
+
+  return (
+    <div aria-hidden className="mt-6 flex w-80 flex-col items-center">
+      <div className="grid w-full grid-cols-4 justify-items-center">
+        {crew.map((who, i) => (
+          <Character
+            key={who}
+            act={`${who}:${i > turn ? "idle" : "record"}`}
+            className="size-18"
+          />
+        ))}
+      </div>
+      <p
+        key={turn}
+        className="relative mt-4 animate-pop rounded-2xl border-2 border-edge bg-card px-4 py-2 text-sm font-bold"
+      >
+        {t(`${crew[turn]}.best`)}
+      </p>
+    </div>
+  );
+}
+
 function OneMoreWeek({ streak }: { streak: Streak }) {
   const t = useTranslations("streak");
   const format = useFormatter();
@@ -189,8 +224,7 @@ function OneMoreWeek({ streak }: { streak: Streak }) {
         <Celebration />
         <Lighthouse isLit className="mx-auto size-56 animate-pop" />
         <Character
-          act="pop:jump"
-          then="pop:cheer"
+          act="rumbo:record"
           className="absolute -right-20 -bottom-2 size-40 max-xs:-right-12"
         />
       </div>
@@ -216,18 +250,12 @@ function Won({ chest }: { chest: number }) {
       <div className="relative isolate">
         <Celebration />
         {prize ? (
-          // eslint-disable-next-line @next/next/no-img-element -- already small
-          <img
-            src={`/art/alone/${prize}.webp`}
-            alt=""
-            className="size-64 sm:size-72"
-          />
+          <ItemArt item={prize} className="size-64 sm:size-72" />
         ) : (
           <Chest className="size-56" />
         )}
         <Character
-          act="cranc:jump"
-          then="cranc:cheer"
+          act="cranc:catch"
           className="absolute -right-8 bottom-0 size-32 sm:-right-16"
         />
       </div>

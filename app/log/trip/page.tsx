@@ -24,7 +24,11 @@ export default async function StartTripPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pt-4 pb-10 lg:px-10 lg:pt-8">
       <CloseLink href="/log" className="-ml-2" />
-      <PageHeader act="pop:row" title={t("startTitle")} text={t("startText")} />
+      <PageHeader
+        act="rumbo:hello"
+        title={t("startTitle")}
+        text={t("startText")}
+      />
       <div className="mt-8 max-w-xl lg:max-w-none">
         <TripForm
           spots={await getOwnSpots(user.id)}

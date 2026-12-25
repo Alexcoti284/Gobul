@@ -37,7 +37,7 @@ export default async function RankingPage({
 
   return (
     <>
-      <PageHeader act="cranc:idle" title={t("title")} text={t("text")} />
+      <PageHeader act="gavina:idle" title={t("title")} text={t("text")} />
 
       <div className="mt-6 flex items-center justify-between gap-3 sm:justify-start">
         <MonthLink month={addMonths(month, -1)} label={t("previous")}>
@@ -60,7 +60,7 @@ export default async function RankingPage({
 
       {rows.length === 0 && (
         <EmptyState
-          act="cranc:sleep"
+          act="pua:empty"
           title={t("emptyTitle")}
           text={t("emptyText")}
         />

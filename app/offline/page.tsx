@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
-import sleep from "@/data/art/moves/gobul-sleep.json";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -14,15 +13,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // public/sw.js keeps a copy and shows it in place of any page that cannot be
-// loaded, so it must not have anything personal. It also has to carry its
-// gesture: there would be no way to ask for it.
+// loaded, so it must not have anything personal.
 export default function OfflinePage() {
   const t = useTranslations();
   return (
     <main className="flex min-h-dvh items-center">
       <EmptyState
-        act="gobul:sleep"
-        move={sleep}
+        act="pua:empty"
         heading="h1"
         title={t("offline.title")}
         text={t("offline.text")}

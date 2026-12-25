@@ -38,14 +38,14 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
       }),
     });
   const catchCount = (count: number) => t("units.catches", { count });
-  const header = <PageHeader act="gavina:idle" title={t("stats.title")} />;
+  const header = <PageHeader act="gobul:idle" title={t("stats.title")} />;
 
   if (stats.years.length === 0) {
     return (
       <>
         {header}
         <EmptyState
-          act="gavina:sleep"
+          act="pua:empty"
           title={t("stats.emptyTitle")}
           text={t("stats.emptyText")}
         >

@@ -8,12 +8,13 @@ import { toast } from "sonner";
 import { wearAction } from "@/actions/rewards";
 import { Character } from "@/components/character";
 import { ChestIcon } from "@/components/chest";
+import { ItemArt } from "@/components/item-art";
 import { Progress } from "@/components/ui/progress";
 import { useWardrobe } from "@/components/wardrobe";
 import { hats, isHat, skins, type Item } from "@/data/rewards";
 import { cn } from "@/lib/utils";
 
-const acts = ["gobul:cheer", "gobul:jump", "gobul:love"] as const;
+const acts = ["gobul:catch", "gobul:hello", "gobul:record"] as const;
 const total = hats.length + skins.length;
 
 // Everything your Gobul can wear. What is still in a chest is a silhouette.
@@ -117,13 +118,8 @@ function Choice({ name, item, isOwned, isWorn, onChoose }: ChoiceProps) {
         onChange={onChoose}
         className="sr-only"
       />
-      {/* eslint-disable-next-line @next/next/no-img-element -- already small */}
-      <img
-        src={`/art/alone/${item}.webp`}
-        alt=""
-        width={360}
-        height={360}
-        loading="lazy"
+      <ItemArt
+        item={item}
         className={cn(
           "h-auto w-full max-w-36",
           !isOwned && "opacity-15 brightness-0 dark:opacity-20 dark:invert",
@@ -138,7 +134,7 @@ function Choice({ name, item, isOwned, isWorn, onChoose }: ChoiceProps) {
         </>
       )}
       {isWorn && (
-        <span className="absolute top-2 right-2 flex size-7 animate-pop items-center justify-center rounded-full bg-teal text-deep">
+        <span className="absolute -top-2 -right-2 flex size-7 animate-pop items-center justify-center rounded-full bg-teal text-deep">
           <Check aria-hidden className="size-4" strokeWidth={4} />
           <span className="sr-only">{t("rewards.worn")}</span>
         </span>

@@ -6,7 +6,7 @@ import { Character } from "./character";
 
 // Someone of the cast reacts to what has just been done, standing on the
 // notice.
-export function says(text: string, act: Act = "gobul:nod") {
+export function says(text: string, act: Act = "gobul:catch") {
   toast.success(text, {
     icon: <Character act={act} />,
     // Whatever is underneath can still be pressed.

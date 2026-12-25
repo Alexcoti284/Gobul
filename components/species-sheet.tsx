@@ -75,7 +75,7 @@ export async function SpeciesSheet({
 
       {!summary.first || !summary.last ? (
         <EmptyState
-          act="gobul:fish"
+          act="gobul:empty"
           title={t("bestiary.missingTitle")}
           text={t(isMine ? "bestiary.missingText" : "bestiary.missingOther")}
         >

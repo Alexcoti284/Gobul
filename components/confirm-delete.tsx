@@ -51,7 +51,7 @@ export function ConfirmDelete({
       <DialogContent
         title={title}
         description={text}
-        image={<Character act="cranc:lost" className="-mt-4 size-36" />}
+        image={<Character act="cranc:empty" className="-mt-4 size-36" />}
       >
         <div className="flex flex-col gap-4">
           <Button
@@ -61,7 +61,7 @@ export function ConfirmDelete({
             onClick={() =>
               startTransition(async () => {
                 const result = await action();
-                if (result.ok) says(t("common.deleted"), "gavina:steal");
+                if (result.ok) says(t("common.deleted"), "gavina:take");
                 else toast.error(t(`errors.${result.error}`));
               })
             }
