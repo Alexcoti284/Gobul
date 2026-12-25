@@ -1,13 +1,14 @@
 import { cn } from "@/lib/utils";
 
-// Wavy edge between two flat colours. Takes the current text colour.
+// Wavy edge between two flat colours. Takes the current text colour, and goes a
+// pixel under what follows: with the page at 125 %, the joint could be seen.
 export function Wave({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 1200 40"
       preserveAspectRatio="none"
       aria-hidden
-      className={cn("block h-5 w-full", className)}
+      className={cn("-mb-px block h-5 w-full", className)}
     >
       <path
         fill="currentColor"
