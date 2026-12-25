@@ -1,9 +1,8 @@
-import { Plus } from "lucide-react";
+import { BookOpen, House, MapPin, Plus, User } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { ActiveTripBar } from "@/components/active-trip-bar";
-import { Icon } from "@/components/icon";
 import { NavLink } from "@/components/nav-link";
 import { navLinks } from "@/config/nav";
 
@@ -12,10 +11,10 @@ const profileSections = navLinks
   .map(({ href }) => href);
 
 const itemClass =
-  "group flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-soft";
-const activeClass = "is-active font-bold text-teal-dark";
+  "group flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-extrabold text-soft";
+const activeClass = "is-active text-teal-dark";
 const iconClass =
-  "flex h-9 w-14 items-center justify-center rounded-xl group-[.is-active]:bg-teal-1";
+  "flex h-8 w-14 items-center justify-center rounded-full group-[.is-active]:bg-teal-1 [&_svg]:size-6";
 
 type BottomNavProps = {
   username: string;
@@ -31,7 +30,7 @@ export function BottomNav({ username, trip, chests }: BottomNavProps) {
       {trip && <ActiveTripBar trip={trip} />}
       <nav
         aria-label={t("main")}
-        className="border-t-[1.5px] border-line bg-card pb-[env(safe-area-inset-bottom)]"
+        className="border-t-2 border-line bg-card pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="mx-auto grid max-w-lg grid-cols-5">
           <li>
@@ -41,7 +40,7 @@ export function BottomNav({ username, trip, chests }: BottomNavProps) {
               activeClassName={activeClass}
             >
               <span className={iconClass}>
-                <Icon name="home" />
+                <House aria-hidden strokeWidth={2.4} />
               </span>
               {t("home")}
             </NavLink>
@@ -53,7 +52,7 @@ export function BottomNav({ username, trip, chests }: BottomNavProps) {
               activeClassName={activeClass}
             >
               <span className={iconClass}>
-                <Icon name="bestiary" />
+                <BookOpen aria-hidden strokeWidth={2.4} />
               </span>
               {t("bestiary")}
             </NavLink>
@@ -61,9 +60,11 @@ export function BottomNav({ username, trip, chests }: BottomNavProps) {
           <li>
             <Link
               href="/log"
-              className="group flex min-h-16 flex-col items-center justify-end gap-0.5 pb-2 text-xs font-bold text-ink"
+              className="flex min-h-16 flex-col items-center justify-end gap-0.5 pb-2 text-xs font-extrabold text-ink"
             >
-              <Gem />
+              <span className="-mt-6 mb-1 flex size-14 raised items-center justify-center rounded-full bg-teal text-deep [--edge:--theme(--color-teal-edge)]">
+                <Plus aria-hidden className="size-8" strokeWidth={3} />
+              </span>
               {t("log")}
             </Link>
           </li>
@@ -74,7 +75,7 @@ export function BottomNav({ username, trip, chests }: BottomNavProps) {
               activeClassName={activeClass}
             >
               <span className={iconClass}>
-                <Icon name="spots" />
+                <MapPin aria-hidden strokeWidth={2.4} />
               </span>
               {t("spots")}
             </NavLink>
@@ -87,7 +88,7 @@ export function BottomNav({ username, trip, chests }: BottomNavProps) {
               activeClassName={activeClass}
             >
               <span className={`relative ${iconClass}`}>
-                <Icon name="profile" />
+                <User aria-hidden strokeWidth={2.4} />
                 {/* Chests are inside. */}
                 {chests > 0 && (
                   <span
@@ -102,32 +103,5 @@ export function BottomNav({ username, trip, chests }: BottomNavProps) {
         </ul>
       </nav>
     </div>
-  );
-}
-
-// The main button, cut like a stone.
-function Gem() {
-  return (
-    <span className="relative -mt-7 mb-0.5 block size-15 transition-transform duration-75 group-active:translate-y-1">
-      <svg aria-hidden viewBox="0 0 60 64" className="size-full">
-        <path
-          className="fill-teal-edge"
-          d="M18 6h24l15 15v20L42 56H18L3 41V21Z"
-          transform="translate(0 5)"
-        />
-        <path className="fill-teal" d="M18 4h24l15 15v22L42 56H18L3 41V19Z" />
-        <path className="fill-white/30" d="M18 4h24L30 16Z" />
-        <path className="fill-white/18" d="M18 4 30 16 14 26 3 19Z" />
-        <path className="fill-white/10" d="M42 4 30 16l16 10 11-7Z" />
-        <path className="fill-deep/12" d="M57 19v22L46 26Z" />
-        <path className="fill-deep/16" d="M57 41 42 56 46 26Z" />
-        <path className="fill-deep/8" d="M3 41 18 56 14 26Z" />
-      </svg>
-      <Plus
-        aria-hidden
-        className="absolute top-1/2 left-1/2 size-8 -translate-1/2 text-deep"
-        strokeWidth={3.2}
-      />
-    </span>
   );
 }
