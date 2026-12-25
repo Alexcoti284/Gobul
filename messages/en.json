@@ -416,7 +416,7 @@
     "logged": "{count} of {total} logged",
     "allCatches": "All catches",
     "box": "Species",
-    "slot": "{name}<hidden>, {caught}</hidden>",
+    "slot": "{name} <hidden>{caught}</hidden>",
     "places": "Where",
     "open": "Open its page",
     "water": "Habitat",

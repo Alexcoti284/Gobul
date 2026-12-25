@@ -416,7 +416,7 @@
     "logged": "{count} de {total} con el dato",
     "allCatches": "Todas las capturas",
     "box": "Especies",
-    "slot": "{name}<hidden>, {caught}</hidden>",
+    "slot": "{name} <hidden>{caught}</hidden>",
     "places": "Dónde",
     "open": "Ver su ficha",
     "water": "Hábitat",

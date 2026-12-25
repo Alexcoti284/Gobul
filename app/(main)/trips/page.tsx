@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getFormatter, getTimeZone, getTranslations } from "next-intl/server";
 
 import { EmptyState } from "@/components/empty-state";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { ShowMore } from "@/components/show-more";
 import { TripCard } from "@/components/trip-card";
 import { Button } from "@/components/ui/button";
@@ -34,14 +34,14 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
 
   return (
     <>
-      <Place name="pier" act="pop:idle" title={t("trip.title")}>
+      <PageHeader act="pop:idle" title={t("trip.title")}>
         <Button asChild>
           <Link href="/log">
             <Plus aria-hidden strokeWidth={3} />
             {t("common.add")}
           </Link>
         </Button>
-      </Place>
+      </PageHeader>
 
       {trips.length === 0 && (
         <EmptyState
@@ -63,7 +63,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
                 year: "numeric",
               })}
             </span>
-            <span className="font-sans text-sm font-semibold tracking-normal text-soft">
+            <span className="font-sans text-sm font-bold text-soft">
               {t("units.trips", { count: trips.length })}
             </span>
           </h2>

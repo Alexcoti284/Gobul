@@ -46,11 +46,7 @@ export function CatchPhoto({
           className="aspect-[auto_4/3] max-h-[70vh] w-full rounded-3xl bg-line object-contain"
         />
       ) : (
-        <SpeciesScene
-          id={speciesId}
-          isCaught
-          className="h-60 rounded-3xl [--scale:6] lg:h-90"
-        />
+        <SpeciesScene id={speciesId} isCaught className="h-60 lg:h-80" />
       )}
       {isMine && (
         <div className="mt-3 flex flex-wrap gap-3">

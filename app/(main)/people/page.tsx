@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { inputClass } from "@/components/ui/input";
 import { EmptyState } from "@/components/empty-state";
 import { PersonRow } from "@/components/person-row";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import {
   getFollowed,
@@ -31,7 +31,7 @@ export default async function PeoplePage({
 
   return (
     <>
-      <Place name="beach" act="gavina:idle" title={t("title")} />
+      <PageHeader act="gavina:idle" title={t("title")} />
       <Form
         action="/people"
         role="search"

@@ -5,8 +5,8 @@ import { getNow, getTimeZone, getTranslations } from "next-intl/server";
 import { BestiaryProgress } from "@/components/bestiary-progress";
 import { ChestCard } from "@/components/chest-card";
 import { EmptyState } from "@/components/empty-state";
-import { Icon } from "@/components/icon";
-import { Place } from "@/components/place";
+import { Lighthouse } from "@/components/lighthouse";
+import { PageHeader } from "@/components/page-header";
 import { Post } from "@/components/post";
 import { RankingRows } from "@/components/ranking-rows";
 import { ShowMore } from "@/components/show-more";
@@ -43,8 +43,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
 
   return (
     <>
-      <Place
-        name="bay"
+      <PageHeader
         act="gobul:fish"
         title={t("feed.hello", { name: user.name })}
       />
@@ -52,21 +51,15 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
       <div className="mt-6 gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-10">
         {/* On phones, the streak and the chests in short. */}
         <div className="mb-6 flex flex-col gap-3 lg:hidden">
-          <Link
-            href="/rewards"
-            className="flex items-center gap-3 rounded-3xl bg-navy p-3 text-white"
-          >
-            <Icon
-              name={chests.streak.weeks > 0 ? "streak" : "streakOff"}
-              className="size-12"
-            />
+          <Link href="/rewards" className="flex items-center gap-3 card p-3">
+            <Lighthouse isLit={chests.streak.weeks > 0} className="size-14" />
             <span className="min-w-0 flex-1">
-              <span className="block font-display text-lg leading-tight font-bold">
+              <span className="block font-display text-lg leading-tight font-semibold">
                 {chests.streak.weeks > 0
                   ? `${chests.streak.weeks} ${t("streak.weeks", { count: chests.streak.weeks })}`
                   : t("streak.off")}
               </span>
-              <span className="block text-sm text-pretty text-white/85">
+              <span className="block text-sm text-pretty text-soft">
                 <StreakAdvice streak={chests.streak} />
               </span>
             </span>
@@ -124,8 +117,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
             <BestiaryProgress counts={counts} href="/bestiary" />
             {ranking.length > 0 && (
               <section className="card p-4">
-                <h2 className="flex items-center gap-2 text-lg">
-                  <Icon name="ranking" />
+                <h2 className="text-lg">
                   <Link
                     href="/ranking"
                     className="rounded-lg hover:underline hover:underline-offset-4"

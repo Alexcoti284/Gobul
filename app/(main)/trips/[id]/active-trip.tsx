@@ -8,9 +8,8 @@ import { useState } from "react";
 import { finishTripAction } from "@/actions/trips";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { Character } from "@/components/character";
-import { Icon } from "@/components/icon";
+import { Lighthouse } from "@/components/lighthouse";
 import { Duration } from "@/components/measures";
-import { Scenery } from "@/components/place";
 import { Switch } from "@/components/switch";
 import { Timer } from "@/components/timer";
 import { DurationFields, NotesField } from "@/components/trip-form";
@@ -40,28 +39,32 @@ export function ActiveTrip({ trip, catches, weeks }: ActiveTripProps) {
   return (
     <>
       {!trip.endedAt && (
-        <section className="relative isolate mt-6 overflow-hidden rounded-3xl bg-navy p-5 pb-7 text-white lg:flex lg:items-end lg:gap-6 lg:px-8 lg:py-7">
-          <Scenery name="pier" className="-z-10 opacity-35" />
+        <section className="mt-6 rounded-3xl bg-teal p-5 pb-7 text-deep lg:flex lg:items-end lg:gap-6 lg:px-8 lg:py-7">
           <div className="flex items-end justify-between gap-2 lg:flex-1 lg:flex-row-reverse lg:justify-end lg:gap-6">
             <div className="pb-3">
-              <h2 className="font-sans text-base font-semibold">
+              <h2 className="font-sans text-base font-bold">
                 {t("trip.inProgress")}
               </h2>
-              <p className="font-display text-5xl font-bold lg:text-7xl">
+              <p className="font-display text-5xl font-semibold lg:text-7xl">
                 <Timer since={trip.startedAt} />
               </p>
             </div>
             <Character act="pop:row" className="-mr-3 size-36 lg:size-48" />
           </div>
           <div className="mt-3 flex flex-col gap-4 sm:flex-row lg:mb-3">
-            <Button size="lg" className="whitespace-nowrap sm:flex-1" asChild>
+            <Button
+              variant="secondary"
+              size="lg"
+              className="border-0 whitespace-nowrap [--edge:--theme(--color-teal-edge)] sm:flex-1"
+              asChild
+            >
               <Link href={`/log/catch?trip=${trip.id}`}>
                 <Fish aria-hidden />
                 {t("trip.addCatch")}
               </Link>
             </Button>
             <Button
-              variant="secondary"
+              variant="dark"
               size="lg"
               className="whitespace-nowrap sm:flex-1"
               onClick={() => {
@@ -88,23 +91,23 @@ export function ActiveTrip({ trip, catches, weeks }: ActiveTripProps) {
             }
           >
             <div className="flex gap-3">
-              <ResultCard icon="boat" label={t("trip.duration")}>
+              <ResultCard tone="teal" label={t("trip.duration")}>
                 <Duration from={trip.startedAt} to={trip.endedAt} />
               </ResultCard>
               {count > 0 && (
                 <>
-                  <ResultCard icon="catch" label={t("trip.catches")}>
+                  <ResultCard tone="coral" label={t("trip.catches")}>
                     {format.number(count)}
                   </ResultCard>
-                  <ResultCard icon="bestiary" label={t("trip.speciesCount")}>
+                  <ResultCard tone="sun" label={t("trip.speciesCount")}>
                     {format.number(species)}
                   </ResultCard>
                 </>
               )}
             </div>
             {weeks > 0 && (
-              <p className="mt-3 flex items-center justify-center gap-2 rounded-3xl bg-sun-1 px-4 py-2 font-display text-lg font-bold text-sun-dark">
-                <Icon name="streak" className="size-10" />
+              <p className="mt-3 flex items-center justify-center gap-2 rounded-3xl bg-sun-1 px-4 py-2 font-display text-lg font-semibold text-sun-dark">
+                <Lighthouse isLit className="size-10" />
                 {format.number(weeks)} {t("streak.weeks", { count: weeks })}
               </p>
             )}
@@ -127,7 +130,7 @@ export function ActiveTrip({ trip, catches, weeks }: ActiveTripProps) {
                 defaultChecked={trip.isPublic}
               />
               <details open={forgotten}>
-                <summary className="mb-3 cursor-pointer rounded-lg font-bold text-teal-dark">
+                <summary className="mb-3 cursor-pointer rounded-lg font-extrabold text-teal-dark">
                   {t("trip.fixDuration")}
                 </summary>
                 <DurationFields />

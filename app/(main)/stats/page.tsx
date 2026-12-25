@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Fact } from "@/components/fact";
 import { Length, NotLogged, Weight } from "@/components/measures";
 import { MonthChart } from "@/components/month-chart";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { SpeciesArt } from "@/components/species-art";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
@@ -38,14 +38,12 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
       }),
     });
   const catchCount = (count: number) => t("units.catches", { count });
-  const place = (
-    <Place name="stacks" act="gavina:idle" title={t("stats.title")} />
-  );
+  const header = <PageHeader act="gavina:idle" title={t("stats.title")} />;
 
   if (stats.years.length === 0) {
     return (
       <>
-        {place}
+        {header}
         <EmptyState
           act="gavina:sleep"
           title={t("stats.emptyTitle")}
@@ -64,7 +62,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
   );
   return (
     <>
-      {place}
+      {header}
       {stats.years.length > 1 && (
         <div className="mt-6">
           <Tabs
@@ -82,16 +80,10 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
       )}
 
       <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Fact icon="trips" label={t("trip.title")}>
-          {format.number(stats.trips)}
-        </Fact>
-        <Fact icon="calendar" label={t("stats.hours")}>
-          {hours(stats.minutes)}
-        </Fact>
-        <Fact icon="catch" label={t("trip.catches")}>
-          {format.number(stats.catches)}
-        </Fact>
-        <Fact icon="bestiary" label={t("trip.speciesCount")}>
+        <Fact label={t("trip.title")}>{format.number(stats.trips)}</Fact>
+        <Fact label={t("stats.hours")}>{hours(stats.minutes)}</Fact>
+        <Fact label={t("trip.catches")}>{format.number(stats.catches)}</Fact>
+        <Fact label={t("trip.speciesCount")}>
           {format.number(stats.species.length)}
         </Fact>
       </dl>
@@ -128,7 +120,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
             />
             {stats.species.length > TOP && (
               <details className="mt-3">
-                <summary className="w-fit cursor-pointer rounded-lg font-bold text-teal-dark">
+                <summary className="w-fit cursor-pointer rounded-lg font-extrabold text-teal-dark">
                   {t("stats.more", { count: stats.species.length - TOP })}
                 </summary>
                 <SpeciesBars
@@ -149,21 +141,21 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
                 <table className="w-full text-left">
                   <thead className="bg-mist text-sm text-soft">
                     <tr>
-                      <th scope="col" className="px-4 py-3 font-semibold">
+                      <th scope="col" className="px-4 py-3 font-bold">
                         {t("catch.species")}
                       </th>
-                      <th scope="col" className="py-3 pr-3 font-semibold">
+                      <th scope="col" className="py-3 pr-3 font-bold">
                         {t("catch.length")}
                       </th>
-                      <th scope="col" className="py-3 pr-4 font-semibold">
+                      <th scope="col" className="py-3 pr-4 font-bold">
                         {t("catch.weight")}
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     {measured.map((row) => (
-                      <tr key={row.id} className="border-t-[1.5px] border-line">
-                        <th scope="row" className="px-4 py-3 font-bold">
+                      <tr key={row.id} className="border-t-2 border-line">
+                        <th scope="row" className="px-4 py-3 font-extrabold">
                           {t(`species.${row.id}`)}
                         </th>
                         <td className="py-3 pr-3">
@@ -209,7 +201,7 @@ function Record({
   return (
     <Link
       href={`/catches/${catchId}`}
-      className="font-semibold text-teal-dark underline underline-offset-4"
+      className="font-bold text-teal-dark underline underline-offset-4"
     >
       {children}
     </Link>
@@ -231,19 +223,19 @@ function SpeciesBars({
         <li key={id}>
           <Link
             href={`/bestiary/${id}`}
-            className="-mx-2 flex items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-line/60"
+            className="-mx-2 flex items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-mist"
           >
-            <span className="slot flex h-12 w-15 shrink-0 items-center justify-center">
-              <SpeciesArt id={id} className="w-12.5" />
+            <span className="flex h-12 w-15 shrink-0 items-center rounded-2xl bg-teal-2 p-1.5">
+              <SpeciesArt id={id} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold">{t(`species.${id}`)}</span>
+              <span className="block font-bold">{t(`species.${id}`)}</span>
               <span className="mt-1 flex items-center gap-2">
                 <span
-                  className="h-2.5 rounded-r-sm bg-teal-edge"
+                  className="h-2.5 rounded-r bg-teal-edge"
                   style={{ width: `${(count / highest) * 85}%` }}
                 />
-                <span aria-hidden className="text-sm font-bold">
+                <span aria-hidden className="text-sm font-extrabold">
                   {format.number(count)}
                 </span>
                 <span className="sr-only">{t("units.catches", { count })}</span>

@@ -48,16 +48,12 @@ export function CatchCard({
             className="size-full object-cover"
           />
         ) : (
-          // Its pixels are whole on the screen of a phone.
-          <SpeciesArt
-            id={c.speciesId}
-            className={inPost ? "w-12.5" : "w-18.75"}
-          />
+          <SpeciesArt id={c.speciesId} className="p-1.5" />
         )}
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="line-clamp-2 min-w-0 font-display text-lg leading-snug font-bold">
+          <span className="line-clamp-2 min-w-0 font-display text-lg leading-snug font-semibold">
             {showSpecies ? t(`species.${c.speciesId}`) : date}
           </span>
           {!c.isPublic && (
@@ -69,26 +65,26 @@ export function CatchCard({
           )}
         </span>
         {showSpecies && !inPost && (
-          <span className="block text-sm font-semibold text-soft">{date}</span>
+          <span className="block text-sm font-bold text-soft">{date}</span>
         )}
         <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm *:min-w-20 *:flex-auto">
           <span>
-            <span className="block text-xs font-semibold text-soft">
+            <span className="block text-xs font-bold text-soft">
               {t(
                 c.lengthSource === "photo"
                   ? "catch.lengthEstimated"
                   : "catch.length",
               )}
             </span>
-            <span className="font-bold whitespace-nowrap">
+            <span className="font-extrabold whitespace-nowrap">
               <Length mm={c.lengthMm} />
             </span>
           </span>
           <span>
-            <span className="block text-xs font-semibold text-soft">
+            <span className="block text-xs font-bold text-soft">
               {t("catch.weight")}
             </span>
-            <span className="font-bold whitespace-nowrap">
+            <span className="font-extrabold whitespace-nowrap">
               <Weight grams={c.weightG} />
             </span>
           </span>

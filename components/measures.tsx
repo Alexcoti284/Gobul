@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 export function NotLogged() {
   const t = useTranslations("common");
   return (
-    <span className="font-semibold text-soft">
+    <span className="font-bold text-soft">
       <span aria-hidden>—&nbsp;</span>
       {t("notLogged")}
     </span>

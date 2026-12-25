@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 
 import { logoutAction } from "@/actions/account";
 import { LocaleSwitcher } from "@/components/locale-switcher";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth";
@@ -24,7 +24,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <Place name="deck" act="cranc:idle" title={t("settings.title")} low />
+      <PageHeader act="cranc:idle" title={t("settings.title")} />
       <div className="max-w-xl lg:max-w-4xl [&>section]:gap-8 lg:[&>section]:grid lg:[&>section]:grid-cols-[14rem_1fr]">
         <section className="mt-8">
           <h2 className="mb-4 text-xl">{t("settings.profile")}</h2>
@@ -44,9 +44,7 @@ export default async function SettingsPage() {
         <section className="mt-10 border-t-2 border-line pt-8">
           <h2 className="mb-4 text-xl">{t("settings.account")}</h2>
           <div>
-            <p className="mb-5 font-semibold break-words text-soft">
-              {user.email}
-            </p>
+            <p className="mb-5 font-bold break-words text-soft">{user.email}</p>
             <div className="flex flex-wrap gap-4">
               <form action={logoutAction}>
                 <Button type="submit" variant="secondary">
@@ -61,14 +59,12 @@ export default async function SettingsPage() {
 
         <section className="mt-10 border-t-2 border-line pt-8">
           <h2 className="mb-4 text-xl">{t("settings.about")}</h2>
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 font-semibold text-teal-dark underline underline-offset-4">
-            <li>
-              <Link href="/credits">{t("credits.title")}</Link>
-            </li>
-            <li>
-              <Link href="/licenses">{t("landing.licenses")}</Link>
-            </li>
-          </ul>
+          <Link
+            href="/licenses"
+            className="font-bold text-teal-dark underline underline-offset-4"
+          >
+            {t("landing.licenses")}
+          </Link>
         </section>
       </div>
     </>

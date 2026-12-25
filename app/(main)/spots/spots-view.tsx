@@ -11,7 +11,7 @@ import { ConfirmDelete } from "@/components/confirm-delete";
 import { EmptyState } from "@/components/empty-state";
 import type { MapView } from "@/components/map/pick-map";
 import { SpotDialog } from "@/components/map/spot-dialog";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import type { SpotOnMap } from "@/db/queries/spots";
 import { focusOnMount } from "@/lib/focus";
@@ -40,19 +40,19 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
 
   return (
     <>
-      <Place name="islands" act="pop:idle" title={t("spots.title")} low>
+      <PageHeader act="pop:idle" title={t("spots.title")}>
         <SpotDialog start={() => view.current} onSaved={select}>
           <Button>
             <Plus aria-hidden strokeWidth={3} />
             {t("common.add")}
           </Button>
         </SpotDialog>
-      </Place>
+      </PageHeader>
 
       <div className="mt-5 gap-6 lg:grid lg:grid-cols-[1fr_17rem] xl:grid-cols-[1fr_20rem]">
         <div
           ref={mapBox}
-          className="relative isolate h-[56dvh] min-h-96 scroll-mt-4 overflow-hidden rounded-3xl border-[1.5px] border-edge bg-sea-1 lg:h-[calc(100dvh-17.5rem)]"
+          className="relative isolate h-[56dvh] min-h-96 scroll-mt-4 overflow-hidden rounded-3xl border-2 border-edge bg-sea-1 lg:h-[calc(100dvh-16rem)]"
         >
           <SpotsMap
             spots={spots}
@@ -89,12 +89,12 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
                         select(spot.id);
                         mapBox.current?.scrollIntoView({ block: "nearest" });
                       }}
-                      className="w-full cursor-pointer card px-4 py-3 text-left transition-colors hover:border-teal aria-pressed:border-teal-edge aria-pressed:bg-teal-1"
+                      className="w-full cursor-pointer card px-4 py-3 text-left transition-colors hover:bg-mist aria-pressed:border-teal-edge aria-pressed:bg-teal-1"
                     >
-                      <span className="block font-bold break-words">
+                      <span className="block font-extrabold break-words">
                         {spot.name}
                       </span>
-                      <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm font-semibold text-soft">
+                      <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm font-bold text-soft">
                         <Visibility isPublic={spot.isPublic} />
                         <span>
                           {t("units.catches", { count: spot.catches })}
@@ -134,7 +134,7 @@ function Details({ spot, onClose }: { spot: SpotOnMap; onClose: () => void }) {
       >
         {spot.name}
       </h2>
-      <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm font-semibold text-soft">
+      <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm font-bold text-soft">
         {spot.isMine ? (
           <Visibility isPublic={spot.isPublic} />
         ) : (

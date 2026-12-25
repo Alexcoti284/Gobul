@@ -34,11 +34,11 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
 
   return (
     <figure className="card p-4 lg:p-5">
-      <figcaption className="font-bold">{title}</figcaption>
+      <figcaption className="font-extrabold">{title}</figcaption>
       <div className="mt-8 flex h-40 gap-2 lg:h-52">
         <div
           aria-hidden
-          className="flex flex-col-reverse justify-between text-right text-xs leading-none font-semibold text-soft tabular-nums"
+          className="flex flex-col-reverse justify-between text-right text-xs leading-none font-bold text-soft tabular-nums"
         >
           {Array.from({ length: lines + 1 }, (_, i) => (
             <span key={i} className="-my-1.5">
@@ -74,7 +74,7 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
                   data.findIndex((d) => d.value === highest) === i && (
                     <span
                       aria-hidden
-                      className="absolute pb-1 text-xs font-bold group-hover:invisible group-focus:invisible"
+                      className="absolute pb-1 text-xs font-extrabold group-hover:invisible group-focus:invisible"
                       style={{ bottom: `${(value / (lines * step)) * 100}%` }}
                     >
                       {formatter.number(value, { maximumFractionDigits: 1 })}
@@ -88,7 +88,7 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
                   )}
                   style={{ bottom: `${(value / (lines * step)) * 100}%` }}
                 >
-                  <span className="block text-sm font-bold">
+                  <span className="block text-sm font-extrabold">
                     {format(value)}
                   </span>
                   <span className="block first-letter:uppercase">
@@ -102,7 +102,7 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
       </div>
       <div
         aria-hidden
-        className="mt-2 flex pl-6 text-[0.6875rem] leading-tight font-semibold text-soft"
+        className="mt-2 flex pl-6 text-[0.6875rem] leading-tight font-bold text-soft"
       >
         {data.map(({ month }, i) => (
           <span key={month} className="flex-1 text-center">
@@ -118,7 +118,7 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
       </div>
 
       <details className="mt-3">
-        <summary className="w-fit cursor-pointer rounded-lg text-sm font-bold text-teal-dark">
+        <summary className="w-fit cursor-pointer rounded-lg text-sm font-extrabold text-teal-dark">
           {t("table")}
         </summary>
         <table className="mt-2 w-full text-sm">
@@ -130,14 +130,14 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
           </thead>
           <tbody>
             {data.map(({ month, value }) => (
-              <tr key={month} className="border-t-[1.5px] border-line">
+              <tr key={month} className="border-t-2 border-line">
                 <th
                   scope="row"
-                  className="py-1.5 text-left font-semibold first-letter:uppercase"
+                  className="py-1.5 text-left font-bold first-letter:uppercase"
                 >
                   {name(month, { month: "long", year: "numeric" })}
                 </th>
-                <td className="py-1.5 text-right font-bold tabular-nums">
+                <td className="py-1.5 text-right font-extrabold tabular-nums">
                   {format(value)}
                 </td>
               </tr>

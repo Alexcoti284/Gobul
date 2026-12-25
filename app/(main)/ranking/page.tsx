@@ -6,8 +6,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { EmptyState } from "@/components/empty-state";
-import { Icon } from "@/components/icon";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { RankingRows } from "@/components/ranking-rows";
 import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -38,12 +37,7 @@ export default async function RankingPage({
 
   return (
     <>
-      <Place
-        name="podium"
-        act="cranc:idle"
-        title={t("title")}
-        text={t("text")}
-      />
+      <PageHeader act="cranc:idle" title={t("title")} text={t("text")} />
 
       <div className="mt-6 flex items-center justify-between gap-3 sm:justify-start">
         <MonthLink month={addMonths(month, -1)} label={t("previous")}>
@@ -80,27 +74,15 @@ export default async function RankingPage({
         )}
       >
         {hasPodium && (
-          <ol className="mt-8 grid max-w-2xl grid-cols-3 items-end">
+          <ol className="mt-8 grid max-w-2xl grid-cols-3 items-end gap-3">
             <li className="order-2">
-              <Step
-                row={rows[0]}
-                medal="gold"
-                className="h-40 text-sun lg:h-64"
-              />
+              <Step row={rows[0]} className="h-32 bg-sun lg:h-52" />
             </li>
             <li className="order-1">
-              <Step
-                row={rows[1]}
-                medal="silver"
-                className="h-30 text-sea-2 lg:h-48"
-              />
+              <Step row={rows[1]} className="h-24 bg-sea-2 text-ink lg:h-40" />
             </li>
             <li className="order-3">
-              <Step
-                row={rows[2]}
-                medal="bronze"
-                className="h-24 text-coral lg:h-36"
-              />
+              <Step row={rows[2]} className="h-20 bg-coral lg:h-32" />
             </li>
           </ol>
         )}
@@ -132,16 +114,8 @@ function MonthLink({
   );
 }
 
-// A block of stone with someone on top. Its colour is that of the text.
-function Step({
-  row,
-  medal,
-  className,
-}: {
-  row: RankingRow;
-  medal: "gold" | "silver" | "bronze";
-  className: string;
-}) {
+// A step of the podium with someone on top.
+function Step({ row, className }: { row: RankingRow; className: string }) {
   const t = useTranslations("ranking");
   const format = useFormatter();
   return (
@@ -151,33 +125,22 @@ function Step({
     >
       <UserAvatar
         user={row}
-        className="size-16 border-4 border-card text-2xl transition-transform group-hover:-translate-y-1 lg:size-24 lg:text-4xl"
+        className="size-16 text-2xl transition-transform group-hover:-translate-y-1 lg:size-20 lg:text-3xl"
       />
-      <span className="mt-1.5 mb-2 line-clamp-2 px-1 leading-tight font-bold break-words">
+      <span className="mt-2 mb-3 line-clamp-2 px-1 leading-tight font-extrabold break-words">
         {row.name}
       </span>
       <span
         className={cn(
-          "relative isolate flex w-full flex-col items-center justify-end pb-4 lg:pb-7",
+          "flex w-full flex-col items-center justify-center rounded-t-3xl text-deep",
           className,
         )}
       >
-        <svg
-          aria-hidden
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="absolute inset-0 -z-10 size-full"
-        >
-          <path className="fill-current" d="M0 14 12 0H88L100 14V100H0Z" />
-          <path className="fill-white/35" d="M0 14 12 0H88L100 14Z" />
-          <path className="fill-white/14" d="M0 14H34L18 100H0Z" />
-          <path className="fill-deep/9" d="M66 14H100V100H78Z" />
-        </svg>
-        <Icon name={medal} className="size-14 lg:size-24" />
-        <span className="font-semibold text-deep">
-          <span className="sr-only">
-            {t("position")} {format.number(row.position)}{" "}
-          </span>
+        <span className="font-display text-3xl font-semibold lg:text-5xl">
+          <span className="sr-only">{t("position")} </span>
+          {format.number(row.position)}
+        </span>
+        <span className="text-sm font-bold">
           {t("catches", { count: row.catches })}
         </span>
       </span>

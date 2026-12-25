@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 
 import { useWardrobe } from "./wardrobe";
 
-// Each character is a handful of flat pictures cut from its 3D model, and each
-// gesture says where to put them: scripts/build-art.ts works all of it out.
+// Each character is a handful of flat pictures, and each gesture says where to
+// put them.
 type Part = {
   name: string;
   at: number[]; // left, top, width and height, from 0 to 1 of the whole
@@ -55,7 +55,7 @@ function start(root: HTMLElement, { seconds, parts }: Move, times: number) {
 
 type CharacterProps = {
   act: Act;
-  then?: Act; // what follows a gesture that ends; the chest just stays open
+  then?: Act; // what follows a gesture that ends
   hat?: Hat; // of someone else's Gobul: yours wears what you chose
   skin?: Skin;
   move?: Move; // for the page that has to work without a connection
@@ -104,10 +104,9 @@ export function Character({
     const isWhim = own.includes(now);
     const isIdle = now === idle || isWhim;
 
-    /** What comes after this gesture. An open chest just stays open. */
+    /** What comes after this gesture. */
     function following() {
       if (now === act && then && !isIdle && then !== act) return then;
-      if (who === "chest") return;
       if (now !== idle) return idle;
       const others = own.filter((one) => one !== lastWhim.current);
       return others[Math.floor(Math.random() * others.length)];

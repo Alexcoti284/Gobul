@@ -228,7 +228,7 @@ function Steps({
         {error && (
           <p
             role="alert"
-            className="mb-5 rounded-2xl bg-coral-1 p-4 font-semibold text-coral-dark"
+            className="mb-5 rounded-2xl bg-coral-1 p-4 font-bold text-coral-dark"
           >
             {t(`errors.${error}`)}
           </p>
@@ -297,7 +297,7 @@ function Steps({
               onChange={(length) => change({ length, lengthSource: "manual" })}
             />
             {draft.lengthSource === "photo" && (
-              <p className="mt-4 text-center font-semibold text-pretty text-soft">
+              <p className="mt-4 text-center font-bold text-pretty text-soft">
                 {t("measure.note")}
               </p>
             )}
@@ -395,7 +395,7 @@ function Steps({
                 </>
               )}
               {!draft.isNow && (
-                <label className="block font-bold">
+                <label className="block font-extrabold">
                   {t("catchWizard.dateLabel")}
                   <input
                     type="datetime-local"
@@ -567,9 +567,11 @@ function BigNumber({
         inputMode="decimal"
         autoComplete="off"
         maxLength={8}
-        className="w-44 rounded-3xl border-2 border-field bg-card py-4 text-center font-display text-5xl font-bold"
+        className="w-44 rounded-3xl border-2 border-field bg-card py-4 text-center font-display text-5xl font-semibold"
       />
-      <span className="font-display text-3xl font-bold text-soft">{unit}</span>
+      <span className="font-display text-3xl font-semibold text-soft">
+        {unit}
+      </span>
     </div>
   );
 }

@@ -61,7 +61,7 @@ export function SpeciesPicker({ counts, value, onChange }: SpeciesPickerProps) {
             onChange={() => onChange(id)}
             className="flex-col justify-end gap-2 p-3 text-center text-base leading-tight"
           >
-            <SpeciesArt id={id} className="lg:w-37.5" />
+            <SpeciesArt id={id} />
             {name(id)}
           </OptionCard>
         ))}

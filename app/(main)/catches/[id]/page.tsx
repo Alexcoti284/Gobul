@@ -147,7 +147,7 @@ export default async function CatchPage({
               value={<SpotName spot={c.spot} link={!c.isMine} />}
               missing={c.spot === null}
             >
-              <label className="font-bold">
+              <label className="font-extrabold">
                 {t("catch.spot")}
                 <select
                   name="spotId"
@@ -219,7 +219,7 @@ export default async function CatchPage({
                   )
                 }
               >
-                <label className="font-bold">
+                <label className="font-extrabold">
                   {t("catch.trip")}
                   <select
                     name="tripId"
@@ -245,7 +245,7 @@ export default async function CatchPage({
             {c.isMine && (
               <>
                 <CatchRow {...row} label={t("catch.species")} value={name}>
-                  <label className="font-bold">
+                  <label className="font-extrabold">
                     {t("catch.species")}
                     <select
                       name="speciesId"
@@ -287,7 +287,7 @@ export default async function CatchPage({
               {c.trip && (
                 <Link
                   href={`/trips/${c.trip.id}`}
-                  className="inline-flex min-h-11 items-center gap-1 font-bold text-teal-dark"
+                  className="inline-flex min-h-11 items-center gap-1 font-extrabold text-teal-dark"
                 >
                   {t("catch.seeTrip")}
                   <ChevronRight

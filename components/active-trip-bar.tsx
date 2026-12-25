@@ -20,7 +20,7 @@ export function ActiveTripBar({
   return (
     <Link
       href={`/trips/${trip.id}`}
-      className="flex min-h-11 items-center gap-3 bg-navy px-4 text-sm font-semibold text-white"
+      className="flex min-h-11 items-center gap-3 bg-teal-1 px-4 text-sm font-extrabold text-teal-dark"
     >
       <span
         aria-hidden
