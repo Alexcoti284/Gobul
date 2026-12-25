@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const sizes = [
   { width: 375, height: 667 },
+  { width: 1024, height: 768 },
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 },
 ];
@@ -69,6 +70,40 @@ test("the line goes from the boat to the chest around the texts", async ({
       }).filter(Boolean).length;
     });
     expect(crossed).toBe(0);
+  }
+});
+
+test("nothing swims or opens over a text", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await page.goto("/");
+    await page.locator("[data-stage=chest]").scrollIntoViewIfNeeded();
+    const covered = () =>
+      page.evaluate(() => {
+        const boxes = (query: string) =>
+          [...document.querySelectorAll(query)].map((element) =>
+            element.getBoundingClientRect(),
+          );
+        const words = boxes("[data-words]");
+        // The fish cross the whole page, so only their height counts.
+        const fish = boxes("[data-stop] > [data-scene] [data-shy]").filter(
+          ({ top, bottom }) =>
+            words.some((box) => top < box.bottom && bottom > box.top),
+        );
+        const chest = boxes("[data-stage=chest] g").filter(
+          ({ left, right, top, bottom }) =>
+            words.some(
+              (box) =>
+                left < box.right &&
+                right > box.left &&
+                top < box.bottom &&
+                bottom > box.top,
+            ),
+        );
+        return fish.length + chest.length;
+      });
+    expect(await covered()).toBe(0);
   }
 });
 
