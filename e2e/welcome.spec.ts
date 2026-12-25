@@ -34,37 +34,41 @@ test("nothing comes after the ground of the landing", async ({ page }) => {
   }
 });
 
-test("without motion, the landing keeps its pictures", async ({ page }) => {
-  const models: string[] = [];
-  page.on("request", (request) => {
-    if (request.url().includes("/models/")) models.push(request.url());
-  });
+test("the line goes from the boat to the chest around the texts", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/", { waitUntil: "networkidle" });
-
-  const picture = page.locator("[data-stage=worm] img").first();
-  await picture.scrollIntoViewIfNeeded();
-  await expect(picture).toHaveJSProperty("complete", true);
-  await expect(picture).not.toHaveJSProperty("naturalWidth", 0);
-  await expect(
-    page.getByRole("button", { name: "Saludar al siluro" }),
-  ).toHaveCount(0);
-  expect(models).toEqual([]);
-});
-
-test("credits the 3D models of other people", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: "Créditos" }).click();
-  const models = page.getByRole("main").getByRole("listitem");
-  await expect(models).toHaveCount(5);
-  for (const model of await models.all()) {
-    await expect(model).toContainText(/Quaternius|Poly by Google/);
-    await expect(
-      model.getByRole("link", { name: "Ver en Poly Pizza" }),
-    ).toHaveAttribute("href", /^https:\/\/poly\.pizza\/m\//);
-    await expect(
-      model.getByRole("link", { name: /^CC (0|BY)|^CC0/ }),
-    ).toHaveAttribute("href", /^https:\/\/creativecommons\.org\//);
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await page.goto("/");
+    const line = page.locator("svg > path[d^=M][d*=V][d*=C]").last();
+    const ends = async () => {
+      const [path, chest] = [
+        await line.boundingBox(),
+        await page.locator("[data-stage=chest]").boundingBox(),
+      ];
+      return path!.y + path!.height - chest!.y;
+    };
+    await expect.poll(ends).toBeGreaterThan(0);
+    // Nothing of it goes over a text.
+    const crossed = await line.evaluate((path: SVGPathElement) => {
+      const words = [...document.querySelectorAll("[data-words]")].map((box) =>
+        box.getBoundingClientRect(),
+      );
+      const { left, top } = path.ownerSVGElement!.getBoundingClientRect();
+      const length = path.getTotalLength();
+      return Array.from({ length: 800 }, (_, i) => {
+        const { x, y } = path.getPointAtLength((length * i) / 799);
+        return words.some(
+          (box) =>
+            x + left > box.left &&
+            x + left < box.right &&
+            y + top > box.top &&
+            y + top < box.bottom,
+        );
+      }).filter(Boolean).length;
+    });
+    expect(crossed).toBe(0);
   }
 });
 

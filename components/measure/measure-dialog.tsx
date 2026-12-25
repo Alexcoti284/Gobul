@@ -182,7 +182,7 @@ function Measure({
         <PhotoPreview url={state.url} className="animate-pulse" />
         <p
           role="status"
-          className="flex flex-col items-center gap-3 font-display text-2xl font-bold text-balance"
+          className="flex flex-col items-center gap-3 font-display text-2xl font-semibold text-balance"
         >
           <LoaderCircle aria-hidden className="size-6 animate-spin" />
           {t("searching")}
@@ -250,7 +250,7 @@ function Guide({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto flex max-w-lg flex-col gap-6">
       <MeasureArt />
-      <ol className="list-decimal space-y-2 pl-6 font-semibold text-pretty marker:font-bold marker:text-teal-dark">
+      <ol className="list-decimal space-y-2 pl-6 font-bold text-pretty marker:font-extrabold marker:text-teal-dark">
         <li>{t("guideFish")}</li>
         <li>{t("guideReference")}</li>
         <li>{t("guidePhoto")}</li>
@@ -268,7 +268,7 @@ function Guide({ children }: { children: ReactNode }) {
                 <Link
                   href="/marker"
                   target="_blank"
-                  className="font-bold text-teal-dark underline underline-offset-4"
+                  className="font-extrabold text-teal-dark underline underline-offset-4"
                 >
                   {text}
                 </Link>
@@ -283,14 +283,14 @@ function Guide({ children }: { children: ReactNode }) {
           />
           <span>
             {t.rich("cardInfo", {
-              strong: (text) => <strong className="font-bold">{text}</strong>,
+              strong: (text) => (
+                <strong className="font-extrabold">{text}</strong>
+              ),
             })}
           </span>
         </p>
       </div>
-      <p className="text-sm font-semibold text-pretty text-soft">
-        {t("privacy")}
-      </p>
+      <p className="text-sm font-bold text-pretty text-soft">{t("privacy")}</p>
     </div>
   );
 }
@@ -314,7 +314,7 @@ function Adjust({
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-center font-semibold text-pretty">{t("adjustText")}</p>
+      <p className="text-center font-bold text-pretty">{t("adjustText")}</p>
       <AdjustEnds
         photo={photo}
         url={url}
@@ -322,28 +322,28 @@ function Adjust({
         ends={ends}
         onChange={onChange}
       />
-      <p className="text-center text-sm font-semibold text-pretty text-soft">
+      <p className="text-center text-sm font-bold text-pretty text-soft">
         {t(`${reference.kind}Found`)}
       </p>
 
       <div aria-live="polite" className="min-h-24 text-center">
         {isSearching ? (
-          <p className="flex items-center justify-center gap-3 pt-6 font-display text-2xl font-bold">
+          <p className="flex items-center justify-center gap-3 pt-6 font-display text-2xl font-semibold">
             <LoaderCircle aria-hidden className="size-6 animate-spin" />
             {t("searchingFish")}
           </p>
         ) : estimate ? (
           <>
-            <p className="font-semibold text-soft">{t("estimated")}</p>
-            <p className="font-display text-5xl font-bold tabular-nums">
+            <p className="font-bold text-soft">{t("estimated")}</p>
+            <p className="font-display text-5xl font-semibold tabular-nums">
               {t("centimetres", { value: centimetres(estimate.length) })}
             </p>
-            <p className="mt-1 font-semibold text-soft tabular-nums">
+            <p className="mt-1 font-bold text-soft tabular-nums">
               {t("margin", { value: centimetres(estimate.margin) })}
             </p>
           </>
         ) : (
-          <p className="mx-auto max-w-md rounded-2xl bg-coral-1 p-4 font-semibold text-pretty text-coral-dark">
+          <p className="mx-auto max-w-md rounded-2xl bg-coral-1 p-4 font-bold text-pretty text-coral-dark">
             {t(`${reference.kind}TooFar`)}
           </p>
         )}
