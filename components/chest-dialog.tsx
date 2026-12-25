@@ -12,6 +12,7 @@ import type { Item } from "@/data/rewards";
 
 import { Celebration } from "./celebration";
 import { Character } from "./character";
+import { Chest } from "./chest";
 import { Letters } from "./letters";
 import { says } from "./notice";
 import { Button } from "./ui/button";
@@ -35,14 +36,13 @@ export function ChestDialog({
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Content
-          data-theme="dark"
           aria-describedby={undefined}
-          className="fixed inset-0 isolate z-50 flex flex-col items-center justify-center overflow-x-hidden overflow-y-auto bg-navy p-5 text-center text-white outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+          className="fixed inset-0 isolate z-50 flex flex-col items-center justify-center overflow-x-hidden overflow-y-auto bg-paper p-5 text-center outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
         >
           <Opening {...opening} onClose={() => onOpenChange(false)} />
           <DialogPrimitive.Close
             aria-label={t("close")}
-            className="absolute top-4 right-4 flex size-12 cursor-pointer items-center justify-center rounded-full text-soft hover:bg-white/10"
+            className="absolute top-4 right-4 flex size-12 cursor-pointer items-center justify-center rounded-full text-soft hover:bg-mist"
           >
             <X className="size-6" strokeWidth={3} />
           </DialogPrimitive.Close>
@@ -128,11 +128,7 @@ function Opening({
     <>
       <div className="relative isolate shrink-0">
         {isOut && <Celebration />}
-        <Character
-          key={`chest-${!prize}`}
-          act={prize ? "chest:open" : "chest:ready"}
-          className="mx-auto mt-24 size-64 sm:size-72"
-        />
+        <Chest isOpen={!!prize} className="mx-auto mt-24 size-56 sm:size-64" />
         {isOut && (
           // eslint-disable-next-line @next/next/no-img-element -- already small
           <img
@@ -148,12 +144,12 @@ function Opening({
         />
       </div>
 
-      <div className="flex min-h-76 w-full max-w-sm shrink-0 flex-col items-center">
+      <div className="relative flex min-h-76 w-full max-w-sm shrink-0 flex-col items-center">
         <div role="status">
-          <p className="mt-3 font-semibold text-soft">
+          <p className="mt-3 font-bold text-soft">
             {t(isOut ? "rewards.won" : "rewards.opening")}
           </p>
-          <DialogPrimitive.Title className="font-display text-4xl font-bold">
+          <DialogPrimitive.Title className="font-display text-4xl font-semibold">
             {isOut && prize ? (
               <Letters key={prize} step={28}>
                 {t(`items.${prize}`)}

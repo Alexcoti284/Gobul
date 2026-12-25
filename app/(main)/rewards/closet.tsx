@@ -7,8 +7,7 @@ import { toast } from "sonner";
 
 import { wearAction } from "@/actions/rewards";
 import { Character } from "@/components/character";
-import { Icon } from "@/components/icon";
-import { Scenery } from "@/components/place";
+import { ChestIcon } from "@/components/chest";
 import { Progress } from "@/components/ui/progress";
 import { useWardrobe } from "@/components/wardrobe";
 import { hats, isHat, skins, type Item } from "@/data/rewards";
@@ -56,22 +55,21 @@ export function Closet({ owned }: { owned: Item[] }) {
 
       <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] xl:gap-10">
         <div className="lg:sticky lg:top-8">
-          <div className="relative isolate flex h-64 justify-center overflow-hidden rounded-3xl lg:h-88">
-            <Scenery name="deck" className="-z-10" />
+          <div className="flex justify-center rounded-3xl bg-sea-1 p-4">
             <Character
               act={changes ? acts[(changes - 1) % acts.length] : "gobul:idle"}
               hat={outfit.hat}
               skin={outfit.skin}
-              className="absolute bottom-0 size-64 lg:size-76"
+              className="size-56 lg:size-64"
             />
           </div>
-          <p className="mt-4 mb-2 font-bold">{progress}</p>
+          <p className="mt-4 mb-2 font-extrabold">{progress}</p>
           <Progress value={(all.length / total) * 100} label={progress} />
         </div>
 
         <div className="flex flex-col gap-8">
           <fieldset>
-            <legend className="mb-3 font-display text-xl font-bold">
+            <legend className="mb-3 font-display text-xl font-semibold">
               {t("rewards.hats")}
             </legend>
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
@@ -79,7 +77,7 @@ export function Closet({ owned }: { owned: Item[] }) {
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-3 font-display text-xl font-bold">
+            <legend className="mb-3 font-display text-xl font-semibold">
               {t("rewards.skins")}
             </legend>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -105,9 +103,9 @@ function Choice({ name, item, isOwned, isWorn, onChoose }: ChoiceProps) {
   return (
     <label
       className={cn(
-        "relative flex flex-col items-center card p-2 pb-3 text-center text-sm leading-tight font-semibold sm:p-3 sm:pb-4",
+        "relative flex flex-col items-center card p-2 pb-3 text-center text-sm leading-tight font-bold sm:p-3 sm:pb-4",
         isOwned
-          ? "cursor-pointer hover:border-teal has-checked:border-teal-edge has-checked:bg-teal-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea-bright"
+          ? "cursor-pointer hover:bg-mist has-checked:border-teal-edge has-checked:bg-teal-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea-bright"
           : "border-dashed bg-transparent",
       )}
     >
@@ -135,12 +133,12 @@ function Choice({ name, item, isOwned, isWorn, onChoose }: ChoiceProps) {
         t(`items.${item}`)
       ) : (
         <>
-          <Icon name="chest" className="size-7" />
+          <ChestIcon aria-hidden className="size-6 text-soft" />
           <span className="sr-only">{t("rewards.hidden")}</span>
         </>
       )}
       {isWorn && (
-        <span className="absolute top-2 right-2 flex size-7 animate-pop items-center justify-center rounded-lg bg-teal text-deep">
+        <span className="absolute top-2 right-2 flex size-7 animate-pop items-center justify-center rounded-full bg-teal text-deep">
           <Check aria-hidden className="size-4" strokeWidth={4} />
           <span className="sr-only">{t("rewards.worn")}</span>
         </span>
