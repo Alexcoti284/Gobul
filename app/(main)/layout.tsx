@@ -23,16 +23,16 @@ export default async function MainLayout({
     <>
       <a
         href="#content"
-        className="fixed top-2 left-2 z-50 -translate-y-20 rounded-2xl bg-ink px-4 py-3 font-semibold text-paper focus:translate-y-0"
+        className="fixed top-2 left-2 z-50 -translate-y-20 rounded-2xl bg-ink px-4 py-3 font-bold text-paper focus:translate-y-0"
       >
         {t("skip")}
       </a>
       <Sidebar user={user} trip={trip} chests={waiting} />
       <main
         id="content"
-        className="columns-page pt-6 pb-36 lg:pt-10 lg:pb-16 lg:pl-64"
+        className="overflow-x-clip pt-6 pb-36 lg:pt-10 lg:pb-16 lg:pl-64"
       >
-        {children}
+        <div className="mx-auto max-w-7xl px-4 lg:px-10">{children}</div>
       </main>
       <BottomNav username={user.username} trip={trip} chests={waiting} />
     </>

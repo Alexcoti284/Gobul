@@ -7,8 +7,7 @@ import { getFormatter, getTimeZone, getTranslations } from "next-intl/server";
 import { BestiaryProgress } from "@/components/bestiary-progress";
 import { CatchCard } from "@/components/catch-card";
 import { FollowButton } from "@/components/follow-button";
-import { Icon } from "@/components/icon";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { ShowMore } from "@/components/show-more";
 import { StreakCard } from "@/components/streak-card";
 import { Tabs } from "@/components/tabs";
@@ -56,8 +55,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Place
-        name="beach"
+      <PageHeader
         act="gobul:wave"
         hat={profile.hat}
         skin={profile.skin}
@@ -65,13 +63,13 @@ export default async function ProfilePage({ params, searchParams }: Props) {
         image={
           <UserAvatar
             user={profile}
-            className="size-20 border-4 border-paper text-4xl sm:size-28 sm:text-5xl lg:size-32"
+            className="size-16 text-3xl sm:size-28 sm:text-5xl"
           />
         }
       />
-      <div className="mt-3 flex flex-wrap items-start justify-between gap-x-8 gap-y-4 sm:pl-32 lg:pl-36">
+      <div className="mt-3 flex flex-wrap items-start justify-between gap-x-8 gap-y-4 sm:pl-32 lg:pl-34">
         <div className="min-w-0">
-          <p className="flex flex-wrap gap-x-4 gap-y-1 font-semibold text-soft">
+          <p className="flex flex-wrap gap-x-4 gap-y-1 font-bold text-soft">
             <span>@{profile.username}</span>
             {profile.area && (
               <span className="inline-flex min-w-0 items-center gap-1">
@@ -109,14 +107,14 @@ export default async function ProfilePage({ params, searchParams }: Props) {
         )}
       </div>
 
-      <dl className="mt-6 grid grid-cols-4 divide-x-[1.5px] divide-line card py-4 text-center">
+      <dl className="mt-6 grid grid-cols-4 divide-x-2 divide-line card py-4 text-center">
         {(["catches", "species", "followers", "following"] as const).map(
           (key) => (
             <div key={key} className="flex min-w-0 flex-col-reverse px-1">
-              <dt className="text-xs font-semibold text-soft sm:text-sm">
+              <dt className="text-xs font-bold text-soft sm:text-sm">
                 {t(`profile.${key}`, { count: counts[key] })}
               </dt>
-              <dd className="font-display text-2xl font-bold sm:text-4xl">
+              <dd className="font-display text-2xl font-semibold sm:text-4xl">
                 {format.number(counts[key])}
               </dd>
             </div>
@@ -129,13 +127,17 @@ export default async function ProfilePage({ params, searchParams }: Props) {
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-7">
             {navLinks
               .filter(({ onProfile }) => onProfile)
-              .map(({ key, href }) => (
+              .map(({ key, href, icon: Icon }) => (
                 <li key={key}>
                   <Link
                     href={href}
-                    className="flex h-full flex-col items-center gap-1 card px-1 pt-2 pb-3 text-center text-sm leading-tight font-semibold"
+                    className="flex h-full flex-col items-center gap-1.5 card px-1 py-3 text-center text-sm leading-tight font-bold"
                   >
-                    <Icon name={key} className="size-12" />
+                    <Icon
+                      aria-hidden
+                      className="size-7 text-teal-dark"
+                      strokeWidth={2.4}
+                    />
                     {t(`nav.${key}`)}
                   </Link>
                 </li>

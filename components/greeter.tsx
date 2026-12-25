@@ -19,7 +19,7 @@ type GreeterProps = {
 // readers pass by.
 export function Greeter({ act, className, ...outfit }: GreeterProps) {
   const [touches, setTouches] = useState(0);
-  const who = act.split(":")[0] as Exclude<Who, "chest">;
+  const who = act.split(":")[0] as Who;
   const reaction = (["hello", "jump", "cheer"] as const)[(touches - 1) % 3];
 
   return (

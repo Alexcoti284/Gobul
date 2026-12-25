@@ -18,7 +18,7 @@ export function TripCard({ trip }: { trip: TripSummary }) {
       <Day date={trip.startedAt} />
       <span className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
         <span className="flex items-center gap-2">
-          <span className="min-w-0 font-bold">
+          <span className="min-w-0 font-extrabold">
             <SpotName spot={trip.spot} />
           </span>
           {!trip.isPublic && (
@@ -29,7 +29,7 @@ export function TripCard({ trip }: { trip: TripSummary }) {
             />
           )}
         </span>
-        <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-soft [&>span]:flex [&>span]:items-center [&>span]:gap-1.5 [&>span>svg]:size-4">
+        <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-soft [&>span]:flex [&>span]:items-center [&>span]:gap-1.5 [&>span>svg]:size-4">
           <span>
             <Fish aria-hidden />
             {t("units.catches", { count: trip.catches })}
@@ -42,7 +42,7 @@ export function TripCard({ trip }: { trip: TripSummary }) {
           )}
         </span>
         {trip.modality && (
-          <span className="text-sm font-semibold text-soft">
+          <span className="text-sm font-bold text-soft">
             {t(`modality.${trip.modality}`)}
           </span>
         )}
@@ -59,16 +59,16 @@ function Day({ date }: { date: Date }) {
       <span className="sr-only">
         {format.dateTime(date, { dateStyle: "full" })}
       </span>
-      <span aria-hidden className="text-xs font-semibold">
+      <span aria-hidden className="text-xs font-bold">
         {format.dateTime(date, { weekday: "short" })}
       </span>
       <span
         aria-hidden
-        className="font-display text-3xl leading-none font-bold"
+        className="font-display text-3xl leading-none font-semibold"
       >
         {format.dateTime(date, { day: "numeric" })}
       </span>
-      <span aria-hidden className="text-xs font-semibold">
+      <span aria-hidden className="text-xs font-bold">
         {format.dateTime(date, { month: "short" })}
       </span>
     </span>

@@ -18,7 +18,7 @@ export function Asks({ who = "gobul", answer, children }: AsksProps) {
         act={answer ? `${who}:nod` : `${who}:idle`}
         className="-ml-1 size-28 sm:size-36"
       />
-      <div className="relative mb-6 min-w-0 rounded-2xl border-[1.5px] border-line bg-card px-5 py-4 max-sm:flex-1">
+      <div className="relative mb-6 min-w-0 rounded-2xl border-2 border-line bg-card px-5 py-4 max-sm:flex-1">
         <svg
           aria-hidden
           viewBox="0 0 14 20"

@@ -1,14 +1,12 @@
+import { CalendarPlus, Fish, Sailboat } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { CloseLink } from "@/components/close-link";
-import { Icon } from "@/components/icon";
-import { Scenery, Shore } from "@/components/place";
 import { Timer } from "@/components/timer";
 import { Asks } from "@/components/wizard/asks";
-import type { IconName } from "@/data/icons";
 import { getActiveTrip } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
@@ -23,81 +21,72 @@ export default async function LogPage() {
   const trip = await getActiveTrip(user.id);
 
   return (
-    <main className="flex-1">
-      <div className="relative h-48 lg:h-[42dvh]">
-        <Scenery name="pier" />
-        <Shore />
-        <CloseLink
-          href="/feed"
-          className="absolute top-4 left-4 bg-card text-ink lg:top-8 lg:left-8"
-        />
+    <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-4 pb-10 lg:max-w-5xl lg:px-10 lg:pt-8">
+      <CloseLink href="/feed" className="-ml-2" />
+      <div className="mt-4 lg:mx-auto lg:max-w-md">
+        <Asks>
+          <h1 className="text-2xl sm:text-3xl">{t("title")}</h1>
+        </Asks>
       </div>
-      <div className="relative mx-auto -mt-20 max-w-xl px-4 pb-10 lg:max-w-5xl lg:px-10">
-        <div className="lg:mx-auto lg:max-w-md">
-          <Asks>
-            <h1 className="text-2xl sm:text-3xl">{t("title")}</h1>
-          </Asks>
-        </div>
 
-        <ul
-          className={cn(
-            "mt-3 grid grid-cols-1 gap-5 lg:mt-6 lg:gap-6",
-            trip ? "lg:grid-cols-4" : "lg:grid-cols-3",
-          )}
-        >
-          {trip ? (
-            <>
-              <Choice
-                main
-                href={`/log/catch?trip=${trip.id}`}
-                icon="catch"
-                title={t("activeCatch")}
-                text={<Timer since={trip.startedAt} />}
-              />
-              <Choice
-                href={`/trips/${trip.id}`}
-                icon="boat"
-                title={t("activeTrip")}
-              />
-              <Choice
-                href="/log/catch"
-                icon="rod"
-                title={t("catch")}
-                text={t("catchText")}
-              />
-            </>
-          ) : (
-            <>
-              <Choice
-                main
-                href="/log/catch"
-                icon="catch"
-                title={t("catch")}
-                text={t("catchText")}
-              />
-              <Choice
-                href="/log/trip"
-                icon="boat"
-                title={t("start")}
-                text={t("startText")}
-              />
-            </>
-          )}
-          <Choice
-            href="/log/past-trip"
-            icon="calendar"
-            title={t("past")}
-            text={t("pastText")}
-          />
-        </ul>
-      </div>
+      <ul
+        className={cn(
+          "mt-3 grid grid-cols-1 gap-5 lg:mt-6 lg:gap-6",
+          trip ? "lg:grid-cols-4" : "lg:grid-cols-3",
+        )}
+      >
+        {trip ? (
+          <>
+            <Choice
+              main
+              href={`/log/catch?trip=${trip.id}`}
+              icon={<Fish />}
+              title={t("activeCatch")}
+              text={<Timer since={trip.startedAt} />}
+            />
+            <Choice
+              href={`/trips/${trip.id}`}
+              icon={<Sailboat />}
+              title={t("activeTrip")}
+            />
+            <Choice
+              href="/log/catch"
+              icon={<Fish />}
+              title={t("catch")}
+              text={t("catchText")}
+            />
+          </>
+        ) : (
+          <>
+            <Choice
+              main
+              href="/log/catch"
+              icon={<Fish />}
+              title={t("catch")}
+              text={t("catchText")}
+            />
+            <Choice
+              href="/log/trip"
+              icon={<Sailboat />}
+              title={t("start")}
+              text={t("startText")}
+            />
+          </>
+        )}
+        <Choice
+          href="/log/past-trip"
+          icon={<CalendarPlus />}
+          title={t("past")}
+          text={t("pastText")}
+        />
+      </ul>
     </main>
   );
 }
 
 type ChoiceProps<T extends string> = {
   href: Route<T>;
-  icon: IconName;
+  icon: ReactNode;
   title: string;
   text?: ReactNode;
   main?: boolean;
@@ -115,15 +104,15 @@ function Choice<T extends string>({
       <Link
         href={href}
         className={cn(
-          "flex h-full raised items-center gap-4 rounded-3xl p-4 lg:flex-col lg:justify-start lg:gap-4 lg:px-5 lg:pt-6 lg:pb-8 lg:text-center",
+          "flex h-full raised items-center gap-4 rounded-3xl p-5 lg:flex-col lg:justify-start lg:px-5 lg:py-8 lg:text-center [&_svg]:size-9 [&_svg]:shrink-0 lg:[&_svg]:size-12",
           main
-            ? "bg-teal faceted text-deep [--edge:--theme(--color-teal-edge)]"
+            ? "bg-teal text-deep [--edge:--theme(--color-teal-edge)]"
             : "border-2 border-edge bg-card [--edge:--theme(--color-edge)] hover:bg-mist",
         )}
       >
-        <Icon name={icon} className="size-18 lg:size-32" />
+        {icon}
         <span>
-          <span className="block font-display text-xl leading-tight font-bold lg:text-2xl">
+          <span className="block font-display text-xl leading-tight font-semibold lg:text-2xl">
             {title}
           </span>
           {text && <span className="mt-0.5 block text-pretty">{text}</span>}

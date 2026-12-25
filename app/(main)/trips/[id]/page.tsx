@@ -11,7 +11,6 @@ import { BackLink } from "@/components/back-link";
 import { CatchCard } from "@/components/catch-card";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { Duration, NotLogged } from "@/components/measures";
-import { Scenery } from "@/components/place";
 import { Reactions } from "@/components/reactions";
 import { SpotName } from "@/components/spot-name";
 import { Button } from "@/components/ui/button";
@@ -46,7 +45,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
         <Author user={trip.user} />
       )}
 
-      <h1 className="mt-3 text-3xl first-letter:uppercase lg:text-4xl">
+      <h1 className="mt-3 text-3xl first-letter:uppercase">
         {format.dateTime(trip.startedAt, { dateStyle: "full" })}
       </h1>
 
@@ -55,11 +54,6 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
       <div className="gap-8 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[24rem_minmax(0,1fr)]">
         <div className="lg:sticky lg:top-10">
           <div className="mt-6 overflow-hidden card">
-            {trip.endedAt && (
-              <div className="relative h-36">
-                <Scenery name="bay" />
-              </div>
-            )}
             <dl>
               <Row label={t("trip.startedAt")}>
                 {format.dateTime(trip.startedAt, { timeStyle: "short" })}
@@ -167,11 +161,11 @@ function Row({
 }) {
   return (
     <div
-      className={`flex min-h-14 gap-x-6 gap-y-1 border-b-[1.5px] border-line px-4 py-3 last:border-0 ${wide ? "flex-col" : "items-center justify-between"}`}
+      className={`flex min-h-14 gap-x-6 gap-y-1 border-b-2 border-line px-4 py-3 last:border-0 ${wide ? "flex-col" : "items-center justify-between"}`}
     >
-      <dt className="shrink-0 font-semibold text-soft">{label}</dt>
+      <dt className="shrink-0 font-bold text-soft">{label}</dt>
       <dd
-        className={`min-w-0 font-bold break-words ${wide ? "" : "text-right"}`}
+        className={`min-w-0 font-extrabold break-words ${wide ? "" : "text-right"}`}
       >
         {children}
       </dd>

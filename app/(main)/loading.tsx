@@ -1,36 +1,37 @@
 import { useTranslations } from "next-intl";
 
-import { Icon } from "@/components/icon";
-
 // A float bobbing on the water while the page arrives.
 export default function Loading() {
   const t = useTranslations("common");
   return (
     <div
       role="status"
-      className="flex min-h-[70dvh] items-center justify-center"
+      className="flex min-h-[60dvh] flex-col items-center justify-center"
     >
-      <span className="relative block h-24 w-32 overflow-hidden rounded-3xl">
-        <Icon name="float" className="mx-auto size-18 animate-bob" />
-        <svg
-          aria-hidden
-          viewBox="0 0 128 48"
-          className="absolute inset-x-0 bottom-0"
-        >
+      <svg viewBox="0 0 80 80" aria-hidden className="size-20">
+        <g className="origin-center animate-bob">
           <path
-            className="fill-teal"
-            d="M0 9 18 3 40 10 64 4 88 11 108 3 128 8V48H0Z"
+            d="M40 4V22"
+            className="stroke-ink"
+            strokeWidth="4"
+            strokeLinecap="round"
           />
-          <path
-            className="fill-white/35"
-            d="M18 3 40 10 26 20ZM64 4 88 11 72 22ZM108 3 128 8 114 19Z"
+          <circle cx="40" cy="38" r="17" className="fill-card" />
+          <path d="M23 38a17 17 0 0 1 34 0Z" className="fill-coral" />
+          <circle
+            cx="40"
+            cy="38"
+            r="17"
+            className="stroke-ink"
+            fill="none"
+            strokeWidth="4"
           />
-          <path
-            className="fill-deep/12"
-            d="M0 9 18 3 8 24ZM40 10 64 4 50 27ZM88 11 108 3 97 28ZM26 48 50 27 78 48Z"
-          />
-        </svg>
-      </span>
+        </g>
+        <path
+          d="M0 52C10 45 18 45 27 51S46 57 54 51S71 45 80 52V80H0Z"
+          className="fill-teal"
+        />
+      </svg>
       <span className="sr-only">{t("loading")}</span>
     </div>
   );

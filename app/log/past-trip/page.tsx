@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { addPastTripAction } from "@/actions/trips";
 import { CloseLink } from "@/components/close-link";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { TripForm } from "@/components/trip-form";
 import { listGear } from "@/db/queries/gear";
 import { getOwnSpots } from "@/db/queries/spots";
@@ -18,19 +18,10 @@ export default async function PastTripPage() {
   const t = await getTranslations("trip");
 
   return (
-    <main className="columns-page pt-6 pb-10 lg:pt-10">
-      <Place
-        name="pier"
-        act="pop:idle"
-        title={t("pastTitle")}
-        text={t("pastText")}
-        low
-      />
-      <CloseLink
-        href="/log"
-        className="absolute top-4 left-4 bg-card text-ink lg:top-8 lg:left-8"
-      />
-      <div className="mt-8 w-full max-w-xl lg:max-w-none">
+    <main className="mx-auto w-full max-w-6xl px-4 pt-4 pb-10 lg:px-10 lg:pt-8">
+      <CloseLink href="/log" className="-ml-2" />
+      <PageHeader act="pop:idle" title={t("pastTitle")} text={t("pastText")} />
+      <div className="mt-8 max-w-xl lg:max-w-none">
         <TripForm
           withTimes
           spots={await getOwnSpots(user.id)}

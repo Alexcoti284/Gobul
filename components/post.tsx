@@ -6,7 +6,6 @@ import type { Post as PostData } from "@/db/queries/feed";
 
 import { Author } from "./author";
 import { CatchCard } from "./catch-card";
-import { Icon } from "./icon";
 import { LikeButton } from "./like-button";
 import { Duration } from "./measures";
 import { SpotName } from "./spot-name";
@@ -59,9 +58,8 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
         {trip && (
           <Link
             href={href}
-            className="flex w-fit items-center gap-2 rounded-lg font-display text-xl font-bold hover:underline hover:underline-offset-4"
+            className="block w-fit rounded-lg font-display text-xl font-semibold hover:underline hover:underline-offset-4"
           >
-            <Icon name="trips" className="-ml-1" />
             {t("feed.trip", {
               date: format.dateTime(trip.startedAt, {
                 day: "numeric",
@@ -70,7 +68,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
             })}
           </Link>
         )}
-        <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold [&>li]:flex [&>li]:min-w-0 [&>li]:items-center [&>li]:gap-1.5 [&>li>svg]:size-4 [&>li>svg]:shrink-0 [&>li>svg]:text-soft">
+        <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-bold [&>li]:flex [&>li]:min-w-0 [&>li]:items-center [&>li]:gap-1.5 [&>li>svg]:size-4 [&>li>svg]:shrink-0 [&>li>svg]:text-soft">
           {trip?.endedAt && (
             <li>
               <Clock aria-hidden />
@@ -97,7 +95,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
         )}
 
         {catches.length > 0 ? (
-          <ul className="mt-3 divide-y-[1.5px] divide-line border-y-[1.5px] border-line">
+          <ul className="mt-3 divide-y-2 divide-line border-y-2 border-line">
             {catches.slice(0, MAX_CATCHES).map((c) => (
               <li key={c.id}>
                 <CatchCard catch={{ ...c, photo: null }} inPost />
@@ -110,7 +108,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
         {catches.length > MAX_CATCHES && (
           <Link
             href={href}
-            className="mt-2 inline-flex min-h-11 items-center font-bold text-teal-dark"
+            className="mt-2 inline-flex min-h-11 items-center font-extrabold text-teal-dark"
           >
             {t("feed.moreCatches", { count: catches.length - MAX_CATCHES })}
           </Link>
@@ -124,9 +122,9 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
           />
           <Link
             href={`${href}#comments`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-2xl px-3 font-bold text-soft hover:bg-mist"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-extrabold text-soft hover:bg-mist"
           >
-            <MessageCircle aria-hidden className="size-6" strokeWidth={2.2} />
+            <MessageCircle aria-hidden className="size-6" strokeWidth={2.4} />
             <span aria-hidden>{format.number(post.comments)}</span>
             <span className="sr-only">
               {t("social.commentCount", { count: post.comments })}

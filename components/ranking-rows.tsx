@@ -24,15 +24,15 @@ export function RankingRows({ rows, viewerId }: RankingRowsProps) {
               row.id === viewerId && "bg-teal-1 hover:bg-teal-1",
             )}
           >
-            <span className="w-7 shrink-0 text-center font-display text-lg font-bold text-teal-dark">
+            <span className="w-7 shrink-0 text-center font-display text-lg font-semibold text-teal-dark">
               <span className="sr-only">{t("ranking.position")} </span>
               {format.number(row.position)}
             </span>
             <UserAvatar user={row} />
-            <span className="line-clamp-2 min-w-0 flex-1 leading-tight font-bold break-words">
+            <span className="line-clamp-2 min-w-0 flex-1 leading-tight font-extrabold break-words">
               {row.name}
             </span>
-            <span className="shrink-0 font-display text-lg font-bold">
+            <span className="shrink-0 font-display text-lg font-semibold">
               <span aria-hidden>{format.number(row.catches)}</span>
               <span className="sr-only">
                 {t("ranking.catches", { count: row.catches })}
