@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { Character } from "@/components/character";
 import { Chest } from "@/components/chest";
 import { cn } from "@/lib/utils";
 
@@ -192,7 +193,7 @@ export function Host({
   );
 }
 
-/** It opens for those who get this far. */
+/** It opens for those who get this far. Its guard says he does not care. */
 export function LastChest({ className }: { className?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const [isOpen, setOpen] = useState(false);
@@ -209,6 +210,10 @@ export function LastChest({ className }: { className?: string }) {
   return (
     <div ref={root} data-stage="chest" className={cn("relative", className)}>
       <Chest isOpen={isOpen} className="size-full" />
+      <Character
+        act={isOpen ? "cranc:record" : "cranc:idle"}
+        className="absolute bottom-[11%] -left-12 size-28 lg:-left-32 lg:size-40"
+      />
       {/* The lock, where the line ends. */}
       <span
         data-knot

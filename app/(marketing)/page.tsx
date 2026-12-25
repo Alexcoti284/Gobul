@@ -183,7 +183,7 @@ export default async function LandingPage() {
             <School
               id="sarda-sarda"
               count={3}
-              width={7}
+              width={5}
               seconds={55}
               start={0.4}
               color="bg-water-4"
@@ -193,7 +193,7 @@ export default async function LandingPage() {
           </Water>
           <div className="mx-auto flex max-w-[74rem] flex-col gap-10 px-4 lg:px-10">
             <Words title={t("streakTitle")} text={t("streakText")} />
-            <LastChest className="z-2 -mb-6 size-56 self-center lg:-mt-40 lg:mr-24 lg:size-80 lg:self-end" />
+            <LastChest className="z-2 -mb-12 size-56 self-center lg:-mt-40 lg:-mb-16 lg:size-80 lg:self-end xl:mr-24" />
           </div>
           <Wave className="h-8 text-sand" />
         </section>
