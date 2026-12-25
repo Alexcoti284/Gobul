@@ -72,6 +72,19 @@ test("the line goes from the boat to the chest around the texts", async ({
   }
 });
 
+test("at night the lighthouse points at the mouse", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const beam = page.locator("[data-beam]");
+  const angle = async (y: number) => {
+    await page.mouse.move(900, y);
+    return beam.evaluate((beam) => parseFloat(beam.style.rotate));
+  };
+  await expect.poll(() => angle(100)).toBeLessThan(0);
+  await expect.poll(() => angle(880)).toBeGreaterThan(0);
+});
+
 test("follows the theme of the device until one is chosen", async ({
   page,
 }) => {
