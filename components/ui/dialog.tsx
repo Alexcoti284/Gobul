@@ -63,7 +63,7 @@ export function DialogContent({
       >
         {image && <div className="mb-4 flex justify-center">{image}</div>}
         <DialogPrimitive.Title
-          className={`font-display text-2xl font-bold text-balance ${image ? "text-center" : "pr-10"}`}
+          className={`font-display text-2xl font-semibold text-balance ${image ? "text-center" : "pr-10"}`}
         >
           {title}
         </DialogPrimitive.Title>

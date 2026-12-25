@@ -15,7 +15,7 @@ export function UserAvatar({ user, className }: UserAvatarProps) {
     <AvatarPrimitive.Root
       aria-hidden
       className={cn(
-        "relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sea-1 font-display text-lg font-bold text-sea-dark",
+        "relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sea-1 font-display text-lg font-semibold text-sea-dark",
         className,
       )}
     >
