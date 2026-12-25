@@ -4,12 +4,12 @@ Cuaderno de pesca para aficionados. Apuntas capturas y salidas desde el móvil, 
 completas un bestiario de 62 especies. Está en español e inglés y se instala como una app.
 
 <p>
-  <img src="docs/pantallas/portada.webp" width="49%" alt="Portada en un ordenador: Gobul, el siluro, pesca desde su barca frente a un pueblo de la costa">
-  <img src="docs/pantallas/noche.webp" width="49%" alt="La misma portada de noche, con la luna, el faro, el farol de la barca y las ventanas del pueblo">
+  <img src="docs/pantallas/portada.webp" width="49%" alt="Portada en un ordenador: Gobul, el siluro del logo, pesca desde su barca cerca de un faro">
+  <img src="docs/pantallas/noche.webp" width="49%" alt="La misma portada de noche, con la luna y el haz del faro apuntando hacia el ratón">
 </p>
 <p>
-  <img src="docs/pantallas/fondo.webp" width="49%" alt="Final de la portada, en el fondo del mar: Cranc, el cangrejo, junto a un cofre lleno de monedas">
-  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro: una caja de madera con las especies y la ficha de la lubina">
+  <img src="docs/pantallas/fondo.webp" width="49%" alt="Final de la portada, en el fondo del mar: Cranc, el cangrejo, guarda un cofre abierto">
+  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro: las especies pescadas, a color; las que faltan, en silueta, y la ficha de la lubina">
 </p>
 <p>
   <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio en el móvil: 58 semanas de racha, dos cofres por abrir y la salida de otro pescador">
@@ -35,9 +35,9 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
 - **Spots en el mapa**, privados mientras no digas lo contrario.
 - **Equipo y estadísticas**, con récords y evolución por meses.
 - **Otros pescadores.** Seguir, me gusta, comentarios y ranking mensual.
-- **Cuatro personajes que reaccionan a lo que haces.** Gobul, el siluro del logo, celebra las capturas; Pop, el
-  pulpo, lleva las salidas; Gavina, la gaviota, trae los me gusta y los comentarios, y Cranc, el cangrejo, guarda los
-  cofres.
+- **Cinco personajes con carácter.** Gobul, el siluro del logo, celebra las capturas sin perder la calma. Gavina, la
+  gaviota, lo festeja todo y trae los me gusta. Cranc, el cangrejo, guarda los cofres como si no le importaran. Rumbo,
+  el caballito de mar, lleva las salidas. Y Púa, un erizo con flequillo, sale cuando no hay nada o algo falla.
 - **Una portada que se bucea.** Se baja desde la barca de Gobul hasta el fondo del mar siguiendo el sedal. Los peces se
   apartan del ratón o del dedo y, de noche, las luces responden a su paso.
 - **Modo claro y oscuro**, en el móvil y en el ordenador. De entrada sigue al dispositivo.
@@ -100,9 +100,9 @@ app/          páginas: portada, acceso, la app y el registro guiado
 actions/      acciones de servidor: leen el formulario y llaman a lib
 lib/          reglas, validación y permisos; en lib/measure, el cálculo de la talla
 db/           esquema y consultas
-components/   interfaz
+components/   interfaz; en components/cast, los personajes y sus gestos
 messages/     todos los textos, en español e inglés
-data/         catálogo de especies, personajes y premios
+data/         catálogo de especies, modalidades y premios
 config/       nombre de la app, idiomas y servidor de mapas
 scripts/      migraciones, datos de ejemplo, dibujos e iconos
 models/       el modelo que separa el pez del fondo en la medición
@@ -155,6 +155,8 @@ El nombre de la app se cambia en `config/site.ts`.
   librería de dibujo.
 - **La portada se mueve con CSS.** JavaScript solo traza el sedal, que depende de dónde acaba cada texto, y aparta los
   peces del ratón. Con el movimiento reducido se queda quieta y se entiende igual.
+- **Los personajes se mueven por piezas**, con la API de animaciones del navegador. Cada gesto es una lista corta de
+  tiempos y posiciones, de la que se encarga la tarjeta gráfica. Fuera de la pantalla, se paran.
 - **Las especies se dibujan con código**, en `scripts/species`. Las 62 comparten trazo y colores, y corregir una regla
   las corrige todas.
 - **La racha es semanal y perdona una semana.** Casi nadie puede pescar a diario. Los demás ven la tuya contando solo
