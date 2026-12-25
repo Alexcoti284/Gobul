@@ -18,12 +18,11 @@ export function MeasureArt({ className }: { className?: string }) {
         strokeWidth="3"
       />
       <image
-        href="/species/dicentrarchus-labrax.png"
-        x="14.4"
-        y="0.64"
-        width="291.2"
-        height="174.72"
-        className="pixelated"
+        href="/species/dicentrarchus-labrax.svg"
+        x="20"
+        y="4"
+        width="280"
+        height="168"
       />
       <g transform="rotate(-4 160 164)">
         <rect className="fill-white" x="124" y="128" width="72" height="72" />

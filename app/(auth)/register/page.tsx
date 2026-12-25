@@ -41,7 +41,7 @@ export default async function RegisterPage() {
         />
         <SubmitButton>{t("register")}</SubmitButton>
       </ActionForm>
-      <p className="mt-8 text-center font-semibold">
+      <p className="mt-8 text-center font-bold">
         {t.rich("haveAccount", {
           link: (text) => (
             <Link

@@ -108,7 +108,7 @@ test("from signing up to completing a catch days later, keeping the spot secret"
   await expect(
     page.getByText(/^1 de \d+ especies pescadas$/).first(),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Lubina, 1 captura" }).click();
+  await page.getByRole("button", { name: "Lubina 1 captura" }).click();
   await dialog.getByRole("link", { name: "Ver su ficha" }).click();
   await page.waitForURL("**/bestiary/dicentrarchus-labrax");
   await expect(fact(page, "Veces pescada")).toHaveText("1");

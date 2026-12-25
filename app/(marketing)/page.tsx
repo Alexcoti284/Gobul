@@ -2,37 +2,28 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { GreetButton, LiveScene } from "@/components/landing/live-scene";
+import { Dive, Host, LastChest } from "@/components/landing/dive";
 import {
-  Afloat,
-  Backdrop,
-  Ground,
-  Panorama,
-  Rays,
-  Stage,
-} from "@/components/landing/stills";
+  Bubbles,
+  Cape,
+  Gulls,
+  Jellyfish,
+  Lure,
+  NightSky,
+  Picture,
+  School,
+  Water,
+  Worm,
+} from "@/components/landing/scenery";
 import { Letters } from "@/components/letters";
+import { MapArt } from "@/components/map/map-art";
+import { MeasureArt } from "@/components/measure/measure-art";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
+import { Wave } from "@/components/wave";
 import { speciesIds } from "@/data/catalog";
 import { getCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
-
-// The first screen has only the sky, a bit of water and Gobul. On a phone the
-// boat goes under the title and takes the room that it leaves, and the water
-// comes up to meet it. When the phone is long, the title grows. Next to the
-// boat, it does not matter to it.
-const firstScreen = cn(
-  "[--screen:max(100svh,36rem)]",
-  "[--title:min(2.6rem,9vw)] sm:[--title:3.75rem]",
-  "long:[--title:min(14.4vw,calc((78.5svh-10.25rem-67.35vw)/4.16))]",
-  "[--lines:2] long:[--lines:4]",
-  "[--text:calc(10.25rem+2.5svh+var(--title)*1.04*var(--lines))]",
-  "[--water:clamp(calc(var(--screen)*0.74),calc(var(--text)+68.4vw),calc(var(--screen)*0.81))]",
-  "[--boat:min(100vw,calc((var(--water)-var(--text))*1.485))]",
-  "aside:[--screen:max(100svh,20rem)] aside:[--title:min(5.4vw,10.4svh,6.25rem)]",
-  "aside:[--water:calc(var(--screen)*0.81)] aside:[--boat:min(50vw,82svh,58rem)]",
-);
 
 // A dive: from the boat of Gobul, down its line, to the bottom of the sea.
 export default async function LandingPage() {
@@ -42,37 +33,16 @@ export default async function LandingPage() {
   const user = await getCurrentUser();
 
   return (
-    <LiveScene
-      className={cn("-mt-20 flex-1 overflow-clip text-white", firstScreen)}
-    >
-      <div className="relative">
-        <Backdrop />
-        <Rays />
-
-        <main>
-          <section className="relative h-(--screen) text-ink">
-            <Panorama
-              name="sea"
-              className="top-(--water) group-data-live/live:opacity-0"
-            />
-            <Afloat
-              name="cape"
-              className="left-[max(1rem,calc(50%-38rem))] mt-[calc(var(--boat)*-0.025)] hidden w-[calc(var(--boat)*0.47)] aside:block"
-            />
-            <Afloat
-              name="boat"
-              className="left-1/2 w-(--boat) -translate-x-1/2 aside:right-[max(1.5rem,calc((100%-74rem)/2))] aside:left-auto aside:translate-x-0"
-            >
-              <GreetButton
-                label={t("mascot")}
-                className="absolute bottom-[12%] left-[8%] h-[58%] w-[62%]"
-              />
-            </Afloat>
-            <div className="relative mx-auto max-w-[74rem] px-4 pt-[calc(5rem+2.5svh)] lg:px-10">
-              <h1
-                data-words
-                className="w-fit text-(length:--title) leading-[1.04]"
-              >
+    <Dive className="-mt-20 flex-1 overflow-x-clip bg-sand">
+      <main>
+        {/* The first screen has only the sky, a bit of water and Gobul. */}
+        <section
+          data-part
+          className="relative flex h-svh min-h-[36rem] flex-col bg-sky aside:min-h-80"
+        >
+          <div className="relative mx-auto grid min-h-0 w-full max-w-[74rem] flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 px-4 pt-[calc(5rem+2.5svh)] lg:px-10 aside:grid-cols-[1.1fr_1fr] aside:gap-x-10">
+            <div className="relative z-2">
+              <h1 className="w-fit text-[min(2.75rem,9vw)] leading-[1.04] sm:text-6xl aside:text-[min(5vw,10svh,5.5rem)]">
                 {t.rich("title", {
                   line: (text) => (
                     <span className="block">
@@ -81,10 +51,7 @@ export default async function LandingPage() {
                   ),
                 })}
               </h1>
-              <div
-                data-words
-                className="mt-6 flex gap-3 sm:w-fit sm:gap-4 lg:mt-9"
-              >
+              <div className="mt-6 flex gap-3 sm:w-fit sm:gap-4 lg:mt-9">
                 {user ? (
                   <Button size="lg" asChild>
                     <Link href="/feed">{t("enter")}</Link>
@@ -110,58 +77,135 @@ export default async function LandingPage() {
                 )}
               </div>
             </div>
-          </section>
-
-          <Beat
-            stage={<Stage name="lure" />}
-            title={t("logTitle")}
-            text={t("logText")}
-          />
-          <Beat
-            flip
-            stage={<Stage name="worm" />}
-            title={t("bestiaryTitle", { count: speciesIds.length })}
-            text={t("bestiaryText")}
-          />
-          <Beat
-            stage={
-              <Stage name="board">
-                <p className="absolute top-[63.5%] left-[39%] -translate-x-1/2 rounded-lg bg-white px-[0.5em] font-display text-[clamp(1.05rem,2.6cqw,1.6rem)] font-bold text-deep">
-                  {units("centimetres", { value: format.number(42.5) })}
-                </p>
-              </Stage>
-            }
-            title={t("measureTitle")}
-            text={t("measureText")}
-          />
-
-          <section className="grid grid-cols-1 items-center gap-y-6 pt-14 pb-20 lg:min-h-[80svh] lg:grid-cols-[57vw_1fr]">
-            <Stage name="spot" />
-            <div className="px-4 lg:pr-[max(2.5rem,calc((100vw-74rem)/2+2.5rem))] lg:pl-10">
-              <Words title={t("privacyTitle")} text={t("privacyText")} />
+            <Cape className="hidden h-full max-h-72 self-end lg:block" />
+            <div className="relative min-h-0 aside:col-start-2 aside:row-span-2 aside:row-start-1">
+              <NightSky />
+              <Gulls />
+              <Host label={t("mascot")} className="relative size-full" />
             </div>
-          </section>
+          </div>
+          <Wave className="relative -mt-7 h-7 shrink-0 text-water-1" />
+          <div className="relative h-[15svh] shrink-0 bg-water-1" />
+        </section>
 
-          <section className="mx-auto flex max-w-[74rem] flex-col gap-16 px-4 pt-14 lg:min-h-[96svh] lg:px-10">
-            <Words title={t("streakTitle")} text={t("streakText")} />
-            <Stage
-              name="chest"
-              className="mt-auto w-full max-w-[min(38rem,72svh)] self-center lg:mr-14 lg:self-end"
+        <Stop
+          className="bg-water-1 text-ink"
+          next="text-water-2"
+          water={
+            <>
+              <School
+                id="trachurus-trachurus"
+                count={7}
+                width={3.5}
+                start={0.45}
+                color="bg-water-2"
+              />
+              <Bubbles className="bottom-0 left-[18%]" />
+            </>
+          }
+          art={<Lure />}
+          title={t("logTitle")}
+          text={t("logText")}
+        />
+        <Stop
+          flip
+          className="bg-water-2 text-ink"
+          next="text-water-3"
+          water={
+            <School
+              id="sarpa-salpa"
+              count={5}
+              width={5}
+              seconds={60}
+              start={0.3}
+              color="bg-water-1"
             />
-          </section>
-        </main>
-      </div>
+          }
+          art={<Worm />}
+          title={t("bestiaryTitle", { count: speciesIds.length })}
+          text={t("bestiaryText")}
+        />
+        <Stop
+          className="bg-water-3 text-white"
+          next="text-water-4"
+          water={
+            <>
+              <School
+                id="lichia-amia"
+                count={1}
+                width={15}
+                seconds={70}
+                start={0.6}
+                color="bg-water-4"
+              />
+              <Bubbles className="bottom-0 left-[30%]" />
+            </>
+          }
+          art={
+            <Picture>
+              <MeasureArt />
+              <p className="absolute right-[7%] bottom-[14%] rounded-full bg-white px-4 py-1 font-display text-xl font-semibold text-deep">
+                {units("centimetres", { value: format.number(42.5) })}
+              </p>
+            </Picture>
+          }
+          title={t("measureTitle")}
+          text={t("measureText")}
+        />
+        <Stop
+          flip
+          className="bg-water-4 text-white"
+          next="text-water-5"
+          water={
+            <>
+              <School
+                id="scomber-scombrus"
+                count={7}
+                width={4.5}
+                seconds={42}
+                start={0.35}
+                color="bg-water-3"
+              />
+              <Jellyfish className="top-0 left-[8%]" />
+            </>
+          }
+          art={
+            <Picture>
+              <MapArt />
+            </Picture>
+          }
+          title={t("privacyTitle")}
+          text={t("privacyText")}
+        />
 
-      <Ground>
-        <SiteFooter />
-      </Ground>
-    </LiveScene>
+        <section data-stop className="relative bg-water-5 text-white">
+          <Water>
+            <School
+              id="sarda-sarda"
+              count={3}
+              width={7}
+              seconds={55}
+              start={0.4}
+              color="bg-water-4"
+            />
+            <Jellyfish className="top-4 left-[62%]" />
+            <Jellyfish className="top-16 left-[74%] w-9 [animation-delay:-1.4s]" />
+          </Water>
+          <div className="mx-auto flex max-w-[74rem] flex-col gap-10 px-4 lg:px-10">
+            <Words title={t("streakTitle")} text={t("streakText")} />
+            <LastChest className="z-2 -mb-6 size-56 self-center lg:-mt-40 lg:mr-24 lg:size-80 lg:self-end" />
+          </div>
+          <Wave className="h-8 text-sand" />
+        </section>
+      </main>
+      <SiteFooter className="relative z-2 bg-sand text-ink" />
+    </Dive>
   );
 }
 
 function Words({ title, text }: { title: string; text: string }) {
   return (
-    <div data-words className="max-w-xl">
+    <div data-words className="relative z-2 max-w-xl max-lg:pr-5">
       <h2 className="text-4xl leading-[1.06] sm:text-5xl lg:text-6xl">
         <Letters onScroll>{title}</Letters>
       </h2>
@@ -170,35 +214,37 @@ function Words({ title, text }: { title: string; text: string }) {
   );
 }
 
-/** A stop on the way down, with its text at one side. */
-function Beat({
-  stage,
+/** A stop on the way down: some open water and, under it, a picture with its
+ *  text at one side. */
+function Stop({
+  water,
+  art,
   flip,
+  className,
+  next,
   ...words
 }: {
-  stage: ReactNode;
+  water: ReactNode;
+  art: ReactNode;
   flip?: boolean;
+  className: string;
+  next: string; // the colour of the water below
   title: string;
   text: string;
 }) {
   return (
-    <section className="mx-auto grid max-w-[74rem] grid-cols-1 items-center gap-y-6 px-4 py-14 lg:min-h-[84svh] lg:grid-cols-12 lg:gap-x-10 lg:px-10">
-      <div
-        className={cn(
-          "@container lg:row-start-1",
-          flip ? "lg:col-span-7" : "lg:col-span-7 lg:col-start-6",
-        )}
-      >
-        {stage}
-      </div>
-      <div
-        className={cn(
-          "lg:row-start-1",
-          flip ? "lg:col-span-5" : "lg:col-span-5 lg:col-start-1",
-        )}
-      >
+    <section data-stop className={cn("relative", className)}>
+      <Water>{water}</Water>
+      <div className="mx-auto grid max-w-[74rem] grid-cols-1 items-center gap-y-8 px-4 pb-14 lg:min-h-[62svh] lg:grid-cols-2 lg:gap-x-16 lg:px-10">
+        <div
+          data-art
+          className={cn("@container relative z-2", !flip && "lg:order-last")}
+        >
+          {art}
+        </div>
         <Words {...words} />
       </div>
+      <Wave className={cn("h-7", next)} />
     </section>
   );
 }

@@ -31,7 +31,7 @@ export default async function LoginPage() {
         />
         <SubmitButton>{t("login")}</SubmitButton>
       </ActionForm>
-      <p className="mt-8 text-center font-semibold">
+      <p className="mt-8 text-center font-bold">
         {t.rich("noAccount", {
           link: (text) => (
             <Link
