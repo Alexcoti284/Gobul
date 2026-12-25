@@ -15,7 +15,7 @@ export function Toaster() {
       offset={{ bottom: "7rem" }}
       mobileOffset={{ bottom: "calc(7rem + env(safe-area-inset-bottom))" }}
       visibleToasts={1}
-      icons={{ error: <Character act="gobul:lost" /> }}
+      icons={{ error: <Character act="pua:error" /> }}
       containerAriaLabel={t("notices")}
       toastOptions={{
         unstyled: true,

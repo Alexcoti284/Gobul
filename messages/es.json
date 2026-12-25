@@ -5,7 +5,7 @@
     "cancel": "Cancelar",
     "close": "Cerrar",
     "delete": "Borrar",
-    "deleted": "Borrado",
+    "deleted": "¡Me lo llevo! Borrado.",
     "edit": "Editar",
     "add": "Añadir",
     "loading": "Cargando…",
@@ -32,12 +32,43 @@
   },
   "flash": {
     "welcome": "Ya formas parte de la tripulación",
-    "hello": "Qué bien verte otra vez",
-    "tripStarted": "Salida en marcha. ¡Buena pesca!",
+    "hello": "Hola otra vez. Te guardaba el sitio.",
+    "tripStarted": "¡Dale! Salida en marcha y buena pesca.",
     "tripSaved": "Salida guardada",
     "tripUpdated": "Salida actualizada",
-    "tripDeleted": "Salida borrada",
-    "catchDeleted": "Captura borrada"
+    "tripDeleted": "¡Me la llevo! Salida borrada.",
+    "catchDeleted": "¡Me la llevo! Captura borrada."
+  },
+  "cast": {
+    "gobul": {
+      "hello": "Sin prisa. El pez sabe la hora.",
+      "catch": "Buen pez. Apúntalo.",
+      "record": "Me quito el sombrero. Solo un momento."
+    },
+    "gavina": {
+      "hello": "¡Hola, hola, hola! ¿Qué hay hoy?",
+      "catch": "¡Cuéntame! ¡Todo, todo, todo!",
+      "record": "¡Hoy es el mejor día! ¡Como ayer!",
+      "best": "¡Récord! ¡Que se entere todo el puerto!"
+    },
+    "cranc": {
+      "hello": "¿Qué miras? Estoy trabajando.",
+      "catch": "Otra vez tú. No es que te esperase.",
+      "record": "No estoy colorado. Soy así.",
+      "best": "Bah. Los he visto más grandes."
+    },
+    "pua": {
+      "hello": "El mar está vacío. Como yo.",
+      "catch": "Una púa contenta. Las demás, no.",
+      "record": "No sonrío. Es el flequillo.",
+      "best": "Supongo que está bien. No me mires."
+    },
+    "rumbo": {
+      "hello": "Dale, siéntate, que ahora pica.",
+      "catch": "Con calma, que el mar no se va.",
+      "record": "¡Eso es! Así suena un buen día.",
+      "best": "¡Eso es! Este toque va por ti."
+    }
   },
   "meta": {
     "description": "Cuaderno de pesca para la costa y el río: apunta capturas y salidas, guarda tus spots y completa tu bestiario."
@@ -104,7 +135,7 @@
     "bioHint": "Qué pescas, desde cuándo, con quién.",
     "area": "Zona",
     "areaHint": "La ves tú y quien visite tu perfil. No hace falta que sea exacta.",
-    "saved": "Perfil guardado",
+    "saved": "Perfil guardado. De nada.",
     "account": "Cuenta",
     "deleteTitle": "Borrar la cuenta",
     "deleteText": "Se borran tus capturas, salidas, spots, equipo, fotos y comentarios. No se puede deshacer.",
@@ -140,22 +171,22 @@
     "noChest": "No te queda ningún cofre por abrir."
   },
   "errorPage": {
-    "notFoundTitle": "Aquí no hay pesca",
+    "notFoundTitle": "Aquí no hay nada. Como siempre.",
     "notFoundText": "Esta página no existe, se ha borrado o es privada.",
     "goHome": "Ir al inicio",
-    "errorTitle": "Se ha enredado el sedal",
+    "errorTitle": "Lo sabía. Todo se rompe.",
     "errorText": "No es culpa tuya. Prueba otra vez y, si sigue igual, vuelve en un rato."
   },
   "offline": {
     "title": "Sin cobertura",
-    "text": "Esta pantalla necesita conexión. Vuelve a probar cuando tengas señal.",
+    "text": "Aquí solo se oye el mar. Vuelve a probar cuando tengas señal.",
     "waiting": "Sin conexión. Seguiremos en cuanto vuelva."
   },
   "wizard": {
     "exit": "Salir",
     "progress": "Paso {step} de {steps}",
     "exitTitle": "¿Lo dejas aquí?",
-    "exitText": "Lo que has puesto no se ha guardado todavía.",
+    "exitText": "Lo que has puesto no se ha guardado todavía. Tú verás.",
     "keepGoing": "Seguir",
     "discard": "Salir sin guardar",
     "next": "Continuar",
@@ -370,13 +401,13 @@
     "fixDuration": "Corregir la duración",
     "doneTitle": "Buena jornada",
     "blankTitle": "Hoy no ha picado nada",
-    "blankText": "Un bolo también es pescar. Las horas quedan guardadas.",
+    "blankText": "Suave, que un bolo también es pescar. Las horas quedan guardadas.",
     "doneClose": "Ver la salida",
     "catches": "Capturas",
     "noCatchesTitle": "Sin capturas",
     "noCatchesText": "Añádelas cuando quieras. Y si no hubo, también cuenta.",
     "emptyTitle": "Aún no hay salidas",
-    "emptyText": "Empieza una al llegar al agua o añade las que recuerdes.",
+    "emptyText": "El mar está vacío. Como yo. Empieza una salida al llegar al agua o añade las que recuerdes.",
     "saved": "Salida guardada",
     "delete": "Borrar salida",
     "deleteTitle": "¿Borrar esta salida?",
@@ -401,10 +432,10 @@
     "notCaught": "Sin pescar",
     "results": "{count, plural, one {# especie en la lista} other {# especies en la lista}}",
     "noneTitle": "Ninguna coincide",
-    "noneText": "Prueba con otro nombre o quita los filtros.",
+    "noneText": "Nada encaja, ya lo sé. Prueba con otro nombre o quita los filtros.",
     "clear": "Quitar filtros",
     "missingTitle": "Todavía sin pescar",
-    "missingText": "Cuando caiga la primera, se llenará de color.",
+    "missingText": "Sin prisa. Cuando caiga la primera, se llenará de color.",
     "missingOther": "No tiene capturas públicas de esta especie.",
     "times": "Veces pescada",
     "first": "Primera captura",
@@ -449,7 +480,7 @@
     "deleteTitle": "¿Borrar este spot?",
     "deleteText": "Tus capturas y salidas se quedan, pero sin sitio. No se puede deshacer.",
     "emptyTitle": "Aún no tienes spots",
-    "emptyText": "Guarda el primero. Solo lo verás tú, salvo que decidas compartirlo."
+    "emptyText": "Yo también guardo secretos. El primero que guardes solo lo verás tú, salvo que decidas compartirlo."
   },
   "gear": {
     "title": "Equipo",
@@ -467,7 +498,7 @@
     "deleteTitle": "¿Borrar este equipo?",
     "deleteText": "Desaparece también de las salidas en las que lo usaste. No se puede deshacer.",
     "emptyTitle": "Tu caja está vacía",
-    "emptyText": "Guarda cañas, carretes y señuelos para elegirlos al empezar una salida."
+    "emptyText": "Sé lo que se siente. Guarda cañas, carretes y señuelos para elegirlos al empezar una salida."
   },
   "feed": {
     "tabs": "Qué ver",
@@ -475,10 +506,10 @@
     "everyone": "Descubrir",
     "trip": "Salida del {date}",
     "moreCatches": "{count, plural, one {Ver # captura más} other {Ver # capturas más}}",
-    "emptyTitle": "Aguas tranquilas",
+    "emptyTitle": "¡La bolsa está vacía! ¡Vamos a llenarla!",
     "emptyText": "Aquí salen tus salidas y capturas públicas, y las de la gente que sigas.",
     "find": "Buscar pescadores",
-    "everyoneTitle": "Todavía no hay nada",
+    "everyoneTitle": "¡Todo por estrenar!",
     "everyoneText": "Apunta una captura pública y estrena la portada.",
     "hello": "Hola, {name}"
   },
@@ -503,7 +534,7 @@
     "following": "Sigues a",
     "active": "Han pescado hace poco",
     "noneTitle": "Nadie con ese nombre",
-    "noneText": "Prueba con su nombre de usuario."
+    "noneText": "Yo tampoco encuentro nunca a nadie. Prueba con su nombre de usuario."
   },
   "profile": {
     "since": "Por aquí desde {date}",
@@ -543,7 +574,7 @@
     "more": "{count, plural, one {Ver # especie más} other {Ver # especies más}}",
     "records": "Récords",
     "noRecords": "Apunta tallas y pesos para ver aquí tus récords.",
-    "emptyTitle": "Aún no hay nada que contar",
+    "emptyTitle": "Aún no hay nada que contar. Como en mi diario.",
     "emptyText": "Apunta una captura o una salida y esto se irá llenando."
   },
   "measure": {
@@ -579,7 +610,7 @@
     "tipAbove": "Que la foto esté hecha desde arriba, con luz y sin zoom.",
     "tiltedTitle": "La foto está muy inclinada",
     "tiltedText": "Repítela justo desde encima del pez, con el móvil paralelo al suelo.",
-    "failedTitle": "No se ha podido medir",
+    "failedTitle": "Se ha enredado. No he podido medir.",
     "failedText": "Puede que la descarga se haya cortado. Comprueba la conexión e inténtalo otra vez, o escribe la talla.",
     "note": "Talla estimada con la foto. Si la cambias, contará como medida a mano.",
     "marker": {
@@ -616,7 +647,7 @@
     "waiting": "Por abrir:",
     "ready": "{count, plural, one {Tienes un cofre por abrir} other {Tienes # cofres por abrir}}",
     "open": "Abrir cofre",
-    "opening": "Abriendo…",
+    "opening": "Abriendo… Ya va, ya va.",
     "next": "Próximo cofre",
     "first": "Tu primera captura trae un cofre.",
     "left": "{count, plural, one {Falta # captura} other {Faltan # capturas}}",
@@ -632,11 +663,11 @@
     "won": "Te ha tocado",
     "wear": "Ponérselo",
     "worn": "Puesto",
-    "wearDone": "Le queda de maravilla",
+    "wearDone": "Me queda bien. Gracias.",
     "another": "Abrir otro",
     "keep": "Guardar para luego",
     "earned": "Te has ganado un cofre",
-    "earnedText": "Dentro hay algo para vestir a Gobul.",
+    "earnedText": "Dentro hay algo para vestir a Gobul. Me sobraba, no te hagas ideas.",
     "wardrobeHint": "Lo tienes en el vestuario, dentro de Cofres."
   },
   "items": {

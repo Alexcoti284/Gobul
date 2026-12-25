@@ -14,7 +14,7 @@ export function ErrorMessage({ error, retry }: ErrorProps) {
 
   return (
     <EmptyState
-      act="gobul:lost"
+      act="pua:error"
       heading="h1"
       title={t("errorPage.errorTitle")}
       text={t("errorPage.errorText")}

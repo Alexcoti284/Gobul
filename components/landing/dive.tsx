@@ -177,23 +177,17 @@ export function Host({
   label: string;
   className?: string;
 }) {
-  const [isHappy, setHappy] = useState(false);
-
-  useEffect(() => {
-    if (!isHappy) return;
-    const timer = setTimeout(() => setHappy(false), 1600);
-    return () => clearTimeout(timer);
-  }, [isHappy]);
+  const [touches, setTouches] = useState(0);
 
   return (
     <button
       type="button"
       aria-label={label}
       data-stage="boat"
-      onClick={() => setHappy(true)}
+      onClick={() => setTouches(touches + 1)}
       className={cn("group/boat cursor-pointer", className)}
     >
-      <Boat isHappy={isHappy} className="size-full" />
+      <Boat touches={touches} className="size-full" />
     </button>
   );
 }

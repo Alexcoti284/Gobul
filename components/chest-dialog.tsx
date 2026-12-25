@@ -13,6 +13,7 @@ import type { Item } from "@/data/rewards";
 import { Celebration } from "./celebration";
 import { Character } from "./character";
 import { Chest } from "./chest";
+import { ItemArt } from "./item-art";
 import { Letters } from "./letters";
 import { says } from "./notice";
 import { Button } from "./ui/button";
@@ -121,7 +122,7 @@ function Opening({
         return;
       }
       onClose();
-      says(t("rewards.wearDone"), "gobul:cheer");
+      says(t("rewards.wearDone"));
     });
 
   return (
@@ -130,16 +131,14 @@ function Opening({
         {isOut && <Celebration />}
         <Chest isOpen={!!prize} className="mx-auto mt-24 size-56 sm:size-64" />
         {isOut && (
-          // eslint-disable-next-line @next/next/no-img-element -- already small
-          <img
-            src={`/art/alone/${prize}.webp`}
-            alt=""
+          <ItemArt
+            item={prize!}
             className="absolute inset-x-0 -top-8 mx-auto size-52 animate-fly sm:size-60"
           />
         )}
         <Character
           key={`cranc-${isOut}`}
-          act={isOut ? "cranc:cheer" : "cranc:idle"}
+          act={isOut ? "cranc:record" : "cranc:wait"}
           className="absolute -right-5 bottom-0 size-32 sm:-right-14"
         />
       </div>

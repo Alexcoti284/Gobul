@@ -20,7 +20,11 @@ export default async function PastTripPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pt-4 pb-10 lg:px-10 lg:pt-8">
       <CloseLink href="/log" className="-ml-2" />
-      <PageHeader act="pop:idle" title={t("pastTitle")} text={t("pastText")} />
+      <PageHeader
+        act="rumbo:idle"
+        title={t("pastTitle")}
+        text={t("pastText")}
+      />
       <div className="mt-8 max-w-xl lg:max-w-none">
         <TripForm
           withTimes

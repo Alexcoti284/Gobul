@@ -5,7 +5,7 @@
     "cancel": "Cancel",
     "close": "Close",
     "delete": "Delete",
-    "deleted": "Deleted",
+    "deleted": "I’ll take that! Deleted.",
     "edit": "Edit",
     "add": "Add",
     "loading": "Loading…",
@@ -32,12 +32,43 @@
   },
   "flash": {
     "welcome": "You’re part of the crew now",
-    "hello": "Good to see you again",
-    "tripStarted": "Trip started. Tight lines!",
+    "hello": "Hello again. I kept your seat.",
+    "tripStarted": "Off we go! Trip started. Tight lines!",
     "tripSaved": "Trip saved",
     "tripUpdated": "Trip updated",
-    "tripDeleted": "Trip deleted",
-    "catchDeleted": "Catch deleted"
+    "tripDeleted": "I’ll take that! Trip deleted.",
+    "catchDeleted": "I’ll take that! Catch deleted."
+  },
+  "cast": {
+    "gobul": {
+      "hello": "No rush. The fish knows the time.",
+      "catch": "Good fish. Write it down.",
+      "record": "Hats off. Just for a moment."
+    },
+    "gavina": {
+      "hello": "Hi, hi, hi! What’s new?",
+      "catch": "Tell me! Tell me everything!",
+      "record": "Best day ever! Just like yesterday!",
+      "best": "New best! The whole harbour has to know!"
+    },
+    "cranc": {
+      "hello": "What? I’m working.",
+      "catch": "You again. Not that I was waiting.",
+      "record": "I’m not blushing. I’m a crab.",
+      "best": "Meh. I’ve seen bigger."
+    },
+    "pua": {
+      "hello": "The sea is empty. Like me.",
+      "catch": "One happy spine. The rest, no.",
+      "record": "I’m not smiling. It’s the fringe.",
+      "best": "I guess it’s fine. Don’t look at me."
+    },
+    "rumbo": {
+      "hello": "Come, sit. They’re about to bite.",
+      "catch": "Easy. The sea isn’t going anywhere.",
+      "record": "That’s it! That’s how a good day sounds.",
+      "best": "That’s the one! This tune is for you."
+    }
   },
   "meta": {
     "description": "A fishing journal for coast and river: log catches and trips, save your spots and fill your bestiary."
@@ -104,7 +135,7 @@
     "bioHint": "What you fish for, since when, who with.",
     "area": "Area",
     "areaHint": "Visible to anyone who visits your profile. It doesn’t have to be exact.",
-    "saved": "Profile saved",
+    "saved": "Profile saved. You’re welcome.",
     "account": "Account",
     "deleteTitle": "Delete your account",
     "deleteText": "Your catches, trips, spots, gear, photos and comments will be deleted. This can’t be undone.",
@@ -140,22 +171,22 @@
     "noChest": "You have no chests left to open."
   },
   "errorPage": {
-    "notFoundTitle": "Nothing biting here",
+    "notFoundTitle": "Nothing here. As always.",
     "notFoundText": "This page doesn’t exist, was deleted or is private.",
     "goHome": "Go home",
-    "errorTitle": "The line got tangled",
+    "errorTitle": "I knew it. Everything breaks.",
     "errorText": "It’s not your fault. Try again and, if it keeps happening, come back in a while."
   },
   "offline": {
     "title": "No signal",
-    "text": "This screen needs a connection. Try again when you have signal.",
+    "text": "Nothing but the sound of the sea. Try again when you have signal.",
     "waiting": "You’re offline. We’ll carry on as soon as you’re back."
   },
   "wizard": {
     "exit": "Exit",
     "progress": "Step {step} of {steps}",
     "exitTitle": "Leaving already?",
-    "exitText": "What you’ve entered hasn’t been saved yet.",
+    "exitText": "What you’ve entered hasn’t been saved yet. Your call.",
     "keepGoing": "Keep going",
     "discard": "Leave without saving",
     "next": "Continue",
@@ -370,13 +401,13 @@
     "fixDuration": "Correct the duration",
     "doneTitle": "Good day out",
     "blankTitle": "No bites today",
-    "blankText": "Blanking is part of fishing. Your hours are saved.",
+    "blankText": "Easy now. Blanking is part of fishing, and your hours are saved.",
     "doneClose": "View trip",
     "catches": "Catches",
     "noCatchesTitle": "No catches",
     "noCatchesText": "Add them whenever you like. If there were none, it still counts.",
     "emptyTitle": "No trips yet",
-    "emptyText": "Start one when you get to the water, or add the ones you remember.",
+    "emptyText": "The sea is empty. Like me. Start a trip when you get to the water, or add the ones you remember.",
     "saved": "Trip saved",
     "delete": "Delete trip",
     "deleteTitle": "Delete this trip?",
@@ -401,10 +432,10 @@
     "notCaught": "Not caught yet",
     "results": "{count, plural, one {# species listed} other {# species listed}}",
     "noneTitle": "Nothing matches",
-    "noneText": "Try another name or clear the filters.",
+    "noneText": "Nothing ever fits, I know. Try another name or clear the filters.",
     "clear": "Clear filters",
     "missingTitle": "Not caught yet",
-    "missingText": "Land the first one and it will fill with color.",
+    "missingText": "No rush. Land the first one and it will fill with color.",
     "missingOther": "No public catches of this species.",
     "times": "Times caught",
     "first": "First catch",
@@ -449,7 +480,7 @@
     "deleteTitle": "Delete this spot?",
     "deleteText": "Your catches and trips stay, just without a place. This can’t be undone.",
     "emptyTitle": "No spots yet",
-    "emptyText": "Save your first one. Only you will see it, unless you choose to share it."
+    "emptyText": "I keep secrets too. Only you will see your first spot, unless you choose to share it."
   },
   "gear": {
     "title": "Gear",
@@ -467,7 +498,7 @@
     "deleteTitle": "Delete this gear?",
     "deleteText": "It also disappears from the trips you used it on. This can’t be undone.",
     "emptyTitle": "Your tackle box is empty",
-    "emptyText": "Save rods, reels and lures so you can pick them when you start a trip."
+    "emptyText": "I know the feeling. Save rods, reels and lures so you can pick them when you start a trip."
   },
   "feed": {
     "tabs": "What to show",
@@ -475,10 +506,10 @@
     "everyone": "Discover",
     "trip": "Trip on {date}",
     "moreCatches": "{count, plural, one {See # more catch} other {See # more catches}}",
-    "emptyTitle": "Calm waters",
+    "emptyTitle": "My bag is empty! Let’s fill it!",
     "emptyText": "Your public trips and catches show up here, along with those of the people you follow.",
     "find": "Find anglers",
-    "everyoneTitle": "Nothing here yet",
+    "everyoneTitle": "Brand new, all of it!",
     "everyoneText": "Log a public catch and get things started.",
     "hello": "Hi, {name}"
   },
@@ -503,7 +534,7 @@
     "following": "You follow",
     "active": "Recently active",
     "noneTitle": "Nobody by that name",
-    "noneText": "Try their username."
+    "noneText": "I never find anybody either. Try their username."
   },
   "profile": {
     "since": "Here since {date}",
@@ -543,7 +574,7 @@
     "more": "{count, plural, one {Show # more species} other {Show # more species}}",
     "records": "Records",
     "noRecords": "Log lengths and weights to see your records here.",
-    "emptyTitle": "Nothing to count yet",
+    "emptyTitle": "Nothing to tell yet. Same as my diary.",
     "emptyText": "Log a catch or a trip and this will start filling up."
   },
   "measure": {
@@ -579,7 +610,7 @@
     "tipAbove": "You’re shooting from above, in good light and without zoom.",
     "tiltedTitle": "The photo is at too steep an angle",
     "tiltedText": "Take it again from straight above the fish, with your phone parallel to the ground.",
-    "failedTitle": "Couldn’t measure the photo",
+    "failedTitle": "It got tangled. I couldn’t measure it.",
     "failedText": "The download may have been interrupted. Check your connection and try again, or type the length.",
     "note": "Length estimated from the photo. If you edit it, it counts as measured by hand.",
     "marker": {
@@ -616,7 +647,7 @@
     "waiting": "To open:",
     "ready": "{count, plural, one {You have a chest to open} other {You have # chests to open}}",
     "open": "Open the chest",
-    "opening": "Opening…",
+    "opening": "Opening… Hold on, hold on.",
     "next": "Next chest",
     "first": "Your first catch brings a chest.",
     "left": "{count, plural, one {# catch to go} other {# catches to go}}",
@@ -632,11 +663,11 @@
     "won": "You got",
     "wear": "Put it on",
     "worn": "Wearing it",
-    "wearDone": "Looking sharp",
+    "wearDone": "Suits me. Thanks.",
     "another": "Open another",
     "keep": "Save it for later",
     "earned": "You’ve earned a chest",
-    "earnedText": "There’s something inside for Gobul to wear.",
+    "earnedText": "There’s something inside for Gobul to wear. I had a spare, don’t read into it.",
     "wardrobeHint": "Find it in the wardrobe, under Chests."
   },
   "items": {

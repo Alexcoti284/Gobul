@@ -24,7 +24,7 @@ export function ProfileForm({ user }: { user: CurrentUser }) {
       }}
       onSuccess={() => {
         setPhoto(undefined);
-        says(t("saved"), "gobul:hello");
+        says(t("saved"), "cranc:catch");
       }}
     >
       <div className="flex items-center gap-4">

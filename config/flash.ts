@@ -3,13 +3,13 @@ import type { Act } from "@/data/characters";
 // Who reacts, and how, after an action that takes you to another page. What
 // they say is in "flash".
 export const flashes = {
-  welcome: "gobul:cheer",
+  welcome: "gobul:record",
   hello: "gobul:hello",
-  tripStarted: "pop:row",
-  tripSaved: "pop:jump",
-  tripUpdated: "pop:nod",
-  tripDeleted: "gavina:steal",
-  catchDeleted: "gavina:steal",
+  tripStarted: "rumbo:record",
+  tripSaved: "rumbo:catch",
+  tripUpdated: "rumbo:catch",
+  tripDeleted: "gavina:take",
+  catchDeleted: "gavina:take",
 } satisfies Record<string, Act>;
 export type Flash = keyof typeof flashes;
 

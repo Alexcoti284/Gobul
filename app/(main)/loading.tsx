@@ -1,37 +1,35 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-// A float bobbing on the water while the page arrives.
+import { Character } from "@/components/character";
+import type { Who } from "@/data/characters";
+
+// The rest belong to Gobul.
+const hosts: Record<string, Who> = {
+  people: "gavina",
+  ranking: "gavina",
+  trips: "rumbo",
+  spots: "rumbo",
+  gear: "rumbo",
+  rewards: "cranc",
+  settings: "cranc",
+};
+
+// Whoever takes care of a section keeps you company while it arrives.
 export default function Loading() {
   const t = useTranslations("common");
+  const section = usePathname().split("/")[1];
   return (
     <div
       role="status"
       className="flex min-h-[60dvh] flex-col items-center justify-center"
     >
-      <svg viewBox="0 0 80 80" aria-hidden className="size-20">
-        <g className="origin-center animate-bob">
-          <path
-            d="M40 4V22"
-            className="stroke-ink"
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-          <circle cx="40" cy="38" r="17" className="fill-card" />
-          <path d="M23 38a17 17 0 0 1 34 0Z" className="fill-coral" />
-          <circle
-            cx="40"
-            cy="38"
-            r="17"
-            className="stroke-ink"
-            fill="none"
-            strokeWidth="4"
-          />
-        </g>
-        <path
-          d="M0 52C10 45 18 45 27 51S46 57 54 51S71 45 80 52V80H0Z"
-          className="fill-teal"
-        />
-      </svg>
+      <Character
+        act={`${hosts[section] ?? "gobul"}:wait`}
+        className="size-32"
+      />
       <span className="sr-only">{t("loading")}</span>
     </div>
   );

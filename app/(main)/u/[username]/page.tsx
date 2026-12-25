@@ -56,7 +56,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
   return (
     <>
       <PageHeader
-        act="gobul:wave"
+        act="gobul:hello"
         hat={profile.hat}
         skin={profile.skin}
         title={profile.name}

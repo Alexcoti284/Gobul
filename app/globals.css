@@ -88,7 +88,6 @@
 
   --breakpoint-xs: 23rem;
 
-  --animate-bob: bob 1.6s ease-in-out infinite;
   --animate-pop: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-letter: letter 0.42s cubic-bezier(0.34, 1.5, 0.64, 1) both;
@@ -126,11 +125,6 @@
   --animate-glide: glide 9s ease-in-out infinite alternate;
   --animate-beam: beam 5.7s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 
-  @keyframes bob {
-    50% {
-      transform: translateY(6px) rotate(-6deg);
-    }
-  }
   @keyframes pop {
     from {
       transform: scale(0.9);

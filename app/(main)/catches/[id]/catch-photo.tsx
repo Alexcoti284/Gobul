@@ -32,7 +32,7 @@ export function CatchPhoto({
       const data = new FormData();
       data.set("photo", value);
       const result = await updateCatchAction(catchId, data);
-      if (result.ok) says(t("catch.saved"), "gobul:love");
+      if (result.ok) says(t("catch.saved"));
       else toast.error(t(`errors.${result.error}`));
     });
 
