@@ -36,8 +36,8 @@ type BestiaryProps = {
 const statuses = ["all", "caught", "missing"] as const;
 const habitats = ["all", "sea", "fresh"] as const;
 
-// A box with a hole for each species. The one chosen is explained at the side
-// or, on phones, in a sheet.
+// All the species. The one chosen is explained at the side or, on phones, in a
+// sheet.
 export function Bestiary({ entries, basePath, isMine }: BestiaryProps) {
   const t = useTranslations();
   const params = useSearchParams();
@@ -133,40 +133,33 @@ export function Bestiary({ entries, basePath, isMine }: BestiaryProps) {
         </div>
       </search>
 
-      <section
-        aria-label={t("bestiary.box")}
-        className="framed -mx-3 bg-wood p-2 sm:mx-1 sm:p-4"
-      >
-        <div className="framed mb-3 bg-wood-1 px-4 py-3 sm:flex sm:items-center sm:gap-5">
-          <p className="mb-2 font-display text-lg leading-tight font-bold sm:mb-0">
-            {progress}
-          </p>
+      <section aria-label={t("bestiary.box")}>
+        <div className="mb-6 card p-4 sm:flex sm:items-center sm:gap-5">
+          <p className="mb-2 font-extrabold sm:mb-0">{progress}</p>
           <Progress
             value={(caught.length / total) * 100}
             label={progress}
-            className="rounded-none bg-wood-2 *:rounded-none *:after:rounded-none sm:w-auto sm:flex-1"
+            className="sm:w-auto sm:flex-1"
           />
         </div>
         <p role="status" className="sr-only">
           {t("bestiary.results", { count: found.length })}
         </p>
         {found.length === 0 ? (
-          <div className="slot">
-            <EmptyState
-              act="gobul:lost"
-              title={t("bestiary.noneTitle")}
-              text={t("bestiary.noneText")}
+          <EmptyState
+            act="gobul:lost"
+            title={t("bestiary.noneTitle")}
+            text={t("bestiary.noneText")}
+          >
+            <Button
+              variant="secondary"
+              onClick={() => change({ q: "", status: "all", habitat: "all" })}
             >
-              <Button
-                variant="secondary"
-                onClick={() => change({ q: "", status: "all", habitat: "all" })}
-              >
-                {t("bestiary.clear")}
-              </Button>
-            </EmptyState>
-          </div>
+              {t("bestiary.clear")}
+            </Button>
+          </EmptyState>
         ) : (
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.75rem,1fr))] gap-2 sm:gap-3">
+          <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))]">
             {found.map((id) => (
               <Slot
                 key={id}
@@ -187,7 +180,7 @@ export function Bestiary({ entries, basePath, isMine }: BestiaryProps) {
         <>
           <section
             aria-labelledby="species-name"
-            className="sticky top-6 framed m-1 bg-slot-1 p-5 max-lg:hidden"
+            className="sticky top-6 card p-5 max-lg:hidden"
           >
             <h2 id="species-name" className="text-2xl leading-tight">
               {t(`species.${chosen}`)}
@@ -230,36 +223,52 @@ type SlotProps = {
 function Slot({ id, count, isChosen, onChoose }: SlotProps) {
   const t = useTranslations();
   const format = useFormatter();
-  const name = t(`species.${id}`);
   const caught =
     count > 0 ? t("units.catches", { count }) : t("bestiary.notCaught");
 
   return (
-    <li className="slot">
+    <li>
       <button
         type="button"
-        title={name}
-        aria-label={t("bestiary.slot", { name, caught })}
         aria-pressed={isChosen}
         onClick={onChoose}
-        className="group relative flex aspect-6/5 w-full cursor-pointer items-center justify-center hover:bg-slot-1 aria-pressed:bg-slot-1"
+        className="group block w-full cursor-pointer rounded-3xl text-center"
       >
-        <SpeciesArt
-          id={id}
-          silhouette={count === 0}
+        <span
           className={cn(
-            "w-25 transition-transform group-hover:-translate-y-1",
-            count === 0 && "bg-slot-2",
+            "relative flex aspect-6/5 items-center rounded-3xl p-2 sm:p-3",
+            count > 0 ? "bg-teal-2" : "bg-sea-1",
           )}
-        />
-        {count > 0 && (
-          <span className="absolute right-1.5 bottom-0.5 font-display text-sm font-bold">
-            ×{format.number(count)}
-          </span>
-        )}
-        {isChosen && (
-          <span className="pointer-events-none absolute inset-0 animate-aim brackets" />
-        )}
+        >
+          <SpeciesArt
+            id={id}
+            silhouette={count === 0}
+            className="transition-transform group-hover:-translate-y-1"
+          />
+          {count > 0 && (
+            <span
+              aria-hidden
+              className="absolute -right-0.5 -bottom-1 rounded-full border-3 border-paper bg-sun px-2 py-0.5 text-sm font-extrabold text-deep"
+            >
+              ×{format.number(count)}
+            </span>
+          )}
+          {isChosen && (
+            <span className="absolute inset-0 animate-aim rounded-3xl border-3 border-teal-edge" />
+          )}
+        </span>
+        <span
+          className={cn(
+            "mt-2 block text-sm leading-tight font-extrabold wrap-break-word",
+            count === 0 && "text-soft",
+          )}
+        >
+          {t.rich("bestiary.slot", {
+            name: t(`species.${id}`),
+            caught,
+            hidden: (text) => <span className="sr-only">{text}</span>,
+          })}
+        </span>
       </button>
     </li>
   );
@@ -279,12 +288,7 @@ function Details({ id, entry, href, isMine }: DetailsProps) {
 
   return (
     <>
-      <SpeciesScene
-        key={id}
-        id={id}
-        isCaught={!!entry}
-        className="framed h-44 bg-sea-2"
-      />
+      <SpeciesScene key={id} id={id} isCaught={!!entry} className="h-44" />
       {entry ? (
         <dl className="mt-5">
           <Row label={t("bestiary.times")}>{format.number(entry.count)}</Row>
@@ -334,9 +338,9 @@ function Details({ id, entry, href, isMine }: DetailsProps) {
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b-2 border-wood/25 py-2 last:border-0">
+    <div className="flex items-baseline justify-between gap-4 border-b-2 border-line py-2 last:border-0">
       <dt className="shrink-0 text-sm">{label}</dt>
-      <dd className="min-w-0 text-right font-display font-bold break-words">
+      <dd className="min-w-0 text-right font-display font-semibold break-words">
         {children}
       </dd>
     </div>

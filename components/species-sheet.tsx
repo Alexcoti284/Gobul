@@ -56,18 +56,18 @@ export async function SpeciesSheet({
 
   return (
     <article>
-      <div className="mt-2 grid grid-cols-1 items-end gap-6 md:grid-cols-[1.3fr_1fr] lg:gap-10">
+      <div className="mt-2 grid grid-cols-1 items-center gap-6 md:grid-cols-[1.3fr_1fr] lg:gap-10">
         <SpeciesScene
           id={speciesId}
           isCaught={summary.count > 0}
-          className="framed h-60 bg-sea-2 [--scale:5] lg:h-80 lg:[--scale:7]"
+          className="h-60 lg:h-72"
         />
         <div>
-          <h1 className="text-4xl lg:text-5xl">{name}</h1>
+          <h1 className="text-4xl">{name}</h1>
           <p className="mt-1 text-lg text-soft italic">
             {scientificName(speciesId)}
           </p>
-          <p className="mt-3 inline-block rounded-xl bg-line px-3 py-1 text-sm font-semibold">
+          <p className="mt-3 inline-block rounded-full bg-line px-3 py-1 text-sm font-bold">
             {t(`bestiary.habitats.${habitatOf(speciesId)}`)}
           </p>
         </div>

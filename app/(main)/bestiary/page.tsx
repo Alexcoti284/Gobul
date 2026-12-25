@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { Bestiary } from "@/components/bestiary";
-import { Place } from "@/components/place";
+import { PageHeader } from "@/components/page-header";
 import { getBestiary } from "@/db/queries/bestiary";
 import { requireUser } from "@/lib/auth";
 
@@ -16,7 +16,7 @@ export default async function BestiaryPage() {
 
   return (
     <>
-      <Place name="reef" act="gobul:wave" title={t("title")} text={t("text")} />
+      <PageHeader act="gobul:wave" title={t("title")} text={t("text")} />
       <Bestiary
         entries={await getBestiary(user.id, user.id)}
         basePath="/bestiary"

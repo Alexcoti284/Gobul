@@ -110,7 +110,7 @@ describe("bestiary", () => {
     });
   });
 
-  it("sums up each species for the box", async () => {
+  it("sums up each species", async () => {
     const user = await newUser();
     const [pier, beach] = [await newSpot(user.id), await newSpot(user.id)];
     const first = hoursAgo(50);
@@ -148,7 +148,7 @@ describe("bestiary", () => {
     });
   });
 
-  it("never names a private place in someone else's box", async () => {
+  it("never names a private place in someone else's bestiary", async () => {
     const [owner, other] = [await newUser(), await newUser()];
     const secret = await newSpot(owner.id);
     const shared = await newSpot(owner.id, true);
