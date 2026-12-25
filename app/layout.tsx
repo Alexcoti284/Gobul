@@ -16,20 +16,14 @@ import { getTheme } from "@/lib/theme";
 
 import "./globals.css";
 
-const figtree = localFont({
-  src: "./fonts/figtree.woff2",
-  weight: "300 900",
-  variable: "--font-figtree",
+const nunito = localFont({
+  src: "./fonts/nunito.woff2",
+  weight: "200 1000",
+  variable: "--font-nunito",
 });
-const gabarito = localFont({
-  src: "./fonts/gabarito.woff2",
-  weight: "400 900",
-  variable: "--font-gabarito",
-});
-// Only what the name in the logo needs.
 const fredoka = localFont({
-  src: "./fonts/fredoka-logo.woff2",
-  weight: "600",
+  src: "./fonts/fredoka.woff2",
+  weight: "300 700",
   variable: "--font-fredoka",
 });
 
@@ -75,7 +69,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       data-theme={theme}
-      className={`${figtree.variable} ${gabarito.variable} ${fredoka.variable}`}
+      className={`${nunito.variable} ${fredoka.variable}`}
     >
       <body>
         <NextIntlClientProvider>
