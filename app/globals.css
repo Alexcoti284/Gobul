@@ -101,7 +101,6 @@
   --animate-chest: chest 2s ease-in-out infinite;
   --animate-lid: lid 2s ease-in-out infinite;
   --animate-shimmer: shimmer 7s ease-in-out infinite alternate;
-  --animate-rock: rock 3.4s ease-in-out infinite alternate;
 
   /* The home page. */
   --animate-heave: heave 2.15s ease-in-out infinite alternate;
@@ -111,7 +110,10 @@
   --animate-sway: sway 3s ease-in-out infinite alternate;
   --animate-swing: swing 2.7s ease-in-out infinite alternate;
   --animate-lantern: lantern 1.6s ease-in-out;
-  --animate-wag: wag 0.45s ease-in-out infinite alternate;
+  /* Sixteen swings in each turn: React listens to every turn that ends, and a
+     school of fish with short ones kept the page busy all the time. */
+  --animate-wag: wag 7.2s
+    linear(0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0) infinite;
   --animate-strike: strike 11.5s ease-in-out infinite;
   --animate-strike-turn: strike-turn 11.5s linear infinite;
   --animate-jerk: jerk 11.5s ease-out infinite;
@@ -224,14 +226,6 @@
     }
   }
   /* A boat on calm water. */
-  @keyframes rock {
-    from {
-      transform: translateY(-2px) rotate(-0.7deg);
-    }
-    to {
-      transform: translateY(2px) rotate(0.7deg);
-    }
-  }
   @keyframes heave {
     from {
       transform: translateY(-1%);
