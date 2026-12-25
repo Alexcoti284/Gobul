@@ -27,7 +27,7 @@ export function Sidebar({ user, trip, chests }: SidebarProps) {
   return (
     <nav
       aria-label={t("nav.main")}
-      className="fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto border-r-2 border-line bg-card px-4 py-5 lg:flex"
+      className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col overflow-y-auto border-r-2 border-line bg-card px-4 py-5 lg:flex"
     >
       <Link href="/feed" className="rounded-2xl px-2">
         <Logo />
