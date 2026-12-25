@@ -20,7 +20,7 @@ export function LocaleSwitcher({ short }: LocaleSwitcherProps) {
     <div
       role="group"
       aria-label={t("label")}
-      className="flex w-fit rounded-2xl border-2 border-edge bg-card p-1"
+      className="flex w-fit rounded-full border-2 border-edge bg-card p-1"
     >
       {locales.map((locale) => (
         <button
@@ -30,7 +30,7 @@ export function LocaleSwitcher({ short }: LocaleSwitcherProps) {
           aria-pressed={locale === current}
           disabled={pending}
           onClick={() => startTransition(() => setLocaleAction(locale))}
-          className="min-h-9 cursor-pointer rounded-xl px-3 text-sm font-bold text-soft aria-pressed:bg-teal-1 aria-pressed:text-teal-dark"
+          className="min-h-9 cursor-pointer rounded-full px-3 text-sm font-extrabold text-soft aria-pressed:bg-teal-1 aria-pressed:text-teal-dark"
         >
           {short && (
             <span aria-hidden className="sm:hidden">

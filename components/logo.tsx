@@ -33,7 +33,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2", className)}>
       <LogoSymbol />
-      <span className="font-logo text-3xl font-semibold">{siteName}</span>
+      <span className="font-display text-3xl font-semibold">{siteName}</span>
     </span>
   );
 }

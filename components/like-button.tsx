@@ -6,7 +6,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { setLikeAction } from "@/actions/social";
-import { Icon } from "@/components/icon";
 import { does } from "@/components/notice";
 import type { Target } from "@/db/queries/social";
 import { cn } from "@/lib/utils";
@@ -36,15 +35,16 @@ export function LikeButton({ target, ...initial }: LikeButtonProps) {
       aria-pressed={liked}
       onClick={toggle}
       className={cn(
-        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl px-3 font-bold hover:bg-coral-1",
+        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 font-extrabold hover:bg-coral-1",
         liked ? "text-coral-dark" : "text-soft",
       )}
     >
-      {liked ? (
-        <Icon name="heart" className="-mx-0.5 size-7 animate-pop" />
-      ) : (
-        <Heart aria-hidden className="size-6" strokeWidth={2.2} />
-      )}
+      <Heart
+        key={String(liked)}
+        aria-hidden
+        strokeWidth={2.4}
+        className={cn("size-6", liked && "animate-pop fill-coral")}
+      />
       <span className="sr-only">{t("social.like")}</span>
       <span aria-hidden>{format.number(likes)}</span>
       <span className="sr-only">{t("social.likes", { count: likes })}</span>
