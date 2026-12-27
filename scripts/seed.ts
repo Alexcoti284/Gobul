@@ -1,9 +1,13 @@
 // Adds fictional anglers with a year of activity, and a demo account to look
 // around with. Running it again starts them over; nobody else is touched.
 import { randomUUID } from "node:crypto";
-import { and, inArray, isNotNull, like, notLike } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, like, notLike } from "drizzle-orm";
 
+import { defaultTimeZone } from "@/config/site";
+import { speciesIds } from "@/data/catalog";
+import { prizes } from "@/data/rewards";
 import { db, pool } from "@/db";
+import { earnedTitles, getFeats } from "@/db/queries/titles";
 import {
   catches,
   comments,
@@ -17,10 +21,16 @@ import {
   users,
 } from "@/db/schema";
 import { hashPassword } from "@/lib/password";
-import { deletePhoto, savePhoto } from "@/lib/photos";
+import { deletePhoto } from "@/lib/photos";
 
-import { anglers, comfort, demo, praise, sizes } from "./seed/anglers";
-import { avatarPhoto, catchPhoto } from "./seed/photo";
+import {
+  anglers,
+  comfort,
+  demo,
+  praise,
+  sizes,
+  stillInside,
+} from "./seed/anglers";
 
 const inProduction = process.env.NODE_ENV === "production";
 if (inProduction && !process.argv.includes("--demo")) {
@@ -115,13 +125,8 @@ async function addAngler(
       locale: angler.locale,
       area: angler.area,
       bio: angler.bio,
-      hat: angler.hat,
-      skin: angler.skin,
-      avatar:
-        angler.avatar &&
-        (await savePhoto(
-          await avatarPhoto(angler.avatar.species, angler.avatar.color),
-        )),
+      ...angler.look,
+      title: null, // until it is earned, at the end
       createdAt: new Date(now - 430 * DAY),
     })
     .returning();
@@ -149,26 +154,32 @@ async function addAngler(
   const posts: Post[] = [];
   const notes = new Map(angler.plans.map((plan) => [plan, [...plan.notes]]));
   const blankNotes = [...angler.blankNotes];
+  // The demo account has the whole bestiary, to have a look at it.
+  const missing = new Set(isDemo ? speciesIds : []);
+  let outing = 0;
 
   for (
     let daysAgo = between(0.5, angler.daysBetween);
     daysAgo < 420;
     daysAgo += angler.daysBetween * between(0.5, 1.5)
   ) {
-    const plan = pick(random, angler.plans);
+    const plan = angler.plans[outing++ % angler.plans.length];
     const startedAt = new Date(now - daysAgo * DAY);
     startedAt.setUTCHours(plan.startHour - 1, random() * 60, 0, 0);
     const minutes = plan.hours * 60 * between(0.7, 1.3);
     const endedAt = new Date(startedAt.getTime() + minutes * MINUTE);
     if (endedAt.getTime() > now) continue;
 
-    const amount = Math.floor(random() * (plan.mostCatches + 1));
+    const amount = Math.max(
+      Math.floor(random() * (plan.mostCatches + 1)),
+      Math.min(3, plan.species.filter((id) => missing.has(id)).length),
+    );
     const isLoose = amount > 0 && chance(0.12);
     const savedAt = new Date(
       Math.min(now, endedAt.getTime() + between(3, 40) * MINUTE),
     );
     const isPublic = chance(isDemo ? 0.85 : 0.95);
-    const spotId = spotIds.get(plan.spot);
+    const spotId = plan.spot && spotIds.get(plan.spot);
     const tripId = isLoose ? null : randomUUID();
 
     if (tripId) {
@@ -199,14 +210,15 @@ async function addAngler(
 
     for (let i = 0; i < amount; i++) {
       const id = randomUUID();
-      const speciesId = pick(random, plan.species);
+      const speciesId =
+        plan.species.find((id) => missing.delete(id)) ??
+        pick(random, plan.species);
       const [min, max, factor] = sizes[speciesId] ?? [0, 0, null];
       const cm = Math.round(2 * (min + (max - min) * random() ** 1.6)) / 2;
       const grams = factor
         ? ((factor * cm ** 3) / 100) * between(0.9, 1.1)
         : between(400, 1800);
-      const isMeasured = max > 0 && chance(0.78);
-      const hasPhoto = daysAgo < 45 ? chance(0.55) : isDemo && chance(0.06);
+      const isMeasured = max > 0 && chance(0.85);
       const caughtAt = new Date(
         startedAt.getTime() + minutes * MINUTE * between(0.05, 0.95),
       );
@@ -217,20 +229,11 @@ async function addAngler(
         speciesId,
         caughtAt,
         lengthMm: isMeasured ? cm * 10 : null,
-        lengthSource: isMeasured
-          ? hasPhoto && chance(0.6)
-            ? "photo"
-            : "manual"
-          : null,
-        weightG: chance(0.45)
-          ? Math.max(10, Math.round(grams / 10) * 10)
-          : null,
+        lengthSource: isMeasured ? (chance(0.2) ? "photo" : "manual") : null,
+        weightG: chance(0.6) ? Math.max(10, Math.round(grams / 10) * 10) : null,
         bait: chance(0.8) ? pick(random, plan.baits) : null,
         spotId: isLoose ? spotId : null, // in a trip, its spot counts
         released: chance(0.85) ? chance(0.75) : null,
-        photo: hasPhoto
-          ? await savePhoto(await catchPhoto(speciesId, plan.ground, random))
-          : null,
         isPublic: isPublic && chance(0.95),
         createdAt: isLoose ? savedAt : caughtAt,
       });
@@ -248,9 +251,21 @@ async function addAngler(
   await db.insert(trips).values(newTrips);
   await db.insert(tripGear).values(newTripGear);
   await db.insert(catches).values(newCatches);
+  const found = prizes.filter((item) =>
+    isDemo
+      ? !stillInside.includes(item)
+      : Object.values(angler.look).includes(item),
+  );
   await db
     .insert(rewards)
-    .values(angler.prizes.map((item, i) => ({ userId, chest: i + 1, item })));
+    .values(found.map((item, i) => ({ userId, chest: i + 1, item })));
+  const { title } = angler.look;
+  if (
+    title &&
+    earnedTitles(await getFeats(userId, defaultTimeZone)).includes(title)
+  ) {
+    await db.update(users).set({ title }).where(eq(users.id, userId));
+  }
   return { angler, userId, posts };
 }
 

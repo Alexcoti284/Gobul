@@ -1,10 +1,4 @@
-// "Photos" for the demo data, made with the app's own drawings so that no
-// pictures of other people are needed.
-import { readFileSync } from "node:fs";
-import sharp from "sharp";
-
-import type { SpeciesId } from "@/data/catalog";
-
+// What the fish lies on in the photos of the tests.
 export type Ground = "deck" | "sand" | "grass";
 type Random = () => number;
 
@@ -52,35 +46,3 @@ export const grounds: Record<Ground, (random: Random) => string> = {
       return `<path d="M${x} ${y}q${lean / 2} -30 ${lean} -60" fill="none" stroke="${random() > 0.5 ? "#a3ad74" : "#cbd0a2"}" stroke-width="7" stroke-linecap="round"/>`;
     }),
 };
-
-const drawing = (id: SpeciesId, box: string) =>
-  readFileSync(`public/species/${id}.svg`, "utf8").replace(
-    "<svg ",
-    `<svg ${box} `,
-  );
-
-async function toFile(svg: string) {
-  const image = await sharp(Buffer.from(svg)).webp({ quality: 92 }).toBuffer();
-  return new File([new Uint8Array(image)], "photo.webp");
-}
-
-export function catchPhoto(id: SpeciesId, ground: Ground, random: Random) {
-  const tilt = random() * 26 - 13;
-  return toFile(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-      ${grounds[ground](random)}
-      <g transform="rotate(${tilt} 600 450)">
-        <ellipse cx="600" cy="520" rx="430" ry="95" fill="#22384a" opacity=".16"/>
-        ${drawing(id, 'x="70" y="132" width="1060" height="636"')}
-      </g>
-    </svg>`,
-  );
-}
-
-export const avatarPhoto = (id: SpeciesId, color: string) =>
-  toFile(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480">
-      <rect width="480" height="480" fill="${color}"/>
-      ${drawing(id, 'x="20" y="108" width="440" height="264"')}
-    </svg>`,
-  );
