@@ -416,13 +416,18 @@ const awake = new Set<Puppet>();
 let isTicking = false;
 let last = 0;
 
-function tick(now: number) {
+function tick() {
+  const now = performance.now();
   const seconds = Math.min(0.1, (now - last) / 1000);
   last = now;
   if (seconds > 0 && !prefersStill())
     for (const puppet of awake) puppet.step(seconds);
   isTicking = awake.size > 0;
-  if (isTicking) setTimeout(() => requestAnimationFrame(tick), 30);
+  if (!isTicking) return;
+  // A timer, because asking for a frame makes the browser prepare it even when
+  // nothing has been drawn. In a hidden tab no frame comes until it is seen.
+  if (document.hidden) requestAnimationFrame(tick);
+  else setTimeout(tick, TWO * 500);
 }
 
 function wake(puppet: Puppet) {

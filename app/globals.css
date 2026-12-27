@@ -124,10 +124,9 @@
   --animate-fly: fly 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-turn: turn 24s linear infinite;
   --animate-reveal: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
-  --animate-hop: hop 1.1s ease-in-out infinite;
   --animate-burst: burst 2.2s cubic-bezier(0.2, 0.7, 0.4, 1) both;
-  --animate-chest: chest 2s ease-in-out infinite;
-  --animate-lid: lid 2s ease-in-out infinite;
+  --animate-chest: chest 2s steps(3) infinite;
+  --animate-lid: lid 2s steps(3) infinite;
   --animate-shimmer: shimmer 7s ease-in-out infinite alternate;
 
   /* The icons, drawing by drawing. */
@@ -199,11 +198,6 @@
       clip-path: circle(120% at 50% 60%);
     }
   }
-  @keyframes hop {
-    50% {
-      transform: translateY(-4px);
-    }
-  }
   @keyframes turn {
     to {
       transform: rotate(1turn);
@@ -220,7 +214,7 @@
       transform: scale(1.05, 0.9);
     }
     43% {
-      transform: translateY(-12%) rotate(-6deg);
+      transform: translateY(-8%) rotate(-6deg);
     }
     56% {
       transform: rotate(3deg);
@@ -229,7 +223,7 @@
       transform: scale(1.04, 0.93);
     }
     70% {
-      transform: translateY(-4%) rotate(-2deg);
+      transform: translateY(-2.6%) rotate(-2deg);
     }
   }
   @keyframes lid {
@@ -239,10 +233,10 @@
       transform: none;
     }
     42% {
-      transform: translateY(-14%) rotate(-7deg);
+      transform: translateY(-4%) rotate(-7deg);
     }
     66% {
-      transform: translateY(-5%) rotate(-2deg);
+      transform: translateY(-1.4%) rotate(-2deg);
     }
   }
   @keyframes shimmer {
