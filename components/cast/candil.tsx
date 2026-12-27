@@ -70,6 +70,7 @@ export function Candil() {
       <Part name="stalk" at={[128, 78]} loose={0.7}>
         <Shape
           of="stalk"
+          className="dark:stroke-ink"
           keys={{
             right: "M128 78C120 36 146 4 182 4C208 4 218 14 218 28",
             left: "M128 78C136 36 110 4 74 4C48 4 38 14 38 28",
