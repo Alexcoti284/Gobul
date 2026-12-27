@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Character } from "@/components/character";
 import { PhotoButton } from "@/components/photo-button";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import type { Point } from "@/lib/measure/geometry";
@@ -240,7 +241,7 @@ function PhotoPreview({ url, className }: { url: string; className?: string }) {
     <img
       src={url}
       alt=""
-      className={`max-h-[38dvh] max-w-full rounded-2xl ${className ?? ""}`}
+      className={`max-h-[38dvh] max-w-full rounded-sheet border-2 border-pen ${className ?? ""}`}
     />
   );
 }
@@ -343,9 +344,10 @@ function Adjust({
             </p>
           </>
         ) : (
-          <p className="mx-auto max-w-md rounded-2xl bg-coral-1 p-4 font-bold text-pretty text-coral-dark">
+          // It is already inside something that is read aloud.
+          <Alert role={undefined} className="mx-auto max-w-md">
             {t(`${reference.kind}TooFar`)}
-          </p>
+          </Alert>
         )}
       </div>
 

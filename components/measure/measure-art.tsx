@@ -25,11 +25,20 @@ export function MeasureArt({ className }: { className?: string }) {
         height="168"
       />
       <g transform="rotate(-4 160 164)">
-        <rect className="fill-white" x="124" y="128" width="72" height="72" />
+        <rect
+          className="fill-white"
+          stroke="currentColor"
+          strokeWidth="4"
+          x="124"
+          y="128"
+          width="72"
+          height="72"
+          rx="3"
+        />
         <Marker transform="translate(131 135) scale(0.58)" />
       </g>
       <path
-        d="M40 90.5L278.3 57.9"
+        d="M36 107L282 62"
         fill="none"
         className="stroke-white"
         strokeWidth="3"
@@ -37,12 +46,12 @@ export function MeasureArt({ className }: { className?: string }) {
         strokeLinecap="round"
       />
       <g className="fill-coral/40 stroke-white" strokeWidth="3">
-        <circle cx="40" cy="90.5" r="11" />
-        <circle cx="278.3" cy="57.9" r="11" />
+        <circle cx="36" cy="107" r="11" />
+        <circle cx="282" cy="62" r="11" />
       </g>
       <g className="fill-deep">
-        <circle cx="40" cy="90.5" r="2.5" />
-        <circle cx="278.3" cy="57.9" r="2.5" />
+        <circle cx="36" cy="107" r="2.5" />
+        <circle cx="282" cy="62" r="2.5" />
       </g>
     </svg>
   );
