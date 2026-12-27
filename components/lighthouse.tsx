@@ -1,6 +1,15 @@
 import { cn } from "@/lib/utils";
 
-// Its lamp is lit while a streak lasts.
+const drawing = {
+  viewBox: "0 0 200 200",
+  fill: "none",
+  strokeWidth: 7,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+// Its lamp is lit while a streak lasts. The rays are a drawing apart, so that
+// their twinkle does not paint the rest again.
 export function Lighthouse({
   isLit,
   className,
@@ -9,22 +18,19 @@ export function Lighthouse({
   className?: string;
 }) {
   return (
-    <svg
-      viewBox="0 0 200 200"
+    <span
       aria-hidden
-      className={cn("size-28 shrink-0 overflow-visible", className)}
-      fill="none"
-      strokeWidth="7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      className={cn("relative block size-28 shrink-0", className)}
     >
       {isLit && (
-        <path
-          className="animate-shimmer stroke-sun"
-          d="M58 56H30M62 32 38 18M142 56H170M138 32 162 18"
-        />
+        <svg
+          {...drawing}
+          className="absolute inset-0 size-full animate-shimmer overflow-visible stroke-sun"
+        >
+          <path d="M58 56H30M62 32 38 18M142 56H170M138 32 162 18" />
+        </svg>
       )}
-      <g className="drawn">
+      <svg {...drawing} className="relative size-full overflow-visible drawn">
         <path className="fill-white" d="M76 78H124L138 178H62Z" />
         <path
           className="fill-coral"
@@ -37,7 +43,7 @@ export function Lighthouse({
         <path className="fill-coral" d="M76 42Q100 8 124 42Z" />
         <path className="fill-white" d="M70 72H130V80H70Z" />
         <path d="M44 180H156" />
-      </g>
-    </svg>
+      </svg>
+    </span>
   );
 }
