@@ -79,7 +79,7 @@ export default async function RankingPage({
               <Step row={rows[0]} className="h-32 bg-sun lg:h-52" />
             </li>
             <li className="order-1">
-              <Step row={rows[1]} className="h-24 bg-sea-2 text-ink lg:h-40" />
+              <Step row={rows[1]} className="h-24 bg-gobul lg:h-40" />
             </li>
             <li className="order-3">
               <Step row={rows[2]} className="h-20 bg-coral lg:h-32" />
@@ -121,7 +121,7 @@ function Step({ row, className }: { row: RankingRow; className: string }) {
   return (
     <Link
       href={`/u/${row.username}`}
-      className="group flex flex-col items-center rounded-t-3xl text-center"
+      className="group flex flex-col items-center text-center"
     >
       <UserAvatar
         user={row}
@@ -132,7 +132,7 @@ function Step({ row, className }: { row: RankingRow; className: string }) {
       </span>
       <span
         className={cn(
-          "flex w-full flex-col items-center justify-center rounded-t-3xl text-deep",
+          "flex w-full flex-col items-center justify-center rounded-t-3xl border-[2.5px] border-b-0 border-deep text-deep",
           className,
         )}
       >

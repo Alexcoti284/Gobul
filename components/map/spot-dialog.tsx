@@ -16,7 +16,9 @@ import type { MapView } from "./pick-map";
 // Leaflet only works in the browser, and only these screens need it.
 const PickMap = dynamic(() => import("./pick-map"), {
   ssr: false,
-  loading: () => <div className="h-64 rounded-3xl bg-sea-1 sm:h-72 lg:h-96" />,
+  loading: () => (
+    <div className="h-64 rounded-sheet border-2 border-pen bg-sea-1 sm:h-72 lg:h-96" />
+  ),
 });
 
 type SpotDialogProps = {

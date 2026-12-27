@@ -35,7 +35,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
   return (
     <>
       <PageHeader act="rumbo:idle" title={t("trip.title")}>
-        <Button asChild>
+        <Button variant="secondary" asChild>
           <Link href="/log">
             <Plus aria-hidden strokeWidth={3} />
             {t("common.add")}

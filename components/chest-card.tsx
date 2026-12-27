@@ -48,7 +48,7 @@ export function ChestCard({ chests, className }: ChestCardProps) {
     return (
       <section
         className={cn(
-          "flex items-center gap-3 rounded-3xl bg-sun p-4 text-deep",
+          "flex items-center gap-3 rounded-sheet border-2 border-deep bg-sun p-4 text-deep",
           className,
         )}
       >
@@ -65,7 +65,7 @@ export function ChestCard({ chests, className }: ChestCardProps) {
     );
   }
   return (
-    <Link href="/rewards" className={cn("flex gap-4 card p-4", className)}>
+    <Link href="/rewards" className={cn("flex card gap-4 p-4", className)}>
       <Chest isStill className="size-16" />
       <span className="min-w-0 flex-1">
         <span className="block font-display text-lg leading-tight font-semibold">

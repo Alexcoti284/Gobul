@@ -33,7 +33,10 @@ export function Celebration() {
         {bubbles.map(({ angle, distance, colour, size, delay }, i) => (
           <span
             key={i}
-            className={cn("absolute block animate-burst rounded-full", colour)}
+            className={cn(
+              "absolute block animate-burst rounded-full border-2 border-deep",
+              colour,
+            )}
             style={
               {
                 width: size,

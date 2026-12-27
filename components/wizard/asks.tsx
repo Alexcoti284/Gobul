@@ -18,14 +18,18 @@ export function Asks({ who = "gobul", answer, children }: AsksProps) {
         act={answer ? `${who}:catch` : `${who}:idle`}
         className="-ml-1 size-28 sm:size-36"
       />
-      <div className="relative mb-6 min-w-0 rounded-2xl border-2 border-line bg-card px-5 py-4 max-sm:flex-1">
+      <div className="relative mb-6 min-w-0 inked bg-card px-5 py-4 max-sm:flex-1">
         <svg
           aria-hidden
-          viewBox="0 0 14 20"
-          className="absolute bottom-6 -left-[13.5px] h-5 w-3.5"
+          viewBox="0 0 16 20"
+          className="absolute bottom-6 -left-[15px] h-5 w-4"
         >
-          <path className="fill-line" d="M14 0v20L0 14Z" />
-          <path className="fill-card" d="M14 3v14.500L3.500 13.500Z" />
+          <path
+            className="fill-card stroke-pen"
+            d="M16 1.5 2 14 16 18.5"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
         </svg>
         {children}
       </div>

@@ -9,7 +9,7 @@ import { listCatches } from "@/db/queries/catches";
 
 import { CatchCard } from "./catch-card";
 import { EmptyState } from "./empty-state";
-import { Fact } from "./fact";
+import { Fact, Facts } from "./fact";
 import { Length, Weight } from "./measures";
 import { ShowMore } from "./show-more";
 import { SpeciesScene } from "./species-scene";
@@ -67,7 +67,7 @@ export async function SpeciesSheet({
           <p className="mt-1 text-lg text-soft italic">
             {scientificName(speciesId)}
           </p>
-          <p className="mt-3 inline-block rounded-full bg-line px-3 py-1 text-sm font-bold">
+          <p className="mt-3 font-bold">
             {t(`bestiary.habitats.${habitatOf(speciesId)}`)}
           </p>
         </div>
@@ -83,7 +83,7 @@ export async function SpeciesSheet({
         </EmptyState>
       ) : (
         <>
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-12 [&>div]:sm:col-span-3 [&>div:first-child]:max-sm:col-span-2 [&>div:nth-child(-n+3)]:sm:col-span-4">
+          <Facts className="mt-8 grid-cols-2 sm:grid-cols-12 [&>div]:sm:col-span-3 [&>div:first-child]:max-sm:col-span-2 [&>div:nth-child(-n+3)]:sm:col-span-4">
             <Fact label={t("bestiary.times")}>
               {format.number(summary.count)}
             </Fact>
@@ -128,7 +128,7 @@ export async function SpeciesSheet({
                 grams={summary.weighed > 0 ? summary.averageWeight : null}
               />
             </Fact>
-          </dl>
+          </Facts>
 
           <div className="mt-10 mb-4 flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-2xl">{t("bestiary.allCatches")}</h2>

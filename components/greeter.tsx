@@ -54,7 +54,7 @@ export function Greeter({ act, className, ...outfit }: GreeterProps) {
       {isTalking && (
         <span
           key={`says-${touches}`}
-          className="pointer-events-none absolute top-full right-0 z-10 mt-2 w-max max-w-52 origin-top-right animate-pop rounded-2xl rounded-tr-md border-2 border-edge bg-card px-3.5 py-2 text-left text-sm font-bold"
+          className="pointer-events-none absolute top-full right-0 z-10 mt-2 w-max max-w-52 origin-top-right animate-pop inked rounded-tr-md bg-card px-3.5 py-2 text-left text-sm font-bold"
         >
           {t(`${who}.${reaction}`)}
         </span>

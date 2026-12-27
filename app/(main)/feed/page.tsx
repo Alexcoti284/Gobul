@@ -51,7 +51,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
       <div className="mt-6 gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-10">
         {/* On phones, the streak and the chests in short. */}
         <div className="mb-6 flex flex-col gap-3 lg:hidden">
-          <Link href="/rewards" className="flex items-center gap-3 card p-3">
+          <Link href="/rewards" className="flex card items-center gap-3 p-3">
             <Lighthouse isLit={chests.streak.weeks > 0} className="size-14" />
             <span className="min-w-0 flex-1">
               <span className="block font-display text-lg leading-tight font-semibold">

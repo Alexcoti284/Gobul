@@ -14,6 +14,7 @@ import { MeasureDialog } from "@/components/measure/measure-dialog";
 import { PhotoButton } from "@/components/photo-button";
 import { Pill, PillGroup } from "@/components/pill";
 import { Switch } from "@/components/switch";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Asks } from "@/components/wizard/asks";
 import { ExitDialog } from "@/components/wizard/exit-dialog";
@@ -225,14 +226,7 @@ function Steps({
           step === "species" && "lg:max-w-5xl lg:px-10",
         )}
       >
-        {error && (
-          <p
-            role="alert"
-            className="mb-5 rounded-2xl bg-coral-1 p-4 font-bold text-coral-dark"
-          >
-            {t(`errors.${error}`)}
-          </p>
-        )}
+        {error && <Alert className="mb-5">{t(`errors.${error}`)}</Alert>}
 
         {step === "species" && (
           <Screen
@@ -258,7 +252,7 @@ function Steps({
               <img
                 src={draft.photo.url}
                 alt={t("catch.photo")}
-                className="mb-6 max-h-[45vh] w-full rounded-3xl bg-mist object-contain"
+                className="mb-6 max-h-[45vh] w-full rounded-sheet border-2 border-pen bg-mist object-contain"
               />
             )}
             <div className="flex flex-wrap justify-center gap-4">
@@ -567,7 +561,7 @@ function BigNumber({
         inputMode="decimal"
         autoComplete="off"
         maxLength={8}
-        className="w-44 rounded-3xl border-2 border-field bg-card py-4 text-center font-display text-5xl font-semibold"
+        className="w-44 inked bg-card py-4 text-center font-display text-5xl font-semibold"
       />
       <span className="font-display text-3xl font-semibold text-soft">
         {unit}

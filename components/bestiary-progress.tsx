@@ -31,7 +31,7 @@ export function BestiaryProgress({ counts, href }: BestiaryProgressProps) {
         {[...caught.slice(-3), ...next].slice(0, 4).map((id) => (
           <span
             key={id}
-            className={`flex aspect-square flex-1 items-center rounded-2xl p-1.5 ${counts[id] ? "bg-teal-2" : "bg-sea-1"}`}
+            className={`flex aspect-square flex-1 items-center rounded-ink border-2 p-1 ${counts[id] ? "border-pen bg-teal-2" : "border-transparent bg-sea-1"}`}
           >
             <SpeciesArt id={id} silhouette={!counts[id]} />
           </span>

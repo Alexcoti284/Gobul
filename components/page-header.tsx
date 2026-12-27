@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import type { Act } from "@/data/characters";
 import type { Hat, Skin } from "@/data/rewards";
+import { cn } from "@/lib/utils";
 
 import { Greeter } from "./greeter";
 import { Letters } from "./letters";
@@ -24,10 +25,26 @@ export function PageHeader({
   children,
   ...greeter
 }: PageHeaderProps) {
+  // His chin is higher than the feet of the others.
+  const isGobul = greeter.act.startsWith("gobul:");
   return (
-    <header className="flex items-center gap-4 lg:gap-6">
+    <header className="relative flex items-end gap-4 lg:gap-6">
+      {/* The line where whoever receives you stands. */}
+      <svg
+        aria-hidden
+        viewBox="0 0 400 4"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 bottom-0 h-1.5 w-full stroke-pen"
+        fill="none"
+        strokeWidth="2.5"
+      >
+        <path
+          d="M0 2.6Q50 0.9 110 2.2T230 1.9 330 2.6 400 1.7"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
       {image}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 pb-4 lg:pb-5">
         <h1 className="text-3xl leading-tight wrap-break-word sm:text-4xl">
           <Letters>{title}</Letters>
         </h1>
@@ -36,7 +53,10 @@ export function PageHeader({
       </div>
       <Greeter
         {...greeter}
-        className="size-24 shrink-0 sm:size-32 lg:size-36"
+        className={cn(
+          "size-24 shrink-0 sm:size-32 lg:size-36",
+          isGobul && "translate-y-[3.5%]",
+        )}
       />
     </header>
   );

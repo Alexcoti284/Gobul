@@ -5,7 +5,7 @@ import { getFormatter, getTimeZone, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { EmptyState } from "@/components/empty-state";
-import { Fact } from "@/components/fact";
+import { Fact, Facts } from "@/components/fact";
 import { Length, NotLogged, Weight } from "@/components/measures";
 import { MonthChart } from "@/components/month-chart";
 import { PageHeader } from "@/components/page-header";
@@ -79,14 +79,14 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
         </div>
       )}
 
-      <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <Facts className="mt-5 grid-cols-2 lg:grid-cols-4">
         <Fact label={t("trip.title")}>{format.number(stats.trips)}</Fact>
         <Fact label={t("stats.hours")}>{hours(stats.minutes)}</Fact>
         <Fact label={t("trip.catches")}>{format.number(stats.catches)}</Fact>
         <Fact label={t("trip.speciesCount")}>
           {format.number(stats.species.length)}
         </Fact>
-      </dl>
+      </Facts>
 
       <Section title={year ? t("stats.inYear", { year }) : t("stats.lastYear")}>
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
@@ -137,7 +137,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
             {measured.length === 0 ? (
               <p className="text-soft">{t("stats.noRecords")}</p>
             ) : (
-              <div className="overflow-hidden card">
+              <div className="card overflow-hidden">
                 <table className="w-full text-left">
                   <thead className="bg-mist text-sm text-soft">
                     <tr>
@@ -225,14 +225,14 @@ function SpeciesBars({
             href={`/bestiary/${id}`}
             className="-mx-2 flex items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-mist"
           >
-            <span className="flex h-12 w-15 shrink-0 items-center rounded-2xl bg-teal-2 p-1.5">
+            <span className="flex h-12 w-15 shrink-0 items-center rounded-ink border-2 border-pen bg-teal-2 p-1">
               <SpeciesArt id={id} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-bold">{t(`species.${id}`)}</span>
               <span className="mt-1 flex items-center gap-2">
                 <span
-                  className="h-2.5 rounded-r bg-teal-edge"
+                  className="h-4 rounded-r-md border-2 border-l-0 border-pen bg-teal"
                   style={{ width: `${(count / highest) * 85}%` }}
                 />
                 <span aria-hidden className="text-sm font-extrabold">

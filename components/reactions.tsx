@@ -29,10 +29,7 @@ export async function Reactions({ viewerId, target }: ReactionsProps) {
       ) : (
         <ul className="mt-4 flex flex-col gap-4">
           {comments.map((comment) => (
-            <li
-              key={comment.id}
-              className="rounded-3xl border-2 border-line bg-card p-4"
-            >
+            <li key={comment.id} className="card p-4">
               <div className="flex items-start justify-between gap-3">
                 <Author
                   user={comment.user}

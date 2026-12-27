@@ -20,12 +20,8 @@ export function ActiveTripBar({
   return (
     <Link
       href={`/trips/${trip.id}`}
-      className="flex min-h-11 items-center gap-3 bg-teal-1 px-4 text-sm font-extrabold text-teal-dark"
+      className="flex min-h-11 items-center gap-3 border-t-2 border-deep bg-teal px-4 text-sm font-extrabold text-deep"
     >
-      <span
-        aria-hidden
-        className="size-2.5 animate-pulse rounded-full bg-teal"
-      />
       <span className="flex-1">{t("inProgress")}</span>
       <Timer since={trip.startedAt} />
       <ChevronRight aria-hidden className="size-5" strokeWidth={2.5} />

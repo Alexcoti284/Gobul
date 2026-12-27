@@ -232,12 +232,13 @@ function Slot({ id, count, isChosen, onChoose }: SlotProps) {
         type="button"
         aria-pressed={isChosen}
         onClick={onChoose}
-        className="group block w-full cursor-pointer rounded-3xl text-center"
+        className="group block w-full cursor-pointer rounded-sheet text-center"
       >
         <span
           className={cn(
-            "relative flex aspect-6/5 items-center rounded-3xl p-2 sm:p-3",
-            count > 0 ? "bg-teal-2" : "bg-sea-1",
+            "relative flex aspect-6/5 items-center rounded-sheet border-2 p-2 sm:p-3",
+            count > 0 ? "border-pen bg-teal-2" : "border-transparent bg-sea-1",
+            isChosen && "outline-3 outline-offset-2 outline-teal-edge",
           )}
         >
           <SpeciesArt
@@ -248,13 +249,10 @@ function Slot({ id, count, isChosen, onChoose }: SlotProps) {
           {count > 0 && (
             <span
               aria-hidden
-              className="absolute -right-0.5 -bottom-1 rounded-full border-3 border-paper bg-sun px-2 py-0.5 text-sm font-extrabold text-deep"
+              className="absolute -right-0.5 -bottom-1 rounded-full border-2 border-deep bg-sun px-2 text-sm font-extrabold text-deep"
             >
               ×{format.number(count)}
             </span>
-          )}
-          {isChosen && (
-            <span className="absolute inset-0 animate-aim rounded-3xl border-3 border-teal-edge" />
           )}
         </span>
         <span

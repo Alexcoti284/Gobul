@@ -21,10 +21,10 @@ export function Toaster() {
         unstyled: true,
         classNames: {
           toast:
-            "flex w-full items-center gap-3 rounded-2xl border-2 border-edge bg-card py-4 pr-5 pl-3 font-sans font-bold text-ink shadow-lg shadow-shade/20",
+            "flex w-full items-center gap-3 inked bg-card py-4 pr-5 pl-3 font-sans font-bold text-ink shadow-lg shadow-shade/20",
           icon: "-mt-16 -mb-4 shrink-0",
-          success: "!border-teal !bg-teal-1",
-          error: "!border-coral !bg-coral-1",
+          success: "!bg-teal-1",
+          error: "!bg-coral-1",
         },
       }}
     />

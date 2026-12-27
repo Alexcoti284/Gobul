@@ -1,6 +1,5 @@
 "use client";
 
-import { Fish } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -8,6 +7,7 @@ import { useState } from "react";
 import { finishTripAction } from "@/actions/trips";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { Character } from "@/components/character";
+import { CatchIcon } from "@/components/icons";
 import { Lighthouse } from "@/components/lighthouse";
 import { Duration } from "@/components/measures";
 import { Switch } from "@/components/switch";
@@ -39,7 +39,7 @@ export function ActiveTrip({ trip, catches, weeks }: ActiveTripProps) {
   return (
     <>
       {!trip.endedAt && (
-        <section className="mt-6 rounded-3xl bg-teal p-5 pb-7 text-deep lg:flex lg:items-end lg:gap-6 lg:px-8 lg:py-7">
+        <section className="mt-6 rounded-sheet border-2 border-deep bg-teal p-5 pb-7 text-deep lg:flex lg:items-end lg:gap-6 lg:px-8 lg:py-7">
           <div className="flex items-end justify-between gap-2 lg:flex-1 lg:flex-row-reverse lg:justify-end lg:gap-6">
             <div className="pb-3">
               <h2 className="font-sans text-base font-bold">
@@ -55,11 +55,11 @@ export function ActiveTrip({ trip, catches, weeks }: ActiveTripProps) {
             <Button
               variant="secondary"
               size="lg"
-              className="border-0 whitespace-nowrap [--edge:--theme(--color-teal-edge)] sm:flex-1"
+              className="whitespace-nowrap [--pen:--theme(--color-deep)] sm:flex-1"
               asChild
             >
               <Link href={`/log/catch?trip=${trip.id}`}>
-                <Fish aria-hidden />
+                <CatchIcon />
                 {t("trip.addCatch")}
               </Link>
             </Button>

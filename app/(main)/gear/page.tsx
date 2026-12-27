@@ -23,7 +23,7 @@ export default async function GearPage() {
     <>
       <PageHeader act="rumbo:idle" title={t("gear.title")}>
         <GearDialog>
-          <Button>
+          <Button variant="secondary">
             <Plus aria-hidden strokeWidth={3} />
             {t("common.add")}
           </Button>
@@ -53,7 +53,7 @@ export default async function GearPage() {
                     <GearDialog item={item}>
                       <button
                         type="button"
-                        className="group flex size-full cursor-pointer items-start justify-between gap-3 card p-4 text-left transition-colors hover:bg-mist"
+                        className="group flex size-full card cursor-pointer items-start justify-between gap-3 p-4 text-left transition-colors hover:bg-mist"
                       >
                         <span className="min-w-0">
                           <span className="block font-extrabold break-words">
