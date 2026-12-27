@@ -11,6 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LoginPage() {
   const t = await getTranslations("auth");
+  const email = process.env.CONTACT_EMAIL;
 
   return (
     <>
@@ -31,6 +32,22 @@ export default async function LoginPage() {
         />
         <SubmitButton>{t("login")}</SubmitButton>
       </ActionForm>
+      {/* The app sends no email, so a new password comes from a person. */}
+      {email && (
+        <p className="mt-5 text-center text-soft">
+          {t.rich("forgot", {
+            email,
+            link: (text) => (
+              <a
+                href={`mailto:${email}`}
+                className="underline underline-offset-4"
+              >
+                {text}
+              </a>
+            ),
+          })}
+        </p>
+      )}
       <p className="mt-8 text-center font-bold">
         {t.rich("noAccount", {
           link: (text) => (

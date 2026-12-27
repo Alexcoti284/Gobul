@@ -110,6 +110,47 @@
     "streakTitle": "Come back each week and open chests",
     "streakText": "One trip or one catch keeps your streak going all week, and it survives a week off. Along the way there are chests with hats and colors for your catfish. All of it is free."
   },
+  "privacy": {
+    "title": "Privacy",
+    "text": "What you log is stored so that you can look back at it. No ads, no analytics, and nobody’s data for sale.",
+    "stored": {
+      "title": "What’s stored",
+      "account": "Your account: username, email, language and password, turned into a code that can’t be read back.",
+      "profile": "Your profile: name, photo, area and bio, if you fill them in.",
+      "fishing": "Your fishing: catches, trips, spots, gear and chests. Also who you follow, your likes and your comments.",
+      "photos": "Photos are made smaller and lose whatever the camera added to them, such as where they were taken.",
+      "limits": "To stop people guessing passwords, a code worked out from the email and IP address is kept for a while, never the data itself.",
+      "why": "All of it is used to run the service you ask for when you sign up, and to keep your account safe. It stays for as long as you have the account."
+    },
+    "seen": {
+      "title": "Who can see it",
+      "public": "Nobody sees anything of yours without an account. With one, people can see your profile, your public catches and trips, and your public spots with their exact location.",
+      "private": "Only you see what you mark as private. Other people don’t get the name, the notes or the location of a private spot.",
+      "trip": "Nobody else sees a trip until you finish it.",
+      "email": "Only you see your email, in your settings. Whoever runs the server can look at what’s on it, as with any website."
+    },
+    "device": {
+      "title": "On your device",
+      "cookies": "There are only cookies the app needs: the one that keeps you logged in, and the ones that remember your language, theme and time zone. None of them track you.",
+      "measure": "The photo you measure a fish with is processed on your device. It’s never sent or stored.",
+      "location": "Your location is only asked for if you use it to place a spot. All that’s stored is the point you choose."
+    },
+    "maps": {
+      "title": "Maps",
+      "text": "Map images come from OpenStreetMap. When you open a map, their servers see your IP address and the area you’re looking at, under <link>their privacy policy</link>."
+    },
+    "rights": {
+      "title": "What you can do",
+      "settings": "In your settings you can correct your data, download it as CSV and delete your account. Deleting it removes everything from the server at once, photos included, and from any backups as they’re replaced.",
+      "complain": "If you think something isn’t being done right, you can complain to your data protection authority. In Spain, that’s the <link>AEPD</link>."
+    },
+    "owner": {
+      "title": "Who’s responsible",
+      "name": "{name} is responsible for this data.",
+      "email": "To ask anything or exercise your rights, write to <link>{email}</link>."
+    },
+    "updated": "Last updated: {date}."
+  },
   "auth": {
     "registerTitle": "Create your account",
     "registerText": "You’ll be logging catches in a minute.",
@@ -125,7 +166,9 @@
     "logout": "Log out",
     "haveAccount": "Already have an account? <link>Log in</link>",
     "noAccount": "New here? <link>Create an account</link>",
-    "showPassword": "Show password"
+    "showPassword": "Show password",
+    "privacy": "What’s stored and who can see it: <link>privacy</link>.",
+    "forgot": "Forgotten your password? Ask for a new one at <link>{email}</link>."
   },
   "settings": {
     "motion": "Animated characters",
