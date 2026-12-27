@@ -96,9 +96,9 @@ function Pictures({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pl-2">
+      <div className="flex items-center gap-7 p-2">
         <UserAvatar user={{ ...user, avatar }} className="size-24 text-4xl" />
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col items-start gap-3 sm:flex-row">
           <PhotoButton
             size="sm"
             maxSide={800}
