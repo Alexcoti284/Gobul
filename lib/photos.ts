@@ -26,7 +26,7 @@ const filePath = (id: string, size: string) =>
 // A huge photo takes about 100 MB while it is open, so they wait their turn.
 let queue: Promise<unknown> = Promise.resolve();
 
-export function savePhoto(file: File) {
+function savePhoto(file: File) {
   const saved = queue.then(() => encodePhoto(file));
   queue = saved.catch(() => {});
   return saved;
