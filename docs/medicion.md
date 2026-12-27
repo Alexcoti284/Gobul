@@ -38,16 +38,16 @@ mide solo el error del cálculo, antes de redondear. Se repite con `npm run meas
 | Marcador   | centro   | 20 cm  | 12 de 12        | 0,15 %        | 0,18 %       | 12 de 12          |
 | Marcador   | centro   | 40 cm  | 12 de 12        | 0,19 %        | 0,25 %       | 12 de 12          |
 | Marcador   | centro   | 70 cm  | 12 de 12        | 0,26 %        | 0,39 %       | 12 de 12          |
-| Marcador   | centro   | 100 cm | 9 de 12         | 0,27 %        | 0,67 %       | 9 de 9            |
-| Marcador   | hocico   | 20 cm  | 12 de 12        | 0,17 %        | 0,23 %       | 12 de 12          |
-| Marcador   | hocico   | 40 cm  | 12 de 12        | 0,17 %        | 0,31 %       | 12 de 12          |
-| Marcador   | hocico   | 70 cm  | 4 de 12         | 0,30 %        | 1,05 %       | 4 de 4            |
+| Marcador   | centro   | 100 cm | 9 de 12         | 0,28 %        | 0,68 %       | 9 de 9            |
+| Marcador   | hocico   | 20 cm  | 12 de 12        | 0,18 %        | 0,21 %       | 12 de 12          |
+| Marcador   | hocico   | 40 cm  | 12 de 12        | 0,18 %        | 0,28 %       | 12 de 12          |
+| Marcador   | hocico   | 70 cm  | 4 de 12         | 0,21 %        | 0,69 %       | 4 de 4            |
 | Marcador   | hocico   | 100 cm | 0 de 12         | —             | —            | —                 |
-| Tarjeta    | centro   | 20 cm  | 12 de 12        | 0,61 %        | 0,73 %       | 12 de 12          |
-| Tarjeta    | centro   | 40 cm  | 10 de 12        | 0,61 %        | 1,34 %       | 10 de 10          |
+| Tarjeta    | centro   | 20 cm  | 12 de 12        | 0,62 %        | 0,75 %       | 12 de 12          |
+| Tarjeta    | centro   | 40 cm  | 10 de 12        | 0,62 %        | 1,38 %       | 10 de 10          |
 | Tarjeta    | centro   | 70 cm  | 0 de 12         | —             | —            | —                 |
 | Tarjeta    | centro   | 100 cm | 0 de 12         | —             | —            | —                 |
-| Tarjeta    | hocico   | 20 cm  | 4 de 12         | 0,23 %        | 1,08 %       | 4 de 4            |
+| Tarjeta    | hocico   | 20 cm  | 4 de 12         | 0,63 %        | 1,15 %       | 4 de 4            |
 | Tarjeta    | hocico   | 40 cm  | 0 de 12         | —             | —            | —                 |
 | Tarjeta    | hocico   | 70 cm  | 0 de 12         | —             | —            | —                 |
 | Tarjeta    | hocico   | 100 cm | 0 de 12         | —             | —            | —                 |
