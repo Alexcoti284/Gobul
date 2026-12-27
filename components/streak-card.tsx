@@ -80,9 +80,9 @@ export function StreakWeeks({ streak, className }: StreakCardProps) {
           <span
             aria-hidden
             className={cn(
-              "block size-full rounded-full",
-              fished ? "bg-sun" : "bg-line",
-              i === 7 && !fished && "border-2 border-dashed border-sun-edge",
+              "block size-full rounded-full border-2",
+              fished ? "border-deep bg-sun" : "border-edge",
+              i === 7 && !fished && "border-dashed border-sun-dark",
             )}
           />
           <span className="sr-only">

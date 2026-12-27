@@ -24,7 +24,7 @@ export function Lighthouse({
           d="M58 56H30M62 32 38 18M142 56H170M138 32 162 18"
         />
       )}
-      <g className="stroke-deep">
+      <g className="drawn">
         <path className="fill-white" d="M76 78H124L138 178H62Z" />
         <path
           className="fill-coral"

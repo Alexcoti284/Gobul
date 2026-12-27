@@ -156,7 +156,7 @@ function Caught({
           {records.map((record) => (
             <li
               key={record}
-              className="flex animate-pop items-center gap-2 rounded-full bg-sun px-4 py-2 font-extrabold text-deep [animation-delay:700ms]"
+              className="flex animate-pop items-center gap-2 rounded-full border-2 border-deep bg-sun px-4 py-2 font-extrabold text-deep [animation-delay:700ms]"
             >
               <Trophy aria-hidden className="size-5" />
               {record}
@@ -207,7 +207,7 @@ function Crew() {
       </div>
       <p
         key={turn}
-        className="relative mt-4 animate-pop rounded-2xl border-2 border-edge bg-card px-4 py-2 text-sm font-bold"
+        className="relative mt-4 animate-pop inked bg-card px-4 py-2 text-sm font-bold"
       >
         {t(`${crew[turn]}.best`)}
       </p>
@@ -229,7 +229,7 @@ function OneMoreWeek({ streak }: { streak: Streak }) {
         />
       </div>
       <h1 ref={focusOnMount} tabIndex={-1} className={titleClass}>
-        <span className="block animate-pop text-8xl leading-none text-sun-dark">
+        <span className="block animate-pop text-8xl leading-none text-sun [-webkit-text-stroke:0.13em_--theme(--color-deep)] [paint-order:stroke]">
           {format.number(streak.weeks)}
         </span>{" "}
         <Letters delay={250}>{t("weeks", { count: streak.weeks })}</Letters>

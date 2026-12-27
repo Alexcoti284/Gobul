@@ -8,7 +8,7 @@ type SwitchProps = Omit<ComponentProps<"input">, "type" | "role"> & {
 
 export function Switch({ label, hint, ...input }: SwitchProps) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-4 card p-4">
+    <label className="flex card cursor-pointer items-center justify-between gap-4 p-4">
       <span>
         <span className="block font-extrabold">{label}</span>
         {hint && (
@@ -27,7 +27,7 @@ export function Switch({ label, hint, ...input }: SwitchProps) {
       />
       <span
         aria-hidden
-        className="h-8 w-14 shrink-0 rounded-full bg-field p-1 transition-colors peer-checked:bg-teal-edge peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sea-bright after:block after:size-6 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-6"
+        className="h-8 w-14 shrink-0 rounded-full border-[2.5px] border-pen bg-mist p-0.5 transition-colors peer-checked:bg-teal peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sea-bright after:block after:h-full after:w-5.75 after:rounded-full after:border-[2.5px] after:border-pen after:bg-card after:transition-transform peer-checked:after:translate-x-6"
       />
     </label>
   );

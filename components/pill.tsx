@@ -8,7 +8,7 @@ type PillProps = ComponentProps<"input"> & {
 // A small radio button or checkbox for long lists of options.
 export function Pill({ children, ...input }: PillProps) {
   return (
-    <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-edge bg-card px-4 text-sm font-extrabold select-none hover:bg-mist has-checked:border-teal-edge has-checked:bg-teal-1 has-checked:text-teal-dark has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea-bright">
+    <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 inked bg-card px-4 text-sm font-extrabold select-none hover:bg-mist has-checked:bg-teal has-checked:text-deep has-checked:[--pen:--theme(--color-deep)] has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea-bright">
       <input className="sr-only" {...input} />
       {children}
     </label>

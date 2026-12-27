@@ -1,10 +1,10 @@
-import { CalendarPlus, Fish, Sailboat } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { CloseLink } from "@/components/close-link";
+import { CatchIcon, PastTripIcon, TripsIcon } from "@/components/icons";
 import { Timer } from "@/components/timer";
 import { Asks } from "@/components/wizard/asks";
 import { getActiveTrip } from "@/db/queries/trips";
@@ -40,18 +40,18 @@ export default async function LogPage() {
             <Choice
               main
               href={`/log/catch?trip=${trip.id}`}
-              icon={<Fish />}
+              icon={<CatchIcon />}
               title={t("activeCatch")}
               text={<Timer since={trip.startedAt} />}
             />
             <Choice
               href={`/trips/${trip.id}`}
-              icon={<Sailboat />}
+              icon={<TripsIcon />}
               title={t("activeTrip")}
             />
             <Choice
               href="/log/catch"
-              icon={<Fish />}
+              icon={<CatchIcon />}
               title={t("catch")}
               text={t("catchText")}
             />
@@ -61,13 +61,13 @@ export default async function LogPage() {
             <Choice
               main
               href="/log/catch"
-              icon={<Fish />}
+              icon={<CatchIcon />}
               title={t("catch")}
               text={t("catchText")}
             />
             <Choice
               href="/log/trip"
-              icon={<Sailboat />}
+              icon={<TripsIcon />}
               title={t("start")}
               text={t("startText")}
             />
@@ -75,7 +75,7 @@ export default async function LogPage() {
         )}
         <Choice
           href="/log/past-trip"
-          icon={<CalendarPlus />}
+          icon={<PastTripIcon />}
           title={t("past")}
           text={t("pastText")}
         />
@@ -104,10 +104,10 @@ function Choice<T extends string>({
       <Link
         href={href}
         className={cn(
-          "flex h-full raised items-center gap-4 rounded-3xl p-5 lg:flex-col lg:justify-start lg:px-5 lg:py-8 lg:text-center [&_svg]:size-9 [&_svg]:shrink-0 lg:[&_svg]:size-12",
+          "flex h-full raised items-center gap-4 rounded-sheet p-5 lg:flex-col lg:justify-start lg:px-5 lg:py-8 lg:text-center [&_svg]:size-14 lg:[&_svg]:size-20",
           main
-            ? "bg-teal text-deep [--edge:--theme(--color-teal-edge)]"
-            : "border-2 border-edge bg-card [--edge:--theme(--color-edge)] hover:bg-mist",
+            ? "bg-teal text-deep [--pen:--theme(--color-deep)]"
+            : "bg-card hover:bg-mist",
         )}
       >
         {icon}

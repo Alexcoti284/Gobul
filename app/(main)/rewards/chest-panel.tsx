@@ -21,7 +21,7 @@ export function ChestPanel({ chests }: { chests: Chests }) {
   return (
     <div className="@container">
       {waiting > 0 ? (
-        <section className="flex h-full flex-col items-center justify-center rounded-3xl bg-sun px-5 py-7 text-center text-deep @lg:flex-row @lg:gap-6 @lg:py-4 @lg:pr-8 @lg:text-left">
+        <section className="flex h-full flex-col items-center justify-center rounded-sheet border-2 border-deep bg-sun px-5 py-7 text-center text-deep @lg:flex-row @lg:gap-6 @lg:py-4 @lg:pr-8 @lg:text-left">
           <Chest className="mb-4 size-40 @lg:mb-0 @2xl:size-48" />
           <div>
             <h2 className="mb-5 text-2xl leading-tight @lg:text-3xl">
@@ -33,7 +33,7 @@ export function ChestPanel({ chests }: { chests: Chests }) {
           </div>
         </section>
       ) : (
-        <section className="flex h-full items-center gap-5 card p-5 @lg:gap-8 @lg:p-8">
+        <section className="flex h-full card items-center gap-5 p-5 @lg:gap-8 @lg:p-8">
           <Chest isStill className="size-24 @lg:size-32" />
           <div className="min-w-0 flex-1">
             <h2 className="mb-1 text-2xl leading-tight">

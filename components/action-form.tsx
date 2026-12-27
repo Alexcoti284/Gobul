@@ -11,9 +11,9 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { CircleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { inputClass } from "@/components/ui/input";
 import type { Result } from "@/lib/action";
@@ -87,13 +87,7 @@ export function ActionForm<T>({
     >
       <FormContext value={{ pending, errors }}>
         {failure && !failure.fields && (
-          <p
-            role="alert"
-            className="col-span-full flex items-center gap-3 rounded-2xl bg-coral-1 p-4 font-bold text-coral-dark"
-          >
-            <CircleAlert aria-hidden className="size-5 shrink-0" />
-            {t(failure.error)}
-          </p>
+          <Alert className="col-span-full">{t(failure.error)}</Alert>
         )}
         {children}
       </FormContext>

@@ -65,7 +65,7 @@ export default function PickMap({ start }: { start?: MapView }) {
       <p id="pick-map-hint" className="mb-2 text-sm font-bold text-soft">
         {t("pickHint")}
       </p>
-      <div className="relative isolate overflow-hidden rounded-3xl border-2 border-field">
+      <div className="relative isolate overflow-hidden rounded-sheet border-2 border-pen">
         <div
           ref={container}
           role="application"

@@ -11,13 +11,10 @@ export function Progress({ value, label, className }: ProgressProps) {
     <ProgressPrimitive.Root
       value={value}
       aria-label={label}
-      className={cn(
-        "relative h-4 w-full overflow-hidden rounded-full bg-line",
-        className,
-      )}
+      className={cn("h-5 w-full overflow-hidden inked bg-card", className)}
     >
       <ProgressPrimitive.Indicator
-        className="relative h-full w-full rounded-full bg-teal transition-transform duration-700 ease-out after:absolute after:inset-x-3 after:top-1 after:h-1 after:rounded-full after:bg-white/45"
+        className="size-full border-r-[2.5px] border-deep bg-teal transition-transform duration-700 ease-out"
         style={{ transform: `translateX(-${100 - value}%)` }}
       />
     </ProgressPrimitive.Root>

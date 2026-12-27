@@ -8,7 +8,7 @@ import { FollowButton } from "./follow-button";
 export function PersonRow({ person }: { person: Person }) {
   const t = useTranslations("units");
   return (
-    <div className="flex items-center justify-between gap-3 card p-3">
+    <div className="flex card items-center justify-between gap-3 p-3">
       <Author
         user={person}
         detail={

@@ -21,7 +21,7 @@ export function SpeciesScene({
   return (
     <div
       className={cn(
-        "flex justify-center rounded-3xl p-5",
+        "flex justify-center rounded-sheet border-2 border-pen p-5",
         isCaught ? "bg-teal-2" : "bg-sea-1",
         className,
       )}

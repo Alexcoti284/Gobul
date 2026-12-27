@@ -43,7 +43,7 @@ export function CatchPhoto({
         <img
           src={`/api/photos/${photo}`}
           alt={t("catch.photoAlt", { species: t(`species.${speciesId}`) })}
-          className="aspect-[auto_4/3] max-h-[70vh] w-full rounded-3xl bg-line object-contain"
+          className="aspect-[auto_4/3] max-h-[70vh] w-full rounded-sheet border-2 border-pen bg-line object-contain"
         />
       ) : (
         <SpeciesScene id={speciesId} isCaught className="h-60 lg:h-80" />

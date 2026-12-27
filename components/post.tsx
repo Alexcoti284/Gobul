@@ -23,7 +23,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
   const photos = catches.filter(({ photo }) => photo);
 
   return (
-    <article className="overflow-hidden card">
+    <article className="card overflow-hidden">
       <div className="p-4 xl:px-5">
         <Author
           user={post.user}

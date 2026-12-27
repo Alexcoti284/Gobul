@@ -42,7 +42,7 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
     <>
       <PageHeader act="rumbo:idle" title={t("spots.title")}>
         <SpotDialog start={() => view.current} onSaved={select}>
-          <Button>
+          <Button variant="secondary">
             <Plus aria-hidden strokeWidth={3} />
             {t("common.add")}
           </Button>
@@ -52,7 +52,7 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
       <div className="mt-5 gap-6 lg:grid lg:grid-cols-[1fr_17rem] xl:grid-cols-[1fr_20rem]">
         <div
           ref={mapBox}
-          className="relative isolate h-[56dvh] min-h-96 scroll-mt-4 overflow-hidden rounded-3xl border-2 border-edge bg-sea-1 lg:h-[calc(100dvh-16rem)]"
+          className="relative isolate h-[56dvh] min-h-96 scroll-mt-4 overflow-hidden rounded-sheet border-2 border-pen bg-sea-1 lg:h-[calc(100dvh-16rem)]"
         >
           <SpotsMap
             spots={spots}
@@ -89,7 +89,7 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
                         select(spot.id);
                         mapBox.current?.scrollIntoView({ block: "nearest" });
                       }}
-                      className="w-full cursor-pointer card px-4 py-3 text-left transition-colors hover:bg-mist aria-pressed:border-teal-edge aria-pressed:bg-teal-1"
+                      className="w-full card cursor-pointer px-4 py-3 text-left aria-pressed:bg-teal-2"
                     >
                       <span className="block font-extrabold break-words">
                         {spot.name}
@@ -126,7 +126,7 @@ function Visibility({ isPublic }: { isPublic: boolean }) {
 function Details({ spot, onClose }: { spot: SpotOnMap; onClose: () => void }) {
   const t = useTranslations();
   return (
-    <div className="absolute inset-x-3 bottom-6 z-[1000] max-h-[calc(100%-2.25rem)] animate-pop overflow-y-auto rounded-3xl bg-card p-4 shadow-lg shadow-shade/30 sm:right-auto sm:w-80">
+    <div className="absolute inset-x-3 bottom-6 z-[1000] max-h-[calc(100%-2.25rem)] card animate-pop overflow-y-auto p-4 shadow-lg shadow-shade/30 sm:right-auto sm:w-80">
       <h2
         ref={focusOnMount}
         tabIndex={-1}

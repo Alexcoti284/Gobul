@@ -30,7 +30,7 @@ export function CatchCard({
       href={`/catches/${c.id}`}
       className={cn(
         "flex items-center",
-        inPost ? "gap-3 py-3 hover:bg-mist" : "gap-4 card p-3",
+        inPost ? "gap-3 py-3 hover:bg-mist" : "card gap-4 p-3",
       )}
     >
       <span

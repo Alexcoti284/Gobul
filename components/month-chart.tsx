@@ -64,8 +64,9 @@ export function MonthChart({ title, tone, data, format }: MonthChartProps) {
               >
                 <span
                   className={cn(
-                    "w-3/5 max-w-6 rounded-t transition-opacity group-hover:opacity-75 group-focus:opacity-75",
-                    tone === "sea" ? "bg-sea-bright" : "bg-teal-edge",
+                    "w-3/5 max-w-7 rounded-t-md border-2 border-b-0 border-pen transition-opacity group-hover:opacity-75 group-focus:opacity-75",
+                    tone === "sea" ? "bg-gobul" : "bg-teal",
+                    value === 0 && "border-0",
                   )}
                   style={{ height: `${(value / (lines * step)) * 100}%` }}
                 />

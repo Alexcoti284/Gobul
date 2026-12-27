@@ -53,7 +53,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
 
       <div className="gap-8 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[24rem_minmax(0,1fr)]">
         <div className="lg:sticky lg:top-10">
-          <div className="mt-6 overflow-hidden card">
+          <div className="mt-6 card overflow-hidden">
             <dl>
               <Row label={t("trip.startedAt")}>
                 {format.dateTime(trip.startedAt, { timeStyle: "short" })}

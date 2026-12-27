@@ -19,10 +19,10 @@ export function Tabs({ label, tabs }: TabsProps) {
           scroll={false}
           aria-current={tab.active ? "page" : undefined}
           className={cn(
-            "inline-flex min-h-11 items-center rounded-full border-2 px-4 text-sm font-extrabold",
+            "inline-flex min-h-11 items-center inked px-4 text-sm font-extrabold",
             tab.active
-              ? "border-teal-edge bg-teal-1 text-teal-dark"
-              : "border-edge bg-card hover:bg-mist",
+              ? "bg-teal text-deep [--pen:--theme(--color-deep)]"
+              : "bg-card hover:bg-mist",
           )}
         >
           {tab.label}
