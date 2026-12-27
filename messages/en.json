@@ -517,6 +517,13 @@
     "everyoneText": "Log a public catch and get things started.",
     "hello": "Hi, {name}"
   },
+  "firstSteps": {
+    "title": "First steps",
+    "catch": "Log a catch",
+    "spot": "Save a spot",
+    "follow": "Follow someone",
+    "done": "Done"
+  },
   "social": {
     "like": "Like",
     "likes": "{count, plural, =0 {No likes} one {# like} other {# likes}}",

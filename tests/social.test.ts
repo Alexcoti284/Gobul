@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { getReactions } from "@/db/queries/social";
 import {
+  getFirstSteps,
   getFollowed,
   getProfile,
   getProfileCounts,
@@ -15,6 +16,7 @@ import {
   errorCode,
   hoursAgo,
   newCatch,
+  newSpot,
   newUser,
   random,
   tripInput,
@@ -197,5 +199,24 @@ describe("people", () => {
     expect(
       await searchPeople(other.id, owner.username.toUpperCase()),
     ).toMatchObject([{ id: owner.id }]);
+  });
+});
+
+it("knows which first steps someone has taken, private or not", async () => {
+  const [ana, joan] = [await newUser(), await newUser()];
+  await newCatch(joan.id);
+  expect(await getFirstSteps(ana.id)).toEqual({
+    catch: false,
+    spot: false,
+    follow: false,
+  });
+
+  await newCatch(ana.id, { isPublic: "" });
+  await newSpot(ana.id);
+  await setFollow(ana.id, joan.username, true);
+  expect(await getFirstSteps(ana.id)).toEqual({
+    catch: true,
+    spot: true,
+    follow: true,
   });
 });

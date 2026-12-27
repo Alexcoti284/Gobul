@@ -29,8 +29,17 @@ test("from signing up to completing a catch days later, keeping the spot secret"
     .setGeolocation({ latitude: 41.385123, longitude: 2.203456 });
   await signUp(page);
 
+  // Someone new knows where to start, and has something to look at.
+  const steps = page.getByRole("region", { name: "Primeros pasos" });
+  await expect(steps.getByRole("link")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "Descubrir" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+
   // A spot, private unless the angler says otherwise.
-  await page.goto("/spots");
+  await steps.getByRole("link", { name: "Guarda un spot" }).click();
+  await page.waitForURL("**/spots");
   await page.getByRole("button", { name: "Añadir" }).click();
   await dialog.getByRole("button", { name: "Usar mi ubicación" }).click();
   await expect(dialog.locator("[name=lat]")).toHaveValue(/^41\.3851/);
@@ -90,6 +99,7 @@ test("from signing up to completing a catch days later, keeping the spot secret"
   await page.goto("/feed");
   const post = page.getByRole("article");
   await expect(post).toHaveCount(1);
+  await expect(steps.getByRole("link")).toHaveText(["Sigue a alguien"]);
   await expect(post).toContainText("42,5 cm");
   await expect(post).toContainText("Sin apuntar");
   await expect(post.getByRole("img", { name: /Lubina/ })).toHaveJSProperty(

@@ -8,6 +8,9 @@ import { CatchIcon } from "./icons";
 import { Duration } from "./measures";
 import { SpotName } from "./spot-name";
 
+const detailsClass =
+  "flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-soft [&>span]:flex [&>span]:items-center [&>span]:gap-1.5 [&>span>svg]:size-4.5";
+
 export function TripCard({ trip }: { trip: TripSummary }) {
   const t = useTranslations();
 
@@ -18,19 +21,10 @@ export function TripCard({ trip }: { trip: TripSummary }) {
     >
       <Day date={trip.startedAt} />
       <span className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
-        <span className="flex items-center gap-2">
-          <span className="min-w-0 font-extrabold">
-            <SpotName spot={trip.spot} />
-          </span>
-          {!trip.isPublic && (
-            <Lock
-              role="img"
-              aria-label={t("common.private")}
-              className="ml-auto size-4 shrink-0 text-soft"
-            />
-          )}
+        <span className="font-extrabold">
+          <SpotName spot={trip.spot} />
         </span>
-        <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-soft [&>span]:flex [&>span]:items-center [&>span]:gap-1.5 [&>span>svg]:size-4.5">
+        <span className={detailsClass}>
           <span>
             <CatchIcon />
             {t("units.catches", { count: trip.catches })}
@@ -42,9 +36,15 @@ export function TripCard({ trip }: { trip: TripSummary }) {
             </span>
           )}
         </span>
-        {trip.modality && (
-          <span className="text-sm font-bold text-soft">
-            {t(`modality.${trip.modality}`)}
+        {(trip.modality || !trip.isPublic) && (
+          <span className={detailsClass}>
+            {trip.modality && <span>{t(`modality.${trip.modality}`)}</span>}
+            {!trip.isPublic && (
+              <span>
+                <Lock aria-hidden />
+                {t("common.private")}
+              </span>
+            )}
           </span>
         )}
       </span>
