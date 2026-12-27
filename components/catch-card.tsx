@@ -8,19 +8,10 @@ import { cn } from "@/lib/utils";
 import { Length, Weight } from "./measures";
 import { SpeciesArt } from "./species-art";
 
-type CatchCardProps = {
-  catch: CatchSummary;
-  showSpecies?: boolean;
-  // Inside a post there is already a card around it, and a date.
-  inPost?: boolean;
-};
+type CatchCardProps = { catch: CatchSummary; showSpecies?: boolean };
 
 // One catch in a list. The whole card opens it.
-export function CatchCard({
-  catch: c,
-  showSpecies = true,
-  inPost = false,
-}: CatchCardProps) {
+export function CatchCard({ catch: c, showSpecies = true }: CatchCardProps) {
   const t = useTranslations();
   const format = useFormatter();
   const date = format.dateTime(c.caughtAt, { dateStyle: "medium" });
@@ -28,17 +19,9 @@ export function CatchCard({
   return (
     <Link
       href={`/catches/${c.id}`}
-      className={cn(
-        "flex items-center",
-        inPost ? "gap-3 py-3 hover:bg-mist" : "card gap-4 p-3",
-      )}
+      className="flex h-full card items-center gap-4 p-3"
     >
-      <span
-        className={cn(
-          "flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-sea-1",
-          inPost ? "size-16" : "size-20",
-        )}
-      >
+      <span className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-sea-1">
         {c.photo ? (
           // eslint-disable-next-line @next/next/no-img-element -- needs the cookie
           <img
@@ -64,32 +47,45 @@ export function CatchCard({
             />
           )}
         </span>
-        {showSpecies && !inPost && (
+        {showSpecies && (
           <span className="block text-sm font-bold text-soft">{date}</span>
         )}
-        <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm *:min-w-20 *:flex-auto">
-          <span>
-            <span className="block text-xs font-bold text-soft">
-              {t(
-                c.lengthSource === "photo"
-                  ? "catch.lengthEstimated"
-                  : "catch.length",
-              )}
-            </span>
-            <span className="font-extrabold whitespace-nowrap">
-              <Length mm={c.lengthMm} />
-            </span>
-          </span>
-          <span>
-            <span className="block text-xs font-bold text-soft">
-              {t("catch.weight")}
-            </span>
-            <span className="font-extrabold whitespace-nowrap">
-              <Weight grams={c.weightG} />
-            </span>
-          </span>
-        </span>
+        <Measures catch={c} className="mt-1" />
       </span>
     </Link>
+  );
+}
+
+/** Its length and its weight, each with its name. */
+export function Measures({
+  catch: c,
+  className,
+}: {
+  catch: CatchSummary;
+  className?: string;
+}) {
+  const t = useTranslations("catch");
+  return (
+    <span
+      className={cn(
+        "flex flex-wrap gap-x-3 gap-y-1 text-sm *:min-w-20 *:flex-auto",
+        className,
+      )}
+    >
+      <span>
+        <span className="block text-xs font-bold text-soft">
+          {t(c.lengthSource === "photo" ? "lengthEstimated" : "length")}
+        </span>
+        <span className="font-extrabold whitespace-nowrap">
+          <Length mm={c.lengthMm} />
+        </span>
+      </span>
+      <span>
+        <span className="block text-xs font-bold text-soft">{t("weight")}</span>
+        <span className="font-extrabold whitespace-nowrap">
+          <Weight grams={c.weightG} />
+        </span>
+      </span>
+    </span>
   );
 }

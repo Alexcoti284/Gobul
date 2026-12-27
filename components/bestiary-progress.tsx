@@ -28,14 +28,16 @@ export function BestiaryProgress({ counts, href }: BestiaryProgressProps) {
         <ChevronRight aria-hidden className="size-5" strokeWidth={3} />
       </span>
       <span className="mt-2 flex gap-2">
-        {[...caught.slice(-3), ...next].slice(0, 4).map((id) => (
-          <span
-            key={id}
-            className={`flex aspect-square flex-1 items-center rounded-ink border-2 p-1 ${counts[id] ? "border-pen bg-teal-2" : "border-transparent bg-sea-1"}`}
-          >
-            <SpeciesArt id={id} silhouette={!counts[id]} />
-          </span>
-        ))}
+        {[...caught.slice(next.length > 0 ? -3 : -4), ...next.slice(0, 1)].map(
+          (id) => (
+            <span
+              key={id}
+              className={`flex aspect-square flex-1 items-center rounded-ink border-2 p-1 ${counts[id] ? "border-pen bg-teal-2" : "border-transparent bg-sea-1"}`}
+            >
+              <SpeciesArt id={id} silhouette={!counts[id]} />
+            </span>
+          ),
+        )}
       </span>
       <span className="mt-3 mb-2 block text-sm font-bold text-soft">
         {label}
