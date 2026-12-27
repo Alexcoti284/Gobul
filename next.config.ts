@@ -32,12 +32,12 @@ const nextConfig: NextConfig = {
   headers: async () => [
     { source: "/:path*", headers: securityHeaders },
     {
-      source: "/:folder(species|icons)/:path*",
+      source: "/icons/:path*",
       headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
     },
     {
-      // The names of these files change with their version.
-      source: "/measure/:file((?!worker\\.js).+)",
+      // The address of these files changes with their version.
+      source: "/:path(species/.+|measure/(?!worker\\.js).+)",
       headers: [
         {
           key: "Cache-Control",

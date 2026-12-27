@@ -1,5 +1,6 @@
 // Draws every species into public/species. Run it with "npm run build:species"
 // after touching a drawing; the SVG files are committed.
+import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 import { sides, through } from "../components/ink/path";
@@ -1815,7 +1816,19 @@ const drawings: Record<SpeciesId, () => string> = {
 };
 
 mkdirSync("public/species", { recursive: true });
-Object.entries(drawings).forEach(([id, draw], take) => {
-  writeFileSync(`public/species/${id}.svg`, svg(draw(), take));
+const files = Object.entries(drawings).map(([id, draw], take) => {
+  const file = svg(draw(), take);
+  writeFileSync(`public/species/${id}.svg`, file);
+  return file;
 });
-console.log(`${Object.keys(drawings).length} species drawn`);
+const version = createHash("sha256")
+  .update(files.sort().join(""))
+  .digest("hex");
+writeFileSync(
+  "data/species-art.ts",
+  `// Written by "npm run build:species". It goes in the address of each drawing, so
+// that nobody keeps seeing the old ones after a change.
+export const ART_VERSION = "${version.slice(0, 8)}";
+`,
+);
+console.log(`${files.length} species drawn`);

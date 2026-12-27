@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+import { artOf } from "../species-art";
 import { Marker } from "./marker";
 
 // How the photo to measure a fish should look.
@@ -18,7 +19,7 @@ export function MeasureArt({ className }: { className?: string }) {
         strokeWidth="3"
       />
       <image
-        href="/species/dicentrarchus-labrax.svg"
+        href={artOf("dicentrarchus-labrax")}
         x="20"
         y="4"
         width="280"

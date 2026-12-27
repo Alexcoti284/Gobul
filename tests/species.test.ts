@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 
@@ -5,10 +6,18 @@ import { dash, swim } from "@/components/cast/swim";
 import { readTrack } from "@/components/ink/move";
 import { readPath } from "@/components/ink/path";
 import { speciesIds } from "@/data/catalog";
+import { ART_VERSION } from "@/data/species-art";
 
 const drawings = speciesIds.map(
   (id) => [id, readFileSync(`public/species/${id}.svg`, "utf8")] as const,
 );
+
+// Browsers keep them for a year.
+test("the drawings have the version of their address", () => {
+  const files = drawings.map(([, svg]) => svg).sort();
+  const hash = createHash("sha256").update(files.join("")).digest("hex");
+  expect(hash.slice(0, 8), 'run "npm run build:species"').toBe(ART_VERSION);
+});
 
 // The pen, which makes them swim, only knows about paths.
 test.each(drawings)("%s is drawn with lines inside its canvas", (_, svg) => {
