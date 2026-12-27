@@ -12,27 +12,23 @@ const skins: Record<Skin, { back: string; shine: string; belly: string }> = {
   melanic: { back: "#5b6c7b", shine: "#7f919f", belly: "#b9c5cd" },
 };
 
-// The lip goes from whisker to whisker, as in the logo, and the mouth opens
-// right below it.
-const lip = "C82 179 98 166 128 166C158 166 174 179 198 182";
+// His face is one round shape. The lip crosses it from cheek to cheek and goes on
+// outside as the whiskers, as in the logo; the mouth opens right below it.
+const lip =
+  "C48 183 53 182.6 58 182C82 179 98 166 128 166C158 166 174 179 198 182C203 182.6 208 183 213 181.5";
+const top =
+  "M43 181.5C41 175.5 40 169 40 162C40 127 78 109 128 109C178 109 216 127 216 162C216 169 215 175.5 213 181.5";
+// It goes up behind the head, so that no gap is seen when the mouth opens.
+const jaw =
+  "M42.5 147.4C40.9 151.9 40 156.8 40 162C40 182 48 198 60 209C76 224 100 231 128 231C156 231 180 224 196 209C208 198 216 182 216 162C216 156.8 215.1 151.9 213.5 147.4";
 
 /** The catfish of the logo: serious and calm. His whiskers are his hands. */
 export function Gobul({ hat, skin }: { hat?: Hat; skin: Skin }) {
   const { back, shine, belly } = skins[skin];
   return (
     <Part name="all" at={[128, 231]}>
-      <path
-        stroke="none"
-        fill={belly}
-        d={`M58 182${lip}C204 188 206 196 204 202H52C50 196 52 188 58 182Z`}
-      />
       <Part name="jaw" at={[128, 186]}>
-        <path
-          fill={belly}
-          stroke="none"
-          d="M57 186H199C204 190 206 196 204 202C190 222 162 231 128 231C94 231 66 222 52 202C50 196 52 190 57 186Z"
-        />
-        <path d="M52 202C66 222 94 231 128 231C162 231 190 222 204 202" />
+        <path fill={belly} d={jaw} />
         <Looks
           of="mouth"
           shut={
@@ -89,13 +85,13 @@ export function Gobul({ hat, skin }: { hat?: Hat; skin: Skin }) {
       <path
         stroke="none"
         fill={back}
-        d="M44 158C44 127 80 109 128 109C176 109 212 127 212 158C212 168 206 178 198 182C174 179 158 166 128 166C98 166 82 179 58 182C50 178 44 168 44 158Z"
+        d={`${top}C208 183 203 182.6 198 182C174 179 158 166 128 166C98 166 82 179 58 182C53 182.6 48 183 43 181.5Z`}
       />
       {skin === "mandarin" && (
         <path
           stroke="none"
           fill="#5a4a48"
-          d="M96 113C106 109 120 111 123 118C119 129 106 131 98 126ZM146 120C156 112 174 116 180 126C172 134 154 133 146 120ZM47 156C56 152 67 160 69 171C65 176 61 179 56 180C49 176 45 166 47 156Z"
+          d="M96 113C106 109 120 111 123 118C119 129 106 131 98 126ZM146 120C156 112 174 116 180 126C172 134 154 133 146 120ZM41 154C53 150 66 158 68 170C64 177 57 181 47 182C42 176 39 164 41 154Z"
         />
       )}
       <path
@@ -103,7 +99,7 @@ export function Gobul({ hat, skin }: { hat?: Hat; skin: Skin }) {
         fill={shine}
         d="M66 134C78 121 100 116 122 116C100 120 82 127 74 138C70 143 62 140 66 134Z"
       />
-      <path d="M44 158C44 127 80 109 128 109C176 109 212 127 212 158" />
+      <path d={top} />
       <Part name="face" at={[128, 146]}>
         <path d="M115 147h.01M141 147h.01" strokeWidth="7" />
         <Looks
@@ -142,19 +138,19 @@ export function Gobul({ hat, skin }: { hat?: Hat; skin: Skin }) {
         <Looks
           of="left"
           curl={
-            <Part name="left" at={[58, 182]} loose={1}>
-              <path d="M42 82C26 76 13 94 11 124C8 160 26 186 58 182" />
+            <Part name="left" at={[43, 181.5]} loose={1}>
+              <path d="M42 82C26 76 12 94 10 124C8 156 18 178 43 181.5" />
             </Part>
           }
           // Fishing: the whisker is the rod.
           rod={
-            <Part name="rod" at={[58, 182]} loose={0.4}>
-              <path d="M58 182C20 184 -8 158 -14 116" />
+            <Part name="rod" at={[43, 181.5]} loose={0.4}>
+              <path d="M43 181.5C12 178 -9 154 -14 116" />
             </Part>
           }
         />
-        <Part name="right" at={[198, 182]} loose={1}>
-          <path d="M214 82C230 76 243 94 245 124C248 160 230 186 198 182" />
+        <Part name="right" at={[213, 181.5]} loose={1}>
+          <path d="M214 82C230 76 244 94 246 124C248 156 238 178 213 181.5" />
         </Part>
         <Part name="line" at={[-14, 116]} hangs="rod" loose={0.5} isHidden>
           <path d="M-14 116V196" strokeWidth="3" />
@@ -173,7 +169,7 @@ export function Gobul({ hat, skin }: { hat?: Hat; skin: Skin }) {
           strokeWidth="6"
         />
       </Part>
-      <path d={`M58 182${lip}`} />
+      <path d={`M43 181.5${lip}`} />
     </Part>
   );
 }
