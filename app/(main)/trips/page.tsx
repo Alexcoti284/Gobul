@@ -67,7 +67,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
               {t("units.trips", { count: trips.length })}
             </span>
           </h2>
-          <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:tiles-80">
             {trips.map((trip) => (
               <li key={trip.id}>
                 <TripCard trip={trip} />

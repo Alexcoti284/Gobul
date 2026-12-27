@@ -113,6 +113,9 @@
 
   --breakpoint-xs: 23rem;
 
+  /* The pages without a menu at one side. */
+  --container-page: max(74rem, 88vw);
+
   /* By hand, no corner comes out like the next one. */
   --radius-ink: 17px 14px 18px 15px / 15px 18px 14px 17px;
   --radius-sheet: 25px 20px 26px 21px / 21px 26px 20px 25px;
@@ -690,6 +693,14 @@
   }
 }
 
+/* As many columns as fit, of at least this width: tiles-80 are 20rem. */
+@utility tiles-* {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, --spacing(--value(integer))), 1fr)
+  );
+}
+
 /* Letters that come up while the page goes down: --n is the place of each one.
    Where the browser cannot do it, they are just there. */
 @utility surfacing {
@@ -745,6 +756,17 @@ html .leaflet-container {
     -webkit-tap-highlight-color: transparent;
     accent-color: --theme(--color-teal-dark);
     scroll-padding-top: 1rem;
+
+    /* On a big screen everything grows a little. */
+    @media (width >= 118rem) {
+      font-size: 106.25%;
+    }
+    @media (width >= 145rem) {
+      font-size: 112.5%;
+    }
+    @media (width >= 190rem) {
+      font-size: 125%;
+    }
   }
   [data-theme="light"] {
     color-scheme: light;

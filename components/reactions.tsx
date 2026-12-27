@@ -2,23 +2,32 @@ import { getFormatter, getNow, getTranslations } from "next-intl/server";
 
 import { deleteCommentAction } from "@/actions/social";
 import { getReactions, type Target } from "@/db/queries/social";
+import { cn } from "@/lib/utils";
 
 import { Author } from "./author";
 import { CommentForm } from "./comment-form";
 import { ConfirmDelete } from "./confirm-delete";
 import { LikeButton } from "./like-button";
 
-type ReactionsProps = { viewerId: string; target: Target };
+type ReactionsProps = {
+  viewerId: string;
+  target: Target;
+  className?: string;
+};
 
 // Likes and comments at the end of a public catch or trip.
-export async function Reactions({ viewerId, target }: ReactionsProps) {
+export async function Reactions({
+  viewerId,
+  target,
+  className,
+}: ReactionsProps) {
   const t = await getTranslations("social");
   const format = await getFormatter();
   const now = await getNow();
   const { likes, liked, comments } = await getReactions(viewerId, target);
 
   return (
-    <section id="comments" className="mt-10 scroll-mt-4">
+    <section id="comments" className={cn("mt-10 scroll-mt-4", className)}>
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-2xl">{t("comments")}</h2>
         <LikeButton target={target} liked={liked} likes={likes} />

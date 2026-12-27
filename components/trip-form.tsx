@@ -50,7 +50,7 @@ export function TripForm({
 
   return (
     <ActionForm
-      className="gap-7 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12"
+      className="gap-7 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 2xl:grid-cols-3"
       action={(data) => {
         const startedAt = data.get("startedAt");
         if (startedAt !== null) {
@@ -59,7 +59,7 @@ export function TripForm({
         return action(data);
       }}
     >
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-7 lg:row-span-2 2xl:row-span-1">
         {withTimes && (
           <Field
             name="startedAt"
@@ -122,43 +122,43 @@ export function TripForm({
         </PillGroup>
       </div>
 
-      <div className="flex flex-col gap-7">
-        <div>
-          <h2 className="mb-3 font-sans text-base font-extrabold">
-            {t("trip.gear")}
-          </h2>
-          <div className="flex flex-col gap-4 not-empty:mb-4">
-            {gearTypes
-              .filter((type) => gear.some((item) => item.type === type))
-              .map((type) => (
-                <PillGroup key={type} legend={t(`gearTypes.${type}`)}>
-                  {gear
-                    .filter((item) => item.type === type)
-                    .map((item) => (
-                      <Pill
-                        key={item.id}
-                        type="checkbox"
-                        name="gearIds"
-                        value={item.id}
-                        defaultChecked={
-                          added.includes(item.id) ||
-                          trip?.gear.some(({ id }) => id === item.id)
-                        }
-                      >
-                        {item.name}
-                      </Pill>
-                    ))}
-                </PillGroup>
-              ))}
-          </div>
-          <GearDialog onSaved={(id) => setAdded([...added, id])}>
-            <Button variant="secondary" size="sm">
-              <Plus aria-hidden strokeWidth={3} />
-              {t("trip.addGear")}
-            </Button>
-          </GearDialog>
+      <div>
+        <h2 className="mb-3 font-sans text-base font-extrabold">
+          {t("trip.gear")}
+        </h2>
+        <div className="flex flex-col gap-4 not-empty:mb-4">
+          {gearTypes
+            .filter((type) => gear.some((item) => item.type === type))
+            .map((type) => (
+              <PillGroup key={type} legend={t(`gearTypes.${type}`)}>
+                {gear
+                  .filter((item) => item.type === type)
+                  .map((item) => (
+                    <Pill
+                      key={item.id}
+                      type="checkbox"
+                      name="gearIds"
+                      value={item.id}
+                      defaultChecked={
+                        added.includes(item.id) ||
+                        trip?.gear.some(({ id }) => id === item.id)
+                      }
+                    >
+                      {item.name}
+                    </Pill>
+                  ))}
+              </PillGroup>
+            ))}
         </div>
+        <GearDialog onSaved={(id) => setAdded([...added, id])}>
+          <Button variant="secondary" size="sm">
+            <Plus aria-hidden strokeWidth={3} />
+            {t("trip.addGear")}
+          </Button>
+        </GearDialog>
+      </div>
 
+      <div className="flex flex-col gap-7">
         {withTimes && <NotesField defaultValue={trip?.notes} />}
         <Switch
           name="isPublic"

@@ -22,7 +22,7 @@ export default async function StartTripPage() {
   if (active) redirect(`/trips/${active.id}`);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pt-4 pb-10 lg:px-10 lg:pt-8">
+    <main className="mx-auto w-full max-w-page px-4 pt-4 pb-10 lg:px-10 lg:pt-8">
       <CloseLink href="/log" className="-ml-2" />
       <PageHeader
         act="rumbo:hello"

@@ -28,18 +28,18 @@ export default async function SettingsPage() {
   return (
     <>
       <PageHeader act="cranc:idle" title={t("settings.title")} />
-      <div className="max-w-xl lg:max-w-4xl [&>section]:gap-8 lg:[&>section]:grid lg:[&>section]:grid-cols-[14rem_1fr]">
-        <section className="mt-8">
+      <div className="mt-8 max-w-xl gap-6 divide-y-2 divide-line *:py-8 *:first:pt-0 lg:max-w-none lg:columns-2 lg:divide-y-0 lg:*:mb-6 lg:*:card lg:*:break-inside-avoid lg:*:p-6 lg:*:first:pt-6 2xl:columns-3">
+        <section>
           <h2 className="mb-4 text-xl">{t("settings.profile")}</h2>
           <ProfileForm user={user} belongings={await getBelongings(user.id)} />
         </section>
 
-        <section className="mt-10 border-t-2 border-line pt-8">
+        <section>
           <h2 className="mb-4 text-xl">{t("locale.label")}</h2>
           <LocaleSwitcher />
         </section>
 
-        <section className="mt-10 border-t-2 border-line pt-8">
+        <section>
           <h2 className="mb-4 text-xl">{t("theme.label")}</h2>
           <div className="flex flex-col gap-5">
             <ThemeSwitcher current={await getTheme()} />
@@ -47,7 +47,7 @@ export default async function SettingsPage() {
           </div>
         </section>
 
-        <section className="mt-10 border-t-2 border-line pt-8">
+        <section>
           <h2 className="mb-4 text-xl">{t("export.title")}</h2>
           <div>
             <p className="mb-5 text-soft">{t("export.text")}</p>
@@ -64,7 +64,7 @@ export default async function SettingsPage() {
           </div>
         </section>
 
-        <section className="mt-10 border-t-2 border-line pt-8">
+        <section>
           <h2 className="mb-4 text-xl">{t("settings.account")}</h2>
           <div>
             <p className="mb-5 font-bold break-words text-soft">{user.email}</p>
@@ -81,7 +81,7 @@ export default async function SettingsPage() {
           </div>
         </section>
 
-        <section className="mt-10 border-t-2 border-line pt-8">
+        <section>
           <h2 className="mb-4 text-xl">{t("settings.about")}</h2>
           <div className="flex gap-6 font-bold text-teal-dark underline underline-offset-4">
             <Link href="/privacy">{t("privacy.title")}</Link>

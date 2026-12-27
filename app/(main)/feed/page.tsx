@@ -126,7 +126,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
               </Button>
             </EmptyState>
           ) : (
-            <ul className="mt-5 flex flex-col gap-5">
+            <ul className="mt-5 grid grid-cols-1 gap-5 lg:tiles-112">
               {posts.slice(0, show).map((post) => (
                 <li key={post.id}>
                   <Post post={post} now={now} />

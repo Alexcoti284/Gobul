@@ -85,7 +85,7 @@ export function Bestiary({ entries, basePath, isMine }: BestiaryProps) {
   const isKnown = chosen && isSpeciesId(chosen);
 
   return (
-    <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-8">
+    <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-8 2xl:grid-cols-[minmax(0,1fr)_28rem]">
       <search className="flex flex-col gap-3 lg:col-span-2 xl:flex-row xl:items-center xl:gap-6">
         <div className="relative xl:flex-1">
           <Search
@@ -134,8 +134,10 @@ export function Bestiary({ entries, basePath, isMine }: BestiaryProps) {
       </search>
 
       <section aria-label={t("bestiary.box")}>
-        <div className="mb-6 card p-4 sm:flex sm:items-center sm:gap-5">
-          <p className="mb-2 font-extrabold sm:mb-0">{progress}</p>
+        <div className="mb-6 card p-4 sm:flex sm:items-center sm:gap-5 lg:max-xl:block">
+          <p className="mb-2 font-extrabold sm:mb-0 lg:max-xl:mb-2">
+            {progress}
+          </p>
           <Progress
             value={(caught.length / total) * 100}
             label={progress}
@@ -159,7 +161,7 @@ export function Bestiary({ entries, basePath, isMine }: BestiaryProps) {
             </Button>
           </EmptyState>
         ) : (
-          <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))]">
+          <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:tiles-28 2xl:tiles-36">
             {found.map((id) => (
               <Slot
                 key={id}

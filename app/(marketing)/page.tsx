@@ -40,9 +40,9 @@ export default async function LandingPage() {
           data-scene
           className="relative flex h-svh min-h-[36rem] flex-col bg-sky aside:min-h-80"
         >
-          <div className="relative mx-auto grid min-h-0 w-full max-w-[74rem] flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 px-4 pt-[calc(5rem+2.5svh)] lg:px-10 aside:grid-cols-[1.1fr_1fr] aside:gap-x-10">
+          <div className="relative mx-auto grid min-h-0 w-full max-w-page flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 px-4 pt-[calc(5rem+2.5svh)] lg:px-10 aside:grid-cols-[1.1fr_1fr] aside:gap-x-10">
             <div className="relative z-2">
-              <h1 className="w-fit text-[min(2.75rem,9vw)] leading-[1.04] sm:text-6xl aside:text-[min(5vw,10svh,5.5rem)]">
+              <h1 className="w-fit text-[min(2.75rem,9vw)] leading-[1.04] sm:text-6xl aside:text-[min(5vw,10svh,7.5rem)]">
                 {t.rich("title", {
                   line: (text) => (
                     <span className="block">
@@ -191,7 +191,7 @@ export default async function LandingPage() {
             <Jellyfish className="top-4 left-[62%]" />
             <Jellyfish className="top-16 left-[74%] w-9 [animation-delay:-1.4s]" />
           </Water>
-          <div className="mx-auto flex max-w-[74rem] flex-col gap-10 px-4 lg:px-10">
+          <div className="mx-auto flex max-w-page flex-col gap-10 px-4 lg:px-10">
             <Words title={t("streakTitle")} text={t("streakText")}>
               <Button size="lg" className="mt-7" asChild>
                 {user ? (
@@ -221,11 +221,13 @@ function Words({
   children?: ReactNode;
 }) {
   return (
-    <div data-words className="relative z-2 max-w-xl max-lg:pr-5">
-      <h2 className="text-4xl leading-[1.06] sm:text-5xl lg:text-6xl">
+    <div data-words className="relative z-2 max-w-xl max-lg:pr-5 2xl:max-w-3xl">
+      <h2 className="text-4xl leading-[1.06] sm:text-5xl lg:text-6xl 2xl:text-7xl">
         <Letters onScroll>{title}</Letters>
       </h2>
-      <p className="mt-4 text-lg text-pretty lg:mt-6 lg:text-xl">{text}</p>
+      <p className="mt-4 text-lg text-pretty lg:mt-6 lg:text-xl 2xl:text-2xl">
+        {text}
+      </p>
       {children}
     </div>
   );
@@ -252,7 +254,7 @@ function Stop({
   return (
     <section data-stop className={cn("relative", className)}>
       <Water>{water}</Water>
-      <div className="mx-auto grid max-w-[74rem] grid-cols-1 items-center gap-y-8 px-4 pb-14 lg:min-h-[62svh] lg:grid-cols-2 lg:gap-x-16 lg:px-10">
+      <div className="mx-auto grid max-w-page grid-cols-1 items-center gap-y-8 px-4 pb-14 lg:min-h-[62svh] lg:grid-cols-2 lg:gap-x-16 lg:px-10">
         <div
           data-art
           className={cn("@container relative z-2", !flip && "lg:order-last")}

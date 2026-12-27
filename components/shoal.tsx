@@ -14,7 +14,7 @@ export function Shoal({ species }: { species: SpeciesId[] }) {
   return (
     <span
       className={cn(
-        "flex aspect-video flex-wrap content-center items-center justify-center gap-x-[3%]",
+        "flex aspect-video flex-wrap content-center items-center justify-center gap-x-[3%] lg:aspect-2/1",
         some.length > 0 ? "bg-teal-2" : "bg-sea-1",
       )}
     >

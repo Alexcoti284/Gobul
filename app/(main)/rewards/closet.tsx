@@ -66,7 +66,7 @@ export function Closet({ look, belongings, feats }: ClosetProps) {
         {t("rewards.wardrobeText")}
       </p>
 
-      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] xl:gap-10">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] xl:gap-10 2xl:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
         <div className="lg:sticky lg:top-8">
           <ProfileHero
             isPreview
@@ -97,7 +97,7 @@ export function Closet({ look, belongings, feats }: ClosetProps) {
           </fieldset>
 
           {tab === "title" ? (
-            <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+            <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:tiles-72">
               <legend className="sr-only">{t("rewards.kinds.title")}</legend>
               <Choice
                 name={tab}
@@ -129,8 +129,8 @@ export function Closet({ look, belongings, feats }: ClosetProps) {
               className={cn(
                 "grid gap-3",
                 tab === "banner"
-                  ? "grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))]"
-                  : "grid-cols-3 sm:grid-cols-4 lg:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]",
+                  ? "grid-cols-2 sm:grid-cols-3 xl:tiles-48 2xl:tiles-60"
+                  : "grid-cols-3 sm:grid-cols-4 lg:tiles-34 2xl:tiles-40",
               )}
             >
               <legend className="sr-only">{t(`rewards.kinds.${tab}`)}</legend>

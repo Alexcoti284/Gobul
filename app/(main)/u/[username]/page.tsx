@@ -152,7 +152,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
               {t(onTrips ? "profile.noTrips" : "profile.noCatches")}
             </p>
           )}
-          <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:tiles-80">
             {trips.slice(0, show).map((trip) => (
               <li key={trip.id}>
                 <TripCard trip={trip} />

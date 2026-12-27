@@ -68,7 +68,7 @@ export function Measures({
   return (
     <span
       className={cn(
-        "flex flex-wrap gap-x-3 gap-y-1 text-sm *:min-w-20 *:flex-auto",
+        "flex flex-wrap gap-x-3 gap-y-1 text-sm *:min-w-23 *:flex-1",
         className,
       )}
     >

@@ -34,7 +34,7 @@ export default async function MainLayout({
         id="content"
         className="overflow-x-clip pt-6 pb-36 lg:pt-10 lg:pb-16 lg:pl-64"
       >
-        <div className="mx-auto max-w-7xl px-4 lg:px-10">{children}</div>
+        <div className="px-4 lg:px-10 2xl:px-12">{children}</div>
       </main>
       <BottomNav user={user} trip={trip} chests={waiting} />
     </>

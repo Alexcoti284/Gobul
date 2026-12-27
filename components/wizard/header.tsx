@@ -9,7 +9,7 @@ export function WizardHeader({ step, steps, onExit }: WizardHeaderProps) {
   const t = useTranslations("wizard");
 
   return (
-    <header className="mx-auto flex w-full max-w-5xl items-center gap-3 px-3 pt-4 lg:gap-6 lg:px-10 lg:pt-8">
+    <header className="mx-auto flex w-full max-w-page items-center gap-3 px-3 pt-4 lg:gap-6 lg:px-10 lg:pt-8">
       <Tide value={step / steps} />
       <button
         type="button"
