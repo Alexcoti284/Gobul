@@ -10,6 +10,7 @@ import { Character } from "@/components/character";
 import { ChestIcon } from "@/components/icons";
 import { ItemArt } from "@/components/item-art";
 import { Progress } from "@/components/ui/progress";
+import { Radio } from "@/components/ui/radio";
 import { useWardrobe } from "@/components/wardrobe";
 import { hats, isHat, skins, type Item } from "@/data/rewards";
 import { cn } from "@/lib/utils";
@@ -110,13 +111,11 @@ function Choice({ name, item, isOwned, isWorn, onChoose }: ChoiceProps) {
           : "pointer-events-none border-dashed border-edge bg-transparent",
       )}
     >
-      <input
-        type="radio"
+      <Radio
         name={name}
         checked={isWorn}
         disabled={!isOwned}
         onChange={onChoose}
-        className="sr-only"
       />
       <ItemArt
         item={item}

@@ -1,10 +1,9 @@
 import type { ComponentProps, ReactNode } from "react";
 
+import { Radio } from "@/components/ui/radio";
 import { cn } from "@/lib/utils";
 
-type OptionCardProps = Omit<ComponentProps<"input">, "type"> & {
-  children: ReactNode;
-};
+type OptionCardProps = ComponentProps<typeof Radio> & { children: ReactNode };
 
 // A big radio button. The whole card can be pressed.
 export function OptionCard({ children, className, ...props }: OptionCardProps) {
@@ -15,7 +14,7 @@ export function OptionCard({ children, className, ...props }: OptionCardProps) {
         className,
       )}
     >
-      <input type="radio" className="sr-only" {...props} />
+      <Radio {...props} />
       {children}
     </label>
   );
