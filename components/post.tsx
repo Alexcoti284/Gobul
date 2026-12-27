@@ -6,9 +6,11 @@ import type { Post as PostData } from "@/db/queries/feed";
 import { cn } from "@/lib/utils";
 
 import { Author } from "./author";
-import { CatchCard } from "./catch-card";
+import { Measures } from "./catch-card";
 import { LikeButton } from "./like-button";
 import { Duration } from "./measures";
+import { Shoal } from "./shoal";
+import { SpeciesArt } from "./species-art";
 import { SpotName } from "./spot-name";
 
 const MAX_CATCHES = 3;
@@ -24,7 +26,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
   const photos = catches.filter(({ photo }) => photo);
 
   return (
-    <article className="card overflow-hidden">
+    <article className="flex h-full card flex-col overflow-hidden">
       <div className="p-4 xl:px-5">
         <Author
           user={post.user}
@@ -32,6 +34,11 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
         />
       </div>
 
+      {photos.length === 0 && (
+        <Link href={href} tabIndex={-1} aria-hidden className="mb-4 block">
+          <Shoal species={catches.map(({ speciesId }) => speciesId)} />
+        </Link>
+      )}
       {photos.length > 0 && (
         <ul className="mb-4 flex snap-x snap-mandatory gap-1 overflow-x-auto">
           {photos.map((c) => (
@@ -47,7 +54,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
                     species: t(`species.${c.speciesId}`),
                   })}
                   loading="lazy"
-                  className="aspect-4/3 max-h-[60dvh] w-full bg-sea-1 object-cover sm:aspect-16/10"
+                  className="aspect-4/3 max-h-[60dvh] w-full bg-sea-1 object-cover sm:aspect-video"
                 />
               </Link>
             </li>
@@ -55,7 +62,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
         </ul>
       )}
 
-      <div className="px-4 pb-3 xl:px-5">
+      <div className="flex flex-1 flex-col px-4 pb-3 xl:px-5">
         {trip && (
           <Link
             href={href}
@@ -104,7 +111,23 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
           >
             {catches.slice(0, MAX_CATCHES).map((c) => (
               <li key={c.id}>
-                <CatchCard catch={{ ...c, photo: null }} inPost />
+                <Link
+                  href={`/catches/${c.id}`}
+                  className="flex items-center gap-3 py-2.5 hover:bg-mist"
+                >
+                  {photos.length > 0 && (
+                    <SpeciesArt
+                      id={c.speciesId}
+                      className="w-16 rounded-2xl bg-sea-1 px-1.5 py-3"
+                    />
+                  )}
+                  <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1">
+                    <span className="min-w-36 flex-1 font-display text-lg leading-snug font-semibold">
+                      {t(`species.${c.speciesId}`)}
+                    </span>
+                    <Measures catch={c} className="w-56 *:flex-1" />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -120,7 +143,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
           </Link>
         )}
 
-        <div className="mt-2 -ml-3 flex items-center gap-1">
+        <div className="mt-auto -ml-3 flex items-center gap-1 pt-2">
           <LikeButton
             target={{ type: post.type, id: post.id }}
             liked={post.liked}

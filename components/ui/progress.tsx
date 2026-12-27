@@ -14,7 +14,10 @@ export function Progress({ value, label, className }: ProgressProps) {
       className={cn("h-5 w-full overflow-hidden inked bg-card", className)}
     >
       <ProgressPrimitive.Indicator
-        className="size-full border-r-[2.5px] border-deep bg-teal transition-transform duration-700 ease-out"
+        className={cn(
+          "size-full border-deep bg-teal transition-transform duration-700 ease-out",
+          value < 100 && "border-r-[2.5px]",
+        )}
         style={{ transform: `translateX(-${100 - value}%)` }}
       />
     </ProgressPrimitive.Root>
