@@ -53,7 +53,7 @@ export function SpotDialog({
           action={(data) => saveSpotAction(spot?.id ?? null, data)}
           onSuccess={(id) => {
             setOpen(false);
-            says(t("spots.saved"), "rumbo:catch");
+            says(t("spots.saved"), "candil:catch");
             onSaved?.(id);
           }}
         >

@@ -28,6 +28,7 @@ import { WizardFooter } from "@/components/wizard/footer";
 import { WizardHeader } from "@/components/wizard/header";
 import { OptionCard } from "@/components/wizard/option-card";
 import type { LengthSource, SpeciesId } from "@/data/catalog";
+import type { Who } from "@/data/characters";
 import type { Result } from "@/lib/action";
 import type { ErrorCode } from "@/lib/errors";
 import { fromLocalInput, toLocalInput } from "@/lib/dates";
@@ -413,7 +414,7 @@ function Steps({
 
         {step === "where" && (
           <Screen
-            who="rumbo"
+            who="candil"
             title={t("catchWizard.whereTitle")}
             text={t("catchWizard.whereText")}
             answer={draft.spotId}
@@ -526,7 +527,7 @@ function Screen({
 }: {
   title: string;
   text?: string;
-  who?: "gobul" | "rumbo";
+  who?: Who;
   answer?: string;
   focusTitle?: boolean;
   children: ReactNode;

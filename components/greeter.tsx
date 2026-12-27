@@ -42,7 +42,7 @@ export function Greeter({ act, className, ...outfit }: GreeterProps) {
         setTouches(touches + 1);
         setTalking(true);
       }}
-      className={cn("relative block cursor-pointer", className)}
+      className={cn("relative block cursor-pointer outline-none", className)}
     >
       <Character
         take={touches}
@@ -54,7 +54,8 @@ export function Greeter({ act, className, ...outfit }: GreeterProps) {
       {isTalking && (
         <span
           key={`says-${touches}`}
-          className="pointer-events-none absolute top-full right-0 z-10 mt-2 w-max max-w-52 origin-top-right animate-pop inked rounded-tr-md bg-card px-3.5 py-2 text-left text-sm font-bold"
+          // Beside the head, where nothing of the page can end up on top.
+          className="pointer-events-none absolute right-[96%] bottom-[56%] z-20 w-max max-w-44 origin-bottom-right animate-pop inked rounded-br-md bg-card px-3.5 py-2 text-left text-sm font-bold lg:right-[104%] lg:max-w-xs"
         >
           {t(`${who}.${reaction}`)}
         </span>

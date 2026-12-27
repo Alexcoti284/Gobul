@@ -40,7 +40,7 @@ export function SpotsView({ spots, initialId }: SpotsViewProps) {
 
   return (
     <>
-      <PageHeader act="rumbo:idle" title={t("spots.title")}>
+      <PageHeader act="candil:idle" title={t("spots.title")}>
         <SpotDialog start={() => view.current} onSaved={select}>
           <Button variant="secondary">
             <Plus aria-hidden strokeWidth={3} />
