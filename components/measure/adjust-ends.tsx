@@ -96,7 +96,7 @@ export function AdjustEnds({
   return (
     <div
       ref={box}
-      className="relative mx-auto touch-none overflow-hidden rounded-2xl bg-line select-none"
+      className="relative mx-auto touch-none overflow-hidden rounded-2xl bg-line outline-2 outline-pen select-none"
       style={{
         aspectRatio: `${width} / ${height}`,
         width: `min(100%, ${(56 * width) / height}dvh)`,

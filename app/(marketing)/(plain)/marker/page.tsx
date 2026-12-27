@@ -30,7 +30,7 @@ export default async function MarkerPage() {
         </div>
       </div>
 
-      <div className="rounded-3xl bg-white p-4 print:p-0">
+      <div className="rounded-sheet border-2 border-pen bg-white p-4 print:border-0 print:p-0">
         <svg
           viewBox="-14 -14 128 140"
           role="img"

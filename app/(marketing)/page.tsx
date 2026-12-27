@@ -192,7 +192,15 @@ export default async function LandingPage() {
             <Jellyfish className="top-16 left-[74%] w-9 [animation-delay:-1.4s]" />
           </Water>
           <div className="mx-auto flex max-w-[74rem] flex-col gap-10 px-4 lg:px-10">
-            <Words title={t("streakTitle")} text={t("streakText")} />
+            <Words title={t("streakTitle")} text={t("streakText")}>
+              <Button size="lg" className="mt-7" asChild>
+                {user ? (
+                  <Link href="/feed">{t("enter")}</Link>
+                ) : (
+                  <Link href="/register">{t("signUp")}</Link>
+                )}
+              </Button>
+            </Words>
             <LastChest className="z-2 -mb-12 size-56 self-center lg:-mt-40 lg:-mb-16 lg:size-80 lg:self-end xl:mr-24" />
           </div>
           <Wave className="h-8 text-sand" />
@@ -203,13 +211,22 @@ export default async function LandingPage() {
   );
 }
 
-function Words({ title, text }: { title: string; text: string }) {
+function Words({
+  title,
+  text,
+  children,
+}: {
+  title: string;
+  text: string;
+  children?: ReactNode;
+}) {
   return (
     <div data-words className="relative z-2 max-w-xl max-lg:pr-5">
       <h2 className="text-4xl leading-[1.06] sm:text-5xl lg:text-6xl">
         <Letters onScroll>{title}</Letters>
       </h2>
       <p className="mt-4 text-lg text-pretty lg:mt-6 lg:text-xl">{text}</p>
+      {children}
     </div>
   );
 }

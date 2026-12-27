@@ -327,7 +327,7 @@ export function Picture({
     <div aria-hidden data-knot data-scene className={className}>
       <div className="origin-top animate-swing">
         <span className="mx-auto -mb-1 block size-5 rounded-full border-4 border-white" />
-        <div className="relative rounded-4xl border-8 border-white">
+        <div className="relative rounded-4xl border-8 border-white outline-[2.5px] outline-deep">
           {children}
         </div>
       </div>
