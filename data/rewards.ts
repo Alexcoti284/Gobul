@@ -73,7 +73,7 @@ const kit = {
   },
 } as const;
 
-export type Kind = keyof typeof kit;
+type Kind = keyof typeof kit;
 type OneOf<K extends Kind> = (typeof kit)[K]["free" | "chest"][number];
 export type Hat = OneOf<"hat">;
 export type Banner = OneOf<"banner">;
