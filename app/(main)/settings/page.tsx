@@ -28,7 +28,7 @@ export default async function SettingsPage() {
   return (
     <>
       <PageHeader act="cranc:idle" title={t("settings.title")} />
-      <div className="mt-8 max-w-xl gap-6 divide-y-2 divide-line *:py-8 *:first:pt-0 lg:max-w-none lg:columns-2 lg:divide-y-0 lg:*:mb-6 lg:*:card lg:*:break-inside-avoid lg:*:p-6 lg:*:first:pt-6 2xl:columns-3">
+      <div className="mt-8 max-w-xl gap-6 *:relative *:py-8 *:first:pt-0 max-lg:*:ruled-b max-lg:*:before:bg-line max-lg:*:last:before:hidden lg:max-w-none lg:columns-2 lg:*:mb-6 lg:*:card lg:*:break-inside-avoid lg:*:p-6 lg:*:first:pt-6 2xl:columns-3">
         <section>
           <h2 className="mb-4 text-xl">{t("settings.profile")}</h2>
           <ProfileForm user={user} belongings={await getBelongings(user.id)} />

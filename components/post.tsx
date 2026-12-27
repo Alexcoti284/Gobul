@@ -105,12 +105,12 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
         {catches.length > 0 ? (
           <ul
             className={cn(
-              "divide-y-2 divide-line border-y-2 border-line",
+              "ruled-t relative before:bg-line",
               (trip || post.spot) && "mt-3",
             )}
           >
             {catches.slice(0, MAX_CATCHES).map((c) => (
-              <li key={c.id}>
+              <li key={c.id} className="ruled-b relative before:bg-line">
                 <Link
                   href={`/catches/${c.id}`}
                   className="flex items-center gap-3 py-2.5 hover:bg-mist"

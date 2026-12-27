@@ -20,7 +20,7 @@ type CatchRowProps = {
 };
 
 const rowClass =
-  "flex min-h-14 w-full items-center justify-between gap-6 border-b-2 border-line px-4 py-3 text-left last:border-0";
+  "flex min-h-14 w-full items-center justify-between gap-6 px-4 py-3 text-left relative ruled-b before:bg-line last:before:hidden";
 
 export function CatchRow({
   catchId,

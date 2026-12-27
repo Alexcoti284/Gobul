@@ -169,7 +169,7 @@ function Row({
 }) {
   return (
     <div
-      className={`flex min-h-14 gap-x-6 gap-y-1 border-b-2 border-line px-4 py-3 last:border-0 ${wide ? "flex-col" : "items-center justify-between"}`}
+      className={`ruled-b relative flex min-h-14 gap-x-6 gap-y-1 px-4 py-3 before:bg-line last:before:hidden ${wide ? "flex-col" : "items-center justify-between"}`}
     >
       <dt className="shrink-0 font-bold text-soft">{label}</dt>
       <dd

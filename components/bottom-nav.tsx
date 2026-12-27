@@ -43,7 +43,7 @@ export function BottomNav({ user, trip, chests }: BottomNavProps) {
       {trip && <ActiveTripBar trip={trip} />}
       <nav
         aria-label={t("main")}
-        className="border-t-2 border-pen bg-card pb-[env(safe-area-inset-bottom)]"
+        className="ruled-t relative bg-card pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="mx-auto grid max-w-lg grid-cols-5">
           {before}
@@ -52,7 +52,7 @@ export function BottomNav({ user, trip, chests }: BottomNavProps) {
               href="/log"
               className="flex min-h-16 flex-col items-center justify-end gap-0.5 pb-2 text-xs font-extrabold text-ink"
             >
-              <span className="-mt-6 mb-1 flex size-14 raised items-center justify-center rounded-full bg-teal text-deep [--pen:--theme(--color-deep)]">
+              <span className="relative -mt-6 mb-1 flex size-14 raised items-center justify-center rounded-full bg-teal text-deep [--pen:--theme(--color-deep)]">
                 <Plus aria-hidden className="size-8" strokeWidth={3} />
               </span>
               {t("log")}
