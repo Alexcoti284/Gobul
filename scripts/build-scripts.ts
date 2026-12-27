@@ -3,7 +3,7 @@
 import { build } from "esbuild";
 
 await build({
-  entryPoints: ["scripts/migrate.ts", "scripts/seed.ts"],
+  entryPoints: ["scripts/migrate.ts", "scripts/seed.ts", "scripts/admin.ts"],
   outdir: ".next/standalone",
   outExtension: { ".js": ".mjs" },
   bundle: true,

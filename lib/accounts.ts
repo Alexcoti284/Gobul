@@ -113,6 +113,10 @@ async function confirm(userId: string, password: string, field: string) {
 export async function changePassword(userId: string, input: unknown) {
   const { current, password } = changePasswordSchema.parse(input);
   await confirm(userId, current, "current");
+  await setPassword(userId, password);
+}
+
+export async function setPassword(userId: string, password: string) {
   await db
     .update(users)
     .set({ passwordHash: await hashPassword(password) })
@@ -122,15 +126,20 @@ export async function changePassword(userId: string, input: unknown) {
 }
 
 export async function deleteAccount(userId: string, password: string) {
-  const user = await confirm(userId, password, "password");
+  await removeAccount(await confirm(userId, password, "password"));
+}
 
+export async function removeAccount(user: {
+  id: string;
+  avatar: string | null;
+}) {
   const photos = await db
     .select({ id: catches.photo })
     .from(catches)
-    .where(and(eq(catches.userId, userId), isNotNull(catches.photo)));
+    .where(and(eq(catches.userId, user.id), isNotNull(catches.photo)));
 
   // Everything else goes with the user through "on delete cascade".
-  await db.delete(users).where(eq(users.id, userId));
+  await db.delete(users).where(eq(users.id, user.id));
   await Promise.all(
     [user.avatar, ...photos.map(({ id }) => id)].map(deletePhoto),
   );
