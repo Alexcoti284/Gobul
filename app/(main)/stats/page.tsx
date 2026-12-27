@@ -45,7 +45,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
       <>
         {header}
         <EmptyState
-          act="pua:empty"
+          act="candil:empty"
           title={t("stats.emptyTitle")}
           text={t("stats.emptyText")}
         >

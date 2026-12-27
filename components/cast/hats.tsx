@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import type { Hat } from "@/data/rewards";
 
+import { Oval } from "../ink/parts";
+
 // All of them rest on the head of Gobul, whose top is at 128 109.
 export const hats: Record<Hat, ReactNode> = {
   felt: (
@@ -39,7 +41,7 @@ export const hats: Record<Hat, ReactNode> = {
         d="M76 82H180Q188 82 188 90V98Q188 106 180 106H76Q68 106 68 98V90Q68 82 76 82Z"
       />
       <path d="M98 84V104M128 84V104M158 84V104" strokeWidth="6" />
-      <circle className="fill-white" cx="128" cy="26" r="14" />
+      <Oval className="fill-white" at={[128, 26]} r={14} />
     </>
   ),
   captain: (
@@ -85,8 +87,8 @@ export const hats: Record<Hat, ReactNode> = {
       <path d="M93 66C112 72 144 72 163 66" strokeWidth="6" />
       <g strokeWidth="5">
         <path d="M112 78V84M144 78V84" />
-        <circle className="fill-coral" cx="112" cy="72" r="7" />
-        <circle className="fill-sun" cx="144" cy="72" r="7" />
+        <Oval className="fill-coral" at={[112, 72]} r={7} />
+        <Oval className="fill-sun" at={[144, 72]} r={7} />
       </g>
     </>
   ),
@@ -106,7 +108,7 @@ export const hats: Record<Hat, ReactNode> = {
   buoy: (
     <>
       <path className="dark:stroke-ink" d="M128 44V20" />
-      <circle className="fill-sun" cx="128" cy="14" r="8" />
+      <Oval className="fill-sun" at={[128, 14]} r={8} />
       <path
         className="fill-coral"
         d="M72 103C68 64 94 42 128 42C162 42 188 64 184 103C150 111 106 111 72 103Z"
@@ -144,10 +146,10 @@ export const hats: Record<Hat, ReactNode> = {
         d="M80 102L72 54L100 76L128 42L156 76L184 54L176 102C146 109 110 109 80 102Z"
       />
       <g strokeWidth="6">
-        <circle className="fill-white" cx="72" cy="50" r="7" />
-        <circle className="fill-white" cx="128" cy="38" r="7" />
-        <circle className="fill-white" cx="184" cy="50" r="7" />
-        <circle className="fill-coral" cx="128" cy="88" r="7" />
+        <Oval className="fill-white" at={[72, 50]} r={7} />
+        <Oval className="fill-white" at={[128, 38]} r={7} />
+        <Oval className="fill-white" at={[184, 50]} r={7} />
+        <Oval className="fill-coral" at={[128, 88]} r={7} />
       </g>
       <path d="M100 87h.01M156 87h.01" strokeWidth="11" />
     </>

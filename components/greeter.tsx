@@ -45,7 +45,7 @@ export function Greeter({ act, className, ...outfit }: GreeterProps) {
       className={cn("relative block cursor-pointer", className)}
     >
       <Character
-        key={touches}
+        take={touches}
         act={touches ? `${who}:${reaction}` : act}
         then={act}
         className="size-full"

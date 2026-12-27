@@ -60,7 +60,7 @@ export default async function RankingPage({
 
       {rows.length === 0 && (
         <EmptyState
-          act="pua:empty"
+          act="candil:empty"
           title={t("emptyTitle")}
           text={t("emptyText")}
         />

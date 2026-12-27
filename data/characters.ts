@@ -1,6 +1,6 @@
-// Who appears in the app: the catfish of the logo, a gull, a crab, a sea urchin
+// Who appears in the app: the catfish of the logo, a gull, a crab, an anglerfish
 // and a seahorse. See components/cast.
-export type Who = "gobul" | "gavina" | "cranc" | "pua" | "rumbo";
+export type Who = "gobul" | "gavina" | "cranc" | "candil" | "rumbo";
 
 // What all of them do, each in its own way.
 export type State =

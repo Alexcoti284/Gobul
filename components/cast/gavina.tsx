@@ -1,5 +1,6 @@
-import type { Move, Moves } from "./move";
-import { Limb, Looks, Part } from "./parts";
+import type { Move } from "../ink/move";
+import { Limb, Looks, Oval, Part } from "../ink/parts";
+import type { Moves } from "./moves";
 
 const grey = "#a9bfcb";
 
@@ -30,20 +31,20 @@ export function Gavina() {
           <Limb d="M146 214V230" colour="stroke-sun" width={5} />
           <path className="fill-sun" d="M134 240C136 226 152 224 162 240Z" />
         </Part>
-        <Part name="tail" at={[80, 196]}>
+        <Part name="tail" at={[80, 196]} loose={1}>
           <path
             fill="#5d7888"
             d="M74 184L34 200C30 206 38 214 46 212L82 208Z"
           />
         </Part>
-        <Part name="wing-left" at={[80, 132]}>
+        <Part name="wing-left" at={[80, 132]} loose={1}>
           <g transform="translate(80 132) rotate(-8)">{wing}</g>
         </Part>
         <Looks
           of="wing"
           usual="folded"
           spread={
-            <Part name="wing-right" at={[178, 134]}>
+            <Part name="wing-right" at={[178, 134]} loose={1}>
               <g transform="translate(178 134) scale(-1 1) rotate(-8)">
                 {wing}
               </g>
@@ -51,7 +52,7 @@ export function Gavina() {
           }
         />
 
-        <Part name="crest" at={[130, 42]}>
+        <Part name="crest" at={[130, 42]} loose={1}>
           <path
             className="fill-white"
             d="M126 40C112 32 106 20 108 6C120 10 128 18 132 28C134 14 142 4 154 0C158 14 154 28 146 38Z"
@@ -72,7 +73,7 @@ export function Gavina() {
           colour="stroke-coral"
           width={9}
         />
-        <Part name="bag" at={[83, 180]}>
+        <Part name="bag" at={[83, 180]} loose={0.7}>
           <Part name="mail" at={[83, 176]}>
             <path className="fill-white" d="M62 162L98 154L112 166V178H62Z" />
           </Part>
@@ -83,7 +84,7 @@ export function Gavina() {
           <path d="M52 174L83 196L114 174" />
         </Part>
 
-        <Part name="face">
+        <Part name="face" at={[138, 90]}>
           <Part name="jaw" at={[156, 100]}>
             <path
               className="fill-sun"
@@ -108,14 +109,16 @@ export function Gavina() {
             open={
               <>
                 <g className="fill-deep" stroke="none">
-                  <ellipse cx="122" cy="74" rx="10" ry="15" />
-                  <ellipse cx="154" cy="71" rx="10" ry="15" />
+                  <Oval at={[122, 74]} r={10} ry={15} />
+                  <Oval at={[154, 71]} r={10} ry={15} />
                 </g>
-                <path
-                  className="stroke-white"
-                  d="M126 68h.01M158 65h.01"
-                  strokeWidth="9"
-                />
+                <Part name="shine" at={[138, 70]} gaze={4}>
+                  <path
+                    className="stroke-white"
+                    d="M126 68h.01M158 65h.01"
+                    strokeWidth="9"
+                  />
+                </Part>
               </>
             }
             shut={<path d="M112 76Q122 83 132 76M145 73Q154 80 163 73" />}
@@ -158,7 +161,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
     seconds: 3.6,
     still: 0,
     parts: {
-      all: "0.1, 0.25 sy0.95 out, 0.45 y-10 sy1.03 out, 0.65 in, 0.76 sy0.95 out, 0.95, 2.7, 2.82 sy0.96 out, 3 y-7 sy1.02 out, 3.18 in, 3.28 sy0.97 out, 3.45",
+      all: "0.1, 0.25 q0.95 out, 0.45 y-10 q1.03 out, 0.65 in, 0.76 q0.95 out, 0.95, 2.7, 2.82 q0.96 out, 3 y-7 q1.02 out, 3.18 in, 3.28 q0.97 out, 3.45",
       face: "1.1, 1.25 x-13 out, 1.85 x-13, 2 x4 y-3 out, 2.6 x4 y-3, 2.75",
       crest:
         "0.25, 0.45 r-8, 0.65 r8, 0.85 r-4, 1.05, 2.85, 3 r-6, 3.2 r6, 3.4",
@@ -172,7 +175,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
     seconds: 2.2,
     still: 0.4,
     parts: {
-      all: "0, 0.14 sy0.92 out, 0.38 y-20 sy1.04 out, 0.6 in, 0.72 sy0.92 out, 0.9",
+      all: "0, 0.14 q0.92 out, 0.38 y-20 q1.04 out, 0.6 in, 0.72 q0.92 out, 0.9",
       "wing-left":
         "0.05, 0.25 r28 out, 0.47 r-24, 0.7 r28, 0.92 r-24, 1.14 r28, 1.36 r-24, 1.7",
       jaw: "0.15, 0.3 r11 out, 0.45, 0.6 r11 out, 0.8, 0.95 r11 out, 1.25",
@@ -185,7 +188,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
     seconds: 1.8,
     still: 0.5,
     parts: {
-      all: "0, 0.15 sy0.9 out, 0.5 y-38 sy1.05 out, 0.85 in, 0.97 sy0.9 out, 1.15 sy1.02, 1.3",
+      all: "0, 0.15 q0.9 out, 0.5 y-38 q1.05 out, 0.85 in, 0.97 q0.9 out, 1.15 q1.02, 1.3",
       "wing-left":
         "0.1, 0.25 r24 out, 0.4 r-36, 0.55 r24, 0.7 r-36, 0.9 r-10, 1.1",
       "wing-right":
@@ -203,7 +206,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
     seconds: 3.6,
     still: 1.75,
     parts: {
-      all: "0, 0.12 sy0.92 out, 0.36 y-20 out, 0.6 in, 0.7 sy0.9 out, 1 y-38 out, 1.3 in, 1.42 sy0.87 out, 1.8 y-60 sy1.05 out, 2.18 in, 2.3 sy0.87 out, 2.5 sy1.03, 2.7",
+      all: "0, 0.12 q0.92 out, 0.36 y-20 out, 0.6 in, 0.7 q0.9 out, 1 y-38 out, 1.3 in, 1.42 q0.87 out, 1.8 y-60 q1.05 out, 2.18 in, 2.3 q0.87 out, 2.5 q1.03, 2.7",
       "wing-left":
         "0.08, 0.2 r24 out, 0.36 r-34, 0.52 r24, 0.68 r-34, 0.84 r24, 1 r-34, 1.16 r24, 1.3 r-34, 1.5 r26, 1.65 r-38, 1.8 r26, 1.95 r-38, 2.1 r26, 2.3 r-20, 2.6",
       "wing-right":
@@ -249,7 +252,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
       face: "0.25, 0.45 x-15 y8 out, 1.6 x-15 y8, 1.85 out",
       "wing-left":
         "0.2, 0.5 r-46 out, 1.5 r-46, 1.9, 2.5, 2.7 r28 out, 2.92 r-24, 3.14 r28, 3.36 r-24, 3.6",
-      all: "2.3, 2.44 sy0.92 out, 2.68 y-20 sy1.04 out, 2.9 in, 3.02 sy0.92 out, 3.2",
+      all: "2.3, 2.44 q0.92 out, 2.68 y-20 q1.04 out, 2.9 in, 3.02 q0.92 out, 3.2",
       jaw: "2.45, 2.6 r11 out, 2.8, 2.95 r11 out, 3.3",
       crest: "2.4, 2.65 r-9, 2.9 r9, 3.1 r-5, 3.3",
     },
@@ -263,7 +266,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
     loops: true,
     still: 0.5,
     parts: {
-      all: "0.1, 0.25 y3 sy0.9 out, 0.9 y3 sy0.9, 1 r-5, 1.1 r5, 1.2 r-5, 1.3 r5, 1.4 r-4, 1.5 r3, 1.65, 2, 2.15 y-7 out, 2.3 in, 2.45 y-7 out, 2.6 in, 2.75 y-7 out, 2.9 in",
+      all: "0.1, 0.25 y3 q0.9 out, 0.9 y3 q0.9, 1 r-5, 1.1 r5, 1.2 r-5, 1.3 r5, 1.4 r-4, 1.5 r3, 1.65, 2, 2.15 y-7 out, 2.3 in, 2.45 y-7 out, 2.6 in, 2.75 y-7 out, 2.9 in",
       "wing-left":
         "0.1, 0.28 r-44 out, 0.95 r-44, 1.1 r-20, 1.25 r-40, 1.4 r-20, 1.65",
       face: "0.1, 0.25 y6 out, 0.95 y6, 1.1",
@@ -280,7 +283,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
     seconds: 2.2,
     still: 0.9,
     parts: {
-      all: "0, 0.14 sy0.92 out, 0.4 y-14 sy1.04 out, 0.62 in, 0.74 sy0.94 out, 0.95",
+      all: "0, 0.14 q0.92 out, 0.4 y-14 q1.04 out, 0.62 in, 0.74 q0.94 out, 0.95",
       heart:
         "0.2 s0.2 o0, 0.25 s0.3 o1, 0.55 s1.1 o1 back, 0.8 s0.95 o1, 1.05 s1.1 o1, 1.3 s0.95 o1, 1.5 s1.05 o1, 1.9 y-26 s0.9 o0",
       face: "0.3, 0.5 x3 y-5 out, 1.6 x3 y-5, 1.9",
@@ -300,7 +303,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
         "0.1, 0.4 r-30 out, 0.7 r22 out, 1, 1.15 r28 out, 1.35 r-16, 1.55 r24, 1.8",
       face: "0.15, 0.3 x-12 y6 out, 0.42 x-12 y6, 0.65 x-12 y-5 out, 0.95 x-12 y-5, 1.3 x5 y-8, 1.6 x5 y-8, 1.9",
       bag: "0.2, 0.35 y4 r-5, 0.5 y-5 r4, 0.75",
-      all: "0.85, 0.98 sy0.93 out, 1.2 y-16 sy1.03 out, 1.42 in, 1.54 sy0.94 out, 1.75",
+      all: "0.85, 0.98 q0.93 out, 1.2 y-16 q1.03 out, 1.42 in, 1.54 q0.94 out, 1.75",
       jaw: "1, 1.15 r11 out, 1.4, 1.55 r11 out, 1.8",
     },
     looks: { eyes: "1 happy, 1.75 open" },
@@ -311,7 +314,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
     still: 0.35,
     parts: {
       paper: "0 o1, 1.6 o1, 1.62 o0",
-      all: "0, 0.15 y-3, 0.3 y3, 0.45 sy0.86 out, 0.75 x10 y-60 r6, 1.35 x120 y-330 r14 in, 1.7 x-30 y-330, 2.3 y-10 out, 2.45 in, 2.58 sy0.92 out, 2.8",
+      all: "0, 0.15 y-3, 0.3 y3, 0.45 q0.86 out, 0.75 x10 y-60 r6, 1.35 x120 y-330 r14 in, 1.7 x-30 y-330, 2.3 y-10 out, 2.45 in, 2.58 q0.92 out, 2.8",
       "wing-left":
         "0.35, 0.5 r26 out, 0.65 r-40, 0.8 r26, 0.95 r-40, 1.1 r26, 1.25 r-40, 1.4 r26, 1.7 r-40, 1.85 r26, 2 r-40, 2.15 r26, 2.35 r-30, 2.6",
       "wing-right":
@@ -330,7 +333,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
         face: "0.1, 0.3 x-15 y8 out, 1.9 x-15 y8, 2.15 out",
         mail: "0.35, 0.55 y-9 out, 0.75, 0.95 y-9 out, 1.15, 1.35 y-9 out, 1.55",
         bag: "0.35, 0.5 r-3, 0.75 r3, 0.95 r-3, 1.15 r3, 1.35 r-3, 1.6",
-        all: "2.1, 2.22 sy0.95 out, 2.4 y-9 out, 2.58 in, 2.68 sy0.96 out, 2.85",
+        all: "2.1, 2.22 q0.95 out, 2.4 y-9 out, 2.58 in, 2.68 q0.96 out, 2.85",
       },
       looks: { eyes: "2.15 happy, 2.8 open" },
     },
@@ -339,7 +342,7 @@ export const gavina: Moves & Record<"love" | "mail" | "take", Move> = {
       seconds: 2.6,
       still: 0,
       parts: {
-        all: "0.1, 0.6 sy1.05 out, 1.3 sy1.05, 1.42 r-4, 1.52 r4, 1.62 r-4, 1.72 r4, 1.85",
+        all: "0.1, 0.6 q1.05 out, 1.3 q1.05, 1.42 r-4, 1.52 r4, 1.62 r-4, 1.72 r4, 1.85",
         "wing-left":
           "0.1, 0.6 r-24 out, 1.3 r-24, 1.45 r6, 1.6 r-24, 1.75 r6, 1.95",
         "wing-right":

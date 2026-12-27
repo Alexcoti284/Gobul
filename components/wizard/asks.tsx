@@ -14,7 +14,7 @@ export function Asks({ who = "gobul", answer, children }: AsksProps) {
   return (
     <div className="flex items-end gap-4 sm:gap-6">
       <Character
-        key={answer}
+        take={answer}
         act={answer ? `${who}:catch` : `${who}:idle`}
         className="-ml-1 size-28 sm:size-36"
       />
