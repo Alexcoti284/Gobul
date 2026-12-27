@@ -49,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return {
     metadataBase: new URL(appUrl),
-    title: { default: siteName, template: `%s · ${siteName}` },
+    title: { default: t("title"), template: `%s · ${siteName}` },
     description: t("description"),
     applicationName: siteName,
     manifest: `/manifest/${locale}`,
