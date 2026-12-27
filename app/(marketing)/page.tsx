@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { Character } from "@/components/character";
 import { Dive, Host, LastChest } from "@/components/landing/dive";
 import {
   Bubbles,
@@ -190,6 +191,13 @@ export default async function LandingPage() {
             />
             <Jellyfish className="top-4 left-[62%]" />
             <Jellyfish className="top-16 left-[74%] w-9 [animation-delay:-1.4s]" />
+            {/* The only light down here is his. */}
+            <div
+              data-theme="dark"
+              className="absolute top-2 left-[6%] size-32 lg:left-[9%] lg:size-40"
+            >
+              <Character act="candil:idle" className="size-full" />
+            </div>
           </Water>
           <div className="mx-auto flex max-w-page flex-col gap-10 px-4 lg:px-10">
             <Words title={t("streakTitle")} text={t("streakText")}>
