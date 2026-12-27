@@ -126,15 +126,12 @@ test("follows the theme of the device until one is chosen", async ({
   const light = "rgb(234, 241, 243)";
   const dark = "rgb(13, 28, 39)";
   const body = page.locator("body");
-  const toggle = page.getByRole("button", {
-    name: "Cambiar entre claro y oscuro",
-  });
 
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(body).toHaveCSS("background-color", dark);
 
-  await toggle.click();
+  await page.getByRole("button", { name: "Modo claro" }).click();
   await expect(body).toHaveCSS("background-color", light);
   // Waits for the server to have it: the button changes the page before.
   await expect
@@ -143,6 +140,6 @@ test("follows the theme of the device until one is chosen", async ({
   await page.goto("/login");
   await expect(body).toHaveCSS("background-color", light);
 
-  await toggle.click();
+  await page.getByRole("button", { name: "Modo oscuro" }).click();
   await expect(body).toHaveCSS("background-color", dark);
 });
