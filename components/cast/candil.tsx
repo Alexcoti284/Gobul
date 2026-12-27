@@ -1,6 +1,33 @@
+import type { Hat, SkinOf } from "@/data/rewards";
+
 import { beat, mirror } from "../ink/move";
 import { Looks, Oval, Part, Shape } from "../ink/parts";
+import { HatOn } from "./hats";
 import type { Moves } from "./moves";
+
+const skins: Record<
+  SkinOf<"candil">,
+  { back: string; shine: string; belly: string; fins: string }
+> = {
+  candil: {
+    back: "#36abae",
+    shine: "#7ccfcb",
+    belly: "#d3eeea",
+    fins: "#21797f",
+  },
+  abyss: {
+    back: "#63669c",
+    shine: "#9598c6",
+    belly: "#d5d6ec",
+    fins: "#424573",
+  },
+  anglersand: {
+    back: "#bd9365",
+    shine: "#dfc09a",
+    belly: "#f5e8d4",
+    fins: "#8c6844",
+  },
+};
 
 // The lip goes from cheek to cheek, and the jaw is what is under it.
 const lips = {
@@ -18,16 +45,23 @@ const teeth = {
 };
 
 /** The anglerfish: afraid of the dark, so he takes a lamp everywhere. */
-export function Candil() {
+export function Candil({
+  hat,
+  skin = "candil",
+}: {
+  hat?: Hat;
+  skin?: SkinOf<"candil">;
+}) {
+  const { back, shine, belly, fins } = skins[skin];
   return (
     <Part name="all" at={[128, 238]}>
       <path
-        className="fill-teal"
+        fill={back}
         d="M128 74C82 74 44 106 40 150C38 176 46 204 62 220C80 233 104 238 128 238C152 238 176 233 194 220C210 204 218 176 216 150C212 106 174 74 128 74Z"
       />
       <path
         stroke="none"
-        fill="#7ccfcb"
+        fill={shine}
         d="M56 128C64 106 86 92 110 88C92 96 76 108 68 126C64 134 53 136 56 128Z"
       />
       <path
@@ -38,7 +72,7 @@ export function Candil() {
       <Shape
         of="mouth"
         stroke="none"
-        fill="#d3eeea"
+        fill={belly}
         keys={{
           shy: lips.shy + under,
           smile: lips.smile + under,
@@ -56,7 +90,7 @@ export function Candil() {
             <>
               <Eyeballs />
               <path
-                className="fill-teal"
+                fill={back}
                 d="M69 121A25 25 0 0 1 107 102ZM149 102A25 25 0 0 1 187 121Z"
               />
             </>
@@ -77,6 +111,7 @@ export function Candil() {
           }}
         />
       </Part>
+      <HatOn hat={hat} at={[122, 86]} size={0.92} tilt={-5} />
       <Part name="lamp" at={[218, 28]} hangs="stalk" loose={1}>
         <Looks
           of="light"
@@ -103,14 +138,14 @@ export function Candil() {
 
       <Part name="fin-left" at={[58, 188]} loose={0.6}>
         <path
-          className="fill-teal-edge"
+          fill={fins}
           d="M62 172C44 160 18 166 10 186C16 204 42 210 62 202C69 193 69 181 62 172Z"
         />
         <path d="M26 187L42 186" strokeWidth="6" />
       </Part>
       <Part name="fin-right" at={[198, 188]} loose={0.6}>
         <path
-          className="fill-teal-edge"
+          fill={fins}
           d="M194 172C212 160 238 166 246 186C240 204 214 210 194 202C187 193 187 181 194 172Z"
         />
         <path d="M230 187L214 186" strokeWidth="6" />

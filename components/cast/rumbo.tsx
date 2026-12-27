@@ -1,7 +1,34 @@
+import type { Hat, SkinOf } from "@/data/rewards";
+
 import { beat } from "../ink/move";
 import { Looks, Oval, Part, Shape } from "../ink/parts";
 import { sides, through } from "../ink/path";
+import { HatOn } from "./hats";
 import type { Moves } from "./moves";
+
+const skins: Record<
+  SkinOf<"rumbo">,
+  { skin: string; belly: string; fins: string; cheek: string }
+> = {
+  rumbo: {
+    skin: "#eebc56",
+    belly: "#f8dd9e",
+    fins: "#e67a5e",
+    cheek: "#f0a18b",
+  },
+  coralred: {
+    skin: "#e67a5e",
+    belly: "#f8c9b6",
+    fins: "#eebc56",
+    cheek: "#f8c9b6",
+  },
+  posidonia: {
+    skin: "#8fae63",
+    belly: "#d8e5b4",
+    fins: "#36abae",
+    cheek: "#d8e5b4",
+  },
+};
 
 type Spine = Parameters<typeof sides>[0];
 
@@ -114,13 +141,20 @@ const note = (
 );
 
 /** The seahorse with a conch: he plays it for every arrival and every catch. */
-export function Rumbo() {
+export function Rumbo({
+  hat,
+  skin: name = "rumbo",
+}: {
+  hat?: Hat;
+  skin?: SkinOf<"rumbo">;
+}) {
+  const { skin, belly: front, fins, cheek } = skins[name];
   return (
     <>
       <Part name="all" at={[150, 250]}>
         <Part name="back-fin" at={[166, 134]} loose={0.6}>
           <path
-            className="fill-coral"
+            fill={fins}
             d="M166 116C202 106 220 136 206 168C190 168 174 160 162 146Z"
           />
           <path d="M182 126L204 128M176 144L206 150" strokeWidth="6" />
@@ -147,14 +181,14 @@ export function Rumbo() {
           </g>
         </Part>
 
-        <Shape of="tail" keys={body} className="fill-sun" />
-        <Shape of="tail" keys={belly} fill="#f8dd9e" stroke="none" />
+        <Shape of="tail" keys={body} fill={skin} />
+        <Shape of="tail" keys={belly} fill={front} stroke="none" />
         <Shape of="tail" keys={rings} strokeWidth="6" />
         <Shape of="tail" keys={body} />
 
         <Part name="head" at={[152, 102]} loose={0.25}>
           <path
-            className="fill-sun"
+            fill={skin}
             d="M120 27L119 10Q132 8 139 19L148 1Q162 4 165 21L181 12Q190 24 183 40C187 46 188 54 188 62C190 90 174 108 148 110C134 112 120 108 110 98L64 98C54 104 42 96 44 80C46 64 62 62 68 70L102 62C101 47 108 35 120 27Z"
           />
           <Looks
@@ -166,13 +200,7 @@ export function Rumbo() {
               />
             }
             blow={
-              <Oval
-                at={[108, 84]}
-                r={12}
-                ry={10}
-                fill="#f0a18b"
-                stroke="none"
-              />
+              <Oval at={[108, 84]} r={12} ry={10} fill={cheek} stroke="none" />
             }
             worried={
               <path
@@ -209,11 +237,12 @@ export function Rumbo() {
               strokeWidth="7"
             />
           </Part>
+          <HatOn hat={hat} at={[150, 34]} size={0.72} tilt={6} />
         </Part>
         <Part name="fin" at={[148, 134]} loose={0.6}>
           <g transform="translate(144 132)">
             <path
-              className="fill-coral"
+              fill={fins}
               d="M6 -8C-14 -18 -38 -10 -48 12C-28 22 -4 20 8 6Z"
             />
             <path d="M-34 6L-18 4" strokeWidth="6" />

@@ -1,12 +1,40 @@
+import type { Hat, SkinOf } from "@/data/rewards";
+
 import type { Move } from "../ink/move";
 import { Limb, Looks, Oval, Part } from "../ink/parts";
+import { HatOn } from "./hats";
 import type { Moves } from "./moves";
 
-const grey = "#a9bfcb";
+const skins: Record<
+  SkinOf<"gavina">,
+  { body: string; shade: string; wings: string; tail: string; beak: string }
+> = {
+  gavina: {
+    body: "#ffffff",
+    shade: "#dfebf1",
+    wings: "#a9bfcb",
+    tail: "#5d7888",
+    beak: "#eebc56",
+  },
+  hooded: {
+    body: "#ffffff",
+    shade: "#dfebf1",
+    wings: "#bccfd8",
+    tail: "#3e5563",
+    beak: "#cf5b45",
+  },
+  young: {
+    body: "#f1e6d6",
+    shade: "#dccbb4",
+    wings: "#b0927a",
+    tail: "#6f5748",
+    beak: "#6d5a53",
+  },
+};
 
-const wing = (
+const wing = (fill: string) => (
   <path
-    fill={grey}
+    fill={fill}
     d="M0 0C-26 -8 -48 -30 -56 -64C-44 -62 -36 -58 -30 -52C-30 -60 -28 -66 -24 -72C-14 -66 -8 -58 -6 -48C-2 -54 2 -58 8 -60C20 -40 22 -14 18 6Z"
   />
 );
@@ -19,26 +47,30 @@ const letter = (
 );
 
 /** The gull who takes the post: she never stops and celebrates everything. */
-export function Gavina() {
+export function Gavina({
+  hat,
+  skin = "gavina",
+}: {
+  hat?: Hat;
+  skin?: SkinOf<"gavina">;
+}) {
+  const { body, shade, wings, tail, beak } = skins[skin];
   return (
     <>
       <Part name="all" at={[128, 238]}>
         <Part name="foot-left" at={[110, 214]}>
-          <Limb d="M110 214V230" colour="stroke-sun" width={5} />
-          <path className="fill-sun" d="M94 240C96 226 112 224 122 240Z" />
+          <Limb d="M110 214V230" colour={beak} width={5} />
+          <path fill={beak} d="M94 240C96 226 112 224 122 240Z" />
         </Part>
         <Part name="foot-right" at={[146, 214]}>
-          <Limb d="M146 214V230" colour="stroke-sun" width={5} />
-          <path className="fill-sun" d="M134 240C136 226 152 224 162 240Z" />
+          <Limb d="M146 214V230" colour={beak} width={5} />
+          <path fill={beak} d="M134 240C136 226 152 224 162 240Z" />
         </Part>
         <Part name="tail" at={[80, 196]} loose={1}>
-          <path
-            fill="#5d7888"
-            d="M74 184L34 200C30 206 38 214 46 212L82 208Z"
-          />
+          <path fill={tail} d="M74 184L34 200C30 206 38 214 46 212L82 208Z" />
         </Part>
         <Part name="wing-left" at={[80, 132]} loose={1}>
-          <g transform="translate(80 132) rotate(-8)">{wing}</g>
+          <g transform="translate(80 132) rotate(-8)">{wing(wings)}</g>
         </Part>
         <Looks
           of="wing"
@@ -46,33 +78,52 @@ export function Gavina() {
           spread={
             <Part name="wing-right" at={[178, 134]} loose={1}>
               <g transform="translate(178 134) scale(-1 1) rotate(-8)">
-                {wing}
+                {wing(wings)}
               </g>
             </Part>
           }
         />
 
         <Part name="crest" at={[130, 42]} loose={1}>
-          <path
-            className="fill-white"
-            d="M126 40C112 32 106 20 108 6C120 10 128 18 132 28C134 14 142 4 154 0C158 14 154 28 146 38Z"
-          />
+          {(!hat || hat === "none") && (
+            <path
+              fill={skin === "hooded" ? "#6b4a40" : body}
+              d="M126 40C112 32 106 20 108 6C120 10 128 18 132 28C134 14 142 4 154 0C158 14 154 28 146 38Z"
+            />
+          )}
         </Part>
         <path
-          className="fill-white"
+          fill={body}
           d="M78 92C78 56 102 36 132 36C162 36 182 56 182 92C182 112 192 130 192 160C192 200 166 220 128 220C90 220 64 200 64 160C64 130 78 112 78 92Z"
         />
         <path
           stroke="none"
-          fill="#dfebf1"
+          fill={shade}
           d="M70 168C74 196 98 212 128 212C156 212 176 202 184 180C186 206 160 216 128 216C92 216 68 198 70 168Z"
         />
+        {skin === "hooded" && (
+          <>
+            <path
+              stroke="none"
+              fill="#6b4a40"
+              d="M82 92C82 58 104 40 132 40C160 40 178 58 178 92C178 104 172 112 164 116C140 124 112 122 94 112C86 106 82 100 82 92Z"
+            />
+            <path
+              className="fill-white"
+              stroke="none"
+              d="M122 55C133 55 137 66 136 76C135 88 129 94 122 94S109 88 108 76S111 55 122 55ZM154 52C165 52 169 63 168 73C167 85 161 91 154 91S141 85 140 73S143 52 154 52Z"
+            />
+          </>
+        )}
+        {skin === "young" && (
+          <path
+            stroke={wings}
+            strokeWidth="7"
+            d="M96 62h.01M112 52h.01M94 84h.01M88 108h.01M106 112h.01M170 122h.01M178 142h.01M170 160h.01M158 180h.01M176 178h.01M140 196h.01M122 202h.01"
+          />
+        )}
 
-        <Limb
-          d="M180 122C150 128 112 146 86 176"
-          colour="stroke-coral"
-          width={9}
-        />
+        <Limb d="M180 122C150 128 112 146 86 176" colour="#e67a5e" width={9} />
         <Part name="bag" at={[83, 180]} loose={0.7}>
           <Part name="mail" at={[83, 176]}>
             <path className="fill-white" d="M62 162L98 154L112 166V178H62Z" />
@@ -87,7 +138,7 @@ export function Gavina() {
         <Part name="face" at={[138, 90]}>
           <Part name="jaw" at={[156, 100]}>
             <path
-              className="fill-sun"
+              fill={beak}
               d="M158 98C176 109 194 113 206 111C202 123 176 129 154 110Z"
             />
             <path
@@ -98,7 +149,7 @@ export function Gavina() {
             <path className="stroke-coral" d="M186 118h.01" strokeWidth="9" />
           </Part>
           <path
-            className="fill-sun"
+            fill={beak}
             d="M154 88C172 78 202 78 222 90C230 95 230 105 224 108C218 102 208 100 196 100C180 100 166 102 154 102Z"
           />
           <Part name="paper" at={[214, 104]} isHidden>
@@ -128,11 +179,12 @@ export function Gavina() {
             wince={<path d="M114 65L132 75L114 85M164 62L148 72L164 82" />}
           />
         </Part>
+        <HatOn hat={hat} at={[130, 47]} size={0.78} tilt={-4} />
         <Looks
           of="wing"
           folded={
             <path
-              fill={grey}
+              fill={wings}
               d="M182 128C200 140 202 172 186 190C170 188 158 172 160 152Z"
             />
           }

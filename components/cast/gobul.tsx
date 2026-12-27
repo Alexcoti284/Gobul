@@ -1,11 +1,14 @@
-import type { Hat, Skin } from "@/data/rewards";
+import type { Hat, SkinOf } from "@/data/rewards";
 
 import { mirror } from "../ink/move";
 import { Looks, Part } from "../ink/parts";
 import { hats } from "./hats";
 import type { Moves } from "./moves";
 
-const skins: Record<Skin, { back: string; shine: string; belly: string }> = {
+const skins: Record<
+  SkinOf<"gobul">,
+  { back: string; shine: string; belly: string }
+> = {
   river: { back: "#79bbe3", shine: "#a5d3ef", belly: "#dfebf1" },
   albino: { back: "#f6d3c4", shine: "#fdeee6", belly: "#fff8f2" },
   mandarin: { back: "#ee9a55", shine: "#f9cb9c", belly: "#fdf0e0" },
@@ -23,7 +26,13 @@ const jaw =
   "M42.5 147.4C40.9 151.9 40 156.8 40 162C40 182 48 198 60 209C76 224 100 231 128 231C156 231 180 224 196 209C208 198 216 182 216 162C216 156.8 215.1 151.9 213.5 147.4";
 
 /** The catfish of the logo: serious and calm. His whiskers are his hands. */
-export function Gobul({ hat, skin }: { hat?: Hat; skin: Skin }) {
+export function Gobul({
+  hat,
+  skin = "river",
+}: {
+  hat?: Hat;
+  skin?: SkinOf<"gobul">;
+}) {
   const { back, shine, belly } = skins[skin];
   return (
     <Part name="all" at={[128, 231]}>
