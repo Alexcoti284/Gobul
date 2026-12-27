@@ -17,12 +17,14 @@ import { catches, follows, spots, users } from "@/db/schema";
 
 import { visibleCatches } from "./visibility";
 
-const person = {
-  id: users.id,
+/** How someone appears next to what they share. */
+export const author = {
   username: users.username,
   name: users.name,
   avatar: users.avatar,
+  frame: users.frame,
 };
+const person = { id: users.id, ...author, title: users.title };
 
 const isFollowed = (viewerId: string) =>
   sql<boolean>`exists (select 1 from ${follows} where ${follows.followerId} = ${viewerId} and ${follows.followeeId} = ${users.id})`;
@@ -39,6 +41,7 @@ export async function getProfile(username: string) {
       ...person,
       bio: users.bio,
       area: users.area,
+      banner: users.banner,
       hat: users.hat,
       skin: users.skin,
       createdAt: users.createdAt,

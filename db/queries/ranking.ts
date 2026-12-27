@@ -6,6 +6,8 @@ import { defaultTimeZone } from "@/config/site";
 import { db } from "@/db";
 import { catches, users } from "@/db/schema";
 
+import { author } from "./users";
+
 const TOP = 50;
 
 // Public catches of a month, "2026-12". Its limits are the same for everybody,
@@ -18,9 +20,7 @@ export async function getRanking(viewerId: string, month: string) {
     db
       .select({
         id: users.id,
-        username: users.username,
-        name: users.name,
-        avatar: users.avatar,
+        ...author,
         catches: count().as("catches"),
         species: countDistinct(catches.speciesId).as("species"),
         position: sql<number>`rank() over (order by count(*) desc)`

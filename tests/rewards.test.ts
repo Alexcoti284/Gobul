@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { hats, prizes, skins } from "@/data/rewards";
+import { prizes } from "@/data/rewards";
+import { titles } from "@/data/titles";
 import { db } from "@/db";
 import { getChests, getStreak } from "@/db/queries/rewards";
+import { getFeats } from "@/db/queries/titles";
 import { getProfile } from "@/db/queries/users";
 import { catches } from "@/db/schema";
 import { deleteCatch } from "@/lib/catches";
-import { newsOf, openChest, wear } from "@/lib/rewards";
+import { newsOf, openChest, takeTitle, wear } from "@/lib/rewards";
 import { mondayOf, streakOf } from "@/lib/streak";
 import { addPastTrip, startTrip } from "@/lib/trips";
 
@@ -138,7 +140,7 @@ describe("chests", () => {
 
   it("hold something new each time, until there is nothing left", async () => {
     const user = await newUser();
-    await catchesAgo(user.id, Array(100).fill(2));
+    await catchesAgo(user.id, Array(5 * prizes.length).fill(2));
     const won = [];
     for (let chest = 1; chest <= prizes.length; chest++) {
       expect((await getChests(user.id, madrid)).waiting).toBe(
@@ -196,34 +198,116 @@ describe("chests", () => {
     expect(await newsOf(user.id, first, madrid)).toMatchObject({
       streak: { weeks: 1 },
       chest: 1,
+      titles: ["deckhand"],
     });
     const second = await newCatch(user.id);
     expect(await newsOf(user.id, second, madrid)).toEqual({
       streak: null,
       chest: 0,
+      titles: [],
     });
   });
 });
 
-describe("clothes", () => {
-  it("can only be worn by whoever has won them", async () => {
+describe("what a profile wears", () => {
+  it("has to be theirs", async () => {
     const [user, other] = [await newUser(), await newUser()];
-    const worn = async () => {
-      const { hat, skin } = (await getProfile(user.username))!;
-      return [hat, skin];
-    };
-    expect(await worn()).toEqual([hats[0], skins[0]]);
+    const look = async () => (await getProfile(user.username))!;
 
     await catchesAgo(user.id, [2]);
     const item = await openChest(user.id, 1, madrid);
-    await wear(user.id, item);
-    expect(await worn()).toContain(item);
-    expect(await errorCode(wear(other.id, item))).toBe("notFound");
-    await expect(wear(user.id, "top-hat")).rejects.toThrow("notFound");
+    await wear(user, item);
+    expect(Object.values(await look())).toContain(item);
+    expect(await errorCode(wear(other, item))).toBe("notFound");
+    await expect(wear(user, "top-hat")).rejects.toThrow("notFound");
 
-    // Back to the first ones, which belong to everybody.
-    await wear(user.id, hats[0]);
-    await wear(user.id, skins[0]);
-    expect(await worn()).toEqual([hats[0], skins[0]]);
+    // Back to what belongs to everybody.
+    const first = {
+      skin: "river",
+      hat: "felt",
+      banner: "stream",
+      frame: "plain",
+      avatar: "face-candil",
+    };
+    for (const item of Object.values(first)) await wear(user, item);
+    expect(await look()).toMatchObject(first);
+  });
+
+  it("can be the drawing of a species that they have caught", async () => {
+    const user = await newUser();
+    const picture = "conger-conger";
+    await wear(user, "sparus-aurata"); // one of those for everybody
+    expect(await errorCode(wear(user, picture))).toBe("notFound");
+    await newCatch(user.id, { speciesId: picture, isPublic: "" });
+    await wear(user, picture);
+    expect((await getProfile(user.username))!.avatar).toBe(picture);
+  });
+});
+
+describe("titles", () => {
+  it("can only be shown by whoever has earned them", async () => {
+    const user = await newUser();
+    const shown = async () => (await getProfile(user.username))!.title;
+    const take = (title: string | null) => takeTitle(user.id, title, madrid);
+
+    expect(await errorCode(take("deckhand"))).toBe("notFound");
+    await newCatch(user.id);
+    await take("deckhand");
+    expect(await shown()).toBe("deckhand");
+    expect(await errorCode(take("oldsalt"))).toBe("notFound");
+    await expect(take("admiral")).rejects.toThrow("notFound");
+    await take(null);
+    expect(await shown()).toBeNull();
+  });
+
+  it("count what each one asks for, also in private", async () => {
+    const user = await newUser();
+    expect(await getFeats(user.id, madrid)).toEqual(
+      Object.fromEntries(Object.keys(titles).map((title) => [title, 0])),
+    );
+    const caught = {
+      userId: user.id,
+      speciesId: "sparus-aurata",
+      caughtAt: new Date("2026-06-10T10:00:00Z"),
+      isPublic: false,
+    };
+    await db.insert(catches).values([
+      caught,
+      { ...caught, released: true },
+      { ...caught, speciesId: "cyprinus-carpio", released: false },
+      { ...caught, lengthMm: 1000, lengthSource: "photo" },
+      { ...caught, lengthMm: 999, lengthSource: "manual" },
+      // 05:00, 07:59, 08:00, 20:59, 21:00 and 04:59 in Madrid.
+      { ...caught, caughtAt: new Date("2026-06-10T03:00:00Z") },
+      { ...caught, caughtAt: new Date("2026-06-10T05:59:00Z") },
+      { ...caught, caughtAt: new Date("2026-06-10T06:00:00Z") },
+      { ...caught, caughtAt: new Date("2026-06-10T18:59:00Z") },
+      { ...caught, caughtAt: new Date("2026-06-10T19:00:00Z") },
+      { ...caught, caughtAt: new Date("2026-06-10T02:59:00Z") },
+    ]);
+    await startTrip(user.id, tripInput()); // not over yet
+    await addPastTrip(
+      user.id,
+      tripInput({
+        startedAt: hoursAgo(WEEK).toISOString(),
+        hours: "2",
+        minutes: "",
+      }),
+    );
+    expect(await getFeats(user.id, madrid)).toMatchObject({
+      deckhand: 11,
+      aboard: 1,
+      oldsalt: 1,
+      riversoul: 1,
+      fieldguide: 2,
+      wholebook: 2,
+      gentlehands: 1,
+      bigfish: 1,
+      truemeasure: 1,
+      firstlight: 2,
+      nightowl: 2,
+      coast: 0,
+      company: 0,
+    });
   });
 });

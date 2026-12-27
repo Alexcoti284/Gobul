@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { catches, gear, spots, trips, users } from "@/db/schema";
 import type { SpeciesId } from "@/data/catalog";
 
+import { author } from "./users";
 import {
   placeOfCatch,
   spotRef,
@@ -14,11 +15,6 @@ import {
   visibleTrips,
 } from "./visibility";
 
-const author = {
-  username: users.username,
-  name: users.name,
-  avatar: users.avatar,
-};
 const spot = { id: spots.id, name: spots.name, isPublic: spots.isPublic };
 
 export async function getCatch(viewerId: string, id: string) {

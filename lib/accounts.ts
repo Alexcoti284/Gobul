@@ -77,24 +77,20 @@ export async function checkLogin(input: unknown, ip: string) {
   return user.id;
 }
 
-export async function updateProfile(
-  user: { id: string; avatar: string | null },
-  input: unknown,
-  photo: File | "remove" | null,
-) {
-  const profile = profileSchema.parse(input);
-  const avatar =
-    photo === "remove"
-      ? null
-      : photo
-        ? await uploadPhoto(user.id, photo)
-        : user.avatar;
-
+export async function updateProfile(userId: string, input: unknown) {
   await db
     .update(users)
-    .set({ ...profile, avatar })
-    .where(eq(users.id, user.id));
-  if (avatar !== user.avatar) await deletePhoto(user.avatar);
+    .set(profileSchema.parse(input))
+    .where(eq(users.id, userId));
+}
+
+export async function changePicture(
+  user: { id: string; avatar: string | null },
+  photo: File | null,
+) {
+  const avatar = photo && (await uploadPhoto(user.id, photo));
+  await db.update(users).set({ avatar }).where(eq(users.id, user.id));
+  await deletePhoto(user.avatar);
 }
 
 // Someone may have left the app open, so what matters most asks again.

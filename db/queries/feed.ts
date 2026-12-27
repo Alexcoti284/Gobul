@@ -24,13 +24,9 @@ import {
 
 import { catchSummary, type CatchSummary } from "./catches";
 import { targetColumn, type Target } from "./social";
+import { author } from "./users";
 import { spotRef, visibleSpots } from "./visibility";
 
-const author = {
-  username: users.username,
-  name: users.name,
-  avatar: users.avatar,
-};
 const spot = { id: spots.id, name: spots.name, isPublic: spots.isPublic };
 
 const reactions = (
