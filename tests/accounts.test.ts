@@ -4,10 +4,12 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 
+import { demoEmail } from "@/config/site";
 import { db } from "@/db";
 import { canSeePhoto } from "@/db/queries/photos";
 import { authSessions, catches, users } from "@/db/schema";
 import {
+  changePassword,
   checkLogin,
   deleteAccount,
   register,
@@ -18,6 +20,7 @@ import {
   deleteAuthSession,
   findUserByToken,
 } from "@/lib/auth";
+import { hashPassword } from "@/lib/password";
 import { readPhoto } from "@/lib/photos";
 
 import { errorCode, newUser, PASSWORD, photoWithGps, random } from "./helpers";
@@ -222,6 +225,36 @@ describe("profile and photos", () => {
 });
 
 describe("delete account", () => {
+  it("belongs to everybody when it is the demo one", async () => {
+    const [demo] = await db
+      .insert(users)
+      .values({
+        username: `demo_${random()}`,
+        name: "Demo",
+        email: demoEmail,
+        passwordHash: await hashPassword(PASSWORD),
+        locale: "es",
+      })
+      // It may be there already with a TEST_DATABASE_URL.
+      .onConflictDoUpdate({
+        target: users.email,
+        set: { passwordHash: await hashPassword(PASSWORD) },
+      })
+      .returning();
+    const change = { current: PASSWORD, password: "another-password" };
+    expect(await errorCode(changePassword(demo.id, change))).toBe(
+      "demoAccount",
+    );
+    expect(await errorCode(deleteAccount(demo.id, PASSWORD))).toBe(
+      "demoAccount",
+    );
+    expect(
+      await errorCode(
+        checkLogin({ email: demoEmail, password: PASSWORD }, "ip-demo"),
+      ),
+    ).toBeNull();
+  });
+
   it("asks for the password, then removes rows and files", async () => {
     const user = await newUser();
     const other = await newUser();
@@ -253,5 +286,43 @@ describe("delete account", () => {
       existsSync(dir) &&
         readdirSync(dir).filter((file) => file.startsWith(avatar!)),
     ).toEqual([]);
+  });
+});
+
+describe("changing the password", () => {
+  it("asks for the current one and closes every session", async () => {
+    const user = await newUser();
+    const other = await newUser();
+    const token = await createAuthSession(user.id);
+    const otherToken = await createAuthSession(other.id);
+    const login = (password: string) =>
+      errorCode(checkLogin({ email: user.email, password }, "ip-change"));
+
+    const wrong = { current: "wrong", password: "another-password" };
+    expect(await errorCode(changePassword(user.id, wrong))).toBe(
+      "wrongPassword",
+    );
+    expect((await findUserByToken(token))?.id).toBe(user.id);
+
+    await changePassword(user.id, { ...wrong, current: PASSWORD });
+    expect(await findUserByToken(token)).toBeNull();
+    expect((await findUserByToken(otherToken))?.id).toBe(other.id);
+    expect(await login(PASSWORD)).toBe("badCredentials");
+    expect(await login("another-password")).toBeNull();
+  });
+
+  it("wants a good one, and does not let anyone guess", async () => {
+    const user = await newUser();
+    const error = await changePassword(user.id, {
+      current: PASSWORD,
+      password: "short",
+    }).catch((error) => error);
+    expect(error).toBeInstanceOf(ZodError);
+
+    const guess = { current: "wrong", password: "another-password" };
+    for (let i = 0; i < 5; i++) await errorCode(changePassword(user.id, guess));
+    expect(
+      await errorCode(changePassword(user.id, { ...guess, current: PASSWORD })),
+    ).toBe("tooManyAttempts");
   });
 });

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth";
 import { getStill, getTheme } from "@/lib/theme";
 
+import { ChangePassword } from "./change-password";
 import { DeleteAccount } from "./delete-account";
 import { MotionSwitch } from "./motion-switch";
 import { ProfileForm } from "./profile-form";
@@ -50,6 +51,7 @@ export default async function SettingsPage() {
           <div>
             <p className="mb-5 font-bold break-words text-soft">{user.email}</p>
             <div className="flex flex-wrap gap-4">
+              <ChangePassword />
               <form action={logoutAction}>
                 <Button type="submit" variant="secondary">
                   <LogOut aria-hidden />

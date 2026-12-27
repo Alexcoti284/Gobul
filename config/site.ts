@@ -5,6 +5,10 @@ export const locales = ["es", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
+// The account to look around with, from "npm run db:seed". Its password is meant to
+// be shared, so nobody can change it or delete the account from the app.
+export const demoEmail = "demo@example.com";
+
 // Used until the browser reports its own, and for the monthly ranking,
 // which needs the same month boundaries for everybody.
 export const defaultTimeZone = "Europe/Madrid";

@@ -31,18 +31,28 @@ const email = z
   .max(254, "tooLong")
   .pipe(z.email("emailInvalid"));
 
+const newPassword = z
+  .string("required")
+  .min(8, "passwordShort")
+  .max(128, "tooLong");
+
 export const registerSchema = z.object({
   username: z
     .string("required")
     .trim()
     .regex(/^[A-Za-z0-9_]{3,20}$/, "usernameInvalid"),
   email,
-  password: z.string("required").min(8, "passwordShort").max(128, "tooLong"),
+  password: newPassword,
 });
 
 export const loginSchema = z.object({
   email,
   password: z.string("required").min(1, "required").max(128, "tooLong"),
+});
+
+export const changePasswordSchema = z.object({
+  current: z.string("required").min(1, "required").max(128, "tooLong"),
+  password: newPassword,
 });
 
 export const profileSchema = z.object({

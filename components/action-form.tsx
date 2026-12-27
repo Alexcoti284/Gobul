@@ -11,6 +11,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Alert } from "@/components/ui/alert";
@@ -139,7 +140,13 @@ export function Field({ label, hint, render, ...input }: FieldProps) {
       <label htmlFor={props.id} className="mb-1.5 block font-extrabold">
         {label}
       </label>
-      {render ? render(props) : <input {...input} {...props} />}
+      {render ? (
+        render(props)
+      ) : input.type === "password" ? (
+        <PasswordInput {...input} {...props} />
+      ) : (
+        <input {...input} {...props} />
+      )}
       {note && (
         <p
           id={`${input.name}-note`}
@@ -151,6 +158,36 @@ export function Field({ label, hint, render, ...input }: FieldProps) {
           {note}
         </p>
       )}
+    </div>
+  );
+}
+
+function PasswordInput({ className, ...props }: ComponentProps<"input">) {
+  const t = useTranslations("auth");
+  const { pending } = useContext(FormContext);
+  const [isShown, setIsShown] = useState(false);
+  const Icon = isShown ? EyeOff : Eye;
+
+  return (
+    <div className="relative">
+      <input
+        {...props}
+        // Hidden again on the way out, so that the browser offers to save it. Some
+        // browsers check the spelling on their servers, and this is not for them.
+        type={isShown && !pending ? "text" : "password"}
+        autoCapitalize="none"
+        spellCheck={false}
+        className={cn(className, "pr-14")}
+      />
+      <button
+        type="button"
+        aria-label={t("showPassword")}
+        aria-pressed={isShown}
+        onClick={() => setIsShown(!isShown)}
+        className="absolute inset-y-0 right-0 grid w-13 cursor-pointer place-items-center text-soft hover:text-ink"
+      >
+        <Icon aria-hidden className="size-6" strokeWidth={2.4} />
+      </button>
     </div>
   );
 }

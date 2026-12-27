@@ -22,14 +22,14 @@ export async function signUp(page: Page) {
   return { username, email: `${username}@example.com` };
 }
 
-export async function deleteAccount(page: Page) {
+export async function deleteAccount(page: Page, secret = password) {
   await page.goto("/settings");
   await page
     .getByRole("button", {
       name: /^(Borrar la cuenta|Delete (your )?account)$/,
     })
     .click();
-  await page.getByRole("dialog").locator("[name=password]").fill(password);
+  await page.getByRole("dialog").locator("[name=password]").fill(secret);
   await page.getByRole("dialog").locator("button[type=submit]").click();
   await page.waitForURL((url) => url.pathname === "/");
 }

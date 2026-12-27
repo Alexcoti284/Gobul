@@ -124,7 +124,8 @@
     "login": "Log in",
     "logout": "Log out",
     "haveAccount": "Already have an account? <link>Log in</link>",
-    "noAccount": "New here? <link>Create an account</link>"
+    "noAccount": "New here? <link>Create an account</link>",
+    "showPassword": "Show password"
   },
   "settings": {
     "motion": "Animated characters",
@@ -146,7 +147,13 @@
     "deleteConfirm": "Enter your password to confirm",
     "deleteAction": "Delete forever",
     "save": "Save profile",
-    "about": "About the app"
+    "about": "About the app",
+    "changePassword": "Change your password",
+    "changePasswordText": "You’ll have to log in again on your other devices.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "passwordSaved": "Password changed. Don’t tell me what it is."
   },
   "errors": {
     "unexpected": "Something went wrong and nothing was saved. Try again.",
@@ -172,7 +179,8 @@
     "weightInvalid": "Enter the weight in kg, for example 1.2. If you don’t know it, leave it empty.",
     "durationInvalid": "Trips last from 1 minute to 72 hours and can’t end in the future.",
     "tripActive": "You already have a trip in progress. Finish it before starting another.",
-    "noChest": "You have no chests left to open."
+    "noChest": "You have no chests left to open.",
+    "demoAccount": "This is a demo account that other people use too. You can’t delete it or change its password."
   },
   "errorPage": {
     "notFoundTitle": "I can’t see a thing down here",

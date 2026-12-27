@@ -3,15 +3,20 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { and, eq, isNotNull } from "drizzle-orm";
 
-import type { Locale } from "@/config/site";
+import { demoEmail, type Locale } from "@/config/site";
 import { db } from "@/db";
-import { catches, users } from "@/db/schema";
+import { authSessions, catches, users } from "@/db/schema";
 
 import { AppError } from "./errors";
 import { hashPassword, verifyPassword } from "./password";
 import { deletePhoto, uploadPhoto } from "./photos";
 import { clearLimit, isOverLimit } from "./rate-limit";
-import { loginSchema, profileSchema, registerSchema } from "./validation";
+import {
+  changePasswordSchema,
+  loginSchema,
+  profileSchema,
+  registerSchema,
+} from "./validation";
 
 export async function register(input: unknown, locale: Locale, ip: string) {
   const { username, email, password } = registerSchema.parse(input);
@@ -92,14 +97,32 @@ export async function updateProfile(
   if (avatar !== user.avatar) await deletePhoto(user.avatar);
 }
 
-export async function deleteAccount(userId: string, password: string) {
-  if (await isOverLimit(`delete:${userId}`, 5, 15)) {
+// Someone may have left the app open, so what matters most asks again.
+async function confirm(userId: string, password: string, field: string) {
+  if (await isOverLimit(`confirm:${userId}`, 5, 15)) {
     throw new AppError("tooManyAttempts");
   }
   const [user] = await db.select().from(users).where(eq(users.id, userId));
   if (!(await verifyPassword(password, user.passwordHash))) {
-    throw new AppError("wrongPassword", "password");
+    throw new AppError("wrongPassword", field);
   }
+  if (user.email === demoEmail) throw new AppError("demoAccount");
+  return user;
+}
+
+export async function changePassword(userId: string, input: unknown) {
+  const { current, password } = changePasswordSchema.parse(input);
+  await confirm(userId, current, "current");
+  await db
+    .update(users)
+    .set({ passwordHash: await hashPassword(password) })
+    .where(eq(users.id, userId));
+  // Whoever had got in with the old one is out.
+  await db.delete(authSessions).where(eq(authSessions.userId, userId));
+}
+
+export async function deleteAccount(userId: string, password: string) {
+  const user = await confirm(userId, password, "password");
 
   const photos = await db
     .select({ id: catches.photo })
