@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
     },
     {
       // The address of these files changes with their version.
-      source: "/:path(species/.+|measure/(?!worker\\.js).+)",
+      source: "/:path(species/.+|kit/.+|measure/(?!worker\\.js).+)",
       headers: [
         {
           key: "Cache-Control",
