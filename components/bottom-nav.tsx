@@ -1,104 +1,74 @@
-import { BookOpen, House, MapPin, Plus, User } from "lucide-react";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { ActiveTripBar } from "@/components/active-trip-bar";
+import { MoreMenu } from "@/components/more-menu";
 import { NavLink } from "@/components/nav-link";
 import { navLinks } from "@/config/nav";
-
-const profileSections = navLinks
-  .filter(({ onProfile }) => onProfile)
-  .map(({ href }) => href);
+import type { CurrentUser } from "@/lib/auth";
 
 const itemClass =
-  "group flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-extrabold text-soft";
-const activeClass = "is-active text-teal-dark";
-const iconClass =
-  "flex h-8 w-14 items-center justify-center rounded-full group-[.is-active]:bg-teal-1 [&_svg]:size-6";
+  "group flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-xs font-extrabold text-soft [&>svg]:h-8 [&>svg]:w-14 [&>svg]:rounded-ink [&>svg]:py-0.5";
+const activeClass = "text-ink [&>svg]:bg-teal-1";
 
 type BottomNavProps = {
-  username: string;
+  user: CurrentUser;
   trip: { id: string; startedAt: Date } | null;
   chests: number;
 };
 
-export function BottomNav({ username, trip, chests }: BottomNavProps) {
+export function BottomNav({ user, trip, chests }: BottomNavProps) {
   const t = useTranslations("nav");
+  const [before, after] = [["home", "trips"], ["bestiary"]].map((keys) =>
+    navLinks
+      .filter(({ key }) => keys.includes(key))
+      .map(({ key, href, icon: Icon }) => (
+        <li key={key}>
+          <NavLink
+            href={href}
+            className={itemClass}
+            activeClassName={activeClass}
+          >
+            <Icon />
+            {t(key)}
+          </NavLink>
+        </li>
+      )),
+  );
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden">
       {trip && <ActiveTripBar trip={trip} />}
       <nav
         aria-label={t("main")}
-        className="border-t-2 border-line bg-card pb-[env(safe-area-inset-bottom)]"
+        className="border-t-2 border-pen bg-card pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="mx-auto grid max-w-lg grid-cols-5">
-          <li>
-            <NavLink
-              href="/feed"
-              className={itemClass}
-              activeClassName={activeClass}
-            >
-              <span className={iconClass}>
-                <House aria-hidden strokeWidth={2.4} />
-              </span>
-              {t("home")}
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              href="/bestiary"
-              className={itemClass}
-              activeClassName={activeClass}
-            >
-              <span className={iconClass}>
-                <BookOpen aria-hidden strokeWidth={2.4} />
-              </span>
-              {t("bestiary")}
-            </NavLink>
-          </li>
+          {before}
           <li>
             <Link
               href="/log"
               className="flex min-h-16 flex-col items-center justify-end gap-0.5 pb-2 text-xs font-extrabold text-ink"
             >
-              <span className="-mt-6 mb-1 flex size-14 raised items-center justify-center rounded-full bg-teal text-deep [--edge:--theme(--color-teal-edge)]">
+              <span className="-mt-6 mb-1 flex size-14 raised items-center justify-center rounded-full bg-teal text-deep [--pen:--theme(--color-deep)]">
                 <Plus aria-hidden className="size-8" strokeWidth={3} />
               </span>
               {t("log")}
             </Link>
           </li>
+          {after}
           <li>
-            <NavLink
-              href="/spots"
+            <MoreMenu
+              user={{
+                username: user.username,
+                name: user.name,
+                avatar: user.avatar,
+              }}
+              chests={chests}
               className={itemClass}
               activeClassName={activeClass}
-            >
-              <span className={iconClass}>
-                <MapPin aria-hidden strokeWidth={2.4} />
-              </span>
-              {t("spots")}
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              href={`/u/${username}`}
-              sections={profileSections}
-              className={itemClass}
-              activeClassName={activeClass}
-            >
-              <span className={`relative ${iconClass}`}>
-                <User aria-hidden strokeWidth={2.4} />
-                {/* Chests are inside. */}
-                {chests > 0 && (
-                  <span
-                    aria-hidden
-                    className="absolute top-0.5 right-2.5 size-3 rounded-full border-2 border-card bg-sun-edge"
-                  />
-                )}
-              </span>
-              {t("profile")}
-            </NavLink>
+            />
           </li>
         </ul>
       </nav>

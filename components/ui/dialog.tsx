@@ -50,14 +50,15 @@ export function DialogContent({
           content.current?.focus();
         }}
         className={cn(
-          "fixed z-50 mx-auto overflow-y-auto bg-card p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+          "fixed z-50 mx-auto overflow-y-auto border-[2.5px] border-pen bg-card p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
           sheet
-            ? "inset-x-0 bottom-0 max-h-[88dvh] max-w-lg rounded-t-3xl pb-[calc(env(safe-area-inset-bottom)+1.5rem)] data-[state=closed]:slide-out-to-bottom-24 data-[state=open]:slide-in-from-bottom-24"
+            ? "inset-x-0 bottom-0 max-h-[88dvh] max-w-lg rounded-t-3xl border-b-0 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] data-[state=closed]:slide-out-to-bottom-24 data-[state=open]:slide-in-from-bottom-24"
             : "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-          fullScreen && "inset-0 max-w-3xl sm:inset-y-6 sm:rounded-3xl",
+          fullScreen &&
+            "inset-0 max-w-3xl max-sm:border-0 sm:inset-y-6 sm:rounded-sheet",
           !sheet &&
             !fullScreen &&
-            "inset-x-4 top-1/2 max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 rounded-3xl",
+            "inset-x-4 top-1/2 max-h-[calc(100dvh-2rem)] max-w-md -translate-y-1/2 rounded-sheet",
           wide && "lg:max-w-4xl lg:p-8",
         )}
       >

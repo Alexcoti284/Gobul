@@ -1,6 +1,5 @@
 "use client";
 
-import { Moon, Sun, SunMoon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 
@@ -8,7 +7,8 @@ import { setThemeAction } from "@/actions/account";
 import { themes, type Theme } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-const icons = { light: Sun, auto: SunMoon, dark: Moon };
+import { MoonIcon, SunIcon } from "./icons";
+import { Segmented } from "./ui/segmented";
 
 // Changes the page at once and then remembers it.
 function useSetTheme() {
@@ -21,35 +21,24 @@ function useSetTheme() {
 
 export function ThemeSwitcher({ current }: { current: Theme }) {
   const t = useTranslations("theme");
-  const setTheme = useSetTheme();
 
   return (
-    <div
-      role="group"
-      aria-label={t("label")}
-      className="flex w-fit flex-wrap rounded-full border-2 border-edge bg-card p-1"
-    >
-      {themes.map((theme) => {
-        const Icon = icons[theme];
-        return (
-          <button
-            key={theme}
-            type="button"
-            aria-pressed={theme === current}
-            onClick={() => setTheme(theme)}
-            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-extrabold text-soft aria-pressed:bg-teal-1 aria-pressed:text-teal-dark"
-          >
-            <Icon aria-hidden className="size-5" strokeWidth={2.4} />
-            {t(theme)}
-          </button>
-        );
-      })}
-    </div>
+    <Segmented
+      label={t("label")}
+      value={current}
+      onChange={useSetTheme()}
+      options={themes.map((theme) => ({ value: theme, name: t(theme) }))}
+    />
   );
 }
 
-// From day to night and back, for places without room for more.
-export function ThemeToggle({ className }: { className?: string }) {
+type ThemeToggleProps = {
+  withName?: boolean; // where there is room to say what it does
+  className?: string;
+};
+
+// From day to night and back.
+export function ThemeToggle({ withName, className }: ThemeToggleProps) {
   const t = useTranslations("theme");
   const setTheme = useSetTheme();
 
@@ -62,19 +51,22 @@ export function ThemeToggle({ className }: { className?: string }) {
     setTheme(isDark ? "light" : "dark");
   }
 
+  const iconClass = withName ? "size-9" : "size-7";
+  const nameClass = withName ? "" : "sr-only";
+
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={t("toggle")}
-      title={t("toggle")}
       className={cn(
-        "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-edge bg-card hover:bg-mist",
+        "flex size-12 shrink-0 cursor-pointer items-center justify-center inked bg-card hover:bg-mist",
         className,
       )}
     >
-      <Moon className="size-6 dark:hidden" strokeWidth={2.4} />
-      <Sun className="hidden size-6 dark:block" strokeWidth={2.4} />
+      <MoonIcon className={cn(iconClass, "dark:hidden")} />
+      <span className={cn(nameClass, "dark:hidden")}>{t("toDark")}</span>
+      <SunIcon className={cn(iconClass, "hidden dark:block")} />
+      <span className={cn(nameClass, "hidden dark:block")}>{t("toLight")}</span>
     </button>
   );
 }

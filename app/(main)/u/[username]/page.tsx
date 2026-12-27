@@ -14,7 +14,6 @@ import { Tabs } from "@/components/tabs";
 import { TripCard } from "@/components/trip-card";
 import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { navLinks } from "@/config/nav";
 import { getSpeciesCounts } from "@/db/queries/bestiary";
 import { listCatches } from "@/db/queries/catches";
 import { getStreak } from "@/db/queries/rewards";
@@ -60,17 +59,17 @@ export default async function ProfilePage({ params, searchParams }: Props) {
         hat={profile.hat}
         skin={profile.skin}
         title={profile.name}
+        text={`@${profile.username}`}
         image={
           <UserAvatar
             user={profile}
-            className="size-16 text-3xl sm:size-28 sm:text-5xl"
+            className="mb-4 size-16 text-3xl sm:size-28 sm:text-5xl"
           />
         }
       />
       <div className="mt-3 flex flex-wrap items-start justify-between gap-x-8 gap-y-4 sm:pl-32 lg:pl-34">
         <div className="min-w-0">
           <p className="flex flex-wrap gap-x-4 gap-y-1 font-bold text-soft">
-            <span>@{profile.username}</span>
             {profile.area && (
               <span className="inline-flex min-w-0 items-center gap-1">
                 <MapPin aria-hidden className="size-4 shrink-0" />
@@ -107,7 +106,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
         )}
       </div>
 
-      <dl className="mt-6 grid grid-cols-4 divide-x-2 divide-line card py-4 text-center">
+      <dl className="mt-6 grid card grid-cols-4 divide-x-2 divide-line py-4 text-center">
         {(["catches", "species", "followers", "following"] as const).map(
           (key) => (
             <div key={key} className="flex min-w-0 flex-col-reverse px-1">
@@ -121,30 +120,6 @@ export default async function ProfilePage({ params, searchParams }: Props) {
           ),
         )}
       </dl>
-
-      {isMine && (
-        <nav aria-label={t("profile.shortcuts")} className="mt-5 lg:hidden">
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-7">
-            {navLinks
-              .filter(({ onProfile }) => onProfile)
-              .map(({ key, href, icon: Icon }) => (
-                <li key={key}>
-                  <Link
-                    href={href}
-                    className="flex h-full flex-col items-center gap-1.5 card px-1 py-3 text-center text-sm leading-tight font-bold"
-                  >
-                    <Icon
-                      aria-hidden
-                      className="size-7 text-teal-dark"
-                      strokeWidth={2.4}
-                    />
-                    {t(`nav.${key}`)}
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </nav>
-      )}
 
       <div className="mt-6 gap-8 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[22rem_minmax(0,1fr)] xl:gap-10">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:sticky lg:top-8 lg:grid-cols-1">

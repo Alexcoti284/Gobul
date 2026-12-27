@@ -1,28 +1,35 @@
 import {
-  Backpack,
-  BookOpen,
-  ChartColumn,
-  House,
-  MapPin,
-  Sailboat,
-  Search,
-  Settings,
-  Trophy,
-} from "lucide-react";
+  BestiaryIcon,
+  ChestIcon,
+  GearIcon,
+  HomeIcon,
+  PeopleIcon,
+  RankingIcon,
+  SettingsIcon,
+  SpotsIcon,
+  StatsIcon,
+  TripsIcon,
+} from "@/components/icons";
 
-import { ChestIcon } from "@/components/chest";
-
-// The bar at the bottom of a phone has no room for all of them: the ones with
-// "onProfile" are reached from your own profile there.
-export const navLinks = [
-  { key: "home", href: "/feed", icon: House, onProfile: false },
-  { key: "bestiary", href: "/bestiary", icon: BookOpen, onProfile: false },
-  { key: "trips", href: "/trips", icon: Sailboat, onProfile: true },
-  { key: "spots", href: "/spots", icon: MapPin, onProfile: false },
-  { key: "chest", href: "/rewards", icon: ChestIcon, onProfile: true },
-  { key: "gear", href: "/gear", icon: Backpack, onProfile: true },
-  { key: "stats", href: "/stats", icon: ChartColumn, onProfile: true },
-  { key: "ranking", href: "/ranking", icon: Trophy, onProfile: true },
-  { key: "people", href: "/people", icon: Search, onProfile: true },
-  { key: "settings", href: "/settings", icon: Settings, onProfile: true },
+// By groups: fishing, what you have, everyone else and the settings. The bar of
+// a phone only has room for some; the rest are in its "More".
+export const navGroups = [
+  [
+    { key: "home", href: "/feed", icon: HomeIcon, onBar: true },
+    { key: "trips", href: "/trips", icon: TripsIcon, onBar: true },
+    { key: "bestiary", href: "/bestiary", icon: BestiaryIcon, onBar: true },
+    { key: "spots", href: "/spots", icon: SpotsIcon, onBar: false },
+  ],
+  [
+    { key: "chest", href: "/rewards", icon: ChestIcon, onBar: false },
+    { key: "gear", href: "/gear", icon: GearIcon, onBar: false },
+    { key: "stats", href: "/stats", icon: StatsIcon, onBar: false },
+  ],
+  [
+    { key: "ranking", href: "/ranking", icon: RankingIcon, onBar: false },
+    { key: "people", href: "/people", icon: PeopleIcon, onBar: false },
+  ],
+  [{ key: "settings", href: "/settings", icon: SettingsIcon, onBar: false }],
 ] as const;
+
+export const navLinks = navGroups.flat();
