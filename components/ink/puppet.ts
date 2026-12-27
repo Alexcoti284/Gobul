@@ -423,8 +423,7 @@ function tick(now: number) {
   if (isTicking) setTimeout(() => requestAnimationFrame(tick), 30);
 }
 
-/** Only what is on the screen gets drawn. */
-export function wake(puppet: Puppet) {
+function wake(puppet: Puppet) {
   awake.add(puppet);
   if (isTicking) return;
   isTicking = true;
@@ -432,6 +431,20 @@ export function wake(puppet: Puppet) {
   requestAnimationFrame(tick);
 }
 
-export function sleep(puppet: Puppet) {
-  awake.delete(puppet);
+/** A drawing that moves, but only while it is on the screen. */
+export function bringToLife(svg: SVGSVGElement): Puppet {
+  const puppet = makePuppet(svg);
+  const observer = new IntersectionObserver(([{ isIntersecting }]) => {
+    if (isIntersecting) wake(puppet);
+    else awake.delete(puppet);
+  });
+  observer.observe(svg);
+  return {
+    ...puppet,
+    remove() {
+      observer.disconnect();
+      awake.delete(puppet);
+      puppet.remove();
+    },
+  };
 }

@@ -2,2041 +2,1820 @@
 // after touching a drawing; the SVG files are committed.
 import { mkdirSync, writeFileSync } from "node:fs";
 
+import { sides, through } from "../components/ink/path";
 import type { SpeciesId } from "../data/catalog";
 import {
-  circle,
-  curve,
+  barbel,
+  dot,
   drawFish,
+  every,
   eye,
+  flat,
+  ink,
   line,
-  opacity,
+  part,
   ribbon,
   shape,
   svg,
   type Fish,
   type FishOptions,
+  type Mood,
   type Point,
 } from "./species/draw";
 
-type Coat = [back: string, side: string, belly: string];
+type Options = Partial<FishOptions> & Pick<FishOptions, "colors" | "fins">;
 
-const ink = "#22384a";
-
-const every = (from: number, to: number, count: number) =>
-  Array.from(
-    { length: count },
-    (_, i) => from + ((to - from) * i) / (count - 1),
-  );
-
-// Curved line behind the head.
-const gill = (fish: Fish, at: number, color = ink, strength = 0.28) =>
-  line(
-    `M${fish.x(at - 0.015)} ${fish.y(at, 0.22)}Q${fish.x(at + 0.05)} ${fish.y(at, 0.55)} ${fish.x(at - 0.03)} ${fish.y(at, 0.88)}`,
-    color,
-    2,
-    opacity(strength),
-  );
-
-// Rows of little arcs, for fish with big scales.
-const scales = (fish: Fish, color: string, start = 0.3, end = 0.94, rows = 5) =>
-  `<g fill="none" stroke="${color}" stroke-width="1.3" stroke-linecap="round" opacity=".5">` +
-  every(0.2, 0.8, rows)
-    .map((share, row) => {
-      const count = 11 - (row % 2);
-      return every(start + (row % 2) * 0.03, end - (row % 2) * 0.03, count)
-        .map((t) => {
-          const [x, y] = [fish.x(t), fish.y(t, share)];
-          return `<path d="M${x.toFixed(1)} ${(y - 3).toFixed(1)}q3.6 3 0 6"/>`;
-        })
-        .join("");
-    })
-    .join("") +
-  "</g>";
-
-const finlets = (fish: Fish, color: string, from: number, count = 6) =>
-  every(from, 0.97, count)
-    .map(
-      (t) =>
-        shape(`M${fish.x(t) - 3} ${fish.top(t) + 1}l7 -5l1 6z`, color) +
-        shape(`M${fish.x(t) - 3} ${fish.bottom(t) - 1}l7 5l1 -6z`, color),
+/** Rows of little arcs, for fish with big scales. */
+const scales = (fish: Fish, colour: string, start = 0.42, rows = 3) =>
+  every(0.3, 0.72, rows)
+    .map((share, row) =>
+      every(start + (row % 2) * 0.05, 0.9 - (row % 2) * 0.05, 6 - (row % 2))
+        .map((t) =>
+          line(
+            `M${fish.x(t)} ${fish.y(t, share) - 4.5}q5 4.5 0 9`,
+            colour,
+            2.8,
+          ),
+        )
+        .join(""),
     )
     .join("");
 
-const barbel = (points: Point[], color: string, width = 2.4) =>
-  line(curve(points), color, width);
+/** The little fins that mackerels and bonitos have before the tail. */
+const finlets = (fish: Fish, colour: string, from: number) =>
+  every(from, 0.93, 3)
+    .map((t) => {
+      const [x, top, bottom] = [fish.x(t), fish.top(t), fish.bottom(t)];
+      return (
+        shape(
+          `M${x - 5} ${top + 3}L${x + 4} ${top - 5}L${x + 5} ${top + 3}Z`,
+          colour,
+          4,
+        ) +
+        shape(
+          `M${x - 5} ${bottom - 3}L${x + 4} ${bottom + 5}L${x + 5} ${bottom - 3}Z`,
+          colour,
+          4,
+        )
+      );
+    })
+    .join("");
 
-// Deep-bodied fish with one long spiny dorsal: seabreams and the like.
-function bream(
-  options: Partial<FishOptions> & Pick<FishOptions, "colors" | "fins">,
-) {
-  return drawFish({
-    length: 120,
-    height: 58,
-    deepest: 0.36,
-    belly: 0.46,
+/** Barbels, or bits of skin, that hang under the head at these places. */
+const beard = (fish: Fish, places: number[], length = 15) =>
+  places
+    .map((t) => {
+      const [x, y] = [fish.x(t), fish.bottom(t)];
+      return barbel([
+        [x, y - 3],
+        [x - 3, y + length * 0.55],
+        [x + 1, y + length],
+      ]);
+    })
+    .join("");
+
+/** Teeth that hang from the mouth, at these distances from the lip. */
+const teeth = ({ lip: [x, y] }: Fish, places: number[], size = 5) =>
+  places
+    .map((at) =>
+      shape(
+        `M${x + at - size * 0.45} ${y + 1.5}L${x + at + size * 0.1} ${y + 1.5 + size}L${x + at + size * 0.6} ${y + 1.5}Z`,
+        "#ffffff",
+        2,
+      ),
+    )
+    .join("");
+
+/** Deep-bodied fish with one long spiny dorsal: seabreams and the like. */
+const bream = (options: Options) =>
+  drawFish({
+    length: 112,
+    height: 74,
+    deepest: 0.4,
+    belly: 0.47,
     snout: 0.7,
     tip: 5,
-    stalk: 11,
-    tail: { kind: "fork", span: 25, length: 33 },
-    dorsal: [{ from: 0.33, to: 0.88, height: 13, spines: 11, shape: "even" }],
-    anal: [{ from: 0.62, to: 0.87, height: 10, shape: "even" }],
-    pelvic: { at: 0.38, length: 19 },
-    pectoral: { at: 0.31, length: 30, y: 0.62 },
-    eye: { at: 0.15, y: 0.36, size: 6 },
-    mouth: { length: 11, drop: 4 },
+    stalk: 17,
+    tail: { kind: "fork", span: 28, length: 36 },
+    dorsal: [{ from: 0.29, to: 0.88, height: 18, spines: 5 }],
+    anal: [{ from: 0.6, to: 0.86, height: 14, shape: "high" }],
+    pelvic: { at: 0.4, length: 18 },
+    pectoral: { at: 0.37, length: 27, y: 0.62 },
+    eye: { at: 0.17, y: 0.4, size: 10.5 },
+    mouth: { length: 12, drop: 2 },
     ...options,
   });
-}
 
-// Long fish with two dorsals: sea bass, zander, mullets.
-function bass(
-  options: Partial<FishOptions> & Pick<FishOptions, "colors" | "fins">,
-) {
-  return drawFish({
-    length: 138,
-    height: 37,
+/** Long fish with two dorsals: sea bass, zander, mullets. */
+const bass = (options: Options) =>
+  drawFish({
+    length: 130,
+    height: 52,
     deepest: 0.38,
+    belly: 0.52,
+    snout: 0.5,
+    tip: 2,
+    stalk: 17,
+    tail: { kind: "fork", span: 24, length: 34 },
+    dorsal: [
+      { from: 0.28, to: 0.54, height: 20, spines: 2, shape: "high" },
+      { from: 0.6, to: 0.82, height: 17, shape: "high" },
+    ],
+    anal: [{ from: 0.6, to: 0.82, height: 15, shape: "high" }],
+    pelvic: { at: 0.34, length: 18 },
+    pectoral: { at: 0.31, length: 22 },
+    eye: { at: 0.15, y: 0.38, size: 9.2 },
+    mouth: { length: 18, drop: 5 },
+    ...options,
+  });
+
+/** Freshwater fish with one short dorsal in the middle: barbels, roach, chub. */
+const carp = (options: Options) =>
+  drawFish({
+    length: 122,
+    height: 56,
+    deepest: 0.4,
+    belly: 0.5,
+    snout: 0.55,
+    tip: 3,
+    stalk: 18,
+    tail: { kind: "fork", span: 25, length: 35 },
+    dorsal: [{ from: 0.4, to: 0.62, height: 22, shape: "high" }],
+    anal: [{ from: 0.66, to: 0.84, height: 15, shape: "high" }],
+    pelvic: { at: 0.46, length: 18 },
+    pectoral: { at: 0.32, length: 22, y: 0.7 },
+    eye: { at: 0.15, y: 0.4, size: 9.2 },
+    mouth: { length: 10, drop: 2 },
+    ...options,
+  });
+
+/** Trout, with the little adipose fin near the tail. */
+const trout = (options: Options) =>
+  carp({
+    length: 130,
+    height: 52,
+    snout: 0.45,
+    tail: { kind: "flat", span: 22, length: 30 },
+    dorsal: [
+      { from: 0.4, to: 0.6, height: 19, shape: "high" },
+      { from: 0.8, to: 0.9, height: 10, shape: "round" },
+    ],
+    mouth: { length: 20, drop: 3 },
+    ...options,
+  });
+
+/** Fast open-sea fish: mackerels, bonitos. */
+const tunny = (options: Options) =>
+  drawFish({
+    length: 132,
+    height: 50,
+    deepest: 0.4,
     belly: 0.52,
     snout: 0.42,
     tip: 1,
-    stalk: 12,
-    tail: { kind: "fork", span: 21, length: 29 },
+    stalk: 10,
+    tail: { kind: "moon", span: 28, length: 30 },
     dorsal: [
-      { from: 0.33, to: 0.53, height: 16, spines: 8, shape: "round" },
-      { from: 0.58, to: 0.78, height: 13, shape: "high" },
+      { from: 0.27, to: 0.5, height: 18, spines: 2, shape: "high" },
+      { from: 0.56, to: 0.68, height: 14, shape: "high" },
     ],
-    anal: [{ from: 0.62, to: 0.78, height: 12, shape: "high" }],
-    pelvic: { at: 0.32, length: 17 },
-    pectoral: { at: 0.27, length: 20 },
-    eye: { at: 0.13, y: 0.34, size: 5 },
-    mouth: { length: 17, drop: 5 },
+    anal: [{ from: 0.58, to: 0.7, height: 13, shape: "high" }],
+    pelvic: { at: 0.34, length: 14 },
+    pectoral: { at: 0.3, length: 22, y: 0.56 },
+    eye: { at: 0.14, y: 0.42, size: 9 },
+    mouth: { length: 17, drop: 3 },
     ...options,
   });
-}
 
-// Freshwater fish with one short dorsal in the middle: barbels, roach, chub.
-function carp(
-  options: Partial<FishOptions> & Pick<FishOptions, "colors" | "fins">,
-) {
-  return drawFish({
-    length: 134,
-    height: 38,
-    deepest: 0.38,
-    belly: 0.5,
-    snout: 0.45,
-    tip: 2,
-    stalk: 13,
-    tail: { kind: "fork", span: 22, length: 32 },
-    dorsal: [{ from: 0.44, to: 0.6, height: 20, shape: "high" }],
-    anal: [{ from: 0.72, to: 0.84, height: 14, shape: "high" }],
-    pelvic: { at: 0.5, length: 18 },
-    pectoral: { at: 0.24, length: 20, y: 0.72 },
-    eye: { at: 0.12, y: 0.36, size: 4.6 },
-    mouth: { length: 8, drop: 3 },
-    ...options,
-  });
-}
+type Spine = [...Point, width: number][];
 
-// Fast open-sea fish: mackerels, bonitos.
-function tunny(
-  options: Partial<FishOptions> & Pick<FishOptions, "colors" | "fins">,
-) {
-  return drawFish({
-    length: 142,
-    height: 36,
-    deepest: 0.4,
-    belly: 0.52,
-    snout: 0.28,
-    stalk: 5,
-    tail: { kind: "moon", span: 25, length: 26 },
-    dorsal: [
-      { from: 0.32, to: 0.52, height: 14, spines: 8, shape: "high" },
-      { from: 0.62, to: 0.71, height: 9, shape: "high" },
-    ],
-    anal: [{ from: 0.65, to: 0.74, height: 9, shape: "high" }],
-    pelvic: { at: 0.3, length: 12 },
-    pectoral: { at: 0.25, length: 19, y: 0.5 },
-    eye: { at: 0.115, y: 0.4, size: 5 },
-    mouth: { length: 14, drop: 3 },
-    ...options,
-  });
-}
-
-// Thick behind the head and thinner and thinner towards the tail.
-const snake = (t: number, head: number, widest: number) =>
-  t < 0.12
-    ? head + (widest - head) * Math.sqrt(t / 0.12)
-    : 1.5 + (widest - 1.5) * (1 - ((t - 0.12) / 0.88) ** 1.6);
-
-// Snake-shaped fish. The body is a ribbon along a wavy line.
+/** Snake-shaped fish, from the places they go through and how wide they are. */
 function eel(o: {
-  points: Point[];
-  width: (t: number) => number;
-  colors: Coat;
+  spine: Spine;
+  colors: FishOptions["colors"];
   fin: string;
-  finEdge?: string;
   finHeight: number;
-  finFrom: number;
-  marks?: (body: ReturnType<typeof ribbon>) => string;
-  front?: string;
-  eye: [x: number, y: number, size: number, iris?: string];
+  finFrom: number; // the first place that has it
+  marks?: string;
+  front: string;
+  eye: { at: Point; size: number; iris?: string; mood: Mood };
 }) {
-  const body = ribbon(o.points, o.width);
-  const grown = (extra: number) =>
-    ribbon(o.points, (t) => {
-      const rise = Math.min(1, Math.max(0, (t - o.finFrom) * 9), (1 - t) * 9);
-      return t < o.finFrom ? 0 : o.width(t) + rise * extra;
-    }).path;
-  const back = body.samples.map(([x, y], i): Point => {
-    const [sx, sy] = body.side(-1)[i];
-    return [x * 0.25 + sx * 0.75, y * 0.25 + sy * 0.75];
-  });
-  const under = body.samples.map(([x, y], i): Point => {
-    const [sx, sy] = body.side(1)[i];
-    return [x * 0.25 + sx * 0.75, y * 0.25 + sy * 0.75];
-  });
-  return [
-    o.finEdge ? shape(grown(o.finHeight * 2 + 3), o.finEdge) : "",
-    shape(grown(o.finHeight * 2), o.fin),
-    `<clipPath id="b"><path d="${body.path}"/></clipPath>`,
-    shape(body.path, o.colors[1]),
-    `<g clip-path="url(#b)">`,
-    line(curve(back), o.colors[0], 7),
-    line(curve(under), o.colors[2], 7),
-    o.marks?.(body) ?? "",
-    "</g>",
-    o.front ?? "",
-    eye(...o.eye),
-  ].join("");
+  const [back, side, belly] = o.colors;
+  const body = ribbon(o.spine);
+  const inside = (share: number) =>
+    sides(o.spine.map(([x, y, width]) => [x, y, width * share])).map((edge) =>
+      through(edge),
+    );
+  return part(
+    "eel",
+    [60, 60],
+    [
+      shape(
+        ribbon(
+          o.spine.slice(o.finFrom).map(([x, y, width], i) => [
+            x,
+            y,
+            // It starts little by little, and is lower at the very end.
+            width + 2 * o.finHeight * [-0.3, 0.7, 1][Math.min(i, 2)],
+          ]),
+        ),
+        o.fin,
+      ),
+      `<clipPath id="b"><path d="${body}"/></clipPath>`,
+      flat(body, side),
+      `<g clip-path="url(#b)">`,
+      line(inside(0.8)[0], back, 12),
+      line(inside(0.9)[1], belly, 9),
+      o.marks ?? "",
+      "</g>",
+      line(body, ink, 5.4),
+      o.front,
+      eye(o.eye.at, o.eye.size, {
+        mood: o.eye.mood,
+        iris: o.eye.iris,
+        lid: back,
+      }),
+    ].join(""),
+  );
 }
+
+/** An arm of an octopus and its family, thinner towards its end. */
+const arm = (points: Point[], colour: string, width: number, end = 0.4) =>
+  shape(
+    ribbon(
+      points.map(([x, y], i) => [
+        x,
+        y,
+        width * (1 - (1 - end) * (i / (points.length - 1))),
+      ]),
+    ),
+    colour,
+  );
 
 const drawings: Record<SpeciesId, () => string> = {
   "dicentrarchus-labrax": () =>
     bass({
-      colors: ["#6d8799", "#b9c9d2", "#f0f5f7"],
-      fins: "#8ea5b3",
-      marks: (f) =>
-        f.stripe(0.42, "#5d7686", 1.6, 0.24, 1, opacity(0.6)) +
-        gill(f, 0.24) +
-        circle(f.x(0.245), f.y(0.245, 0.34), 3, "#40586a"),
+      mood: "cross",
+      colors: ["#5f87a3", "#b4cfde", "#f1f8fb"],
+      fins: "#7fa6bd",
+      marks: (f) => f.stripe(0.46, "#5f87a3", 3, 0.36, 1) + f.gill(0.27),
     }),
   "sparus-aurata": () =>
     bream({
-      height: 62,
-      snout: 0.88,
-      colors: ["#7c93a4", "#c8d5dd", "#f3f7f8"],
-      fins: "#93a7b5",
+      height: 77,
+      snout: 0.95,
+      mood: "calm",
+      colors: ["#5f88a6", "#bcd6e4", "#f5fafb"],
+      fins: "#7ea5be",
       marks: (f) =>
-        [0.26, 0.4, 0.54]
-          .map((s) => f.stripe(s, "#8aa0ae", 1.2, 0.32, 1, opacity(0.5)))
+        [0.44, 0.58]
+          .map((share) => f.stripe(share, "#93b6ca", 3, 0.5, 1))
           .join("") +
-        shape(
-          `M${f.x(0.06)} ${f.y(0.12, 0.2)}Q${f.x(0.12)} ${f.y(0.12, 0.02)} ${f.x(0.2)} ${f.y(0.2, 0.02)}L${f.x(0.2)} ${f.y(0.2, 0.14)}Q${f.x(0.12)} ${f.y(0.12, 0.2)} ${f.x(0.08)} ${f.y(0.12, 0.36)}Z`,
-          "#f4b93e",
+        // The gold band between its eyes.
+        flat(
+          `M${f.x(0)} ${f.y(0.12, 0.34)}Q${f.x(0.02)} ${f.y(0.1, -0.1)} ${f.x(0.22)} ${f.y(0.22, -0.1)}Q${f.x(0.23)} ${f.y(0.22, 0.14)} ${f.x(0.14)} ${f.y(0.14, 0.2)}Q${f.x(0.08)} ${f.y(0.12, 0.24)} ${f.x(0.06)} ${f.y(0.12, 0.42)}Z`,
+          "#f6bd45",
         ) +
-        gill(f, 0.28) +
-        shape(
-          `M${f.x(0.27)} ${f.y(0.28, 0.2)}q9 -2 8 9q-1 8 -7 9q-3 -9 -1 -18z`,
-          "#465b6b",
-        ) +
-        circle(f.x(0.275), f.y(0.28, 0.6), 3.4, "#e58a63"),
+        dot(f.x(0.35), f.y(0.35, 0.3), 7, "#35536a") +
+        dot(f.x(0.34), f.y(0.35, 0.74), 5, "#f0875f") +
+        f.gill(0.3),
     }),
   "diplodus-sargus": () =>
     bream({
-      height: 64,
-      colors: ["#8c9aa0", "#d5dcdb", "#f5f7f4"],
-      fins: "#66757d",
+      height: 78,
+      mood: "calm",
+      colors: ["#93a9b3", "#dbe5e6", "#fafcfa"],
+      fins: "#5d7685",
       marks: (f) =>
-        f.bars(every(0.3, 0.76, 7), 3.6, "#4c5a62", {
-          to: 0.74,
-          extra: opacity(0.75),
-        }) +
-        f.bars([0.9], 11, "#33424c", { to: 0.66, bend: 0 }) +
-        gill(f, 0.26),
+        f.bars(every(0.43, 0.77, 4), 7, "#4b606e", { to: 0.74 }) +
+        f.bars([0.95], 12, "#2b3f4d", { to: 0.7, bend: 0 }) +
+        f.gill(0.29),
     }),
   "diplodus-vulgaris": () =>
     bream({
-      height: 59,
-      colors: ["#8b9a94", "#cfd8cf", "#f3f6ef"],
-      fins: "#5f7078",
+      mood: "cross",
+      colors: ["#8fa99a", "#d5e3d2", "#f8fbf3"],
+      fins: "#57727a",
       marks: (f) =>
-        every(0.24, 0.7, 6)
-          .map((s) => f.stripe(s, "#d9b255", 1.4, 0.34, 0.86, opacity(0.75)))
+        [0.36, 0.5, 0.64]
+          .map((share) => f.stripe(share, "#eebb48", 3.6, 0.46, 0.84))
           .join("") +
-        f.bars([0.285], 11, "#2c3b45", { to: 0.5 }) +
-        f.bars([0.89], 13, "#2c3b45", { bend: 0 }) +
-        gill(f, 0.24, ink, 0.2),
+        f.bars([0.36], 13, "#2b3f4d", { to: 0.46 }) +
+        f.bars([0.92], 14, "#2b3f4d", { bend: 0 }) +
+        f.gill(0.28),
     }),
   "diplodus-annularis": () =>
     bream({
-      length: 114,
-      height: 58,
-      colors: ["#a3a273", "#d9dab4", "#f7f7e6"],
-      fins: "#b0b184",
-      pelvic: { at: 0.38, length: 20, color: "#f0c13f" },
-      anal: [{ from: 0.62, to: 0.87, height: 10, color: "#ecc65a" }],
-      marks: (f) =>
-        f.bars(every(0.34, 0.7, 5), 4, "#8f9064", {
-          to: 0.55,
-          extra: opacity(0.4),
-        }) +
-        f.bars([0.92], 9, "#2c3b45", { bend: 0 }) +
-        gill(f, 0.26),
+      length: 106,
+      height: 70,
+      mood: "wide",
+      colors: ["#bdb257", "#ece6a4", "#fdfce9"],
+      fins: "#d0c362",
+      pelvic: { at: 0.4, length: 18, color: "#f6bd45" },
+      anal: [
+        { from: 0.6, to: 0.86, height: 14, shape: "high", color: "#f6bd45" },
+      ],
+      mouth: { length: 11, drop: -2 },
+      marks: (f) => f.bars([0.93], 13, "#2b3f4d", { bend: 0 }) + f.gill(0.29),
     }),
   "diplodus-puntazzo": () =>
     bream({
-      height: 57,
-      snout: 0.12,
-      tip: 8,
-      colors: ["#8d9ba2", "#d2dadb", "#f4f7f6"],
-      fins: "#5c6c76",
+      height: 72,
+      snout: 0.1,
+      tip: 9,
+      mood: "calm",
+      colors: ["#8ea3b4", "#d5e0e7", "#f8fbfc"],
+      fins: "#51687a",
       mouth: { length: 9, drop: 1 },
-      eye: { at: 0.19, y: 0.3, size: 5.6 },
+      eye: { at: 0.23, y: 0.36, size: 10 },
+      pectoral: { at: 0.42, length: 25, y: 0.66 },
       marks: (f) =>
-        f.bars(every(0.3, 0.74, 5), 6, "#4b5963", {
-          to: 0.8,
-          extra: opacity(0.8),
-        }) +
-        f.bars(every(0.355, 0.685, 4), 2.4, "#4b5963", {
-          to: 0.66,
-          extra: opacity(0.6),
-        }) +
-        f.bars([0.91], 11, "#2f3d47", { bend: 0 }) +
-        gill(f, 0.27),
+        f.bars(every(0.42, 0.78, 4), 9, "#40566a", { to: 0.8 }) +
+        f.bars([0.95], 11, "#2b3f4d", { bend: 0 }) +
+        f.gill(0.34),
     }),
   "oblada-melanurus": () =>
     bream({
-      length: 126,
-      height: 46,
+      length: 118,
+      height: 60,
       snout: 0.6,
-      tip: 2,
-      colors: ["#6b87a0", "#bccdd9", "#eff5f8"],
-      fins: "#8299aa",
-      eye: { at: 0.14, y: 0.4, size: 7 },
+      tip: 3,
+      mood: "wide",
+      colors: ["#4f82b0", "#b1d1e8", "#f2f9fd"],
+      fins: "#6f9dc2",
+      eye: { at: 0.17, y: 0.44, size: 12 },
+      mouth: { length: 10, drop: -1 },
       marks: (f) =>
-        every(0.24, 0.6, 5)
-          .map((s) => f.stripe(s, "#5f7c94", 1.2, 0.3, 0.88, opacity(0.5)))
-          .join("") +
-        f.bars([0.93], 21, "#f5f8f9", { bend: 0, to: 0.85 }) +
-        f.bars([0.93], 11, "#2a3946", { bend: 0, to: 0.75 }) +
-        gill(f, 0.27),
+        f.stripe(0.46, "#7fadd0", 3, 0.42, 0.84) +
+        f.bars([0.92], 26, "#ffffff", { bend: 0 }) +
+        f.bars([0.93], 13, "#203a50", { bend: 0, to: 0.86 }) +
+        f.gill(0.31),
     }),
   "lithognathus-mormyrus": () =>
     bream({
-      length: 130,
-      height: 46,
-      snout: 0.02,
-      tip: 9,
-      deepest: 0.4,
-      colors: ["#93a0a4", "#d6dddb", "#f6f8f5"],
-      fins: "#a3b0b3",
+      length: 120,
+      height: 60,
+      snout: 0.04,
+      tip: 11,
+      deepest: 0.44,
+      mood: "sleepy",
+      colors: ["#8fa8ad", "#d8e4e0", "#fafcf8"],
+      fins: "#a5bcbd",
       mouth: { length: 12, drop: 1 },
-      eye: { at: 0.21, y: 0.24, size: 5 },
+      eye: { at: 0.27, y: 0.32, size: 9.4 },
+      pectoral: { at: 0.42, length: 24, y: 0.66 },
       marks: (f) =>
-        f.bars(every(0.3, 0.92, 12), 2.6, "#5b6a70", {
-          to: 0.72,
-          bend: 1,
-          extra: opacity(0.75),
-        }) + gill(f, 0.29),
+        f.bars(every(0.42, 0.92, 7), 4.4, "#5c737c", { to: 0.72, bend: 1 }) +
+        f.gill(0.36),
     }),
   "sarpa-salpa": () =>
     bream({
-      length: 126,
-      height: 48,
-      snout: 0.85,
-      tip: 1,
-      colors: ["#7d9594", "#c9d6d2", "#eff4ef"],
-      fins: "#93a7a4",
-      eye: { at: 0.12, y: 0.4, size: 5.6, iris: "#f7d052" },
-      mouth: { length: 6, drop: 2 },
+      length: 118,
+      height: 62,
+      snout: 0.92,
+      tip: 2,
+      mood: "sleepy",
+      colors: ["#6f9a97", "#cfe0d9", "#f6faf4"],
+      fins: "#8fb3ac",
+      eye: { at: 0.15, y: 0.42, size: 10, iris: "#fbd75e" },
+      mouth: { length: 8, drop: 2 },
       marks: (f) =>
-        every(0.14, 0.84, 8)
-          .map((s, i) => f.stripe(s, "#e7a92f", 2.2, 0.24, i % 2 ? 0.98 : 0.72))
-          .join("") + gill(f, 0.24),
+        every(0.2, 0.76, 5)
+          .map((share) => f.stripe(share, "#efab33", 4, 0.32, 1))
+          .join("") + f.gill(0.28),
     }),
   "boops-boops": () =>
     bream({
-      length: 136,
-      height: 32,
-      snout: 0.6,
-      tip: 0,
-      stalk: 8,
-      colors: ["#6f9a8e", "#c5d7cf", "#f2f7f3"],
-      fins: "#a6b9ae",
-      dorsal: [{ from: 0.32, to: 0.84, height: 11, spines: 11 }],
-      pelvic: { at: 0.36, length: 13 },
-      pectoral: { at: 0.27, length: 18, y: 0.66 },
-      tail: { kind: "fork", span: 20, length: 28 },
-      eye: { at: 0.105, y: 0.42, size: 6.4, iris: "#fbe7a6" },
-      mouth: { length: 6, drop: 2 },
+      length: 126,
+      height: 46,
+      snout: 0.7,
+      tip: 1,
+      stalk: 14,
+      mood: "wide",
+      colors: ["#5ea692", "#c2e0d3", "#f5fbf7"],
+      fins: "#8fc0ad",
+      dorsal: [{ from: 0.3, to: 0.82, height: 15, spines: 5 }],
+      pelvic: { at: 0.38, length: 15 },
+      pectoral: { at: 0.32, length: 21, y: 0.64 },
+      tail: { kind: "fork", span: 23, length: 32 },
+      eye: { at: 0.14, y: 0.45, size: 11.4, iris: "#ffeeb0" },
+      mouth: { length: 8, drop: 0 },
       marks: (f) =>
-        [0.38, 0.52, 0.66]
-          .map((s) => f.stripe(s, "#dfae3c", 1.8, 0.22, 0.98))
-          .join("") + gill(f, 0.23),
+        [0.46, 0.64]
+          .map((share) => f.stripe(share, "#eebb48", 3.6, 0.34, 1))
+          .join("") + f.gill(0.28),
     }),
   "spondyliosoma-cantharus": () =>
     bream({
-      height: 68,
-      deepest: 0.4,
-      snout: 0.55,
-      colors: ["#56697b", "#93a5b3", "#ced9df"],
-      fins: "#4c6072",
-      dorsal: [{ from: 0.3, to: 0.89, height: 14, spines: 11 }],
+      height: 82,
+      deepest: 0.42,
+      snout: 0.6,
+      mood: "cross",
+      colors: ["#456a8c", "#86adc9", "#d9e8f1"],
+      fins: "#3f6283",
       marks: (f) =>
-        every(0.18, 0.82, 9)
-          .map((s) => f.stripe(s, "#d5dfe5", 1.4, 0.3, 0.92, opacity(0.65)))
-          .join("") +
-        f.bars(every(0.36, 0.8, 5), 8, "#4a5d70", { extra: opacity(0.35) }) +
-        gill(f, 0.27),
+        f.bars(every(0.46, 0.84, 4), 9, "#5f88a8", { bend: 4 }) + f.gill(0.3),
     }),
   "dentex-dentex": () =>
     bream({
-      length: 128,
-      height: 58,
-      snout: 0.92,
-      deepest: 0.3,
+      length: 122,
+      height: 72,
+      snout: 0.95,
+      deepest: 0.33,
       tip: 9,
-      colors: ["#7e8fb8", "#cfc3d3", "#f3eef2"],
-      fins: "#c98f9c",
-      mouth: { length: 19, drop: 1 },
-      eye: { at: 0.17, y: 0.3, size: 5.2 },
+      mood: "cross",
+      colors: ["#6a8ec8", "#cbbfdd", "#f9f2f6"],
+      fins: "#dd8799",
+      tail: { kind: "fork", span: 27, length: 33 },
+      mouth: { length: 24, drop: 2 },
+      eye: { at: 0.18, y: 0.34, size: 10 },
+      pectoral: { at: 0.37, length: 27, y: 0.66 },
       marks: (f) =>
-        f.spots(22, 1.5, "#4f74b4", { to: 0.5, start: 0.3 }) + gill(f, 0.28),
-      front: (f) =>
-        shape(`M${f.x(0.03)} ${f.axis + 9}l2.4 4.4l2.4 -4.2z`, "#ffffff"),
+        f.spots(8, 2.8, "#3f69ad", { from: 0.14, to: 0.46, start: 0.38 }) +
+        f.gill(0.31),
+      front: (f) => teeth(f, [5, 13], 7),
     }),
   "pagellus-erythrinus": () =>
     bream({
-      length: 122,
-      height: 51,
-      snout: 0.42,
-      tip: 6,
-      colors: ["#e07a72", "#f3b0a4", "#fbe5de"],
-      fins: "#e58f84",
-      eye: { at: 0.17, y: 0.34, size: 6 },
+      length: 114,
+      height: 66,
+      snout: 0.55,
+      tip: 5,
+      mood: "wide",
+      colors: ["#ec7d77", "#f9bcb0", "#feefe9"],
+      fins: "#ee8f84",
+      mouth: { length: 12, drop: -3 },
       marks: (f) =>
-        f.spots(20, 1.3, "#4b83c4", { to: 0.42, start: 0.28 }) +
-        gill(f, 0.27, "#b8403a", 0.5),
+        f.spots(8, 2.6, "#4b83c4", { from: 0.12, to: 0.42, start: 0.38 }) +
+        f.gill(0.3),
     }),
   "pagrus-pagrus": () =>
     bream({
-      length: 122,
-      height: 62,
-      snout: 0.88,
-      tip: 7,
-      colors: ["#cf6f78", "#eab3b1", "#f9e9e6"],
-      fins: "#d98b8d",
-      eye: { at: 0.17, y: 0.34, size: 6 },
+      height: 77,
+      snout: 0.92,
+      tip: 6,
+      mood: "calm",
+      colors: ["#d65a68", "#f0a3a5", "#fdebe8"],
+      fins: "#e07a80",
+      tail: { kind: "fork", span: 28, length: 36, tips: "#ffffff" },
       marks: (f) =>
-        every(0.24, 0.6, 4)
-          .map((s) => f.stripe(s, "#f7dcd8", 1.8, 0.32, 0.95, opacity(0.8)))
-          .join("") + gill(f, 0.28, "#a83f4a", 0.45),
-      front: (f) =>
-        circle(f.end + 31, f.axis - 23, 3, "#ffffff") +
-        circle(f.end + 31, f.axis + 23, 3, "#ffffff"),
+        [0.4, 0.54]
+          .map((share) => f.stripe(share, "#fbd3d0", 3.6, 0.44, 1))
+          .join("") + f.gill(0.3),
     }),
   "mullus-surmuletus": () =>
     bass({
-      length: 134,
-      height: 41,
-      deepest: 0.31,
-      belly: 0.4,
-      snout: 0.6,
-      tip: 9,
-      stalk: 11,
-      colors: ["#d2543f", "#ee8a68", "#fbd9c4"],
-      fins: "#f0a25c",
+      length: 122,
+      height: 57,
+      deepest: 0.32,
+      belly: 0.41,
+      snout: 0.82,
+      tip: 11,
+      stalk: 16,
+      mood: "wide",
+      colors: ["#dd4b3c", "#f68d6d", "#fee3d2"],
+      fins: "#f4a55c",
       dorsal: [
         {
-          from: 0.32,
-          to: 0.48,
-          height: 17,
-          spines: 7,
+          from: 0.28,
+          to: 0.52,
+          height: 20,
+          spines: 2,
           shape: "high",
-          color: "#e87e50",
+          color: "#ee7a50",
         },
-        { from: 0.6, to: 0.76, height: 11, shape: "high", color: "#f0a25c" },
+        { from: 0.6, to: 0.8, height: 15, shape: "high" },
       ],
-      eye: { at: 0.17, y: 0.24, size: 5 },
-      mouth: { length: 8, drop: 2 },
+      eye: { at: 0.19, y: 0.34, size: 9.6 },
+      mouth: { length: 10, drop: -2 },
       marks: (f) =>
-        [0.34, 0.5, 0.64]
-          .map((s) => f.stripe(s, "#f8c64d", 2.4, 0.26, 0.98))
-          .join("") + gill(f, 0.26, "#9c2f22", 0.45),
-      behind: (f) =>
-        barbel(
-          [
-            [f.x(0.07), f.axis + 13],
-            [f.x(0.1), f.axis + 24],
-            [f.x(0.2), f.axis + 29],
-          ],
-          "#f3cda6",
-          2.8,
-        ) +
-        barbel(
-          [
-            [f.x(0.09), f.axis + 13],
-            [f.x(0.14), f.axis + 21],
-            [f.x(0.24), f.axis + 24],
-          ],
-          "#f8dcbd",
-          2.8,
-        ),
+        [0.42, 0.58]
+          .map((share) => f.stripe(share, "#fcd05c", 4.4, 0.36, 1))
+          .join("") + f.gill(0.31),
+      behind: (f) => beard(f, [0.1, 0.2], 17),
     }),
   "mugil-cephalus": () =>
     bass({
-      length: 142,
-      height: 36,
-      snout: 0.8,
+      length: 132,
+      height: 48,
+      snout: 0.92,
       tip: 0,
-      stalk: 14,
-      colors: ["#647d8c", "#b5c5cc", "#eef3f4"],
-      fins: "#8499a5",
+      stalk: 20,
+      mood: "sleepy",
+      colors: ["#567f9b", "#adc9d9", "#f0f7fa"],
+      fins: "#7299b2",
       dorsal: [
-        { from: 0.4, to: 0.5, height: 12, spines: 4, shape: "high" },
-        { from: 0.66, to: 0.78, height: 12, shape: "high" },
+        { from: 0.36, to: 0.5, height: 17, spines: 2, shape: "high" },
+        { from: 0.64, to: 0.8, height: 15, shape: "high" },
       ],
-      anal: [{ from: 0.67, to: 0.79, height: 11, shape: "high" }],
-      pelvic: { at: 0.36, length: 14 },
-      pectoral: { at: 0.24, length: 19, y: 0.4 },
-      mouth: { length: 7, drop: 2 },
-      eye: { at: 0.1, y: 0.42, size: 5, iris: "#f4e6b0" },
+      anal: [{ from: 0.64, to: 0.8, height: 13, shape: "high" }],
+      pectoral: { at: 0.3, length: 22, y: 0.5 },
+      mouth: { length: 9, drop: 1 },
+      eye: { at: 0.14, y: 0.42, size: 9.4, iris: "#fbeebc" },
       marks: (f) =>
-        every(0.2, 0.62, 6)
-          .map((s) => f.stripe(s, "#5b7482", 1.7, 0.24, 0.98, opacity(0.65)))
-          .join("") + gill(f, 0.22),
+        [0.38, 0.54, 0.7]
+          .map((share) => f.stripe(share, "#7fa5bd", 3, 0.46, 1))
+          .join("") + f.gill(0.26),
     }),
   "serranus-cabrilla": () =>
     bass({
-      length: 132,
-      height: 40,
-      colors: ["#a66a45", "#dba671", "#f8e6c9"],
-      fins: "#dcae6c",
-      dorsal: [{ from: 0.32, to: 0.82, height: 13, spines: 10 }],
-      anal: [{ from: 0.62, to: 0.8, height: 11, shape: "even" }],
+      length: 122,
+      height: 55,
+      mood: "wide",
+      colors: ["#c46f3b", "#f0b877", "#fdf0d8"],
+      fins: "#eeb35f",
+      dorsal: [{ from: 0.28, to: 0.84, height: 17, spines: 5 }],
+      mouth: { length: 14, drop: 1 },
       marks: (f) =>
-        f.bars(every(0.34, 0.92, 7), 7, "#8b5030", {
-          to: 0.8,
-          extra: opacity(0.7),
-        }) +
-        f.stripe(0.5, "#fbeed2", 3, 0.24, 1) +
-        gill(f, 0.25, "#6d3a20", 0.4),
+        f.bars(every(0.42, 0.9, 5), 8, "#a1562b", { to: 0.8 }) +
+        f.stripe(0.5, "#fdf0d8", 4.4, 0.34, 1) +
+        f.gill(0.28),
     }),
   "serranus-scriba": () =>
     bass({
-      length: 126,
-      height: 45,
-      colors: ["#8a6f86", "#cfb6bd", "#f3e8e6"],
-      fins: "#e0bb74",
-      tail: { kind: "flat", span: 16, length: 26, color: "#f2c84b" },
+      length: 116,
+      height: 60,
+      mood: "calm",
+      colors: ["#96699b", "#dcb9cf", "#fbf0f0"],
+      fins: "#eeb35f",
+      tail: { kind: "flat", span: 22, length: 31, color: "#f8cf4e" },
       dorsal: [
-        { from: 0.32, to: 0.85, height: 13, spines: 10, color: "#d79c86" },
+        { from: 0.28, to: 0.86, height: 17, spines: 5, color: "#e79a80" },
       ],
-      anal: [{ from: 0.62, to: 0.82, height: 11, shape: "even" }],
+      mouth: { length: 16, drop: 3 },
       marks: (f) =>
-        f.bars(every(0.36, 0.9, 5), 9, "#5f3f50", {
-          to: 0.84,
-          extra: opacity(0.75),
-        }) +
-        circle(f.x(0.5), f.y(0.5, 0.82), 11, "#6ea0dd") +
-        f.stripe(0.62, "#e0703f", 1.4, 0.02, 0.24) +
-        f.stripe(0.44, "#e0703f", 1.4, 0.02, 0.22) +
-        gill(f, 0.26, "#4f2f3d", 0.4),
+        f.bars(every(0.42, 0.9, 4), 10, "#6b4070", { to: 0.8 }) +
+        dot(f.x(0.52), f.y(0.52, 0.92), 13, "#5aa0ea") +
+        f.gill(0.29),
     }),
   "epinephelus-marginatus": () =>
     bream({
-      length: 136,
-      height: 58,
+      length: 122,
+      height: 74,
       belly: 0.5,
-      snout: 0.6,
-      deepest: 0.38,
-      tip: 4,
-      stalk: 18,
-      colors: ["#6b4a38", "#93694c", "#c9a276"],
-      fins: "#7a5640",
-      tail: { kind: "round", span: 19, length: 27 },
+      snout: 0.75,
+      tip: 5,
+      stalk: 26,
+      mood: "sleepy",
+      colors: ["#7c4f38", "#ab7750", "#e2bc8c"],
+      fins: "#90603f",
+      tail: { kind: "round", span: 22, length: 31 },
       dorsal: [
-        { from: 0.28, to: 0.86, height: 13, spines: 11, color: "#a9713f" },
+        { from: 0.27, to: 0.86, height: 16, spines: 5, color: "#cb8543" },
       ],
-      anal: [{ from: 0.64, to: 0.84, height: 13, shape: "round" }],
-      pectoral: { at: 0.29, length: 26, y: 0.66, color: "#a97c56" },
-      mouth: { length: 26, drop: 9 },
-      eye: { at: 0.16, y: 0.27, size: 5.2 },
+      anal: [{ from: 0.62, to: 0.86, height: 15, shape: "round" }],
+      pectoral: { at: 0.38, length: 27, y: 0.68, color: "#c08a59" },
+      mouth: { length: 28, drop: 9 },
+      eye: { at: 0.19, y: 0.34, size: 9.6 },
       marks: (f) =>
-        f.spots(17, 4.2, "#d9b98b", {
-          from: 0.08,
-          to: 0.72,
-          start: 0.2,
+        f.spots(9, 5, "#e2bc8c", {
+          from: 0.1,
+          to: 0.6,
+          start: 0.4,
           seed: 4,
-          extra: opacity(0.6),
-        }) + gill(f, 0.29, "#3d2719", 0.5),
+        }) + f.gill(0.32),
     }),
   "scorpaena-scrofa": () =>
     bream({
-      length: 124,
-      height: 55,
-      deepest: 0.32,
-      belly: 0.44,
-      snout: 0.62,
-      tip: 7,
-      stalk: 13,
-      colors: ["#b8402e", "#de6d4c", "#f7c6a5"],
-      fins: "#e58560",
-      tail: { kind: "round", span: 18, length: 27, color: "#e9926a" },
+      length: 112,
+      height: 68,
+      deepest: 0.34,
+      belly: 0.46,
+      snout: 0.8,
+      tip: 6,
+      stalk: 20,
+      mood: "cross",
+      colors: ["#c5402e", "#ea7452", "#fbd0b1"],
+      fins: "#ee8a63",
+      tail: { kind: "round", span: 21, length: 30, color: "#f09a72" },
       dorsal: [
         {
           from: 0.26,
           to: 0.66,
-          height: 21,
-          spines: 9,
-          shape: "even",
+          height: 24,
+          spines: 4,
           lean: 0.5,
-          color: "#cf5539",
+          color: "#dd5a3d",
         },
-        { from: 0.68, to: 0.86, height: 15, shape: "round" },
+        { from: 0.66, to: 0.88, height: 18, shape: "round" },
       ],
-      anal: [{ from: 0.62, to: 0.8, height: 14, shape: "round" }],
-      pectoral: { at: 0.31, length: 36, y: 0.66, color: "#f0a279" },
-      mouth: { length: 24, drop: 6 },
-      eye: { at: 0.19, y: 0.17, size: 6, iris: "#ffe1a8" },
+      anal: [{ from: 0.6, to: 0.82, height: 16, shape: "round" }],
+      pectoral: { at: 0.36, length: 36, y: 0.66, color: "#f7ae83" },
+      mouth: { length: 25, drop: 8 },
+      eye: { at: 0.2, y: 0.28, size: 10, iris: "#ffe3a1" },
       marks: (f) =>
-        f.bars([0.4, 0.6, 0.8], 9, "#9c2f21", {
-          to: 0.62,
-          extra: opacity(0.55),
-        }) + f.spots(14, 2.2, "#8f2a1e", { start: 0.1, extra: opacity(0.45) }),
-      behind: (f) =>
-        [0.06, 0.12, 0.19]
-          .map((t) =>
-            barbel(
-              [
-                [f.x(t), f.bottom(t) - 3],
-                [f.x(t) - 2, f.bottom(t) + 6],
-              ],
-              "#e58560",
-              3.4,
-            ),
-          )
-          .join("") +
-        barbel(
-          [
-            [f.x(0.19), f.top(0.19) + 4],
-            [f.x(0.17), f.top(0.19) - 8],
-          ],
-          "#cf5539",
-          3.4,
-        ),
+        f.bars([0.48, 0.67, 0.86], 10, "#a8331f", { to: 0.6 }) + f.gill(0.32),
+      behind: (f) => beard(f, [0.09, 0.18, 0.27], 8),
     }),
   "scorpaena-porcus": () =>
     bream({
-      length: 114,
-      height: 52,
-      deepest: 0.32,
-      belly: 0.46,
-      snout: 0.66,
+      length: 106,
+      height: 66,
+      deepest: 0.34,
+      belly: 0.48,
+      snout: 0.82,
       tip: 6,
-      stalk: 13,
-      colors: ["#5d4437", "#8a6a55", "#d3b597"],
-      fins: "#8f6f58",
-      tail: { kind: "round", span: 17, length: 25, color: "#a98668" },
+      stalk: 20,
+      mood: "sleepy",
+      colors: ["#6b4a3a", "#a17a60", "#e0c4a3"],
+      fins: "#a27b5f",
+      tail: { kind: "round", span: 20, length: 28, color: "#ba9271" },
       dorsal: [
         {
-          from: 0.26,
+          from: 0.27,
           to: 0.66,
-          height: 17,
-          spines: 9,
+          height: 21,
+          spines: 4,
           lean: 0.5,
-          color: "#6b4f3f",
+          color: "#7d5a46",
         },
-        { from: 0.68, to: 0.86, height: 14, shape: "round" },
+        { from: 0.66, to: 0.88, height: 17, shape: "round" },
       ],
-      anal: [{ from: 0.62, to: 0.8, height: 13, shape: "round" }],
-      pectoral: { at: 0.31, length: 32, y: 0.66, color: "#b18e70" },
-      mouth: { length: 21, drop: 5 },
-      eye: { at: 0.19, y: 0.18, size: 6, iris: "#f3d9a2" },
+      anal: [{ from: 0.6, to: 0.82, height: 15, shape: "round" }],
+      pectoral: { at: 0.36, length: 33, y: 0.66, color: "#c79f7c" },
+      mouth: { length: 23, drop: 7 },
+      eye: { at: 0.2, y: 0.28, size: 10, iris: "#fbe0a5" },
       marks: (f) =>
-        f.bars([0.42, 0.62, 0.82], 8, "#46322a", {
-          to: 0.66,
-          extra: opacity(0.6),
-        }) +
-        f.spots(18, 1.9, "#3d2b24", {
-          start: 0.08,
-          seed: 3,
-          extra: opacity(0.5),
-        }),
+        f.bars([0.5, 0.69, 0.87], 10, "#53382c", { to: 0.62 }) + f.gill(0.32),
+      // The skin over its eye.
       behind: (f) =>
         barbel(
           [
-            [f.x(0.19), f.top(0.19) + 4],
-            [f.x(0.21), f.top(0.19) - 11],
+            [f.x(0.2), f.top(0.2) + 4],
+            [f.x(0.17), f.top(0.2) - 6],
+            [f.x(0.2), f.top(0.2) - 13],
           ],
-          "#6b4f3f",
-          4,
+          5.4,
         ),
     }),
   "coris-julis": () =>
     drawFish({
-      length: 150,
-      height: 27,
-      deepest: 0.4,
-      snout: 0.12,
-      stalk: 13,
-      colors: ["#2f8f7c", "#f7f1df", "#d8eef0"],
+      length: 138,
+      height: 40,
+      deepest: 0.42,
+      snout: 0.35,
+      stalk: 18,
+      mood: "wide",
+      colors: ["#1f9c86", "#fff4dd", "#d5f0f2"],
       backTo: 0.36,
       bellyFrom: 0.78,
-      fins: "#f0a24c",
-      tail: { kind: "round", span: 11, length: 20, color: "#4fae9d" },
+      fins: "#f6a94f",
+      tail: { kind: "round", span: 16, length: 25, color: "#43b8a4" },
       dorsal: [
+        { from: 0.4, to: 0.94, height: 11 },
         {
-          from: 0.25,
-          to: 0.42,
-          height: 13,
-          spines: 6,
+          from: 0.26,
+          to: 0.44,
+          height: 17,
+          spines: 2,
           shape: "high",
-          color: "#ef6f45",
+          color: "#f2704c",
         },
-        { from: 0.4, to: 0.93, height: 7, shape: "even" },
       ],
-      anal: [{ from: 0.52, to: 0.92, height: 7, shape: "even" }],
-      pelvic: { at: 0.3, length: 10 },
-      pectoral: { at: 0.25, length: 15, y: 0.55 },
-      eye: { at: 0.1, y: 0.36, size: 3.8, iris: "#ffd37a" },
-      mouth: { length: 9, drop: 1 },
-      marks: (f) => {
-        const zigzag = every(0.24, 0.96, 19).map((t, i): Point => [
-          f.x(t),
-          f.y(t, i % 2 ? 0.42 : 0.6),
-        ]);
-        return (
-          line(`M${zigzag.map((p) => p.join(" ")).join("L")}`, "#f0813c", 4.6) +
-          f.band(0.62, 0.78, "#233d5c", 0.26, 0.5)
-        );
-      },
+      anal: [{ from: 0.5, to: 0.94, height: 11 }],
+      pectoral: { at: 0.29, length: 19, y: 0.6 },
+      eye: { at: 0.13, y: 0.4, size: 8.4, iris: "#ffe09a" },
+      mouth: { length: 10, drop: -2 },
+      marks: (f) =>
+        line(
+          `M${every(0.3, 0.98, 11)
+            .map((t, i) => `${f.x(t)} ${f.y(t, i % 2 ? 0.44 : 0.68)}`)
+            .join("L")}`,
+          "#f2704c",
+          5,
+        ) + f.gill(0.24),
     }),
   "trachinus-draco": () =>
     drawFish({
-      length: 152,
-      height: 29,
-      deepest: 0.26,
+      length: 142,
+      height: 42,
+      deepest: 0.28,
       belly: 0.62,
-      snout: 0.6,
-      tip: -5,
-      stalk: 11,
-      colors: ["#a08347", "#d9bf7e", "#f7efd8"],
-      fins: "#dcc687",
-      tail: { kind: "flat", span: 13, length: 22 },
+      snout: 0.7,
+      tip: -4,
+      stalk: 15,
+      mood: "cross",
+      colors: ["#b28a3f", "#ecd089", "#fdf6df"],
+      fins: "#efd48f",
+      tail: { kind: "flat", span: 17, length: 26 },
       dorsal: [
+        { from: 0.36, to: 0.95, height: 11 },
         {
           from: 0.2,
-          to: 0.29,
-          height: 13,
-          spines: 5,
+          to: 0.35,
+          height: 19,
+          spines: 2,
           shape: "high",
-          color: "#22303b",
+          color: "#2b3f4d",
         },
-        { from: 0.33, to: 0.94, height: 8 },
       ],
-      anal: [{ from: 0.32, to: 0.94, height: 8 }],
-      pelvic: { at: 0.17, length: 11 },
-      pectoral: { at: 0.23, length: 19, y: 0.6 },
-      eye: { at: 0.07, y: 0.14, size: 4.2, iris: "#c8e4b4" },
-      mouth: { length: 15, drop: 11 },
+      anal: [{ from: 0.36, to: 0.95, height: 11 }],
+      pelvic: { at: 0.22, length: 13 },
+      pectoral: { at: 0.29, length: 21, y: 0.66 },
+      eye: { at: 0.12, y: 0.24, size: 8.4, iris: "#d4f0c2" },
+      mouth: { length: 18, drop: 10 },
       marks: (f) =>
-        every(0.26, 0.96, 15)
+        every(0.42, 0.98, 6)
           .map((t) =>
             line(
-              `M${f.x(t)} ${f.y(t, 0.12)}L${f.x(t) - 11} ${f.y(t, 0.86)}`,
-              "#7c5f2c",
-              1.7,
-              opacity(0.6),
+              `M${f.x(t)} ${f.y(t, 0.16)}L${f.x(t) - 13} ${f.y(t, 0.84)}`,
+              "#9c7430",
+              3.4,
             ),
           )
-          .join("") + f.stripe(0.4, "#6b98c4", 1.4, 0.24, 0.96, opacity(0.8)),
+          .join("") + f.gill(0.23),
     }),
   "conger-conger": () =>
     eel({
-      points: [
-        [12, 50],
-        [40, 46],
-        [72, 58],
-        [108, 70],
-        [142, 58],
-        [168, 48],
-        [190, 62],
+      spine: [
+        [9, 51, 9],
+        [18, 46, 22],
+        [35, 43, 29],
+        [58, 50, 30],
+        [84, 66, 28],
+        [110, 73, 25],
+        [135, 62, 21],
+        [157, 48, 17],
+        [180, 49, 10],
+        [191, 54, 3],
       ],
-      width: (t) => snake(t, 9, 22),
-      colors: ["#5b6c7b", "#8596a4", "#d9e0e4"],
-      fin: "#76889a",
-      finEdge: "#2f3f4d",
-      finHeight: 6,
-      finFrom: 0.2,
-      eye: [24, 44, 4.2],
+      colors: ["#4f6d85", "#8fabc0", "#e2ecf2"],
+      fin: "#6d8ba3",
+      finHeight: 9.5,
+      finFrom: 3,
       front:
-        line("M12 52Q22 54 31 52", ink, 1.8, opacity(0.55)) +
-        shape("M46 52C56 46 66 50 68 58C60 62 50 60 46 52Z", "#4d5f6e"),
+        line("M8 53Q20 58 34 53", ink, 4.2) +
+        part(
+          "fin",
+          [54, 54],
+          shape("M52 53C62 46 74 53 74 62C66 67 55 64 52 53Z", "#6d8ba3"),
+        ),
+      eye: { at: [29, 40], size: 8.4, mood: "calm" },
     }),
   "muraena-helena": () =>
     eel({
-      points: [
-        [14, 40],
-        [38, 40],
-        [64, 56],
-        [98, 76],
-        [134, 66],
-        [160, 44],
-        [188, 52],
+      spine: [
+        [10, 46, 20],
+        [20, 43, 31],
+        [38, 43, 35],
+        [62, 55, 34],
+        [88, 72, 31],
+        [114, 74, 27],
+        [138, 59, 22],
+        [159, 45, 17],
+        [181, 47, 10],
+        [191, 52, 3],
       ],
-      width: (t) => snake(t, 11, 27),
-      colors: ["#4a3328", "#6a4a35", "#8d6a48"],
-      fin: "#59402f",
-      finHeight: 5,
-      finFrom: 0.12,
-      eye: [26, 34, 3.4, "#fff3c4"],
-      marks: (body) =>
-        body.samples
-          .filter((_, i) => i > 3 && i % 2 === 0)
-          .map(([x, y], i) =>
-            [
-              circle(x, y - 6 + (i % 3) * 5, 3.4 - (i % 2), "#f0c957"),
-              circle(x + 4, y + 7 - (i % 4) * 3, 2, "#f0c957"),
-            ].join(""),
-          )
-          .join(""),
+      colors: ["#5a3b2c", "#855c3c", "#a87a4c"],
+      fin: "#6f4a34",
+      finHeight: 9.5,
+      finFrom: 3,
+      marks: (
+        [
+          [50, 40, 4.4],
+          [58, 56, 5],
+          [70, 50, 3.4],
+          [74, 68, 4.4],
+          [88, 62, 4.4],
+          [94, 78, 5],
+          [106, 68, 3.6],
+          [114, 80, 4],
+          [122, 66, 4.6],
+          [136, 60, 4],
+          [146, 52, 3.4],
+          [156, 46, 3.6],
+          [170, 45, 2.8],
+        ] as const
+      )
+        .map(([x, y, r]) => dot(x, y, r, "#f6c653"))
+        .join(""),
       front:
-        shape("M9 42Q22 41 36 46Q22 50 10 46Z", "#c4574a") +
-        shape("M14 42l1.7 3.6l1.8 -3.6zM22 42.2l1.7 3.4l1.8 -3z", "#ffffff"),
+        shape("M9 47Q24 45 38 50Q26 58 10 58Q7 52 9 47Z", "#e5644d", 4.2) +
+        ["M15 47L18 53L21 47.4Z", "M26 47.6L28.6 53L32 48.8Z"]
+          .map((tooth) => shape(tooth, "#ffffff", 2))
+          .join(""),
+      eye: { at: [33, 35], size: 7.8, mood: "cross", iris: "#fff1bd" },
     }),
   "solea-solea": () => {
     const rim =
-      "M14 62C18 40 52 22 96 22C134 22 160 38 172 54L172 66C160 84 134 98 96 98C52 98 18 84 14 62Z";
+      "M14 62C18 38 52 18 96 18C136 18 160 34 172 52L172 68C160 86 136 102 96 102C52 102 18 86 14 62Z";
     const body =
-      "M18 62C24 44 54 31 96 31C132 31 156 44 170 56L170 64C156 77 132 89 96 89C54 89 24 80 18 62Z";
-    return [
-      shape(
-        "M164 54C172 54 178 46 188 46C194 52 194 68 188 74C178 74 172 66 164 66Z",
-        "#a27d55",
-      ),
-      shape(rim, "#a27d55"),
-      `<clipPath id="r"><path d="${rim}"/></clipPath><g clip-path="url(#r)" stroke="#7f5d3b" stroke-width="1.4" opacity=".55">${every(
-        30,
-        158,
-        22,
-      )
-        .map(
-          (x) =>
-            `<path d="M${x.toFixed(1)} 20l6 32M${x.toFixed(1)} 100l6 -32"/>`,
-        )
-        .join("")}</g>`,
-      `<clipPath id="b"><path d="${body}"/></clipPath>`,
-      shape(body, "#c39c6d"),
-      `<g clip-path="url(#b)">`,
-      line("M40 58C80 56 130 60 172 60", "#8a6642", 1.8, opacity(0.7)),
+      "M20 62C26 44 56 31 96 31C130 31 154 43 170 55L170 65C154 77 130 89 96 89C56 89 26 80 20 62Z";
+    return part(
+      "fish",
+      [60, 60],
       [
-        [62, 44, 6],
-        [92, 74, 8],
-        [104, 42, 7],
-        [132, 70, 6],
-        [138, 46, 5],
-        [66, 76, 5],
-        [150, 60, 4],
-        [84, 52, 4],
-      ]
-        .map(([x, y, r]) => circle(x, y, r, "#90693f"))
-        .join("")
-        .replace(/^/, `<g opacity=".55">`) + "</g>",
-      [
-        [76, 60, 2.4],
-        [118, 80, 2.4],
-        [120, 54, 2.2],
-        [52, 62, 2.2],
-      ]
-        .map(([x, y, r]) => circle(x, y, r, "#f1dcb4"))
-        .join(""),
-      "</g>",
-      line("M20 68Q28 72 34 67", "#5f4327", 2),
-      shape("M56 64C66 58 78 62 78 68C70 72 60 72 56 64Z", "#8a6642"),
-      eye(35, 48, 4.6, "#f6e7bd"),
-      eye(43, 58, 4.6, "#f6e7bd"),
-    ].join("");
+        part(
+          "tail",
+          [168, 60],
+          shape(
+            "M162 52C172 52 178 42 188 42C196 50 196 70 188 78C178 78 172 68 162 68Z",
+            "#b98a56",
+          ),
+        ),
+        shape(rim, "#b98a56"),
+        flat(body, "#dcb27a"),
+        line("M66 60C100 58 134 60 166 60", "#b98a56", 3.4),
+        dot(80, 44, 7, "#c0935c") +
+          dot(112, 78, 8, "#c0935c") +
+          dot(116, 43, 6, "#c0935c") +
+          dot(144, 72, 6, "#c0935c") +
+          dot(142, 49, 5, "#c0935c"),
+        line("M20 68Q30 74 38 68", ink, 4.2),
+        part(
+          "fin",
+          [64, 66],
+          shape("M62 66C72 58 88 62 88 71C78 78 66 76 62 66Z", "#c0935c"),
+        ),
+        eye([34, 44], 8.6, { mood: "shy", lid: "#c0935c" }),
+        eye([52, 55], 8.6, { mood: "shy", lid: "#c0935c" }),
+      ].join(""),
+    );
   },
   "sphyraena-sphyraena": () =>
     drawFish({
-      length: 158,
-      height: 25,
-      deepest: 0.45,
-      snout: 0,
+      length: 150,
+      height: 38,
+      deepest: 0.5,
+      snout: 0.2,
       tip: 1,
-      stalk: 9,
-      colors: ["#55748a", "#b7c8d2", "#f0f5f7"],
-      fins: "#7f97a6",
-      tail: { kind: "fork", span: 19, length: 26 },
+      stalk: 13,
+      mood: "cross",
+      colors: ["#44779a", "#b2d0e1", "#f3f9fc"],
+      fins: "#6d9bb8",
+      tail: { kind: "fork", span: 22, length: 30 },
       dorsal: [
-        { from: 0.42, to: 0.5, height: 12, spines: 4, shape: "high" },
-        { from: 0.71, to: 0.8, height: 11, shape: "high" },
+        { from: 0.4, to: 0.54, height: 16, spines: 2, shape: "high" },
+        { from: 0.7, to: 0.86, height: 15, shape: "high" },
       ],
-      anal: [{ from: 0.71, to: 0.8, height: 11, shape: "high" }],
-      pelvic: { at: 0.4, length: 11 },
-      pectoral: { at: 0.32, length: 14 },
-      eye: { at: 0.19, y: 0.34, size: 4 },
+      anal: [{ from: 0.7, to: 0.86, height: 14, shape: "high" }],
+      pectoral: { at: 0.38, length: 18 },
+      eye: { at: 0.23, y: 0.4, size: 8 },
+      mouth: { length: 27, drop: 3 },
       marks: (f) =>
-        f.bars(every(0.3, 0.95, 15), 3, "#3e5a6e", {
-          to: 0.56,
-          bend: -1,
-          extra: opacity(0.7),
-        }) + gill(f, 0.28),
-      front: (f) =>
-        line(
-          `M${f.x(0)} ${f.axis + 2}L${f.x(0.17)} ${f.axis + 4.5}`,
-          ink,
-          1.7,
-          opacity(0.6),
-        ) +
-        shape(
-          `M${f.x(-0.022)} ${f.axis + 2}L${f.x(0.06)} ${f.axis + 3}L${f.x(0.06)} ${f.axis + 7}Z`,
-          "#b7c8d2",
-        ),
+        f.bars(every(0.42, 0.94, 7), 6, "#2f5d7e", { to: 0.5, bend: -1 }) +
+        f.gill(0.32),
+      front: (f) => teeth(f, [6, 14], 5),
     }),
   "belone-belone": () =>
     drawFish({
-      length: 130,
-      height: 17,
+      length: 128,
+      height: 27,
       deepest: 0.5,
-      snout: 0.1,
-      stalk: 7,
-      dx: 14,
-      colors: ["#2f8c83", "#a9d3cc", "#f2f8f6"],
+      snout: 0.6,
+      stalk: 11,
+      mood: "wide",
+      colors: ["#2a9c8f", "#aee2d8", "#f5fcfa"],
       backTo: 0.42,
-      fins: "#5ea79d",
-      tail: { kind: "fork", span: 15, length: 22 },
-      dorsal: [{ from: 0.76, to: 0.95, height: 9, shape: "high" }],
-      anal: [{ from: 0.74, to: 0.95, height: 10, shape: "high" }],
-      pelvic: { at: 0.6, length: 9 },
-      pectoral: { at: 0.2, length: 13, y: 0.45 },
-      eye: { at: 0.075, y: 0.42, size: 3.8, iris: "#fdf0bd" },
-      marks: (f) => gill(f, 0.17),
+      fins: "#55b8aa",
+      tail: { kind: "fork", span: 19, length: 27 },
+      dorsal: [{ from: 0.74, to: 0.94, height: 14, shape: "high" }],
+      anal: [{ from: 0.72, to: 0.94, height: 14, shape: "high" }],
+      pectoral: { at: 0.24, length: 16, y: 0.55 },
+      eye: { at: 0.09, y: 0.42, size: 8, iris: "#fff1bd" },
+      marks: (f) => f.gill(0.18),
       behind: (f) =>
         shape(
-          `M${f.x(0.08)} ${f.axis - 4}L${f.x(-0.23)} ${f.axis - 1.6}L${f.x(-0.23)} ${f.axis - 0.4}L${f.x(0.08)} ${f.axis + 1}Z`,
-          "#2f8c83",
+          `M${f.x(0.06)} ${f.axis + 1}L${f.x(-0.27)} ${f.axis + 3}Q${f.x(-0.3)} ${f.axis + 5} ${f.x(-0.27)} ${f.axis + 7}L${f.x(0.06)} ${f.axis + 9}Z`,
+          "#aee2d8",
+          4.4,
         ) +
         shape(
-          `M${f.x(0.08)} ${f.axis + 0.6}L${f.x(-0.26)} ${f.axis + 1.2}L${f.x(-0.26)} ${f.axis + 2.4}L${f.x(0.08)} ${f.axis + 5}Z`,
-          "#7fbdb4",
+          `M${f.x(0.06)} ${f.axis - 8}L${f.x(-0.23)} ${f.axis - 2}Q${f.x(-0.26)} ${f.axis} ${f.x(-0.23)} ${f.axis + 2}L${f.x(0.06)} ${f.axis + 3}Z`,
+          "#2a9c8f",
+          4.4,
         ),
     }),
   "pomatomus-saltatrix": () =>
     bass({
-      length: 138,
-      height: 43,
-      snout: 0.5,
-      tip: 3,
-      colors: ["#4b8a94", "#b1cfd2", "#f0f6f6"],
-      fins: "#7ba3a8",
-      tail: { kind: "fork", span: 24, length: 30 },
+      height: 56,
+      snout: 0.6,
+      tip: 5,
+      mood: "cross",
+      colors: ["#2f8fa0", "#a4d5db", "#f1fafb"],
+      fins: "#62afbb",
+      tail: { kind: "fork", span: 27, length: 35 },
       dorsal: [
-        { from: 0.34, to: 0.48, height: 9, spines: 7 },
-        { from: 0.5, to: 0.86, height: 14, shape: "high" },
+        { from: 0.3, to: 0.46, height: 13, spines: 2 },
+        { from: 0.5, to: 0.88, height: 19, shape: "high" },
       ],
-      anal: [{ from: 0.54, to: 0.86, height: 13, shape: "high" }],
-      mouth: { length: 18, drop: 2 },
+      anal: [{ from: 0.56, to: 0.88, height: 16, shape: "high" }],
+      mouth: { length: 22, drop: 2 },
       marks: (f) =>
-        gill(f, 0.25) +
-        circle(f.x(0.27), f.y(0.27, 0.56), 4, "#33545f") +
-        f.stripe(0.42, "#457882", 1.4, 0.26, 1, opacity(0.5)),
+        dot(f.x(0.37), f.y(0.37, 0.56), 6, "#1f6473") + f.gill(0.28),
+      front: (f) => teeth(f, [6, 14], 5),
     }),
   "trachurus-trachurus": () =>
     bass({
-      length: 136,
-      height: 35,
-      stalk: 5,
-      snout: 0.4,
-      colors: ["#5a8a83", "#b9d0cb", "#f2f7f5"],
-      fins: "#93aeaa",
-      tail: { kind: "fork", span: 22, length: 29 },
+      length: 128,
+      height: 49,
+      stalk: 11,
+      mood: "wide",
+      colors: ["#4b9285", "#b5dacf", "#f4fbf8"],
+      fins: "#79b3a6",
       dorsal: [
-        { from: 0.33, to: 0.46, height: 15, spines: 6, shape: "round" },
-        { from: 0.48, to: 0.9, height: 12, shape: "high" },
+        { from: 0.29, to: 0.46, height: 19, spines: 2, shape: "high" },
+        { from: 0.5, to: 0.9, height: 15, shape: "high" },
       ],
-      anal: [{ from: 0.54, to: 0.9, height: 11, shape: "high" }],
-      pectoral: { at: 0.26, length: 28, y: 0.54 },
-      eye: { at: 0.12, y: 0.4, size: 6.4 },
-      mouth: { length: 12, drop: 4 },
-      marks: (f) => {
-        const scutes = curve([
-          [f.x(0.24), f.y(0.24, 0.3)],
-          [f.x(0.42), f.y(0.42, 0.34)],
-          [f.x(0.56), f.y(0.56, 0.52)],
-          [f.x(0.8), f.axis],
-          [f.x(1), f.axis],
-        ]);
-        return (
-          line(scutes, "#55807a", 4.4) +
-          `<path fill="none" stroke="#e3eeeb" stroke-width="3" stroke-dasharray="1.4 2.6" d="${scutes}"/>` +
-          gill(f, 0.24) +
-          circle(f.x(0.245), f.y(0.245, 0.3), 3.2, "#2b4643")
-        );
-      },
+      anal: [{ from: 0.56, to: 0.9, height: 14, shape: "high" }],
+      pectoral: { at: 0.32, length: 28, y: 0.58 },
+      eye: { at: 0.15, y: 0.42, size: 11.4 },
+      mouth: { length: 14, drop: 3 },
+      marks: (f) =>
+        every(0.5, 0.98, 8)
+          .map((t) => line(`M${f.x(t)} ${f.y(t, 0.5) - 3}l3 6`, "#2f6f63", 3.6))
+          .join("") +
+        dot(f.x(0.32), f.y(0.32, 0.34), 4.4, "#1d4a42") +
+        f.gill(0.28),
     }),
   "scomber-scombrus": () =>
     tunny({
-      colors: ["#2f8a94", "#c7dde0", "#f4f9f9"],
-      backTo: 0.44,
-      fins: "#5f9aa2",
-      tail: { kind: "fork", span: 22, length: 26 },
+      mood: "calm",
+      colors: ["#2b9aa6", "#c4e4e8", "#f7fcfc"],
+      backTo: 0.46,
+      fins: "#5fb0b8",
+      tail: { kind: "fork", span: 25, length: 32 },
       marks: (f) =>
-        every(0.2, 0.96, 17)
+        every(0.36, 0.96, 8)
           .map((t) =>
-            line(`M${f.x(t)} ${f.y(t, -0.04)}q-4 5 0 9t-1 9`, "#143f4c", 2.2),
+            line(`M${f.x(t)} ${f.y(t, -0.04)}q-5 6 0 11t-2 9`, "#0f5563", 4),
           )
-          .join("") + gill(f, 0.23),
-      behind: (f) => finlets(f, "#5f9aa2", 0.76, 5),
+          .join("") + f.gill(0.27),
+      behind: (f) => finlets(f, "#5fb0b8", 0.76),
     }),
   "scomber-colias": () =>
     tunny({
-      colors: ["#4b8f8c", "#cbdcd8", "#f0f5f2"],
+      mood: "wide",
+      colors: ["#4f9f92", "#cde5dc", "#f6fbf8"],
       backTo: 0.42,
-      fins: "#7fa9a4",
-      tail: { kind: "fork", span: 22, length: 26 },
-      eye: { at: 0.125, y: 0.42, size: 6.4 },
+      fins: "#83bdb0",
+      tail: { kind: "fork", span: 25, length: 32 },
+      eye: { at: 0.15, y: 0.44, size: 11 },
       marks: (f) =>
-        every(0.2, 0.96, 20)
+        every(0.38, 0.96, 8)
           .map((t, i) =>
             line(
-              `M${f.x(t)} ${f.y(t, 0)}q${i % 2 ? 3 : -3} 4 0 8t-1 5`,
-              "#23545a",
-              1.5,
+              `M${f.x(t)} ${f.y(t, -0.04)}q${i % 2 ? 5 : -5} 5 0 10`,
+              "#256558",
+              3.4,
             ),
           )
           .join("") +
-        f.spots(26, 1.5, "#7f9da0", {
-          from: 0.54,
+        f.spots(12, 2.2, "#7fb0a4", {
+          from: 0.56,
           to: 0.86,
-          start: 0.26,
-          end: 0.92,
+          start: 0.42,
+          end: 0.9,
         }) +
-        gill(f, 0.24),
-      behind: (f) => finlets(f, "#7fa9a4", 0.76, 5),
+        f.gill(0.29),
+      behind: (f) => finlets(f, "#83bdb0", 0.76),
     }),
   "sarda-sarda": () =>
     tunny({
-      length: 138,
-      height: 41,
-      colors: ["#3f6c96", "#b5cbdc", "#f1f6f9"],
-      backTo: 0.4,
-      fins: "#5c80a0",
-      dorsal: [
-        { from: 0.27, to: 0.58, height: 12, spines: 11, shape: "high" },
-        { from: 0.6, to: 0.7, height: 11, shape: "high" },
-      ],
-      mouth: { length: 19, drop: 5 },
+      height: 54,
+      mood: "cross",
+      colors: ["#3a72ac", "#b3cfe6", "#f3f9fd"],
+      backTo: 0.42,
+      fins: "#5f92c2",
+      mouth: { length: 23, drop: 5 },
       marks: (f) =>
-        every(0.34, 0.98, 8)
+        every(0.5, 1, 5)
           .map((t) =>
             line(
-              `M${f.x(t)} ${f.y(t, 0.02)}L${f.x(t) - 24} ${f.y(Math.max(0.1, t - 0.17), 0.46)}`,
-              "#22456a",
-              2.4,
+              `M${f.x(t)} ${f.y(t, -0.02)}L${f.x(t) - 22} ${f.y(t - 0.17, 0.48)}`,
+              "#1d4a7c",
+              4,
             ),
           )
-          .join("") + gill(f, 0.25),
-      behind: (f) => finlets(f, "#5c80a0", 0.75, 6),
+          .join("") + f.gill(0.29),
+      behind: (f) => finlets(f, "#5f92c2", 0.76),
     }),
   "euthynnus-alletteratus": () =>
     tunny({
-      length: 134,
-      height: 46,
-      colors: ["#36598a", "#b4c6d9", "#f2f6fa"],
-      backTo: 0.4,
-      fins: "#4c6e98",
-      tail: { kind: "moon", span: 28, length: 27 },
-      dorsal: [
-        { from: 0.29, to: 0.54, height: 17, spines: 9, shape: "high" },
-        { from: 0.6, to: 0.68, height: 8, shape: "high" },
-      ],
+      height: 58,
+      mood: "cross",
+      colors: ["#2f5aa0", "#adc6e6", "#f4f8fd"],
+      backTo: 0.42,
+      fins: "#4b77b8",
       marks: (f) =>
-        every(0.56, 0.98, 8)
+        every(0.58, 0.96, 5)
           .map((t) =>
-            line(`M${f.x(t)} ${f.y(t, 0)}q-9 3 -7 8t-7 6`, "#17305a", 2.1),
+            line(`M${f.x(t)} ${f.y(t, -0.04)}q-9 5 -5 11t-7 7`, "#142f63", 3.8),
           )
           .join("") +
-        [
-          [0.33, 0.7],
-          [0.37, 0.76],
-          [0.35, 0.83],
-          [0.4, 0.68],
-        ]
-          .map(([t, s]) => circle(f.x(t), f.y(t, s), 2.2, "#2c4469"))
+        (
+          [
+            [0.41, 0.8],
+            [0.47, 0.87],
+            [0.5, 0.75],
+          ] as const
+        )
+          .map(([t, share]) => dot(f.x(t), f.y(t, share), 3, "#2f5aa0"))
           .join("") +
-        gill(f, 0.26),
-      behind: (f) => finlets(f, "#4c6e98", 0.73, 6),
+        f.gill(0.29),
+      behind: (f) => finlets(f, "#4b77b8", 0.76),
     }),
   "seriola-dumerili": () =>
     bass({
-      length: 142,
-      height: 46,
-      snout: 0.5,
-      tip: 3,
-      stalk: 8,
-      colors: ["#6f8b98", "#c3d2d4", "#f2f6f4"],
-      fins: "#a59a6d",
-      tail: { kind: "fork", span: 26, length: 32, color: "#8d8a68" },
+      length: 132,
+      height: 58,
+      snout: 0.7,
+      tip: 4,
+      stalk: 13,
+      mood: "calm",
+      colors: ["#5f8fa6", "#c6dde2", "#f8fbf7"],
+      fins: "#c9ab57",
+      tail: { kind: "fork", span: 28, length: 35, color: "#b2964b" },
       dorsal: [
-        { from: 0.32, to: 0.42, height: 7, spines: 6 },
-        { from: 0.44, to: 0.9, height: 16, shape: "high" },
+        { from: 0.3, to: 0.43, height: 12, spines: 2 },
+        { from: 0.46, to: 0.9, height: 19, shape: "high" },
       ],
-      anal: [{ from: 0.58, to: 0.9, height: 13, shape: "high" }],
+      anal: [{ from: 0.58, to: 0.9, height: 16, shape: "high" }],
       marks: (f) =>
-        f.band(0.42, 0.53, "#e8ae3e", 0.17, 1) +
-        shape(
-          `M${f.x(0.09)} ${f.y(0.1, 0.62)}L${f.x(0.24)} ${f.y(0.24, 0)}L${f.x(0.29)} ${f.y(0.29, 0)}L${f.x(0.14)} ${f.y(0.14, 0.62)}Z`,
-          "#5b5a44",
-          opacity(0.7),
+        f.band(0.42, 0.55, "#f6bd45", 0.24, 1.1) +
+        flat(
+          `M${f.x(0.02)} ${f.y(0.1, 0.62)}L${f.x(0.24)} ${f.y(0.24, -0.1)}L${f.x(0.33)} ${f.y(0.33, -0.1)}L${f.x(0.14)} ${f.y(0.14, 0.7)}Z`,
+          "#3f6275",
         ) +
-        gill(f, 0.27),
+        f.gill(0.29),
     }),
   "lichia-amia": () =>
     bass({
-      length: 138,
-      height: 48,
-      snout: 0.35,
-      tip: 3,
-      stalk: 8,
-      colors: ["#6b9188", "#c8d8d2", "#f4f8f5"],
-      fins: "#5a776f",
-      tail: { kind: "fork", span: 26, length: 32 },
+      length: 130,
+      height: 60,
+      snout: 0.5,
+      tip: 4,
+      stalk: 13,
+      mood: "cross",
+      colors: ["#5a9e8d", "#c6e2d8", "#f7fcf9"],
+      fins: "#3f7466",
+      tail: { kind: "fork", span: 28, length: 35 },
       dorsal: [
-        { from: 0.32, to: 0.42, height: 6, spines: 6, color: "#93aca4" },
-        { from: 0.48, to: 0.9, height: 20, shape: "high" },
+        { from: 0.29, to: 0.42, height: 11, spines: 2, color: "#86bfb0" },
+        { from: 0.46, to: 0.9, height: 24, shape: "high" },
       ],
-      anal: [{ from: 0.52, to: 0.9, height: 19, shape: "high" }],
-      mouth: { length: 18, drop: 5 },
+      anal: [{ from: 0.52, to: 0.9, height: 21, shape: "high" }],
+      mouth: { length: 22, drop: 5 },
       marks: (f) =>
         line(
-          curve([
-            [f.x(0.22), f.y(0.22, 0.3)],
-            [f.x(0.34), f.y(0.34, 0.26)],
-            [f.x(0.5), f.y(0.5, 0.58)],
-            [f.x(0.66), f.y(0.66, 0.44)],
-            [f.x(1), f.axis],
+          through([
+            [f.x(0.34), f.y(0.34, 0.32)],
+            [f.x(0.46), f.y(0.46, 0.28)],
+            [f.x(0.6), f.y(0.6, 0.58)],
+            [f.x(0.76), f.y(0.76, 0.46)],
+            [f.x(1.02), f.axis],
           ]),
-          "#3f5d56",
-          2,
-        ) + gill(f, 0.25),
+          "#3f7466",
+          3.4,
+        ) + f.gill(0.29),
     }),
   "coryphaena-hippurus": () =>
     drawFish({
-      length: 144,
-      height: 44,
-      deepest: 0.17,
-      belly: 0.46,
+      length: 136,
+      height: 58,
+      deepest: 0.2,
+      belly: 0.47,
       snout: 1,
-      tip: 6,
-      stalk: 6,
-      colors: ["#2b8f9c", "#7cc79a", "#fbd95b"],
+      tip: 8,
+      stalk: 11,
+      mood: "calm",
+      colors: ["#1f9fae", "#7fd3a0", "#ffdf66"],
       backTo: 0.3,
       bellyFrom: 0.58,
-      fins: "#f0c04a",
-      tail: { kind: "moon", span: 29, length: 34, color: "#efbf3f" },
-      dorsal: [
-        { from: 0.1, to: 0.95, height: 15, shape: "even", color: "#2f74b5" },
-      ],
-      anal: [{ from: 0.5, to: 0.95, height: 8, color: "#7fbf8e" }],
-      pelvic: { at: 0.24, length: 21, color: "#2f74b5" },
-      pectoral: { at: 0.2, length: 21, y: 0.6, color: "#fbe48c" },
-      eye: { at: 0.085, y: 0.56, size: 4.6 },
-      mouth: { length: 12, drop: 4 },
+      fins: "#f6c244",
+      tail: { kind: "moon", span: 30, length: 35 },
+      dorsal: [{ from: 0.12, to: 0.94, height: 17, color: "#2f7fcf" }],
+      anal: [{ from: 0.5, to: 0.94, height: 11, color: "#6fc58f" }],
+      pelvic: { at: 0.28, length: 19, color: "#2f7fcf" },
+      pectoral: { at: 0.26, length: 23, y: 0.62, color: "#ffe88f" },
+      eye: { at: 0.12, y: 0.46, size: 9 },
+      mouth: { length: 16, drop: 2 },
       marks: (f) =>
-        f.spots(30, 1.6, "#1f6da3", { from: 0.2, to: 0.85, start: 0.22 }) +
-        gill(f, 0.17, "#1c5b57", 0.35),
+        f.spots(12, 2.4, "#1f74c0", { from: 0.24, to: 0.78, start: 0.38 }) +
+        f.gill(0.22),
     }),
   "balistes-capriscus": () =>
     drawFish({
-      length: 122,
-      height: 68,
-      deepest: 0.52,
+      length: 112,
+      height: 78,
+      deepest: 0.5,
       belly: 0.5,
-      snout: 0.12,
+      snout: 0.35,
       tip: 2,
-      stalk: 15,
-      colors: ["#6b7f7d", "#93a7a1", "#c4d1c8"],
-      fins: "#7b918e",
-      tail: { kind: "fork", span: 21, length: 30 },
+      stalk: 21,
+      mood: "wide",
+      colors: ["#5f8a8c", "#9dc0b8", "#dcebdf"],
+      fins: "#74a3a0",
+      tail: { kind: "flat", span: 24, length: 31 },
       dorsal: [
-        { from: 0.33, to: 0.5, height: 17, spines: 3, shape: "high" },
-        { from: 0.6, to: 0.88, height: 18, shape: "high" },
+        { from: 0.31, to: 0.47, height: 18, spines: 1, shape: "high" },
+        { from: 0.56, to: 0.88, height: 20, shape: "high" },
       ],
-      anal: [{ from: 0.62, to: 0.88, height: 18, shape: "high" }],
-      pelvic: { at: 0.48, length: 10 },
-      pectoral: { at: 0.34, length: 16, y: 0.52 },
-      eye: { at: 0.27, y: 0.26, size: 5 },
-      mouth: { length: 6, drop: 1 },
+      anal: [{ from: 0.58, to: 0.88, height: 19, shape: "high" }],
+      pectoral: { at: 0.42, length: 19, y: 0.56 },
+      eye: { at: 0.27, y: 0.32, size: 9.6 },
+      mouth: { length: 9, drop: -1 },
       marks: (f) =>
-        f.bars([0.42, 0.6, 0.78], 13, "#5a6d6d", { extra: opacity(0.45) }) +
-        f.spots(28, 1.5, "#7fc6da", { from: 0.1, to: 0.55, start: 0.3 }),
-      front: (f) =>
-        line(`M${f.x(0.3)} ${f.axis + 2}l0 9`, "#4b5e5e", 2, opacity(0.6)) +
-        shape(`M${f.x(0)} ${f.axis - 1}l-4 2l0 3l4 1z`, "#eef2ec"),
+        f.bars([0.5, 0.68, 0.85], 12, "#7ba7a4", { bend: 4 }) +
+        f.spots(9, 2.4, "#4fb6dd", { from: 0.1, to: 0.5, start: 0.42 }) +
+        f.gill(0.38),
+      front: (f) => teeth(f, [3, 9], 6),
     }),
   "argyrosomus-regius": () =>
     bass({
-      length: 146,
-      height: 43,
-      snout: 0.35,
-      tip: 4,
-      belly: 0.46,
-      stalk: 10,
-      colors: ["#8b7f76", "#cfc8bf", "#f5f2ec"],
-      fins: "#a39384",
-      tail: { kind: "flat", span: 15, length: 25 },
+      length: 134,
+      height: 54,
+      snout: 0.5,
+      tip: 5,
+      belly: 0.48,
+      mood: "calm",
+      colors: ["#8f7f8e", "#dccfd2", "#fbf7f3"],
+      fins: "#ab8f86",
+      tail: { kind: "flat", span: 20, length: 29 },
       dorsal: [
-        { from: 0.3, to: 0.49, height: 15, spines: 9, shape: "round" },
-        { from: 0.51, to: 0.89, height: 10 },
+        { from: 0.28, to: 0.5, height: 19, spines: 2, shape: "high" },
+        { from: 0.53, to: 0.9, height: 14 },
       ],
-      anal: [{ from: 0.68, to: 0.76, height: 11, shape: "high" }],
+      anal: [{ from: 0.66, to: 0.8, height: 14, shape: "high" }],
+      eye: { at: 0.16, y: 0.36, size: 9.2, iris: "#fff1c9" },
       marks: (f) =>
-        f.stripe(0.4, "#a08a5e", 1.4, 0.24, 1) +
-        every(0.27, 0.97, 18)
-          .map((t) => circle(f.x(t), f.y(t, 0.4), 1.5, "#e9bd59"))
-          .join("") +
-        gill(f, 0.26),
-      eye: { at: 0.14, y: 0.3, size: 5, iris: "#f7e3b0" },
+        every(0.4, 0.98, 8)
+          .map((t) => dot(f.x(t), f.y(t, 0.44), 2.8, "#f0ad3f"))
+          .join("") + f.gill(0.28),
     }),
   "octopus-vulgaris": () => {
-    const arm = (points: Point[], width: number, color: string) =>
-      shape(ribbon(points, (t) => width * (1 - t) ** 0.75 + 2).path, color);
-    const suckers = (points: Point[], count: number) => {
-      const { samples } = ribbon(points, () => 1);
-      return every(0.2, 0.86, count)
-        .map((t) => {
-          const [x, y] = samples[Math.round(t * (samples.length - 1))];
-          return circle(x, y + 1.5, 2.3 * (1.15 - t), "#fbd9c2");
+    const [skin, shade] = ["#e5765a", "#bb5139"];
+    // An arm on the right and the same one, in a mirror, on the left.
+    const pair = (
+      points: Point[],
+      colour: string,
+      width: number,
+      suckers: Point[] = [],
+    ) =>
+      [-1, 1]
+        .map((side) => {
+          const place = ([x, y]: Point): Point => [100 + side * x, y];
+          return part(
+            side < 0 ? "left" : "right",
+            place(points[0]),
+            arm(points.map(place), colour, width) +
+              suckers
+                .map((sucker) => dot(...place(sucker), 2.6, "#ffd9c4"))
+                .join(""),
+          );
         })
         .join("");
-    };
-    const frontArms: Point[][] = [
+    return part(
+      "fish",
+      [100, 60],
       [
-        [84, 66],
-        [62, 84],
-        [36, 88],
-        [18, 76],
-        [22, 62],
-        [33, 66],
-      ],
-      [
-        [92, 72],
-        [80, 96],
-        [56, 108],
-        [38, 106],
-      ],
-      [
-        [110, 72],
-        [124, 96],
-        [148, 106],
-        [164, 102],
-      ],
-      [
-        [118, 66],
-        [144, 82],
-        [168, 82],
-        [184, 68],
-        [178, 55],
-        [168, 61],
-      ],
-    ];
-    return [
-      arm(
-        [
-          [88, 66],
-          [54, 72],
-          [30, 54],
-          [36, 38],
-        ],
-        13,
-        "#a84d38",
-      ),
-      arm(
-        [
-          [114, 66],
-          [148, 70],
-          [170, 48],
-          [160, 34],
-        ],
-        13,
-        "#a84d38",
-      ),
-      arm(
-        [
-          [100, 72],
-          [98, 96],
-          [104, 112],
-        ],
-        13,
-        "#a84d38",
-      ),
-      ...frontArms.map(
-        (points) => arm(points, 15, "#cf6a4c") + suckers(points, 6),
-      ),
-      shape(
-        "M100 8C124 8 134 26 130 42C127 53 126 60 124 70C116 80 86 80 78 70C76 60 75 53 72 42C68 26 78 8 100 8Z",
-        "#dc7a59",
-      ),
-      shape(
-        "M84 18C92 11 106 11 112 16C100 16 90 24 86 36C80 32 79 24 84 18Z",
-        "#eb9a7b",
-      ),
-      circle(116, 28, 3, "#b9563c") +
-        circle(108, 38, 2.2, "#b9563c") +
-        circle(121, 40, 2.2, "#b9563c"),
-      eye(87, 55, 6.4, "#ffe9c2"),
-      eye(113, 55, 6.4, "#ffe9c2"),
-    ].join("");
+        pair(
+          [
+            [18, 70],
+            [42, 72],
+            [60, 58],
+            [64, 40],
+            [54, 32],
+          ],
+          shade,
+          17,
+        ),
+        pair(
+          [
+            [8, 78],
+            [12, 94],
+            [22, 108],
+            [36, 110],
+          ],
+          shade,
+          17,
+        ),
+        pair(
+          [
+            [16, 74],
+            [34, 90],
+            [58, 94],
+            [78, 84],
+            [78, 70],
+          ],
+          skin,
+          19,
+          [
+            [42, 92],
+            [56, 95],
+            [69, 90],
+          ],
+        ),
+        shape(
+          "M100 8C128 8 138 26 134 44C131 56 130 64 126 76C116 86 84 86 74 76C70 64 69 56 66 44C62 26 72 8 100 8Z",
+          skin,
+        ),
+        flat(
+          "M80 22C86 14 98 12 106 14C96 18 86 26 84 40C78 38 76 28 80 22Z",
+          "#f4a78f",
+        ),
+        eye([85, 54], 10.4, { mood: "calm", lid: shade }),
+        eye([115, 54], 10.4, { mood: "calm", lid: shade }),
+        line("M93 72Q100 76 107 72", ink, 4.2),
+      ].join(""),
+    );
   },
   "sepia-officinalis": () => {
+    const [skin, shade] = ["#c08a5f", "#8a5a3c"];
     const mantle =
-      "M66 60C68 40 92 30 122 30C152 30 176 42 180 60C176 78 152 90 122 90C92 90 68 80 66 60Z";
-    const arm = (points: Point[], width: number, color: string) =>
-      shape(ribbon(points, (t) => width * (1 - t) ** 0.6 + 1.6).path, color);
-    return [
-      shape(
-        "M66 60C64 34 92 22 122 22C158 22 186 38 189 60C186 82 158 98 122 98C92 98 64 86 66 60Z",
-        "#d9c3a2",
-      ),
-      arm(
-        [
-          [56, 66],
-          [34, 78],
-          [14, 74],
-        ],
-        7,
-        "#8f6a4f",
-      ),
-      arm(
-        [
-          [56, 54],
-          [34, 44],
-          [14, 46],
-        ],
-        7,
-        "#8f6a4f",
-      ),
-      arm(
-        [
-          [54, 62],
-          [30, 66],
-          [8, 60],
-        ],
-        8,
-        "#a67d5d",
-      ),
-      arm(
-        [
-          [54, 58],
-          [30, 54],
-          [10, 53],
-        ],
-        8,
-        "#a67d5d",
-      ),
-      `<clipPath id="b"><path d="${mantle}"/></clipPath>`,
-      shape(mantle, "#b48a66"),
-      `<g clip-path="url(#b)" fill="none" stroke="#6d4a35" stroke-width="4.4" stroke-linecap="round" opacity=".8">`,
-      "<path d='M84 28q-6 12 2 20M84 92q-6 -12 2 -20M102 24q-7 16 2 28M102 96q-7 -16 2 -28M121 22q-7 18 2 30M121 98q-7 -18 2 -30M140 24q-7 16 2 28M140 96q-7 -16 2 -28M158 30q-6 12 1 21M158 90q-6 -12 1 -21'/>".replaceAll(
-        "'",
-        '"',
-      ),
-      "</g>",
-      shape(
-        "M42 60C42 47 54 41 66 43C74 47 77 73 66 77C54 79 42 73 42 60Z",
-        "#a67d5d",
-      ),
-      eye(56, 53, 5.4, "#fbeecb"),
-      line("M50 66Q56 69 62 66", "#6d4a35", 1.8, opacity(0.7)),
-    ].join("");
+      "M74 60C74 38 98 28 126 28C158 28 182 42 184 60C182 78 158 92 126 92C98 92 74 82 74 60Z";
+    return part(
+      "fish",
+      [80, 60],
+      [
+        part(
+          "skirt",
+          [100, 60],
+          shape(
+            "M70 60C68 30 96 16 128 16C166 16 194 36 196 60C194 84 166 104 128 104C96 104 68 90 70 60Z",
+            "#ecd3b0",
+          ),
+        ),
+        `<clipPath id="b"><path d="${mantle}"/></clipPath>`,
+        flat(mantle, skin),
+        `<g clip-path="url(#b)">`,
+        line(
+          "M100 24q-7 14 1 24M100 96q-7 -14 1 -24M122 22q-8 16 1 28M122 98q-8 -16 1 -28M144 24q-7 16 1 26M144 96q-7 -16 1 -26M165 30q-6 12 0 20M165 90q-6 -12 0 -20",
+          shade,
+          5.4,
+        ),
+        "</g>",
+        line(mantle, ink),
+        arm(
+          [
+            [50, 46],
+            [30, 36],
+            [12, 40],
+          ],
+          shade,
+          14,
+        ),
+        arm(
+          [
+            [50, 76],
+            [30, 84],
+            [12, 80],
+          ],
+          shade,
+          14,
+        ),
+        arm(
+          [
+            [48, 54],
+            [26, 50],
+            [8, 55],
+          ],
+          skin,
+          15,
+        ),
+        arm(
+          [
+            [48, 68],
+            [26, 70],
+            [8, 67],
+          ],
+          skin,
+          15,
+        ),
+        shape(
+          "M82 42C68 34 48 38 42 50C38 60 40 74 50 80C62 86 78 84 86 76C90 66 90 52 82 42Z",
+          skin,
+        ),
+        eye([64, 56], 11, { mood: "calm", lid: shade }),
+        line("M52 74Q59 78 66 74", ink, 4.2),
+      ].join(""),
+    );
   },
   "loligo-vulgaris": () => {
-    const arm = (points: Point[], width: number, color: string) =>
-      shape(ribbon(points, (t) => width * (1 - t) ** 0.6 + 1.6).path, color);
+    const [skin, shade] = ["#fbc3bb", "#ee8f8c"];
     const mantle =
-      "M66 60C68 50 76 46 90 45C126 44 164 50 192 60C164 70 126 76 90 75C76 74 68 70 66 60Z";
-    return [
-      shape(
-        "M118 48C134 30 154 26 164 30C170 40 180 52 192 60C180 68 170 80 164 90C154 94 134 90 118 72Z",
-        "#f0b3ab",
-      ),
-      arm(
-        [
-          [52, 56],
-          [30, 42],
-          [8, 44],
-        ],
-        4,
-        "#d98a86",
-      ),
-      arm(
-        [
-          [52, 64],
-          [30, 78],
-          [6, 74],
-        ],
-        4,
-        "#d98a86",
-      ),
-      shape(
-        "M4 44C4 38 14 38 18 43C14 49 4 50 4 44ZM2 74C2 68 12 68 16 73C12 79 2 80 2 74Z",
-        "#d98a86",
-      ),
-      arm(
-        [
-          [54, 56],
-          [36, 52],
-          [22, 54],
-        ],
-        7,
-        "#e8a19a",
-      ),
-      arm(
-        [
-          [54, 64],
-          [36, 68],
-          [20, 65],
-        ],
-        7,
-        "#e8a19a",
-      ),
-      arm(
-        [
-          [54, 60],
-          [36, 60],
-          [20, 59],
-        ],
-        7,
-        "#f0b3ab",
-      ),
-      `<clipPath id="b"><path d="${mantle}"/></clipPath>`,
-      shape(mantle, "#f3bdb3"),
-      `<g clip-path="url(#b)">`,
-      shape(
-        "M60 60C80 46 140 44 196 58L196 40L60 40Z",
-        "#d9807c",
-        opacity(0.75),
-      ),
+      "M72 60C72 46 84 41 100 41C134 41 166 50 192 60C166 70 134 79 100 79C84 79 72 74 72 60Z";
+    return part(
+      "fish",
+      [80, 60],
       [
-        [84, 62],
-        [98, 66],
-        [112, 61],
-        [126, 66],
-        [140, 61],
-        [90, 54],
-        [106, 53],
-        [122, 54],
-        [138, 53],
-        [154, 58],
-      ]
-        .map(([x, y], i) => circle(x, y, 1.5 + (i % 2) * 0.7, "#b85a5c"))
-        .join(""),
-      "</g>",
-      shape(
-        "M46 60C46 51 54 48 64 49C70 51 72 69 64 71C54 72 46 69 46 60Z",
-        "#e8a19a",
-      ),
-      eye(58, 59, 6, "#e6f1f4"),
-    ].join("");
+        part(
+          "skirt",
+          [140, 60],
+          shape(
+            "M124 48C138 26 158 18 168 26C175 38 184 51 193 60C184 69 175 82 168 94C158 102 138 94 124 72Z",
+            shade,
+          ),
+        ),
+        ...[-1, 1].map((sign) =>
+          shape(
+            through(
+              (
+                [
+                  [56, 4],
+                  [36, 20],
+                  [20, 22],
+                  [6, 25],
+                  [6, 14],
+                  [20, 13],
+                  [34, 11],
+                  [54, -2],
+                ] as Point[]
+              ).map(([x, y]): Point => [x, 60 + sign * y]),
+              true,
+            ),
+            shade,
+            4.4,
+          ),
+        ),
+        arm(
+          [
+            [56, 54],
+            [38, 52],
+            [22, 54],
+          ],
+          skin,
+          11,
+        ),
+        arm(
+          [
+            [56, 66],
+            [38, 68],
+            [22, 66],
+          ],
+          skin,
+          11,
+        ),
+        `<clipPath id="b"><path d="${mantle}"/></clipPath>`,
+        flat(mantle, skin),
+        `<g clip-path="url(#b)">`,
+        flat("M60 62C86 48 140 47 198 60L196 36L60 36Z", shade),
+        ...(
+          [
+            [92, 66],
+            [108, 70],
+            [122, 64],
+            [138, 67],
+            [154, 62],
+          ] as Point[]
+        ).map(([x, y]) => dot(x, y, 2.6, "#d8605f")),
+        "</g>",
+        line(mantle, ink),
+        shape(
+          "M78 44C66 40 52 44 48 54C46 64 50 74 60 78C70 80 80 78 84 72C87 62 86 50 78 44Z",
+          skin,
+        ),
+        eye([65, 57], 10.6, { mood: "wide", lid: shade }),
+      ].join(""),
+    );
   },
   "silurus-glanis": () =>
     drawFish({
-      length: 156,
-      height: 37,
+      length: 146,
+      height: 48,
       deepest: 0.2,
       belly: 0.54,
-      snout: 0.92,
-      tip: -1,
-      stalk: 9,
-      colors: ["#4b5c56", "#7c8f83", "#dbe0d0"],
-      backTo: 0.4,
-      bellyFrom: 0.74,
-      fins: "#5f7268",
-      tail: { kind: "round", span: 11, length: 17 },
-      dorsal: [{ from: 0.29, to: 0.34, height: 11, shape: "round" }],
-      anal: [{ from: 0.44, to: 0.985, height: 9, shape: "even", lean: 0.1 }],
-      pelvic: { at: 0.4, length: 11 },
-      pectoral: { at: 0.24, length: 18, y: 0.8 },
-      eye: { at: 0.1, y: 0.3, size: 3 },
-      mouth: { length: 24, drop: 5 },
+      snout: 1,
+      stalk: 14,
+      mood: "calm",
+      colors: ["#4f8bb8", "#8fc0e0", "#e3f0f8"],
+      backTo: 0.48,
+      bellyFrom: 0.76,
+      fins: "#6aa3cb",
+      tail: { kind: "round", span: 16, length: 25 },
+      dorsal: [{ from: 0.32, to: 0.44, height: 16, shape: "high" }],
+      anal: [{ from: 0.44, to: 0.99, height: 11 }],
+      pectoral: { at: 0.29, length: 23, y: 0.74 },
+      eye: { at: 0.14, y: 0.34, size: 7.4 },
+      mouth: { length: 32, drop: 2 },
       marks: (f) =>
-        f.spots(22, 3.4, "#3c4b46", {
-          from: 0.1,
-          to: 0.66,
-          start: 0.24,
-          seed: 2,
-          extra: opacity(0.5),
-        }),
+        f.spots(9, 4, "#3f76a3", { from: 0.1, to: 0.5, start: 0.4, seed: 2 }),
       behind: (f) =>
         barbel(
           [
-            [f.x(0.05), f.axis - 3],
-            [f.x(-0.05), f.axis - 22],
+            [f.x(0.03), f.axis - 6],
+            [f.x(-0.06), f.axis - 22],
             [f.x(-0.02), f.axis - 40],
-            [f.x(0.09), f.axis - 46],
+            [f.x(0.07), f.axis - 46],
           ],
-          "#5f7268",
-          3.4,
-        ) +
-        barbel(
-          [
-            [f.x(0.08), f.axis + 14],
-            [f.x(0.03), f.axis + 28],
-            [f.x(0.1), f.axis + 36],
-          ],
-          "#7c8f83",
-          2.8,
-        ) +
-        barbel(
-          [
-            [f.x(0.14), f.axis + 16],
-            [f.x(0.13), f.axis + 27],
-            [f.x(0.2), f.axis + 32],
-          ],
-          "#7c8f83",
-          2.8,
-        ),
+          5.4,
+        ) + beard(f, [0.13]),
       front: (f) =>
         barbel(
           [
-            [f.x(0.055), f.axis + 1],
-            [f.x(-0.03), f.axis + 16],
-            [f.x(0.0), f.axis + 36],
-            [f.x(0.12), f.axis + 44],
+            [f.x(0.03), f.axis + 2],
+            [f.x(-0.07), f.axis + 14],
+            [f.x(-0.06), f.axis + 32],
+            [f.x(0.03), f.axis + 42],
           ],
-          "#4b5c56",
-          3.4,
+          5.4,
         ),
     }),
   "cyprinus-carpio": () =>
     carp({
-      length: 128,
-      height: 58,
-      belly: 0.46,
-      snout: 0.36,
+      length: 116,
+      height: 72,
+      belly: 0.48,
       tip: 7,
-      stalk: 17,
-      colors: ["#8a6a35", "#c79a4f", "#f3dca3"],
-      fins: "#a5793b",
-      tail: { kind: "fork", span: 26, length: 34 },
-      dorsal: [{ from: 0.36, to: 0.82, height: 17, shape: "high" }],
-      anal: [{ from: 0.72, to: 0.83, height: 14, shape: "high" }],
-      pectoral: { at: 0.25, length: 24, y: 0.78 },
-      eye: { at: 0.14, y: 0.32, size: 4.8, iris: "#fbe7b0" },
-      marks: (f) =>
-        scales(f, "#7b5a28", 0.3, 0.93, 6) + gill(f, 0.24, "#5c421b", 0.5),
-      front: (f) =>
-        barbel(
-          [
-            [f.x(0.045), f.axis + 10],
-            [f.x(0.03), f.axis + 19],
-          ],
-          "#c79a4f",
-          2.8,
-        ) +
-        barbel(
-          [
-            [f.x(0.02), f.axis + 7],
-            [f.x(-0.02), f.axis + 13],
-          ],
-          "#c79a4f",
-          2.4,
-        ),
+      stalk: 22,
+      mood: "sleepy",
+      colors: ["#a3752e", "#e0ac54", "#fbe8b4"],
+      fins: "#bd8736",
+      tail: { kind: "fork", span: 28, length: 36 },
+      dorsal: [{ from: 0.34, to: 0.84, height: 18, shape: "high" }],
+      pectoral: { at: 0.34, length: 25, y: 0.74 },
+      eye: { at: 0.17, y: 0.4, size: 9.6 },
+      marks: (f) => scales(f, "#b98330") + f.gill(0.29),
+      behind: (f) => beard(f, [0.06, 0.15]),
     }),
   "luciobarbus-graellsii": () =>
     carp({
-      length: 142,
-      height: 38,
-      snout: 0.25,
-      tip: 5,
-      belly: 0.46,
-      colors: ["#7d7646", "#b9ad70", "#f2ebcd"],
-      fins: "#b68a55",
-      marks: (f) =>
-        scales(f, "#6d6637", 0.28, 0.95, 4) + gill(f, 0.22, "#4f4a25", 0.45),
-      front: (f) =>
-        barbel(
-          [
-            [f.x(0.01), f.axis + 8],
-            [f.x(-0.03), f.axis + 14],
-            [f.x(-0.025), f.axis + 21],
-          ],
-          "#a99c5f",
-          2.6,
-        ) +
-        barbel(
-          [
-            [f.x(0.06), f.axis + 11],
-            [f.x(0.04), f.axis + 18],
-            [f.x(0.06), f.axis + 25],
-          ],
-          "#a99c5f",
-          2.6,
-        ),
+      length: 130,
+      height: 52,
+      snout: 0.4,
+      tip: 7,
+      belly: 0.48,
+      mood: "calm",
+      colors: ["#8f8a3f", "#d2c877", "#faf5d6"],
+      fins: "#d09a55",
+      marks: (f) => scales(f, "#a8a04f", 0.4) + f.gill(0.27),
+      behind: (f) => beard(f, [0.02, 0.12], 17),
     }),
   "luciobarbus-comizo": () =>
     carp({
-      length: 150,
-      height: 34,
-      snout: 0,
-      deepest: 0.42,
-      tip: 4,
-      belly: 0.46,
-      colors: ["#6f7d63", "#aebb9a", "#f0f2e0"],
-      fins: "#8f9b7b",
-      eye: { at: 0.17, y: 0.3, size: 4.2 },
-      mouth: { length: 12, drop: 2 },
-      marks: (f) =>
-        scales(f, "#5d6b51", 0.32, 0.95, 4) + gill(f, 0.27, "#3f4c36", 0.45),
-      front: (f) =>
-        barbel(
-          [
-            [f.x(0.03), f.axis + 7],
-            [f.x(-0.01), f.axis + 13],
-            [f.x(0), f.axis + 19],
-          ],
-          "#9aa886",
-          2.6,
-        ) +
-        barbel(
-          [
-            [f.x(0.09), f.axis + 10],
-            [f.x(0.07), f.axis + 17],
-            [f.x(0.09), f.axis + 24],
-          ],
-          "#9aa886",
-          2.6,
-        ),
+      length: 138,
+      height: 47,
+      snout: 0.1,
+      deepest: 0.44,
+      tip: 6,
+      belly: 0.48,
+      mood: "shy",
+      colors: ["#6f9468", "#b9d2a4", "#f5f9e8"],
+      fins: "#93b283",
+      eye: { at: 0.2, y: 0.38, size: 8.8 },
+      mouth: { length: 14, drop: 1 },
+      pectoral: { at: 0.36, length: 21, y: 0.72 },
+      marks: (f) => scales(f, "#86a978", 0.44) + f.gill(0.31),
+      behind: (f) => beard(f, [0.03, 0.12], 17),
     }),
   "micropterus-salmoides": () =>
     bass({
-      length: 130,
-      height: 48,
-      snout: 0.38,
-      tip: 3,
-      stalk: 15,
-      colors: ["#5d7d3f", "#a5bd77", "#f3f5dd"],
-      fins: "#7f9a5a",
-      tail: { kind: "fork", span: 21, length: 28 },
+      length: 122,
+      height: 60,
+      snout: 0.55,
+      tip: 5,
+      stalk: 21,
+      mood: "cross",
+      colors: ["#5c8f3c", "#b4d177", "#f8fbe0"],
+      fins: "#83b055",
+      tail: { kind: "flat", span: 24, length: 31 },
       dorsal: [
-        { from: 0.35, to: 0.58, height: 12, spines: 9, shape: "round" },
-        { from: 0.6, to: 0.82, height: 16, shape: "round" },
+        { from: 0.29, to: 0.56, height: 16, spines: 3 },
+        { from: 0.58, to: 0.84, height: 21, shape: "round" },
       ],
-      anal: [{ from: 0.66, to: 0.82, height: 14, shape: "round" }],
-      mouth: { length: 26, drop: 10 },
-      eye: { at: 0.15, y: 0.28, size: 5 },
+      anal: [{ from: 0.62, to: 0.84, height: 17, shape: "round" }],
+      mouth: { length: 31, drop: 9 },
+      eye: { at: 0.18, y: 0.34, size: 9.4 },
       marks: (f) => {
-        const wavy = (sign: -1 | 1) =>
-          every(0.12, 1.06, 18).map((t, i): Point => [
+        const edge = (sign: -1 | 1) =>
+          every(0.34, 1.06, 9).map((t, i): Point => [
             f.x(t),
-            f.y(t, 0.48) + sign * (t < 0.3 ? 1.6 : [2.4, 6, 4.4][i % 3]),
+            f.y(t, 0.5) + sign * (i % 2 ? 6 : 2.6),
           ]);
         return (
-          shape(curve([...wavy(-1), ...wavy(1).reverse()], true), "#3d5629") +
-          gill(f, 0.28, "#2d4120", 0.45)
+          flat(through([...edge(-1), ...edge(1).reverse()], true), "#33601f") +
+          f.gill(0.31)
         );
       },
     }),
   "esox-lucius": () =>
     drawFish({
-      length: 158,
-      height: 33,
+      length: 146,
+      height: 44,
       deepest: 0.5,
       belly: 0.52,
-      snout: 0,
-      tip: 2,
-      stalk: 12,
-      colors: ["#4f6b3c", "#8ba264", "#eef0d2"],
-      fins: "#a58a4c",
-      tail: { kind: "fork", span: 19, length: 26 },
-      dorsal: [{ from: 0.75, to: 0.92, height: 16, shape: "round" }],
-      anal: [{ from: 0.77, to: 0.92, height: 14, shape: "round" }],
-      pelvic: { at: 0.54, length: 13 },
-      pectoral: { at: 0.28, length: 14, y: 0.78 },
-      eye: { at: 0.17, y: 0.26, size: 4.4, iris: "#f8e39a" },
+      snout: 0.1,
+      tip: 3,
+      stalk: 17,
+      mood: "cross",
+      colors: ["#4f8240", "#9cc46c", "#f6f8d8"],
+      fins: "#c9a14e",
+      tail: { kind: "fork", span: 22, length: 31 },
+      dorsal: [{ from: 0.7, to: 0.92, height: 20, shape: "round" }],
+      anal: [{ from: 0.72, to: 0.92, height: 17, shape: "round" }],
+      pelvic: { at: 0.54, length: 16 },
+      pectoral: { at: 0.34, length: 18, y: 0.76 },
+      eye: { at: 0.21, y: 0.34, size: 8.2, iris: "#ffe99a" },
+      mouth: { length: 27, drop: 3 },
       marks: (f) =>
-        f.spots(34, 2.5, "#e9edb7", {
+        f.spots(16, 3.4, "#e7f0ae", {
           from: 0.12,
-          to: 0.72,
-          start: 0.26,
+          to: 0.7,
+          start: 0.38,
           end: 0.97,
-        }) + gill(f, 0.26, "#2f4322", 0.5),
-      front: (f) =>
-        line(
-          `M${f.x(0)} ${f.axis + 2.6}Q${f.x(0.09)} ${f.axis + 5} ${f.x(0.17)} ${f.axis + 6}`,
-          "#2f4322",
-          2,
-          opacity(0.75),
-        ) +
-        shape(
-          `M${f.x(-0.02)} ${f.axis + 2.6}L${f.x(0.06)} ${f.axis + 4}L${f.x(0.06)} ${f.axis + 8}Z`,
-          "#dfe3bd",
-        ),
+        }) + f.gill(0.3),
+      front: (f) => teeth(f, [6, 14], 5),
     }),
   "sander-lucioperca": () =>
     bass({
-      length: 148,
-      height: 36,
-      snout: 0.12,
-      tip: 2,
-      colors: ["#5f7466", "#a9b8a4", "#f0f3e8"],
-      fins: "#93a28a",
-      dorsal: [
-        { from: 0.31, to: 0.54, height: 15, spines: 10, shape: "round" },
-        { from: 0.57, to: 0.83, height: 13, shape: "high" },
-      ],
-      mouth: { length: 22, drop: 6 },
-      eye: { at: 0.14, y: 0.3, size: 5.2, iris: "#eaf4d5" },
+      length: 136,
+      height: 50,
+      snout: 0.3,
+      mood: "wide",
+      colors: ["#5f8f78", "#b2d0b8", "#f6faf0"],
+      fins: "#8fb69a",
+      mouth: { length: 23, drop: 4 },
+      eye: { at: 0.17, y: 0.4, size: 9.8, iris: "#e8f7c8" },
       marks: (f) =>
-        f.bars(every(0.3, 0.94, 9), 6, "#42564a", {
-          to: 0.6,
-          extra: opacity(0.65),
-        }) + gill(f, 0.25, "#2d3d33", 0.45),
+        f.bars(every(0.42, 0.94, 6), 7, "#3d6a54", { to: 0.58 }) + f.gill(0.29),
+      front: (f) => teeth(f, [6, 14], 5),
     }),
   "perca-fluviatilis": () =>
     bass({
-      length: 126,
-      height: 50,
-      belly: 0.44,
-      snout: 0.3,
-      tip: 5,
-      stalk: 12,
-      colors: ["#6d8a3a", "#c0c763", "#f8f4d7"],
-      fins: "#e8663f",
+      length: 116,
+      height: 63,
+      belly: 0.46,
+      snout: 0.5,
+      tip: 6,
+      mood: "calm",
+      colors: ["#6f9e34", "#cbd65f", "#fcf8d8"],
+      fins: "#ee6340",
       dorsal: [
         {
-          from: 0.3,
-          to: 0.56,
-          height: 18,
-          spines: 10,
-          shape: "round",
-          color: "#8a9a59",
+          from: 0.27,
+          to: 0.58,
+          height: 21,
+          spines: 3,
+          shape: "high",
+          color: "#93aa50",
         },
-        { from: 0.59, to: 0.79, height: 13, shape: "high", color: "#b9b867" },
+        { from: 0.6, to: 0.84, height: 16, shape: "high", color: "#93aa50" },
       ],
-      pectoral: { at: 0.28, length: 20, y: 0.68, color: "#f0c26a" },
-      mouth: { length: 15, drop: 4 },
+      pectoral: { at: 0.34, length: 23, y: 0.68, color: "#f8c45f" },
+      mouth: { length: 18, drop: 4 },
       marks: (f) =>
-        f.bars(every(0.32, 0.92, 6), 8, "#3f5a26", {
-          to: 0.8,
-          extra: opacity(0.85),
-        }) + gill(f, 0.26, "#33481d", 0.45),
-      behind: (f) => circle(f.x(0.57), f.top(0.57) - 5, 4.4, "#2b3b1b"),
+        f.bars(every(0.41, 0.9, 5), 9, "#3f6b1f", { to: 0.8 }) + f.gill(0.29),
     }),
   "salmo-trutta": () =>
     trout({
-      colors: ["#7d6034", "#cba35c", "#f8ebc6"],
-      fins: "#c08e4f",
+      mood: "calm",
+      colors: ["#9b6c2e", "#e6b45f", "#fdf0cb"],
+      fins: "#d99a4b",
       marks: (f) =>
-        f.spots(20, 2.4, "#3b2d1a", { from: 0.06, to: 0.5, start: 0.12 }) +
-        every(0.28, 0.9, 7)
+        f.spots(8, 3, "#5a3b17", { from: 0.08, to: 0.36, start: 0.36 }) +
+        every(0.42, 0.9, 5)
           .map((t, i) => {
-            const y = f.y(t, i % 2 ? 0.62 : 0.5);
-            return (
-              circle(f.x(t), y, 3.8, "#f8e3b4") +
-              circle(f.x(t), y, 2.4, "#d8432f")
-            );
+            const y = f.y(t, i % 2 ? 0.66 : 0.52);
+            return dot(f.x(t), y, 5, "#fdf0cb") + dot(f.x(t), y, 3, "#e23f2c");
           })
           .join("") +
-        gill(f, 0.22, "#52401f", 0.45),
+        f.gill(0.27),
     }),
   "oncorhynchus-mykiss": () =>
     trout({
-      colors: ["#5d8876", "#c4d6cd", "#f5f8f3"],
-      fins: "#8aa699",
+      mood: "wide",
+      colors: ["#4f9583", "#c5e2d6", "#f8fcf9"],
+      fins: "#7fb8a4",
+      mouth: { length: 18, drop: -1 },
       marks: (f) =>
-        f.band(0.4, 0.58, "#ee8d91", 0.06, 1, opacity(0.85)) +
-        f.spots(40, 1.6, "#24382f", {
-          from: 0.04,
-          to: 0.62,
-          start: 0.1,
-          end: 0.99,
+        f.band(0.42, 0.62, "#f58e95", 0.06, 1.1) +
+        f.spots(14, 2.4, "#1f4a3e", {
+          from: 0.06,
+          to: 0.42,
+          start: 0.34,
+          end: 0.98,
         }) +
-        gill(f, 0.22, "#2f4a3e", 0.4),
+        f.gill(0.27),
       front: (f) =>
         [
-          [6, -7],
-          [12, 0],
-          [8, 7],
-          [17, -11],
-          [17, 10],
-          [20, 1],
+          [10, -9],
+          [11, 9],
+          [19, 0],
         ]
-          .map(([x, y]) => circle(f.end + x, f.axis + y, 1.4, "#24382f"))
+          .map(([x, y]) => dot(f.end + x, f.axis + y, 2.2, "#1f4a3e"))
           .join(""),
     }),
   "tinca-tinca": () =>
     carp({
-      length: 128,
-      height: 48,
-      stalk: 21,
-      snout: 0.42,
-      tip: 4,
-      colors: ["#4f6636", "#95a352", "#ead98c"],
-      fins: "#4f5f3c",
-      tail: { kind: "flat", span: 18, length: 26 },
-      dorsal: [{ from: 0.45, to: 0.62, height: 18, shape: "round" }],
-      anal: [{ from: 0.72, to: 0.84, height: 14, shape: "round" }],
-      eye: { at: 0.13, y: 0.32, size: 4, iris: "#f07a3e" },
-      marks: (f) =>
-        gill(f, 0.23, "#33421f", 0.45) +
-        f.stripe(0.44, "#5d6d30", 1.4, 0.24, 1, opacity(0.6)),
-      front: (f) =>
-        barbel(
-          [
-            [f.x(0.03), f.axis + 7],
-            [f.x(0.015), f.axis + 13],
-          ],
-          "#95a352",
-          2.4,
-        ),
+      length: 118,
+      height: 63,
+      stalk: 27,
+      snout: 0.65,
+      tip: 5,
+      mood: "sleepy",
+      colors: ["#5a7f35", "#a9bd4f", "#f3e193"],
+      fins: "#5f7a3c",
+      tail: { kind: "flat", span: 23, length: 29 },
+      dorsal: [{ from: 0.42, to: 0.66, height: 22, shape: "round" }],
+      anal: [{ from: 0.66, to: 0.86, height: 17, shape: "round" }],
+      eye: { at: 0.17, y: 0.4, size: 9, iris: "#ff9152" },
+      marks: (f) => f.stripe(0.46, "#7f9a3c", 3, 0.42, 1) + f.gill(0.29),
+      behind: (f) => beard(f, [0.05], 11),
     }),
   "alburnus-alburnus": () =>
     carp({
-      length: 138,
-      height: 27,
-      belly: 0.58,
-      snout: 0.3,
-      tip: -3,
-      stalk: 8,
-      colors: ["#4d8f97", "#cfe0e3", "#f7fbfb"],
-      backTo: 0.26,
-      fins: "#a9bfc3",
-      dorsal: [{ from: 0.55, to: 0.66, height: 14, shape: "high" }],
-      anal: [{ from: 0.62, to: 0.84, height: 11, shape: "high" }],
-      pelvic: { at: 0.46, length: 12 },
-      pectoral: { at: 0.23, length: 17 },
-      eye: { at: 0.09, y: 0.36, size: 5 },
-      mouth: { length: 8, drop: 6 },
-      marks: (f) =>
-        gill(f, 0.2) + f.stripe(0.3, "#8fd0d3", 2, 0.22, 1, opacity(0.9)),
+      length: 128,
+      height: 40,
+      belly: 0.56,
+      snout: 0.45,
+      tip: -2,
+      stalk: 13,
+      mood: "wide",
+      colors: ["#3f9ba6", "#cbe6ec", "#fafdfe"],
+      backTo: 0.3,
+      fins: "#94c4cc",
+      dorsal: [{ from: 0.5, to: 0.68, height: 18, shape: "high" }],
+      anal: [{ from: 0.6, to: 0.84, height: 15, shape: "high" }],
+      pelvic: { at: 0.44, length: 14 },
+      pectoral: { at: 0.3, length: 20 },
+      eye: { at: 0.13, y: 0.42, size: 10 },
+      mouth: { length: 10, drop: 4 },
+      marks: (f) => f.stripe(0.36, "#6fc3cc", 3.6, 0.3, 1) + f.gill(0.25),
     }),
   "carassius-auratus": () =>
     carp({
-      length: 118,
-      height: 57,
-      snout: 0.45,
+      length: 108,
+      height: 70,
+      snout: 0.65,
       tip: 5,
-      stalk: 16,
-      colors: ["#d9702b", "#f5a03c", "#fde0a0"],
-      fins: "#ee8a35",
-      tail: { kind: "fork", span: 26, length: 33 },
-      dorsal: [{ from: 0.36, to: 0.82, height: 15, shape: "high" }],
-      pectoral: { at: 0.27, length: 21, y: 0.76 },
-      eye: { at: 0.15, y: 0.34, size: 5 },
-      marks: (f) =>
-        scales(f, "#c55a1d", 0.31, 0.92, 5) + gill(f, 0.26, "#9c4212", 0.45),
+      stalk: 21,
+      mood: "wide",
+      colors: ["#ec7a26", "#ffb041", "#ffe9ac"],
+      fins: "#fb953a",
+      tail: { kind: "fork", span: 30, length: 38 },
+      dorsal: [{ from: 0.34, to: 0.84, height: 19, shape: "high" }],
+      eye: { at: 0.18, y: 0.4, size: 10.6 },
+      mouth: { length: 11, drop: -3 },
+      marks: (f) => scales(f, "#ea7f24", 0.44) + f.gill(0.31),
     }),
   "scardinius-erythrophthalmus": () =>
     carp({
-      length: 120,
-      height: 51,
-      belly: 0.54,
-      snout: 0.4,
-      tip: -1,
-      colors: ["#7f8d4e", "#d8c67a", "#faf3d2"],
-      fins: "#e4512f",
+      length: 110,
+      height: 66,
+      belly: 0.52,
+      snout: 0.55,
+      tip: 1,
+      mood: "wide",
+      colors: ["#84993f", "#e3d274", "#fdf8d9"],
+      fins: "#ea4f2f",
       dorsal: [
-        { from: 0.54, to: 0.68, height: 18, shape: "high", color: "#b5623d" },
+        { from: 0.48, to: 0.7, height: 21, shape: "high", color: "#c9632f" },
       ],
-      mouth: { length: 8, drop: 7 },
-      eye: { at: 0.13, y: 0.36, size: 5, iris: "#f7b23c" },
-      marks: (f) =>
-        scales(f, "#a28f45", 0.3, 0.93, 5) + gill(f, 0.24, "#5c5a27", 0.4),
+      mouth: { length: 10, drop: 5 },
+      eye: { at: 0.17, y: 0.42, size: 10, iris: "#ffc65c" },
+      marks: (f) => scales(f, "#c3ad4a", 0.42) + f.gill(0.29),
     }),
   "rutilus-rutilus": () =>
     carp({
-      length: 124,
-      height: 47,
-      snout: 0.42,
-      tip: 3,
-      colors: ["#5f8494", "#bfd1d6", "#f4f8f8"],
-      fins: "#e87a4c",
+      length: 114,
+      height: 62,
+      mood: "calm",
+      colors: ["#4d8aa8", "#bdd8e4", "#f7fbfc"],
+      fins: "#f07d4b",
       dorsal: [
-        { from: 0.46, to: 0.6, height: 18, shape: "high", color: "#9a9a8a" },
+        { from: 0.4, to: 0.62, height: 21, shape: "high", color: "#8fa9ac" },
       ],
-      tail: { kind: "fork", span: 23, length: 31, color: "#c08a6c" },
-      eye: { at: 0.13, y: 0.36, size: 5.2, iris: "#ee5f3c" },
-      marks: (f) => scales(f, "#7f9ca8", 0.3, 0.93, 5) + gill(f, 0.24),
+      eye: { at: 0.16, y: 0.4, size: 9.8, iris: "#ff8c6a" },
+      marks: (f) => scales(f, "#8db7ca", 0.42) + f.gill(0.29),
     }),
   "squalius-laietanus": () =>
     carp({
-      length: 140,
-      height: 36,
-      snout: 0.55,
-      tip: 1,
-      colors: ["#5f7581", "#b3c2c6", "#f1f5f3"],
-      fins: "#c79a74",
+      length: 128,
+      height: 50,
+      snout: 0.7,
+      tip: 2,
+      mood: "calm",
+      colors: ["#5a7d92", "#b9d0d9", "#f6fafa"],
+      fins: "#e0a171",
       dorsal: [
-        { from: 0.48, to: 0.61, height: 17, shape: "high", color: "#7d9099" },
+        { from: 0.44, to: 0.62, height: 19, shape: "high", color: "#7798a8" },
       ],
-      tail: { kind: "fork", span: 21, length: 30, color: "#6b808a" },
-      mouth: { length: 12, drop: 4 },
-      marks: (f) => scales(f, "#51666f", 0.27, 0.96, 4) + gill(f, 0.21),
+      tail: { kind: "fork", span: 24, length: 34, color: "#7798a8" },
+      mouth: { length: 16, drop: 3 },
+      marks: (f) => scales(f, "#86a8b7", 0.4) + f.gill(0.27),
     }),
   "ameiurus-melas": () =>
     drawFish({
-      length: 128,
-      height: 46,
+      length: 122,
+      height: 58,
       deepest: 0.34,
       belly: 0.52,
-      snout: 0.62,
+      snout: 0.85,
       tip: 4,
-      stalk: 16,
-      colors: ["#3f4238", "#6a6b52", "#e6d99c"],
-      backTo: 0.42,
+      stalk: 22,
+      mood: "sleepy",
+      colors: ["#4b5040", "#85885f", "#f1e4a8"],
+      backTo: 0.44,
       bellyFrom: 0.7,
-      fins: "#4b4d40",
-      tail: { kind: "flat", span: 17, length: 25 },
+      fins: "#626750",
+      tail: { kind: "flat", span: 21, length: 28 },
       dorsal: [
-        { from: 0.33, to: 0.44, height: 19, shape: "high" },
-        { from: 0.78, to: 0.86, height: 9, shape: "round" },
+        { from: 0.31, to: 0.46, height: 20, shape: "high" },
+        { from: 0.76, to: 0.88, height: 11, shape: "round" },
       ],
-      anal: [{ from: 0.6, to: 0.88, height: 12, shape: "round" }],
-      pelvic: { at: 0.52, length: 13 },
-      pectoral: { at: 0.26, length: 19, y: 0.82 },
-      eye: { at: 0.14, y: 0.34, size: 3.4 },
-      mouth: { length: 18, drop: 4 },
-      marks: (f) => gill(f, 0.26, "#23251d", 0.4),
+      anal: [{ from: 0.58, to: 0.88, height: 15, shape: "round" }],
+      pectoral: { at: 0.33, length: 22, y: 0.78 },
+      eye: { at: 0.17, y: 0.36, size: 8 },
+      mouth: { length: 22, drop: 2 },
+      marks: (f) => f.gill(0.29),
       behind: (f) =>
-        barbel(
-          [
-            [f.x(0.08), f.axis - 4],
-            [f.x(0.02), f.axis - 17],
-            [f.x(-0.05), f.axis - 24],
-          ],
-          "#3f4238",
-          2.8,
-        ) +
-        barbel(
-          [
-            [f.x(0.1), f.axis + 16],
-            [f.x(0.06), f.axis + 28],
-            [f.x(0.1), f.axis + 36],
-          ],
-          "#8a8868",
-          2.8,
-        ) +
-        barbel(
-          [
-            [f.x(0.17), f.axis + 19],
-            [f.x(0.16), f.axis + 29],
-            [f.x(0.22), f.axis + 35],
-          ],
-          "#8a8868",
-          2.8,
-        ),
+        barbel([
+          [f.x(0.06), f.axis - 8],
+          [f.x(-0.02), f.axis - 21],
+          [f.x(-0.08), f.axis - 25],
+        ]) + beard(f, [0.11, 0.21]),
       front: (f) =>
-        barbel(
-          [
-            [f.x(0.05), f.axis + 5],
-            [f.x(-0.06), f.axis + 14],
-            [f.x(-0.1), f.axis + 30],
-          ],
-          "#3f4238",
-          3.2,
-        ),
+        barbel([
+          [f.x(0.03), f.axis + 5],
+          [f.x(-0.08), f.axis + 14],
+          [f.x(-0.1), f.axis + 28],
+        ]),
     }),
   "lepomis-gibbosus": () =>
     bream({
-      length: 108,
-      height: 68,
-      deepest: 0.44,
+      length: 104,
+      height: 80,
+      deepest: 0.46,
       belly: 0.5,
-      snout: 0.42,
+      snout: 0.55,
       tip: 3,
-      stalk: 15,
-      colors: ["#3f8f86", "#a8b85a", "#f6a23f"],
-      bellyFrom: 0.64,
-      fins: "#7aa27a",
-      tail: { kind: "flat", span: 19, length: 26 },
+      stalk: 20,
+      mood: "wide",
+      colors: ["#2f9c93", "#b9c85a", "#ffab45"],
+      bellyFrom: 0.62,
+      fins: "#74b08a",
+      tail: { kind: "flat", span: 23, length: 30 },
       dorsal: [
-        { from: 0.32, to: 0.6, height: 12, spines: 9 },
-        { from: 0.6, to: 0.88, height: 17, shape: "round" },
+        { from: 0.3, to: 0.6, height: 15, spines: 3 },
+        { from: 0.6, to: 0.9, height: 20, shape: "round" },
       ],
-      anal: [{ from: 0.64, to: 0.88, height: 15, shape: "round" }],
-      eye: { at: 0.19, y: 0.34, size: 5.4, iris: "#f9d98a" },
-      mouth: { length: 8, drop: 2 },
+      anal: [{ from: 0.62, to: 0.9, height: 17, shape: "round" }],
+      eye: { at: 0.21, y: 0.4, size: 10.4 },
+      mouth: { length: 10, drop: -2 },
       marks: (f) =>
-        f.spots(24, 2.4, "#e8772f", { from: 0.16, to: 0.62, start: 0.36 }) +
-        [0.52, 0.64, 0.77]
-          .map((s) =>
-            line(`M${f.x(0.06)} ${f.y(0.1, s)}q8 -4 13 0t14 -2`, "#2f9fc4", 2),
+        f.spots(10, 3.4, "#ee7a35", { from: 0.16, to: 0.58, start: 0.48 }) +
+        [0.68, 0.82]
+          .map((share) =>
+            line(
+              `M${f.x(0.08)} ${f.y(0.14, share)}q8 -5 14 0t12 -2`,
+              "#2aa3d4",
+              3.4,
+            ),
           )
           .join("") +
-        circle(f.x(0.345), f.y(0.345, 0.42), 5.4, "#1d3036") +
-        circle(f.x(0.385), f.y(0.385, 0.42), 2.6, "#e5412c"),
+        f.gill(0.33) +
+        dot(f.x(0.42), f.y(0.42, 0.4), 6.6, "#123a44") +
+        dot(f.x(0.47), f.y(0.47, 0.4), 3.4, "#ef452e"),
     }),
   "anguilla-anguilla": () =>
     eel({
-      points: [
-        [12, 72],
-        [34, 72],
-        [62, 62],
-        [92, 46],
-        [122, 50],
-        [146, 70],
-        [172, 74],
-        [190, 60],
+      spine: [
+        [9, 79, 8],
+        [18, 75, 18],
+        [35, 71, 24],
+        [58, 59, 25],
+        [84, 45, 24],
+        [110, 45, 22],
+        [134, 59, 19],
+        [157, 72, 15],
+        [180, 67, 10],
+        [191, 60, 3],
       ],
-      width: (t) => snake(t, 7, 16),
-      colors: ["#56683c", "#93a05a", "#f0e7ae"],
-      fin: "#74834a",
-      finHeight: 4,
-      finFrom: 0.36,
-      eye: [20, 69, 3],
+      colors: ["#5d7f35", "#a8be5c", "#f6edb0"],
+      fin: "#83a048",
+      finHeight: 9.5,
+      finFrom: 4,
       front:
-        line("M12 74Q18 75.5 24 74.5", ink, 1.6, opacity(0.5)) +
-        shape("M38 72C46 68 53 71 54 77C47 80 40 78 38 72Z", "#6a7a42"),
+        line("M8 81Q18 86 30 80", ink, 4.2) +
+        part(
+          "fin",
+          [50, 66],
+          shape("M48 67C55 58 68 60 70 68C64 75 53 76 48 67Z", "#83a048"),
+        ),
+      eye: { at: [27, 69], size: 7.8, mood: "sleepy" },
     }),
   "parachondrostoma-miegii": () =>
     carp({
-      length: 136,
-      height: 31,
-      snout: 0.5,
-      tip: 2,
-      stalk: 10,
-      colors: ["#6d7f74", "#c3cec4", "#f4f7f1"],
-      backTo: 0.3,
-      fins: "#dd9a5c",
+      length: 126,
+      height: 46,
+      snout: 0.6,
+      tip: 4,
+      stalk: 15,
+      mood: "shy",
+      colors: ["#6b9180", "#cbe0d0", "#f9fcf6"],
+      backTo: 0.32,
+      fins: "#efa45c",
       dorsal: [
-        { from: 0.46, to: 0.59, height: 16, shape: "high", color: "#9aa68f" },
+        { from: 0.42, to: 0.6, height: 19, shape: "high", color: "#9ab69e" },
       ],
-      tail: { kind: "fork", span: 20, length: 29, color: "#a9aa8c" },
-      eye: { at: 0.105, y: 0.38, size: 4.8 },
-      mouth: { length: 4, drop: 5 },
-      marks: (f) =>
-        f.band(0.38, 0.52, "#5f7566", 0.2, 1, opacity(0.55)) + gill(f, 0.21),
+      tail: { kind: "fork", span: 23, length: 33, color: "#9ab69e" },
+      mouth: { length: 8, drop: 4 },
+      marks: (f) => f.band(0.4, 0.55, "#557a68", 0.34, 1.1) + f.gill(0.27),
     }),
 };
 
-// Trout and the little adipose fin near the tail.
-function trout(
-  options: Partial<FishOptions> & Pick<FishOptions, "colors" | "fins">,
-) {
-  return carp({
-    length: 140,
-    height: 38,
-    snout: 0.34,
-    tip: 2,
-    stalk: 14,
-    tail: { kind: "flat", span: 18, length: 26 },
-    dorsal: [
-      { from: 0.42, to: 0.57, height: 16, shape: "high" },
-      { from: 0.79, to: 0.84, height: 9, shape: "round", lean: 0.7 },
-    ],
-    anal: [{ from: 0.7, to: 0.81, height: 13, shape: "high" }],
-    pelvic: { at: 0.52, length: 14 },
-    mouth: { length: 17, drop: 5 },
-    eye: { at: 0.12, y: 0.34, size: 4.8 },
-    ...options,
-  });
-}
-
 mkdirSync("public/species", { recursive: true });
-for (const [id, draw] of Object.entries(drawings)) {
-  writeFileSync(`public/species/${id}.svg`, svg(draw()));
-}
+Object.entries(drawings).forEach(([id, draw], take) => {
+  writeFileSync(`public/species/${id}.svg`, svg(draw(), take));
+});
 console.log(`${Object.keys(drawings).length} species drawn`);
