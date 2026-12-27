@@ -8,7 +8,8 @@ import type { SpeciesId } from "@/data/catalog";
 import type { CV } from "@/lib/measure/detect";
 import type { Point } from "@/lib/measure/geometry";
 import { markerRows } from "@/lib/measure/reference";
-import { grounds, type Ground } from "@/scripts/seed/photo";
+
+import { grounds, type Ground } from "./ground";
 
 export type Shot = {
   reference: keyof typeof things | null;
