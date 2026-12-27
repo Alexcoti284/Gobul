@@ -82,12 +82,10 @@ export default async function SettingsPage() {
 
         <section className="mt-10 border-t-2 border-line pt-8">
           <h2 className="mb-4 text-xl">{t("settings.about")}</h2>
-          <Link
-            href="/licenses"
-            className="font-bold text-teal-dark underline underline-offset-4"
-          >
-            {t("landing.licenses")}
-          </Link>
+          <div className="flex gap-6 font-bold text-teal-dark underline underline-offset-4">
+            <Link href="/privacy">{t("privacy.title")}</Link>
+            <Link href="/licenses">{t("landing.licenses")}</Link>
+          </div>
         </section>
       </div>
     </>

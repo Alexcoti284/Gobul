@@ -41,7 +41,16 @@ export default async function RegisterPage() {
         />
         <SubmitButton>{t("register")}</SubmitButton>
       </ActionForm>
-      <p className="mt-8 text-center font-bold">
+      <p className="mt-5 text-center text-soft">
+        {t.rich("privacy", {
+          link: (text) => (
+            <Link href="/privacy" className="underline underline-offset-4">
+              {text}
+            </Link>
+          ),
+        })}
+      </p>
+      <p className="mt-5 text-center font-bold">
         {t.rich("haveAccount", {
           link: (text) => (
             <Link

@@ -110,6 +110,47 @@
     "streakTitle": "Vuelve cada semana y abre cofres",
     "streakText": "Una salida o una captura mantiene la racha toda la semana, y si un fin de semana no puedes, te espera. Por el camino hay cofres con sombreros y colores para tu siluro. Todo gratis."
   },
+  "privacy": {
+    "title": "Privacidad",
+    "text": "Aquí se guarda lo que apuntas para enseñártelo a ti. Sin publicidad, sin analítica y sin vender datos a nadie.",
+    "stored": {
+      "title": "Qué se guarda",
+      "account": "De tu cuenta: el nombre de usuario, el correo, el idioma y la contraseña, convertida en un código que no permite leerla.",
+      "profile": "De tu perfil: el nombre, la foto, la zona y la bio, si los pones.",
+      "fishing": "De tu pesca: las capturas, las salidas, los spots, el equipo y los cofres. También a quién sigues, tus me gusta y tus comentarios.",
+      "photos": "Las fotos se reducen y pierden los datos que añade la cámara, como el sitio donde se hicieron.",
+      "limits": "Para frenar a quien prueba contraseñas, durante un rato se guarda un código calculado con el correo y la dirección IP, no los datos en sí.",
+      "why": "Todo eso se usa para darte el servicio que pides al crear la cuenta y para protegerla, y se guarda mientras la tengas."
+    },
+    "seen": {
+      "title": "Quién lo ve",
+      "public": "Para ver algo de otra persona hace falta una cuenta. Quien la tiene ve tu perfil, tus capturas y salidas públicas y tus spots públicos, con el punto exacto.",
+      "private": "Lo que marcas como privado solo lo ves tú. De un spot privado, los demás no ven ni el nombre, ni las notas, ni dónde está.",
+      "trip": "Una salida en curso no la ve nadie más hasta que la terminas.",
+      "email": "Tu correo solo lo ves tú, en los ajustes. Quien administra el servidor puede consultar lo que hay en él, como en cualquier web."
+    },
+    "device": {
+      "title": "En tu dispositivo",
+      "cookies": "Solo hay cookies que la app necesita: la que te mantiene dentro y las que recuerdan el idioma, el aspecto y la zona horaria. Ninguna sirve para seguirte.",
+      "measure": "La foto para medir un pez se analiza en tu dispositivo. No se envía ni se guarda.",
+      "location": "Tu ubicación solo se pide si la usas para colocar un spot. Se guarda el punto que elijas y nada más."
+    },
+    "maps": {
+      "title": "Los mapas",
+      "text": "Las imágenes de los mapas vienen de OpenStreetMap. Al abrir uno, sus servidores ven tu dirección IP y la zona que miras, según <link>su política de privacidad</link>."
+    },
+    "rights": {
+      "title": "Lo que puedes hacer",
+      "settings": "En los ajustes puedes corregir tus datos, descargarlos en CSV y borrar la cuenta. Al borrarla desaparecen del servidor al momento, fotos incluidas; de las copias de seguridad, cuando se renuevan.",
+      "complain": "Si crees que algo no se hace bien, puedes reclamar ante la <link>Agencia Española de Protección de Datos</link>."
+    },
+    "owner": {
+      "title": "Quién responde",
+      "name": "{name} es responsable de estos datos.",
+      "email": "Para preguntar lo que quieras o ejercer tus derechos, escribe a <link>{email}</link>."
+    },
+    "updated": "Última actualización: {date}."
+  },
   "auth": {
     "registerTitle": "Crea tu cuenta",
     "registerText": "En un minuto estás apuntando capturas.",
@@ -125,7 +166,9 @@
     "logout": "Cerrar sesión",
     "haveAccount": "¿Ya tienes cuenta? <link>Entra</link>",
     "noAccount": "¿Aún no tienes cuenta? <link>Créala</link>",
-    "showPassword": "Mostrar la contraseña"
+    "showPassword": "Mostrar la contraseña",
+    "privacy": "Qué se guarda y quién lo ve: <link>privacidad</link>.",
+    "forgot": "¿Has olvidado la contraseña? Pide otra en <link>{email}</link>."
   },
   "settings": {
     "motion": "Personajes animados",
