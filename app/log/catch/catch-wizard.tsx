@@ -4,7 +4,13 @@ import { ArrowLeft, Plus, Ruler } from "lucide-react";
 import type { Route } from "next";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useFormatter, useTimeZone, useTranslations } from "next-intl";
-import { useState, useTransition, type FormEvent, type ReactNode } from "react";
+import {
+  useState,
+  useSyncExternalStore,
+  useTransition,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { toast } from "sonner";
 
 import { createCatchAction } from "@/actions/catches";
@@ -508,6 +514,8 @@ function Steps({
   );
 }
 
+const never = () => () => {};
+
 function Screen({
   title,
   text,
@@ -523,11 +531,20 @@ function Screen({
   focusTitle?: boolean;
   children: ReactNode;
 }) {
+  // The one that comes with the page takes no focus: by the time it can, someone
+  // with a slow phone may be going down the list.
+  const isNew = useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
+  const [takesFocus] = useState(isNew && focusTitle);
+
   return (
     <div className="animate-pop">
       <Asks who={who} answer={answer}>
         <h1
-          ref={focusTitle ? focusOnMount : undefined}
+          ref={takesFocus ? focusOnMount : undefined}
           tabIndex={-1}
           className="text-2xl outline-none sm:text-3xl"
         >

@@ -158,3 +158,29 @@ test("from signing up to completing a catch days later, keeping the spot secret"
   await deleteAccount(page);
   checkConsole();
 });
+
+test("counts what is pressed while the page is still loading", async ({
+  page,
+}) => {
+  const checkConsole = failOnConsoleErrors(page);
+  await signUp(page);
+
+  // With a slow phone, a page is seen and pressed before its scripts arrive.
+  const { promise: scripts, resolve: arrive } = Promise.withResolvers<void>();
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await scripts;
+    await route.continue();
+  });
+  const next = page.getByRole("button", { name: "Continuar" });
+  await page.goto("/log/catch", { waitUntil: "commit" });
+  await page.getByText("Lubina", { exact: true }).click();
+  await expect(next).toBeDisabled();
+  arrive();
+  await expect(next).toBeEnabled();
+  // It stays where the list was, not at the top.
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+
+  await page.unrouteAll({ behavior: "wait" });
+  await deleteAccount(page);
+  checkConsole();
+});
