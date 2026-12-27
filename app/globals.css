@@ -78,7 +78,6 @@
   --color-sea-1: light-dark(#dfebf1, #1b3f54);
   --color-sea-2: light-dark(#b5cfdc, #2f5e78);
   --color-sea: #39748f;
-  --color-sea-edge: #265569;
   --color-sea-dark: light-dark(#1d4c65, #a9d1e5);
   --color-sea-bright: light-dark(#2c7294, #6db5d8); /* focus and charts */
 
@@ -101,7 +100,6 @@
   /* Records, streak and chests. */
   --color-sun-1: light-dark(#fbf0d6, #40361f);
   --color-sun: #eebc56;
-  --color-sun-edge: #b98630;
   --color-sun-dark: light-dark(#7a540e, #f3d08a);
 
   /* The skin of Gobul, for the drawings of the interface. */
