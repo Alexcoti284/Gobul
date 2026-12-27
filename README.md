@@ -272,7 +272,7 @@ Ten en cuenta:
   frecuencia `daily` y el contenedor `app`. No toca a nadie más. Necesita `DEMO_PASSWORD`: sin ella, la contraseña
   sería otra cada día.
 - **Está pensada para un grupo, no para miles.** En un PC, con el mismo ajuste de memoria que lleva el contenedor,
-  50 personas leyendo a la vez recibieron 765 páginas sin un error, la mitad en menos de 63 ms. Con tres fotos de 49
+  50 personas leyendo a la vez recibieron 765 páginas sin un error, la mitad en menos de 65 ms. Con tres fotos de 49
   megapíxeles a la vez, el pico de memoria fue de 372 MB, de los 512 que tiene. En un servidor ARM64 no se ha medido.
 
 ### Copias de seguridad
