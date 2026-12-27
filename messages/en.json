@@ -889,5 +889,14 @@
     "fishText": "Every new species you catch shows up here.",
     "save": "Save picture",
     "saved": "Done. I’d still know you anywhere."
+  },
+  "calendar": {
+    "open": "Open the calendar",
+    "previous": "Previous month",
+    "next": "Next month",
+    "hour": "Hour",
+    "minute": "Minutes",
+    "now": "Now",
+    "done": "Done"
   }
 }

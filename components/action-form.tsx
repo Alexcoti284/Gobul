@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { DateTimeInput } from "@/components/ui/date-time";
 import { inputClass } from "@/components/ui/input";
 import type { Result } from "@/lib/action";
 import type { ErrorCode } from "@/lib/errors";
@@ -144,6 +145,8 @@ export function Field({ label, hint, render, ...input }: FieldProps) {
         render(props)
       ) : input.type === "password" ? (
         <PasswordInput {...input} {...props} />
+      ) : input.type === "datetime-local" ? (
+        <DateTimeInput {...input} {...props} />
       ) : (
         <input {...input} {...props} />
       )}
