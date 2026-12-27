@@ -2,19 +2,19 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 
-import { hats, skins, type Hat, type Skin } from "@/data/rewards";
+import type { Hat, Skin } from "@/data/rewards";
 
 const Wardrobe = createContext<{ hat: Hat; skin: Skin }>({
-  hat: hats[0],
-  skin: skins[0],
+  hat: "felt",
+  skin: "river",
 });
 
-/** What your own Gobul wears, wherever it appears. */
+/** Who goes with you and what they wear, wherever they appear. */
 export const useWardrobe = () => useContext(Wardrobe);
 
 export function WardrobeProvider({
-  hat = hats[0],
-  skin = skins[0],
+  hat = "felt",
+  skin = "river",
   children,
 }: {
   hat?: Hat;

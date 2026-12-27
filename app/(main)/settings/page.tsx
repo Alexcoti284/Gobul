@@ -8,6 +8,7 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 import { PageHeader } from "@/components/page-header";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
+import { getBelongings } from "@/db/queries/rewards";
 import { requireUser } from "@/lib/auth";
 import { getStill, getTheme } from "@/lib/theme";
 
@@ -30,7 +31,7 @@ export default async function SettingsPage() {
       <div className="max-w-xl lg:max-w-4xl [&>section]:gap-8 lg:[&>section]:grid lg:[&>section]:grid-cols-[14rem_1fr]">
         <section className="mt-8">
           <h2 className="mb-4 text-xl">{t("settings.profile")}</h2>
-          <ProfileForm user={user} />
+          <ProfileForm user={user} belongings={await getBelongings(user.id)} />
         </section>
 
         <section className="mt-10 border-t-2 border-line pt-8">

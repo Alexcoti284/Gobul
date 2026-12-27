@@ -177,9 +177,6 @@
     "motionText": "Si tu dispositivo ya pide menos movimiento, se quedan quietos.",
     "title": "Ajustes",
     "profile": "Perfil",
-    "avatar": "Foto de perfil",
-    "changePhoto": "Cambiar foto",
-    "removePhoto": "Quitar foto",
     "name": "Nombre visible",
     "bio": "Bio",
     "bioHint": "Qué pescas, desde cuándo, con quién.",
@@ -622,7 +619,8 @@
     "following": "{count, plural, one {Seguido} other {Seguidos}}",
     "tabs": "Capturas o salidas",
     "noCatches": "Aún no hay capturas.",
-    "noTrips": "Aún no hay salidas."
+    "noTrips": "Aún no hay salidas.",
+    "customise": "Personalizar"
   },
   "ranking": {
     "title": "Ranking",
@@ -731,20 +729,35 @@
     "complete": "Colección completa",
     "completeText": "Has encontrado todo lo que había en los cofres.",
     "wardrobe": "Vestuario",
-    "wardrobeText": "Lo que elijas lo lleva tu Gobul en toda la app. También se ve en tu perfil.",
+    "wardrobeText": "Elige quién te acompaña, qué lleva y cómo se ve tu perfil. Los demás lo ven igual.",
     "progress": "{owned} de {total} encontrados",
-    "hats": "Sombreros",
-    "skins": "Colores",
     "hidden": "Está en un cofre",
-    "won": "Te ha tocado",
-    "wear": "Ponérselo",
-    "worn": "Puesto",
-    "wearDone": "Me queda bien. Gracias.",
+    "won": "{kind, select, skin {Te ha tocado un personaje} hat {Te ha tocado un sombrero} banner {Te ha tocado un fondo de perfil} frame {Te ha tocado un marco para tu imagen} other {Te ha tocado una imagen de perfil}}",
+    "wear": "Usarlo ya",
+    "worn": "En uso",
+    "wearDone": "Te queda bien. No lo diré dos veces.",
     "another": "Abrir otro",
     "keep": "Guardar para luego",
     "earned": "Te has ganado un cofre",
-    "earnedText": "Dentro hay algo para vestir a Gobul. Me sobraba, no te hagas ideas.",
-    "wardrobeHint": "Lo tienes en el vestuario, dentro de Cofres."
+    "earnedText": "Dentro hay algo para tu perfil. Me sobraba, no te hagas ideas.",
+    "wardrobeHint": "Lo tienes en el vestuario, dentro de Cofres.",
+    "kinds": {
+      "skin": "Personaje",
+      "hat": "Sombrero",
+      "banner": "Fondo",
+      "frame": "Marco",
+      "avatar": "Imagen",
+      "title": "Título"
+    },
+    "choose": "Qué quieres cambiar",
+    "noTitle": "Sin título",
+    "missions": "Próximos títulos",
+    "missionsDone": "Los tienes todos.",
+    "done": "{done} de {goal}",
+    "titleWon": "{count, plural, one {Título nuevo} other {Títulos nuevos}}",
+    "titleWonText": "¡Póntelo, póntelo! ¡Que lo vea todo el mundo!",
+    "takeTitle": "Ponérmelo",
+    "titleTaken": "¡Qué bien suena! ¡Lo voy a gritar por el puerto!"
   },
   "items": {
     "felt": "Sombrero de fieltro",
@@ -757,9 +770,124 @@
     "buoy": "Boya",
     "snorkel": "Gafas y tubo",
     "crown": "Corona",
-    "river": "Siluro de río",
-    "albino": "Siluro albino",
-    "mandarin": "Siluro mandarín",
-    "melanic": "Siluro melánico"
+    "river": "Gobul",
+    "albino": "Gobul albino",
+    "mandarin": "Gobul mandarín",
+    "melanic": "Gobul melánico",
+    "none": "Sin sombrero",
+    "cap": "Gorra",
+    "headlamp": "Linterna frontal",
+    "sailor": "Gorro marinero",
+    "pirate": "Sombrero pirata",
+    "gavina": "Gavina",
+    "hooded": "Gavina reidora",
+    "young": "Gavina joven",
+    "cranc": "Cranc",
+    "bluecrab": "Cranc azul",
+    "greencrab": "Cranc verde",
+    "candil": "Candil",
+    "abyss": "Candil abisal",
+    "anglersand": "Candil de arena",
+    "rumbo": "Rumbo",
+    "coralred": "Rumbo coral",
+    "posidonia": "Rumbo posidonia",
+    "calm": "Mar en calma",
+    "stream": "Río entre chopos",
+    "sunset": "Puesta de sol",
+    "moonlight": "Noche de luna",
+    "harbour": "Puerto",
+    "storm": "Temporal",
+    "seabed": "Pradera de posidonia",
+    "depths": "Aguas abisales",
+    "reservoir": "Embalse",
+    "shoal": "Banco de peces",
+    "plain": "Sin marco",
+    "rope": "Cabo",
+    "lifebuoy": "Salvavidas",
+    "porthole": "Ojo de buey",
+    "pearls": "Perlas",
+    "seaweed": "Algas",
+    "scales": "Escamas",
+    "face-gobul": "Gobul",
+    "face-gavina": "Gavina",
+    "face-cranc": "Cranc",
+    "face-candil": "Candil",
+    "face-rumbo": "Rumbo",
+    "lighthouse": "Faro",
+    "anchor": "Ancla",
+    "helm": "Timón",
+    "treasure": "Tesoro",
+    "sailboat": "Velero",
+    "lure": "Señuelo"
+  },
+  "titles": {
+    "deckhand": {
+      "name": "Grumete",
+      "goal": "Apunta tu primera captura"
+    },
+    "aboard": {
+      "name": "Siempre a bordo",
+      "goal": "Termina {count} salidas"
+    },
+    "oldsalt": {
+      "name": "Lobo de mar",
+      "goal": "Captura {count} especies de mar"
+    },
+    "riversoul": {
+      "name": "Alma de río",
+      "goal": "Captura {count} especies de agua dulce"
+    },
+    "fieldguide": {
+      "name": "Guía de campo",
+      "goal": "Captura {count} especies distintas"
+    },
+    "wholebook": {
+      "name": "Bestiario completo",
+      "goal": "Captura las {count} especies"
+    },
+    "gentlehands": {
+      "name": "Manos suaves",
+      "goal": "Suelta {count} capturas"
+    },
+    "bigfish": {
+      "name": "Pez gordo",
+      "goal": "Captura un pez de 1 m o más"
+    },
+    "truemeasure": {
+      "name": "Medida justa",
+      "goal": "Mide {count} peces con una foto"
+    },
+    "firstlight": {
+      "name": "Primera luz",
+      "goal": "Captura {count} peces entre las 5 y las 8"
+    },
+    "nightowl": {
+      "name": "Ave nocturna",
+      "goal": "Captura {count} peces entre las 21 y las 5"
+    },
+    "steadytide": {
+      "name": "Marea constante",
+      "goal": "Llega a {count} semanas de racha"
+    },
+    "coast": {
+      "name": "Mapa propio",
+      "goal": "Guarda {count} spots"
+    },
+    "company": {
+      "name": "Buena compañía",
+      "goal": "Escribe {count} comentarios"
+    }
+  },
+  "picture": {
+    "change": "Cambiar tu imagen de perfil",
+    "title": "Tu imagen de perfil",
+    "upload": "Subir una foto",
+    "remove": "Quitar",
+    "cast": "Personajes",
+    "chests": "De los cofres",
+    "fish": "Tus peces",
+    "fishText": "Cada especie nueva que captures aparece aquí.",
+    "save": "Guardar imagen",
+    "saved": "Hecho. Te reconozco igual."
   }
 }

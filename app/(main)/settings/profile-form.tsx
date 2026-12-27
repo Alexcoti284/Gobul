@@ -1,62 +1,26 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { updateProfileAction } from "@/actions/account";
 import { ActionForm, Field, SubmitButton } from "@/components/action-form";
 import { says } from "@/components/notice";
-import { PhotoButton } from "@/components/photo-button";
-import { UserAvatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { PictureDialog } from "@/components/picture-dialog";
+import type { Belonging } from "@/data/rewards";
 import type { CurrentUser } from "@/lib/auth";
 
-export function ProfileForm({ user }: { user: CurrentUser }) {
+type ProfileFormProps = { user: CurrentUser; belongings: Belonging[] };
+
+export function ProfileForm({ user, belongings }: ProfileFormProps) {
   const t = useTranslations("settings");
-  // undefined: unchanged; null: removed
-  const [photo, setPhoto] = useState<{ file: File; url: string } | null>();
 
   return (
     <ActionForm
-      action={(data) => {
-        if (photo !== undefined) data.set("avatar", photo?.file ?? "remove");
-        return updateProfileAction(data);
-      }}
-      onSuccess={() => {
-        setPhoto(undefined);
-        says(t("saved"), "cranc:catch");
-      }}
+      action={updateProfileAction}
+      onSuccess={() => says(t("saved"), "cranc:catch")}
     >
-      <div className="flex items-center gap-4">
-        {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={photo.url}
-            alt=""
-            className="size-20 rounded-full object-cover"
-          />
-        ) : (
-          <UserAvatar
-            user={photo === null ? { ...user, avatar: null } : user}
-            className="size-20 text-3xl"
-          />
-        )}
-        <div className="flex flex-wrap gap-3">
-          <PhotoButton
-            size="sm"
-            maxSide={800}
-            onPhoto={(file) =>
-              setPhoto({ file, url: URL.createObjectURL(file) })
-            }
-          >
-            {t("changePhoto")}
-          </PhotoButton>
-          {(photo || (user.avatar && photo === undefined)) && (
-            <Button variant="ghost" size="sm" onClick={() => setPhoto(null)}>
-              {t("removePhoto")}
-            </Button>
-          )}
-        </div>
+      <div className="ml-1 size-24 text-4xl">
+        <PictureDialog user={user} belongings={belongings} />
       </div>
 
       <Field

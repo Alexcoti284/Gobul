@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { openChestAction, wearAction } from "@/actions/rewards";
-import type { Item } from "@/data/rewards";
+import { kindOf, type Item } from "@/data/rewards";
 
 import { Celebration } from "./celebration";
 import { Character } from "./character";
@@ -122,7 +122,7 @@ function Opening({
         return;
       }
       onClose();
-      says(t("rewards.wearDone"));
+      says(t("rewards.wearDone"), "cranc:catch");
     });
 
   return (
@@ -146,7 +146,9 @@ function Opening({
       <div className="relative flex min-h-76 w-full max-w-sm shrink-0 flex-col items-center">
         <div role="status">
           <p className="mt-3 font-bold text-soft">
-            {t(isOut ? "rewards.won" : "rewards.opening")}
+            {isOut && prize
+              ? t("rewards.won", { kind: kindOf(prize) })
+              : t("rewards.opening")}
           </p>
           <DialogPrimitive.Title className="font-display text-4xl font-semibold">
             {isOut && prize ? (

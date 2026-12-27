@@ -3,16 +3,17 @@
 import { useEffect, useRef, type ComponentProps, type Key } from "react";
 
 import type { Act, State, Who } from "@/data/characters";
-import type { Hat, Skin } from "@/data/rewards";
+import { skins, whoOf, type Hat, type Skin } from "@/data/rewards";
 import { prefersStill } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-import { Candil, candil } from "./cast/candil";
-import { Cranc, cranc } from "./cast/cranc";
-import { Gavina, gavina } from "./cast/gavina";
-import { Gobul, gobul } from "./cast/gobul";
+import { Body } from "./cast/body";
+import { candil } from "./cast/candil";
+import { cranc } from "./cast/cranc";
+import { gavina } from "./cast/gavina";
+import { gobul } from "./cast/gobul";
 import type { Moves } from "./cast/moves";
-import { Rumbo, rumbo } from "./cast/rumbo";
+import { rumbo } from "./cast/rumbo";
 import type { Move } from "./ink/move";
 import { bringToLife, type Puppet } from "./ink/puppet";
 import { useWardrobe } from "./wardrobe";
@@ -42,7 +43,7 @@ type CharacterProps = Omit<ComponentProps<"svg">, "children"> & {
   act: Act;
   then?: Act; // what follows a gesture that ends, instead of waiting
   take?: Key; // another one makes the same gesture start again
-  hat?: Hat; // of someone else's Gobul: yours wears what you chose
+  hat?: Hat; // when it goes with someone else: yours wears what you chose
   skin?: Skin;
 };
 
@@ -58,12 +59,16 @@ export function Character({
 }: CharacterProps) {
   const drawing = useRef<SVGSVGElement>(null);
   const puppet = useRef<Puppet>(null);
-  const wardrobe = useWardrobe();
+  const yours = useWardrobe();
   const who = act.split(":")[0] as Who;
-  const { hat, skin } = {
-    hat: theirHat ?? wardrobe.hat,
-    skin: theirSkin ?? wardrobe.skin,
+  // The rest go as always, and Gobul never takes off the hat of the logo.
+  const usual = {
+    hat: who === "gobul" ? ("felt" as const) : undefined,
+    skin: skins[who][0],
   };
+  const outfit = whoOf(yours.skin) === who ? yours : usual;
+  const hat = theirHat ?? outfit.hat;
+  const skin = theirSkin ?? outfit.skin;
 
   // Its drawing changes with what it wears.
   useEffect(() => {
@@ -90,11 +95,7 @@ export function Character({
       strokeLinejoin="round"
       {...props}
     >
-      {who === "gobul" && <Gobul hat={hat} skin={skin} />}
-      {who === "gavina" && <Gavina />}
-      {who === "cranc" && <Cranc />}
-      {who === "candil" && <Candil />}
-      {who === "rumbo" && <Rumbo />}
+      <Body who={who} hat={hat} skin={skin} />
     </svg>
   );
 }

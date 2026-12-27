@@ -79,12 +79,16 @@ test("from signing up to completing a catch days later, keeping the spot secret"
     page.getByRole("heading", { level: 1, name, exact: true });
   await expect(title("Nueva en tu bestiario: Lubina")).toBeVisible();
 
-  // The first one brings a chest.
+  // The first one brings a title and a chest.
+  await next.click();
+  await expect(title("Título nuevo")).toBeVisible();
+  await page.getByRole("button", { name: "Ponérmelo" }).click();
+  await expect(page.getByRole("button", { name: "En uso" })).toBeDisabled();
   await next.click();
   await expect(title("Te has ganado un cofre")).toBeVisible();
   await page.getByRole("button", { name: "Abrir cofre" }).click();
   await expect(dialog).toContainText("Te ha tocado");
-  await dialog.getByRole("button", { name: "Ponérselo" }).click();
+  await dialog.getByRole("button", { name: "Usarlo ya" }).click();
   await expect(dialog).toBeHidden();
   await page.getByRole("link", { name: "Ir a la salida" }).click();
 

@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-import { UserAvatar } from "./ui/avatar";
+import { UserAvatar, type Face } from "./ui/avatar";
 
 type AuthorProps = {
-  user: { username: string; name: string; avatar: string | null };
+  user: Face & { username: string };
   detail?: React.ReactNode;
 };
 
