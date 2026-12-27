@@ -11,6 +11,7 @@ import { TimeZoneSync } from "@/components/time-zone-sync";
 import { Toaster } from "@/components/ui/sonner";
 import { WardrobeProvider } from "@/components/wardrobe";
 import { siteName, themeColors } from "@/config/site";
+import { appUrl } from "@/config/url";
 import { getCurrentUser } from "@/lib/auth";
 import { getStill, getTheme } from "@/lib/theme";
 
@@ -45,13 +46,27 @@ export async function generateViewport(): Promise<Viewport> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
+  const locale = await getLocale();
   return {
-    metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(appUrl),
     title: { default: siteName, template: `%s · ${siteName}` },
     description: t("description"),
     applicationName: siteName,
-    manifest: `/manifest/${await getLocale()}`,
+    manifest: `/manifest/${locale}`,
     appleWebApp: { capable: true, title: siteName },
+    // What a chat shows when someone shares a link.
+    openGraph: {
+      type: "website",
+      siteName,
+      locale: locale === "es" ? "es_ES" : "en_GB",
+      images: {
+        url: "/icons/share.png",
+        width: 1200,
+        height: 630,
+        alt: t("image"),
+      },
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

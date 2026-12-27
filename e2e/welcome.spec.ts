@@ -143,3 +143,35 @@ test("follows the theme of the device until one is chosen", async ({
   await page.getByRole("button", { name: "Modo oscuro" }).click();
   await expect(body).toHaveCSS("background-color", dark);
 });
+
+test("whoever finds or shares a link gets what they need", async ({
+  page,
+  request,
+}) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toMatch(/^Sitemap: https?:\/\/.+\/sitemap\.xml$/m);
+
+  // Nothing listed there asks for an account.
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const pages = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)];
+  expect(pages.length).toBeGreaterThan(3);
+  for (const [, url] of pages) {
+    const response = await request.get(new URL(url).pathname, {
+      maxRedirects: 0,
+    });
+    expect(response.status(), url).toBe(200);
+  }
+
+  await page.goto("/register");
+  const image = page.locator("meta[property='og:image']");
+  const { pathname } = new URL((await image.getAttribute("content"))!);
+  const { status, headers } = await request
+    .get(pathname)
+    .then((r) => ({ status: r.status(), headers: r.headers() }));
+  expect([status, headers["content-type"]]).toEqual([200, "image/png"]);
+
+  await page.getByRole("link", { name: "privacidad" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Privacidad" }),
+  ).toBeVisible();
+});
