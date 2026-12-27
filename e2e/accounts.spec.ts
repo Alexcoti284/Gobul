@@ -17,16 +17,31 @@ test("register, edit the profile, change language, log in again and delete", asy
   await page.goto("/settings");
   await page.locator("[name=name]").fill("Marta Ribera");
   await page.locator("[name=bio]").fill("Lubinas al amanecer.");
-  await page.locator("input[type=file]").setInputFiles(await photo());
   await page.getByRole("button", { name: "Guardar" }).click();
   await expect(page.getByText("Perfil guardado")).toBeVisible();
   // The menu knows before the page is loaded again.
   await expect(page.getByText("Marta Ribera")).toHaveCount(1);
   await page.reload();
   await expect(page.locator("[name=name]")).toHaveValue("Marta Ribera");
-  await expect(
-    page.locator("main img[src*='/api/photos/']").first(),
-  ).toBeVisible();
+
+  // One of the pictures that come with the app, and then a photo.
+  const dialog = page.getByRole("dialog");
+  const picture = page.getByRole("button", {
+    name: "Cambiar tu imagen de perfil",
+  });
+  const save = dialog.getByRole("button", { name: "Guardar imagen" });
+  await picture.click();
+  await expect(save).toBeDisabled();
+  await dialog.getByTitle("Candil").click();
+  await save.click();
+  await expect(dialog).toBeHidden();
+  await expect(picture.locator("img[src*='face-candil']")).toBeVisible();
+  await picture.click();
+  await dialog.locator("input[type=file]").setInputFiles(await photo());
+  await save.click();
+  await expect(dialog).toBeHidden();
+  await page.reload();
+  await expect(picture.locator("img[src*='/api/photos/']")).toBeVisible();
 
   // The page changes at once, and the profile remembers it on another device.
   await page.getByRole("button", { name: "English" }).click();
