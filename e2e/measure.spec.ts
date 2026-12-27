@@ -50,6 +50,10 @@ test("measures a fish with a photo, and gives no number without a reference", as
     page.getByRole("heading", { level: 1, name: "1 semana de racha" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Título nuevo" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByRole("link", { name: "Ver captura" }).click();
   await expect(page.getByText("Talla estimada")).toBeVisible();
   await expect(page.getByText(`${value} cm`)).toBeVisible();
