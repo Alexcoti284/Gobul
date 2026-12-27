@@ -19,7 +19,7 @@ export function SpeciesArt({ id, silhouette, className }: SpeciesArtProps) {
         width={200}
         height={120}
         loading="lazy"
-        className={cn("h-auto w-full", className)}
+        className={cn("h-auto w-full object-contain", className)}
       />
     );
   }

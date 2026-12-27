@@ -4,6 +4,7 @@ import { useEffect, useRef, type ComponentProps, type Key } from "react";
 
 import type { Act, State, Who } from "@/data/characters";
 import type { Hat, Skin } from "@/data/rewards";
+import { prefersStill } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import { Candil, candil } from "./cast/candil";
@@ -13,7 +14,7 @@ import { Gobul, gobul } from "./cast/gobul";
 import type { Moves } from "./cast/moves";
 import { Rumbo, rumbo } from "./cast/rumbo";
 import type { Move } from "./ink/move";
-import { makePuppet, sleep, wake, type Puppet } from "./ink/puppet";
+import { bringToLife, type Puppet } from "./ink/puppet";
 import { useWardrobe } from "./wardrobe";
 
 const moves: Record<Who, Moves> = { gobul, gavina, cranc, candil, rumbo };
@@ -66,23 +67,13 @@ export function Character({
 
   // Its drawing changes with what it wears.
   useEffect(() => {
-    const svg = drawing.current!;
-    const made = makePuppet(svg);
+    const made = bringToLife(drawing.current!);
     puppet.current = made;
-    const observer = new IntersectionObserver(([{ isIntersecting }]) =>
-      isIntersecting ? wake(made) : sleep(made),
-    );
-    observer.observe(svg);
-    return () => {
-      observer.disconnect();
-      sleep(made);
-      made.remove();
-    };
+    return made.remove;
   }, [who, hat, skin]);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-      puppet.current!.hold(moveOf(act));
+    if (prefersStill()) puppet.current!.hold(moveOf(act));
     else puppet.current!.play(live(act, then));
   }, [act, then, take, hat, skin]);
 
