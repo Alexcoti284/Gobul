@@ -1,16 +1,42 @@
 import type { ReactNode } from "react";
 
+import type { Hat, SkinOf } from "@/data/rewards";
+
 import { mirror } from "../ink/move";
 import { Limb, Looks, Oval, Part, Shape } from "../ink/parts";
+import { HatOn } from "./hats";
 import type { Moves } from "./moves";
 
-const light = "#f0a18b";
+const skins: Record<
+  SkinOf<"cranc">,
+  { shell: string; edge: string; light: string; blush: string }
+> = {
+  cranc: {
+    shell: "#e67a5e",
+    edge: "#b4523a",
+    light: "#f0a18b",
+    blush: "#f9c4b6",
+  },
+  bluecrab: {
+    shell: "#5f97cf",
+    edge: "#3a689b",
+    light: "#9cc3e6",
+    blush: "#f3b7ae",
+  },
+  greencrab: {
+    shell: "#93a95f",
+    edge: "#62763a",
+    light: "#c2d294",
+    blush: "#f2c497",
+  },
+};
+type Colours = (typeof skins)["cranc"];
 
-const claw = (name: string) => (
+const claw = (name: string, { shell, light }: Colours) => (
   <>
     <Shape
       of={name}
-      className="fill-coral"
+      fill={shell}
       keys={{
         open: "M-24 22C-40 0 -34 -36 -2 -46C-8 -32 -6 -20 2 -12C8 -26 18 -34 32 -34C40 -10 30 18 8 28C-4 32 -18 30 -24 22Z",
         shut: "M-24 22C-42 2 -36 -40 6 -48C2 -38 2 -30 6 -20C8 -30 12 -36 18 -42C38 -16 32 18 8 28C-4 32 -18 30 -24 22Z",
@@ -38,23 +64,29 @@ const legs = [
   "M190 198Q212 212 214 234",
 ];
 
-function Eye({ name, x }: { name: string; x: 96 | 160 }) {
+function Eye({
+  name,
+  x,
+  shell,
+  children,
+}: {
+  name: string;
+  x: 96 | 160;
+  shell: string;
+  children?: ReactNode; // what is on it
+}) {
   const isLeft = x === 96;
-  const circle = (r: number, children?: ReactNode) => (
+  const circle = (r: number, inside?: ReactNode) => (
     <>
-      <Oval
-        className={children ? "fill-white" : "fill-coral"}
-        at={[x, 60]}
-        r={r}
-      />
-      {children}
+      <Oval fill={inside ? "#ffffff" : shell} at={[x, 60]} r={r} />
+      {inside}
     </>
   );
   return (
     <Part name={name} at={[x, 110]} loose={1}>
       <Limb
         d={isLeft ? "M100 112L96 70" : "M156 112L160 70"}
-        colour="stroke-coral"
+        colour={shell}
         width={10}
       />
       <Looks
@@ -65,10 +97,7 @@ function Eye({ name, x }: { name: string; x: 96 | 160 }) {
             <Part name="pupil" at={[x - 4, 66]} gaze={6}>
               <path d={`M${x - 8} 66h.01`} strokeWidth="15" />
             </Part>
-            <path
-              className="fill-coral"
-              d={`M${x - 20} 60A20 20 0 0 1 ${x + 20} 60Z`}
-            />
+            <path fill={shell} d={`M${x - 20} 60A20 20 0 0 1 ${x + 20} 60Z`} />
           </>,
         )}
         shut={
@@ -95,25 +124,30 @@ function Eye({ name, x }: { name: string; x: 96 | 160 }) {
           </>,
         )}
       />
+      {children}
     </Part>
   );
 }
 
 /** The crab who keeps the key of the chests: proud, and he would never admit
  *  that he likes helping. */
-export function Cranc() {
+export function Cranc({
+  hat,
+  skin = "cranc",
+}: {
+  hat?: Hat;
+  skin?: SkinOf<"cranc">;
+}) {
+  const colours = skins[skin];
+  const { shell, edge, light, blush } = colours;
   return (
     <>
       <Part name="legs" at={[128, 240]}>
         {legs.map((d) => (
-          <Limb key={d} d={d} colour="stroke-coral-edge" width={6} />
+          <Limb key={d} d={d} colour={edge} width={6} />
         ))}
         <Part name="leg" at={[172, 208]}>
-          <Limb
-            d="M172 208Q184 222 184 240"
-            colour="stroke-coral-edge"
-            width={6}
-          />
+          <Limb d="M172 208Q184 222 184 240" colour={edge} width={6} />
         </Part>
       </Part>
 
@@ -127,23 +161,22 @@ export function Cranc() {
           }
           none={null}
         />
-        <Eye name="eye-left" x={96} />
-        <Eye name="eye-right" x={160} />
+        <Eye name="eye-right" x={160} shell={shell} />
+        {/* A hat only fits one of his eyes. */}
+        <Eye name="eye-left" x={96} shell={shell}>
+          <HatOn hat={hat} at={[96, 46]} size={0.52} tilt={-8} />
+        </Eye>
         <path
-          className="fill-coral"
+          fill={shell}
           d="M36 150C36 108 76 94 128 94C180 94 220 108 220 150C220 192 182 214 128 214C74 214 36 192 36 150Z"
         />
         <g stroke="none" fill={light}>
           <path d="M56 134C62 117 82 107 108 104C88 111 76 118 68 132C64 140 53 142 56 134Z" />
         </g>
         {/* The key hangs from a strap, like a sword. */}
-        <Limb
-          d="M206 116C196 156 146 194 84 206"
-          colour="stroke-teal-edge"
-          width={10}
-        />
+        <Limb d="M206 116C196 156 146 194 84 206" colour="#21797f" width={10} />
         <Part name="blush" at={[128, 134]} isHidden>
-          <g stroke="none" fill="#f9c4b6">
+          <g stroke="none" fill={blush}>
             <Oval at={[84, 138]} r={15} ry={9} />
             <Oval at={[168, 138]} r={15} ry={9} />
           </g>
@@ -173,11 +206,11 @@ export function Cranc() {
             <Part name="arm-right" at={[212, 156]} loose={0.4}>
               <Limb
                 d="M212 156C240 168 238 202 204 208"
-                colour="stroke-coral"
+                colour={shell}
                 width={14}
               />
               <g transform="translate(188 196) scale(-1 1) rotate(-30)">
-                {claw("snap-right")}
+                {claw("snap-right", colours)}
               </g>
             </Part>
           }
@@ -185,11 +218,11 @@ export function Cranc() {
             <>
               <Limb
                 d="M212 156C238 172 232 200 200 188"
-                colour="stroke-coral"
+                colour={shell}
                 width={14}
               />
               <g transform="translate(184 162) scale(-1 1) rotate(-14) scale(.92)">
-                {claw("snap-right")}
+                {claw("snap-right", colours)}
               </g>
             </>
           }
@@ -197,11 +230,11 @@ export function Cranc() {
             <Part name="up-right" at={[208, 158]} loose={0.6}>
               <Limb
                 d="M206 160C228 152 236 134 230 112"
-                colour="stroke-coral"
+                colour={shell}
                 width={14}
               />
               <g transform="translate(228 88) scale(-1 1) rotate(-14) scale(1.12)">
-                {claw("snap-right")}
+                {claw("snap-right", colours)}
               </g>
             </Part>
           }
@@ -209,11 +242,11 @@ export function Cranc() {
             <Part name="point" at={[210, 158]}>
               <Limb
                 d="M208 158C232 156 244 170 240 190"
-                colour="stroke-coral"
+                colour={shell}
                 width={14}
               />
               <g transform="translate(236 212) rotate(186)">
-                {claw("snap-right")}
+                {claw("snap-right", colours)}
               </g>
             </Part>
           }
@@ -222,11 +255,11 @@ export function Cranc() {
               <g transform="translate(216 238) rotate(-85) scale(.8)">{key}</g>
               <Limb
                 d="M208 158C228 152 240 146 240 138"
-                colour="stroke-coral"
+                colour={shell}
                 width={14}
               />
               <g transform="translate(228 156) rotate(196)">
-                {claw("snap-right")}
+                {claw("snap-right", colours)}
               </g>
             </Part>
           }
@@ -237,12 +270,12 @@ export function Cranc() {
             <Part name="arm-left" at={[44, 156]} loose={0.4}>
               <Limb
                 d="M44 156C16 168 18 202 52 208"
-                colour="stroke-coral"
+                colour={shell}
                 width={14}
               />
               <Part name="claw" at={[58, 210]}>
                 <g transform="translate(68 196) rotate(-30)">
-                  {claw("snap-left")}
+                  {claw("snap-left", colours)}
                 </g>
               </Part>
             </Part>
@@ -251,11 +284,11 @@ export function Cranc() {
             <Part name="up-left" at={[48, 158]} loose={0.6}>
               <Limb
                 d="M50 160C28 152 20 134 26 112"
-                colour="stroke-coral"
+                colour={shell}
                 width={14}
               />
               <g transform="translate(28 88) rotate(-14) scale(1.12)">
-                {claw("snap-left")}
+                {claw("snap-left", colours)}
               </g>
             </Part>
           }

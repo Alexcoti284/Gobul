@@ -83,13 +83,13 @@ export function Limb({
   width,
 }: {
   d: string;
-  colour: string; // a class: "stroke-coral"
+  colour: string;
   width: number;
 }) {
   return (
     <>
       <path d={d} strokeWidth={width + 14} />
-      <path d={d} strokeWidth={width} className={colour} />
+      <path d={d} strokeWidth={width} stroke={colour} />
     </>
   );
 }

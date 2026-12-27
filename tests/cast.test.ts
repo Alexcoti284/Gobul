@@ -14,10 +14,10 @@ import type { Who } from "@/data/characters";
 
 const cast: [Who, ReactElement, Moves][] = [
   ["gobul", createElement(Gobul, { skin: "river", hat: "buoy" }), gobul],
-  ["gavina", createElement(Gavina), gavina],
-  ["cranc", createElement(Cranc), cranc],
-  ["candil", createElement(Candil), candil],
-  ["rumbo", createElement(Rumbo), rumbo],
+  ["gavina", createElement(Gavina, { skin: "hooded", hat: "pirate" }), gavina],
+  ["cranc", createElement(Cranc, { skin: "bluecrab", hat: "crown" }), cranc],
+  ["candil", createElement(Candil, { skin: "abyss", hat: "straw" }), candil],
+  ["rumbo", createElement(Rumbo, { skin: "coralred", hat: "sailor" }), rumbo],
 ];
 
 /** The drawings of each Shape: { mouth: [{ shy: "M…", smile: "M…" }] }. */

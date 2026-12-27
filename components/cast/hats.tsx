@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 
 import type { Hat } from "@/data/rewards";
 
-import { Oval } from "../ink/parts";
+import { Limb, Oval, Part } from "../ink/parts";
 
 // All of them rest on the head of Gobul, whose top is at 128 109.
 export const hats: Record<Hat, ReactNode> = {
+  none: null,
   felt: (
     <>
       <path
@@ -154,4 +155,94 @@ export const hats: Record<Hat, ReactNode> = {
       <path d="M100 87h.01M156 87h.01" strokeWidth="11" />
     </>
   ),
+  cap: (
+    <>
+      <path
+        className="fill-teal"
+        d="M78 100C74 60 98 40 128 40C158 40 182 60 178 100C148 92 108 92 78 100Z"
+      />
+      <path d="M128 40C116 54 112 74 113 92M128 40C140 54 144 74 143 92" />
+      <path
+        className="fill-teal-edge"
+        d="M78 100C98 84 158 84 178 100C184 112 168 116 128 116S72 112 78 100Z"
+      />
+      <path d="M124 39H132" strokeWidth="13" />
+    </>
+  ),
+  headlamp: (
+    <>
+      <Limb
+        d="M54 124C72 102 98 94 128 94C158 94 184 102 202 124"
+        colour="#e67a5e"
+        width={11}
+      />
+      <path
+        fill="#dfebf1"
+        d="M104 70H152Q160 70 160 78V104Q160 112 152 112H104Q96 112 96 104V78Q96 70 104 70Z"
+      />
+      <Oval className="fill-sun" at={[128, 91]} r={13} />
+      <path className="stroke-sun" d="M128 56V42M98 58L88 46M158 58L168 46" />
+    </>
+  ),
+  sailor: (
+    <>
+      <path
+        className="fill-white"
+        d="M90 74C90 50 106 38 128 38C150 38 166 50 166 74Z"
+      />
+      <path
+        className="fill-white"
+        d="M72 104C68 88 70 72 78 64C108 74 148 74 178 64C186 72 188 88 184 104C152 114 104 114 72 104Z"
+      />
+      <path
+        stroke="#2c5063"
+        d="M80 93C110 102 146 102 176 93"
+        strokeWidth="6"
+      />
+    </>
+  ),
+  pirate: (
+    <>
+      <path
+        fill="#33536a"
+        d="M40 104C46 74 82 40 128 40C174 40 210 74 216 104C190 92 160 108 128 108C96 108 66 92 40 104Z"
+      />
+      <path
+        className="stroke-sun"
+        d="M62 90C80 86 104 98 128 98C152 98 176 86 194 90"
+        strokeWidth="5"
+      />
+      {/* The bones of a fish. */}
+      <path
+        className="stroke-white"
+        d="M108 70H146M118 63V77M128 61V79M138 64V76M146 70L154 63M146 70L154 77M106 70h.01"
+        strokeWidth="6"
+      />
+    </>
+  ),
 };
+
+/** The same hats on someone else: where the head ends and how big it is. */
+export function HatOn({
+  hat,
+  at: [x, y],
+  size,
+  tilt = 0,
+}: {
+  hat?: Hat;
+  at: readonly [number, number];
+  size: number;
+  tilt?: number;
+}) {
+  return (
+    <Part name="hat" at={[x, y]} loose={0.5}>
+      {hat && (
+        <g
+          transform={`translate(${x} ${y}) rotate(${tilt}) scale(${size}) translate(-128 -109)`}
+        >
+          {hats[hat]}
+        </g>
+      )}
+    </Part>
+  );
+}
