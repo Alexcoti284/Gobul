@@ -25,7 +25,10 @@ test("measures a fish with a photo, and gives no number without a reference", as
   const dialog = page.getByRole("dialog");
   const choose = dialog.locator("input[type=file]");
   await choose.setInputFiles(await fishPhoto({ reference: null }));
-  await expect(dialog.getByRole("alert")).toContainText("No encuentro");
+  // The first photo waits for the 12 MB that measuring needs.
+  await expect(dialog.getByRole("alert")).toContainText("No encuentro", {
+    timeout: 30_000,
+  });
   await expect(dialog).not.toContainText(/\d cm/);
 
   await choose.setInputFiles(
