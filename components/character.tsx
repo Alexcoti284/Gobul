@@ -1,98 +1,90 @@
 "use client";
 
-import { useEffect, useRef, type ComponentProps } from "react";
+import { useEffect, useRef, type ComponentProps, type Key } from "react";
 
 import type { Act, State, Who } from "@/data/characters";
 import type { Hat, Skin } from "@/data/rewards";
 import { cn } from "@/lib/utils";
 
+import { Candil, candil } from "./cast/candil";
 import { Cranc, cranc } from "./cast/cranc";
 import { Gavina, gavina } from "./cast/gavina";
 import { Gobul, gobul } from "./cast/gobul";
-import { start, type Move, type Moves } from "./cast/move";
-import { Pua, pua } from "./cast/pua";
+import type { Moves } from "./cast/moves";
 import { Rumbo, rumbo } from "./cast/rumbo";
+import type { Move } from "./ink/move";
+import { makePuppet, sleep, wake, type Puppet } from "./ink/puppet";
 import { useWardrobe } from "./wardrobe";
 
-const moves: Record<Who, Moves> = { gobul, gavina, cranc, pua, rumbo };
+const moves: Record<Who, Moves> = { gobul, gavina, cranc, candil, rumbo };
 
 const moveOf = (act: Act) => {
   const [who, gesture] = act.split(":") as [Who, State];
   return moves[who][gesture];
 };
 
+/** What was asked for and, after that, waiting. */
+function* live(act: Act, then?: Act): Generator<Move, never> {
+  const { idle, whims } = moves[act.split(":")[0] as Who];
+  yield moveOf(act);
+  if (then) yield moveOf(then);
+  for (let last: Move | undefined; ;) {
+    yield idle;
+    yield idle;
+    const others = whims.filter((whim) => whim !== last);
+    last = others[Math.floor(Math.random() * others.length)];
+    yield last;
+  }
+}
+
 type CharacterProps = Omit<ComponentProps<"svg">, "children"> & {
   act: Act;
   then?: Act; // what follows a gesture that ends, instead of waiting
+  take?: Key; // another one makes the same gesture start again
   hat?: Hat; // of someone else's Gobul: yours wears what you chose
   skin?: Skin;
 };
 
-// Someone of the cast, always doing something. Give it another "key" to see the
-// same gesture again.
+// Someone of the cast, always doing something.
 export function Character({
   act,
   then,
-  hat,
-  skin,
+  take,
+  hat: theirHat,
+  skin: theirSkin,
   className,
   ...props
 }: CharacterProps) {
   const drawing = useRef<SVGSVGElement>(null);
+  const puppet = useRef<Puppet>(null);
   const wardrobe = useWardrobe();
   const who = act.split(":")[0] as Who;
+  const { hat, skin } = {
+    hat: theirHat ?? wardrobe.hat,
+    skin: theirSkin ?? wardrobe.skin,
+  };
 
+  // Its drawing changes with what it wears.
   useEffect(() => {
-    const element = drawing.current!;
-    let playing: Animation[] = [];
-    const stop = () => {
-      for (const animation of playing) animation.cancel();
-    };
-
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const move = moveOf(act);
-      playing = start(element, move);
-      for (const animation of playing) {
-        animation.pause();
-        animation.currentTime = move.still * 1000;
-      }
-      return stop;
-    }
-
-    async function perform(move: Move, times = move.loops ? Infinity : 1) {
-      const before = playing;
-      playing = start(element, move, times);
-      for (const animation of before) animation.cancel();
-      await playing[0].finished;
-    }
-
-    async function live() {
-      const { idle, whims } = moves[who];
-      await perform(moveOf(act));
-      if (then) await perform(moveOf(then));
-      for (let last: Move | undefined; ;) {
-        await perform(idle, 2);
-        const others = whims.filter((whim) => whim !== last);
-        last = others[Math.floor(Math.random() * others.length)] ?? idle;
-        await perform(last);
-      }
-    }
-    // A gesture that is cut short rejects, and that is all.
-    live().catch(() => {});
-
-    // Nobody is looking at what is out of the screen.
-    const observer = new IntersectionObserver(([{ isIntersecting }]) => {
-      for (const animation of playing) {
-        if (!isIntersecting) animation.pause();
-        else if (animation.playState === "paused") animation.play();
-      }
-    });
-    observer.observe(element);
+    const svg = drawing.current!;
+    const made = makePuppet(svg);
+    puppet.current = made;
+    const observer = new IntersectionObserver(([{ isIntersecting }]) =>
+      isIntersecting ? wake(made) : sleep(made),
+    );
+    observer.observe(svg);
     return () => {
       observer.disconnect();
-      stop();
+      sleep(made);
+      made.remove();
     };
-  }, [act, then, who]);
+  }, [who, hat, skin]);
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+      puppet.current!.hold(moveOf(act));
+    else puppet.current!.play(live(act, then));
+  }, [act, then, take, hat, skin]);
 
   return (
     <svg
@@ -107,12 +99,10 @@ export function Character({
       strokeLinejoin="round"
       {...props}
     >
-      {who === "gobul" && (
-        <Gobul hat={hat ?? wardrobe.hat} skin={skin ?? wardrobe.skin} />
-      )}
+      {who === "gobul" && <Gobul hat={hat} skin={skin} />}
       {who === "gavina" && <Gavina />}
       {who === "cranc" && <Cranc />}
-      {who === "pua" && <Pua />}
+      {who === "candil" && <Candil />}
       {who === "rumbo" && <Rumbo />}
     </svg>
   );

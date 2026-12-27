@@ -57,11 +57,11 @@
       "record": "No estoy colorado. Soy así.",
       "best": "Bah. Los he visto más grandes."
     },
-    "pua": {
-      "hello": "El mar está vacío. Como yo.",
-      "catch": "Una púa contenta. Las demás, no.",
-      "record": "No sonrío. Es el flequillo.",
-      "best": "Supongo que está bien. No me mires."
+    "candil": {
+      "hello": "¡Ay! Ah, eres tú. Qué susto.",
+      "catch": "¡Qué bien! Casi ni me ha dado miedo.",
+      "record": "¡Cuánta luz! No puedo ni mirar.",
+      "best": "¡Récord! Te dejo la luz encendida."
     },
     "rumbo": {
       "hello": "Dale, siéntate, que ahora pica.",
@@ -171,15 +171,15 @@
     "noChest": "No te queda ningún cofre por abrir."
   },
   "errorPage": {
-    "notFoundTitle": "Aquí no hay nada. Como siempre.",
+    "notFoundTitle": "Aquí no se ve nada",
     "notFoundText": "Esta página no existe, se ha borrado o es privada.",
     "goHome": "Ir al inicio",
-    "errorTitle": "Lo sabía. Todo se rompe.",
+    "errorTitle": "¡Ay! Se ha ido la luz",
     "errorText": "No es culpa tuya. Prueba otra vez y, si sigue igual, vuelve en un rato."
   },
   "offline": {
     "title": "Sin cobertura",
-    "text": "Aquí solo se oye el mar. Vuelve a probar cuando tengas señal.",
+    "text": "Está todo muy oscuro por aquí. Vuelve a probar cuando tengas señal.",
     "waiting": "Sin conexión. Seguiremos en cuanto vuelva."
   },
   "wizard": {
@@ -407,7 +407,7 @@
     "noCatchesTitle": "Sin capturas",
     "noCatchesText": "Añádelas cuando quieras. Y si no hubo, también cuenta.",
     "emptyTitle": "Aún no hay salidas",
-    "emptyText": "El mar está vacío. Como yo. Empieza una salida al llegar al agua o añade las que recuerdes.",
+    "emptyText": "He mirado por todas partes y no hay ninguna. Empieza una salida al llegar al agua o añade las que recuerdes.",
     "saved": "Salida guardada",
     "delete": "Borrar salida",
     "deleteTitle": "¿Borrar esta salida?",
@@ -432,7 +432,7 @@
     "notCaught": "Sin pescar",
     "results": "{count, plural, one {# especie en la lista} other {# especies en la lista}}",
     "noneTitle": "Ninguna coincide",
-    "noneText": "Nada encaja, ya lo sé. Prueba con otro nombre o quita los filtros.",
+    "noneText": "He alumbrado todos los rincones. Prueba con otro nombre o quita los filtros.",
     "clear": "Quitar filtros",
     "missingTitle": "Todavía sin pescar",
     "missingText": "Sin prisa. Cuando caiga la primera, se llenará de color.",
@@ -480,7 +480,7 @@
     "deleteTitle": "¿Borrar este spot?",
     "deleteText": "Tus capturas y salidas se quedan, pero sin sitio. No se puede deshacer.",
     "emptyTitle": "Aún no tienes spots",
-    "emptyText": "Yo también guardo secretos. El primero que guardes solo lo verás tú, salvo que decidas compartirlo."
+    "emptyText": "Yo no se lo cuento a nadie. El primero que guardes solo lo verás tú, salvo que decidas compartirlo."
   },
   "gear": {
     "title": "Equipo",
@@ -498,7 +498,7 @@
     "deleteTitle": "¿Borrar este equipo?",
     "deleteText": "Desaparece también de las salidas en las que lo usaste. No se puede deshacer.",
     "emptyTitle": "Tu caja está vacía",
-    "emptyText": "Sé lo que se siente. Guarda cañas, carretes y señuelos para elegirlos al empezar una salida."
+    "emptyText": "Ni un anzuelo, y mira que he buscado. Guarda cañas, carretes y señuelos para elegirlos al empezar una salida."
   },
   "feed": {
     "tabs": "Qué ver",
@@ -534,7 +534,7 @@
     "following": "Sigues a",
     "active": "Han pescado hace poco",
     "noneTitle": "Nadie con ese nombre",
-    "noneText": "Yo tampoco encuentro nunca a nadie. Prueba con su nombre de usuario."
+    "noneText": "He llamado y no contesta nadie. Prueba con su nombre de usuario."
   },
   "profile": {
     "since": "Por aquí desde {date}",
@@ -574,7 +574,7 @@
     "more": "{count, plural, one {Ver # especie más} other {Ver # especies más}}",
     "records": "Récords",
     "noRecords": "Apunta tallas y pesos para ver aquí tus récords.",
-    "emptyTitle": "Aún no hay nada que contar. Como en mi diario.",
+    "emptyTitle": "Aún no hay nada que contar",
     "emptyText": "Apunta una captura o una salida y esto se irá llenando."
   },
   "measure": {

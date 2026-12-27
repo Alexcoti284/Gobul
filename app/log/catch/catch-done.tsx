@@ -182,7 +182,7 @@ function Caught({
   );
 }
 
-const crew = ["gavina", "pua", "cranc", "rumbo"] as const;
+const crew = ["gavina", "candil", "cranc", "rumbo"] as const;
 
 // What the others make of a record, one after another.
 function Crew() {

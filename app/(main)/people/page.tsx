@@ -58,7 +58,7 @@ export default async function PeoplePage({
 
       {found?.length === 0 && (
         <EmptyState
-          act="pua:empty"
+          act="candil:empty"
           title={t("noneTitle")}
           text={t("noneText")}
         />

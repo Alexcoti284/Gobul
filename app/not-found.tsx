@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <main className="flex min-h-dvh items-center">
       <EmptyState
-        act="pua:empty"
+        act="candil:empty"
         heading="h1"
         title={t("notFoundTitle")}
         text={t("notFoundText")}

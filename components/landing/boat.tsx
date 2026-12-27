@@ -42,7 +42,7 @@ export function Boat({ touches = 0, className }: BoatProps) {
             <path d="M97 152V166M84 174H110" strokeWidth="6" />
           </g>
           <Character
-            key={touches}
+            take={touches}
             act={touches ? "gobul:record" : "gobul:idle"}
             x={106}
             y={62}

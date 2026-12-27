@@ -45,7 +45,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
 
       {trips.length === 0 && (
         <EmptyState
-          act="pua:empty"
+          act="candil:empty"
           title={t("trip.emptyTitle")}
           text={t("trip.emptyText")}
         >

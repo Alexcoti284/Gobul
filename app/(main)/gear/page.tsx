@@ -32,7 +32,7 @@ export default async function GearPage() {
 
       {items.length === 0 && (
         <EmptyState
-          act="pua:empty"
+          act="candil:empty"
           title={t("gear.emptyTitle")}
           text={t("gear.emptyText")}
         />
