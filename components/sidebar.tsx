@@ -6,13 +6,12 @@ import { Logo } from "@/components/logo";
 import { NavLink } from "@/components/nav-link";
 import { ThemeToggle } from "@/components/theme-switcher";
 import { Timer } from "@/components/timer";
-import { UserAvatar } from "@/components/ui/avatar";
+import { UserAvatar, type Face } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { navGroups } from "@/config/nav";
-import type { CurrentUser } from "@/lib/auth";
 
 type SidebarProps = {
-  user: Pick<CurrentUser, "username" | "name" | "avatar">;
+  user: Face & { username: string };
   trip: { id: string; startedAt: Date } | null;
   chests: number; // waiting to be opened
 };

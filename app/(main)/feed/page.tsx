@@ -14,6 +14,7 @@ import { ShowMore } from "@/components/show-more";
 import { StreakAdvice, StreakCard } from "@/components/streak-card";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
+import { whoOf } from "@/data/rewards";
 import { getSpeciesCounts } from "@/db/queries/bestiary";
 import { getFeed } from "@/db/queries/feed";
 import { getRanking } from "@/db/queries/ranking";
@@ -64,7 +65,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/feed">) {
   return (
     <>
       <PageHeader
-        act="gobul:idle"
+        act={`${whoOf(user.skin)}:idle`}
         title={t("feed.hello", { name: user.name })}
       />
 

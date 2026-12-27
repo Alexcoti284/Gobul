@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils";
 
 import { MoreIcon } from "./icons";
 import { ThemeToggle } from "./theme-switcher";
-import { UserAvatar } from "./ui/avatar";
+import { UserAvatar, type Face } from "./ui/avatar";
 import { Dialog, DialogContent, DialogTrigger } from "./ui/dialog";
 
 type MoreMenuProps = {
-  user: { username: string; name: string; avatar: string | null };
+  user: Face & { username: string };
   chests: number; // waiting to be opened
   className: string;
   activeClassName: string;

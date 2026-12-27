@@ -1,13 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* The theme chosen is in <html data-theme>: "light", "dark" or "auto". */
+/* The theme chosen is in <html data-theme>: "light", "dark" or "auto". What is
+   inside of a part of the page that is always light does not follow it. */
 @custom-variant dark {
-  &:where([data-theme="dark"] *) {
+  &:where([data-theme="dark"] *):not(:where(html [data-theme="light"] *)) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    &:where([data-theme="auto"] *) {
+    &:where([data-theme="auto"] *):not(:where(html [data-theme="light"] *)) {
       @slot;
     }
   }

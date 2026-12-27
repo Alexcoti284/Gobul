@@ -6,14 +6,15 @@ import { ActiveTripBar } from "@/components/active-trip-bar";
 import { MoreMenu } from "@/components/more-menu";
 import { NavLink } from "@/components/nav-link";
 import { navLinks } from "@/config/nav";
-import type { CurrentUser } from "@/lib/auth";
+
+import type { Face } from "./ui/avatar";
 
 const itemClass =
   "group flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-xs font-extrabold text-soft [&>svg]:h-8 [&>svg]:w-14 [&>svg]:rounded-ink [&>svg]:py-0.5";
 const activeClass = "text-ink [&>svg]:bg-teal-1";
 
 type BottomNavProps = {
-  user: Pick<CurrentUser, "username" | "name" | "avatar">;
+  user: Face & { username: string };
   trip: { id: string; startedAt: Date } | null;
   chests: number;
 };

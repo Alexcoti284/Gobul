@@ -1,4 +1,4 @@
-import { MapPin, Settings } from "lucide-react";
+import { MapPin, Settings, Shirt } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,16 +7,16 @@ import { getFormatter, getTimeZone, getTranslations } from "next-intl/server";
 import { BestiaryProgress } from "@/components/bestiary-progress";
 import { CatchCard } from "@/components/catch-card";
 import { FollowButton } from "@/components/follow-button";
-import { PageHeader } from "@/components/page-header";
+import { PictureDialog } from "@/components/picture-dialog";
+import { ProfileHero } from "@/components/profile-hero";
 import { ShowMore } from "@/components/show-more";
 import { StreakCard } from "@/components/streak-card";
 import { Tabs } from "@/components/tabs";
 import { TripCard } from "@/components/trip-card";
-import { UserAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { getSpeciesCounts } from "@/db/queries/bestiary";
 import { listCatches } from "@/db/queries/catches";
-import { getStreak } from "@/db/queries/rewards";
+import { getBelongings, getStreak } from "@/db/queries/rewards";
 import { listTrips } from "@/db/queries/trips";
 import { getProfile, getProfileCounts } from "@/db/queries/users";
 import { requireUser } from "@/lib/auth";
@@ -43,83 +43,88 @@ export default async function ProfilePage({ params, searchParams }: Props) {
   const path = `/u/${profile.username}` as const;
 
   const page = { limit: show + 1 };
-  const [counts, species, streak, trips, catches] = await Promise.all([
-    getProfileCounts(user.id, profile.id),
-    getSpeciesCounts(user.id, profile.id),
-    getStreak(user.id, profile.id, await getTimeZone()),
-    onTrips ? listTrips(user.id, profile.id, page) : [],
-    onTrips ? [] : listCatches(user.id, { ownerId: profile.id }, page),
-  ]);
+  const [belongings, counts, species, streak, trips, catches] =
+    await Promise.all([
+      isMine ? getBelongings(user.id) : undefined,
+      getProfileCounts(user.id, profile.id),
+      getSpeciesCounts(user.id, profile.id),
+      getStreak(user.id, profile.id, await getTimeZone()),
+      onTrips ? listTrips(user.id, profile.id, page) : [],
+      onTrips ? [] : listCatches(user.id, { ownerId: profile.id }, page),
+    ]);
   const total = onTrips ? trips.length : catches.length;
 
   return (
     <>
-      <PageHeader
-        act="gobul:hello"
-        hat={profile.hat}
-        skin={profile.skin}
-        title={profile.name}
-        text={`@${profile.username}`}
-        image={
-          <UserAvatar
-            user={profile}
-            className="mb-4 size-16 text-3xl sm:size-28 sm:text-5xl"
-          />
+      <ProfileHero
+        look={profile}
+        picture={
+          belongings && <PictureDialog user={profile} belongings={belongings} />
         }
-      />
-      <div className="mt-3 flex flex-wrap items-start justify-between gap-x-8 gap-y-4 sm:pl-32 lg:pl-34">
-        <div className="min-w-0">
-          <p className="flex flex-wrap gap-x-4 gap-y-1 font-bold text-soft">
-            {profile.area && (
-              <span className="inline-flex min-w-0 items-center gap-1">
-                <MapPin aria-hidden className="size-4 shrink-0" />
-                <span className="break-words">{profile.area}</span>
-              </span>
+        actions={
+          isMine ? (
+            <>
+              <Button variant="secondary" size="icon" asChild>
+                <Link href="/settings" aria-label={t("profile.edit")}>
+                  <Settings aria-hidden />
+                </Link>
+              </Button>
+              <Button variant="secondary" size="sm" asChild>
+                <Link href="/rewards#closet">
+                  <Shirt aria-hidden />
+                  {t("profile.customise")}
+                </Link>
+              </Button>
+            </>
+          ) : (
+            <FollowButton
+              username={profile.username}
+              isFollowed={counts.isFollowed}
+            />
+          )
+        }
+        aside={
+          <dl className="mt-5 grid shrink-0 grid-cols-4 divide-x-2 divide-line border-t-2 border-line pt-4 text-center @4xl:mt-0 @4xl:border-0 @4xl:pt-0">
+            {(["catches", "species", "followers", "following"] as const).map(
+              (key) => (
+                <div
+                  key={key}
+                  className="flex min-w-0 flex-col-reverse px-1 @4xl:px-6"
+                >
+                  <dt className="text-xs font-bold text-soft sm:text-sm">
+                    {t(`profile.${key}`, { count: counts[key] })}
+                  </dt>
+                  <dd className="font-display text-2xl font-semibold sm:text-4xl">
+                    {format.number(counts[key])}
+                  </dd>
+                </div>
+              ),
             )}
-            <span>
-              {t("profile.since", {
-                date: format.dateTime(profile.createdAt, {
-                  month: "long",
-                  year: "numeric",
-                }),
-              })}
-            </span>
+          </dl>
+        }
+      >
+        {profile.bio && (
+          <p className="mt-3 max-w-prose break-words whitespace-pre-line">
+            {profile.bio}
           </p>
-          {profile.bio && (
-            <p className="mt-2 max-w-prose break-words whitespace-pre-line">
-              {profile.bio}
-            </p>
+        )}
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-soft">
+          {profile.area && (
+            <span className="inline-flex min-w-0 items-center gap-1">
+              <MapPin aria-hidden className="size-4 shrink-0" />
+              <span className="break-words">{profile.area}</span>
+            </span>
           )}
-        </div>
-        {isMine ? (
-          <Button variant="secondary" size="sm" asChild>
-            <Link href="/settings">
-              <Settings aria-hidden />
-              {t("profile.edit")}
-            </Link>
-          </Button>
-        ) : (
-          <FollowButton
-            username={profile.username}
-            isFollowed={counts.isFollowed}
-          />
-        )}
-      </div>
-
-      <dl className="mt-6 grid card grid-cols-4 divide-x-2 divide-line py-4 text-center">
-        {(["catches", "species", "followers", "following"] as const).map(
-          (key) => (
-            <div key={key} className="flex min-w-0 flex-col-reverse px-1">
-              <dt className="text-xs font-bold text-soft sm:text-sm">
-                {t(`profile.${key}`, { count: counts[key] })}
-              </dt>
-              <dd className="font-display text-2xl font-semibold sm:text-4xl">
-                {format.number(counts[key])}
-              </dd>
-            </div>
-          ),
-        )}
-      </dl>
+          <span>
+            {t("profile.since", {
+              date: format.dateTime(profile.createdAt, {
+                month: "long",
+                year: "numeric",
+              }),
+            })}
+          </span>
+        </p>
+      </ProfileHero>
 
       <div className="mt-6 gap-8 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[22rem_minmax(0,1fr)] xl:gap-10">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:sticky lg:top-8 lg:grid-cols-1">

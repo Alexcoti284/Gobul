@@ -177,9 +177,6 @@
     "motionText": "If your device already asks for less motion, they keep still.",
     "title": "Settings",
     "profile": "Profile",
-    "avatar": "Profile photo",
-    "changePhoto": "Change photo",
-    "removePhoto": "Remove photo",
     "name": "Display name",
     "bio": "Bio",
     "bioHint": "What you fish for, since when, who with.",
@@ -622,7 +619,8 @@
     "following": "{count, plural, one {Following} other {Following}}",
     "tabs": "Catches or trips",
     "noCatches": "No catches yet.",
-    "noTrips": "No trips yet."
+    "noTrips": "No trips yet.",
+    "customise": "Customise"
   },
   "ranking": {
     "title": "Leaderboard",
@@ -731,20 +729,35 @@
     "complete": "Collection complete",
     "completeText": "You have found everything the chests were hiding.",
     "wardrobe": "Wardrobe",
-    "wardrobeText": "Your Gobul wears whatever you pick all over the app, and on your profile.",
+    "wardrobeText": "Pick who goes with you, what they wear and how your profile looks. Everyone else sees it too.",
     "progress": "{owned} of {total} found",
-    "hats": "Hats",
-    "skins": "Colours",
     "hidden": "Inside a chest",
-    "won": "You got",
-    "wear": "Put it on",
-    "worn": "Wearing it",
-    "wearDone": "Suits me. Thanks.",
+    "won": "{kind, select, skin {You got a character} hat {You got a hat} banner {You got a profile background} frame {You got a frame for your picture} other {You got a profile picture}}",
+    "wear": "Use it now",
+    "worn": "In use",
+    "wearDone": "Suits you. I won’t say it twice.",
     "another": "Open another",
     "keep": "Save it for later",
     "earned": "You’ve earned a chest",
-    "earnedText": "There’s something inside for Gobul to wear. I had a spare, don’t read into it.",
-    "wardrobeHint": "Find it in the wardrobe, under Chests."
+    "earnedText": "There’s something inside for your profile. I had a spare, don’t read into it.",
+    "wardrobeHint": "Find it in the wardrobe, under Chests.",
+    "kinds": {
+      "skin": "Character",
+      "hat": "Hat",
+      "banner": "Background",
+      "frame": "Frame",
+      "avatar": "Picture",
+      "title": "Title"
+    },
+    "choose": "What to change",
+    "noTitle": "No title",
+    "missions": "Titles within reach",
+    "missionsDone": "You have them all.",
+    "done": "{done} of {goal}",
+    "titleWon": "{count, plural, one {New title} other {New titles}}",
+    "titleWonText": "Put it on, put it on! Everyone has to see it!",
+    "takeTitle": "Use this title",
+    "titleTaken": "Sounds great! I’m off to shout it round the harbour!"
   },
   "items": {
     "felt": "Felt hat",
@@ -757,9 +770,124 @@
     "buoy": "Buoy",
     "snorkel": "Mask and snorkel",
     "crown": "Crown",
-    "river": "River catfish",
-    "albino": "Albino catfish",
-    "mandarin": "Mandarin catfish",
-    "melanic": "Melanistic catfish"
+    "river": "Gobul",
+    "albino": "Albino Gobul",
+    "mandarin": "Mandarin Gobul",
+    "melanic": "Melanistic Gobul",
+    "none": "No hat",
+    "cap": "Cap",
+    "headlamp": "Headlamp",
+    "sailor": "Sailor hat",
+    "pirate": "Pirate hat",
+    "gavina": "Gavina",
+    "hooded": "Black-headed Gavina",
+    "young": "Young Gavina",
+    "cranc": "Cranc",
+    "bluecrab": "Blue Cranc",
+    "greencrab": "Green Cranc",
+    "candil": "Candil",
+    "abyss": "Deep-sea Candil",
+    "anglersand": "Sandy Candil",
+    "rumbo": "Rumbo",
+    "coralred": "Coral Rumbo",
+    "posidonia": "Seagrass Rumbo",
+    "calm": "Calm sea",
+    "stream": "River and poplars",
+    "sunset": "Sunset",
+    "moonlight": "Moonlit night",
+    "harbour": "Harbour",
+    "storm": "Storm",
+    "seabed": "Seagrass meadow",
+    "depths": "The deep",
+    "reservoir": "Reservoir",
+    "shoal": "Shoal",
+    "plain": "No frame",
+    "rope": "Rope",
+    "lifebuoy": "Lifebuoy",
+    "porthole": "Porthole",
+    "pearls": "Pearls",
+    "seaweed": "Seaweed",
+    "scales": "Scales",
+    "face-gobul": "Gobul",
+    "face-gavina": "Gavina",
+    "face-cranc": "Cranc",
+    "face-candil": "Candil",
+    "face-rumbo": "Rumbo",
+    "lighthouse": "Lighthouse",
+    "anchor": "Anchor",
+    "helm": "Ship’s wheel",
+    "treasure": "Treasure",
+    "sailboat": "Sailing boat",
+    "lure": "Lure"
+  },
+  "titles": {
+    "deckhand": {
+      "name": "Deckhand",
+      "goal": "Log your first catch"
+    },
+    "aboard": {
+      "name": "Always aboard",
+      "goal": "Finish {count} trips"
+    },
+    "oldsalt": {
+      "name": "Old salt",
+      "goal": "Catch {count} species from the sea"
+    },
+    "riversoul": {
+      "name": "River soul",
+      "goal": "Catch {count} freshwater species"
+    },
+    "fieldguide": {
+      "name": "Walking field guide",
+      "goal": "Catch {count} different species"
+    },
+    "wholebook": {
+      "name": "Full bestiary",
+      "goal": "Catch all {count} species"
+    },
+    "gentlehands": {
+      "name": "Gentle hands",
+      "goal": "Release {count} catches"
+    },
+    "bigfish": {
+      "name": "Big fish",
+      "goal": "Catch a fish of 1 m or more"
+    },
+    "truemeasure": {
+      "name": "True measure",
+      "goal": "Measure {count} fish with a photo"
+    },
+    "firstlight": {
+      "name": "First light",
+      "goal": "Catch {count} fish between 5 and 8 am"
+    },
+    "nightowl": {
+      "name": "Night owl",
+      "goal": "Catch {count} fish between 9 pm and 5 am"
+    },
+    "steadytide": {
+      "name": "Steady tide",
+      "goal": "Reach a streak of {count} weeks"
+    },
+    "coast": {
+      "name": "Chartmaker",
+      "goal": "Save {count} spots"
+    },
+    "company": {
+      "name": "Good company",
+      "goal": "Write {count} comments"
+    }
+  },
+  "picture": {
+    "change": "Change your profile picture",
+    "title": "Your profile picture",
+    "upload": "Upload a photo",
+    "remove": "Remove",
+    "cast": "Characters",
+    "chests": "From chests",
+    "fish": "Your fish",
+    "fishText": "Every new species you catch shows up here.",
+    "save": "Save picture",
+    "saved": "Done. I’d still know you anywhere."
   }
 }

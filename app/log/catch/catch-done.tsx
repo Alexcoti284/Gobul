@@ -3,8 +3,10 @@
 import { Trophy } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { toast } from "sonner";
 
+import { takeTitleAction } from "@/actions/rewards";
 import { Celebration } from "@/components/celebration";
 import { Character } from "@/components/character";
 import { Chest } from "@/components/chest";
@@ -13,6 +15,7 @@ import { ItemArt } from "@/components/item-art";
 import { Letters } from "@/components/letters";
 import { Lighthouse } from "@/components/lighthouse";
 import { Length, Weight } from "@/components/measures";
+import { says } from "@/components/notice";
 import { SpeciesScene } from "@/components/species-scene";
 import { StreakWeeks } from "@/components/streak-card";
 import { Button } from "@/components/ui/button";
@@ -21,9 +24,11 @@ import { WizardFooter } from "@/components/wizard/footer";
 import { ResultCard } from "@/components/wizard/result-card";
 import { speciesIds, type SpeciesId } from "@/data/catalog";
 import type { Item } from "@/data/rewards";
+import type { Title } from "@/data/titles";
 import { parseDecimal } from "@/lib/decimal";
 import { focusOnMount } from "@/lib/focus";
 import type { Streak } from "@/lib/streak";
+import { cn } from "@/lib/utils";
 
 import type { SavedCatch } from "./catch-wizard";
 
@@ -36,8 +41,8 @@ type CatchDoneProps = {
   onAgain: () => void;
 };
 
-// One thing at a time: the catch and then, when it brings them, one more week
-// and a chest.
+// One thing at a time: the catch and then, when it brings them, one more week, a
+// title and a chest.
 export function CatchDone({
   saved,
   tripId,
@@ -49,6 +54,7 @@ export function CatchDone({
   const screens = [
     <Caught key="catch" saved={saved} {...draft} />,
     saved.streak && <OneMoreWeek key="streak" streak={saved.streak} />,
+    saved.titles.length > 0 && <Titled key="title" titles={saved.titles} />,
     saved.chest > 0 && <Won key="chest" chest={saved.chest} />,
   ].filter(Boolean);
 
@@ -225,7 +231,7 @@ function OneMoreWeek({ streak }: { streak: Streak }) {
         <Lighthouse isLit className="mx-auto size-56 animate-pop" />
         <Character
           act="rumbo:record"
-          className="absolute -right-20 -bottom-2 size-40 max-xs:-right-12"
+          className="absolute -right-12 -bottom-2 size-40 sm:-right-20"
         />
       </div>
       <h1 ref={focusOnMount} tabIndex={-1} className={titleClass}>
@@ -236,6 +242,59 @@ function OneMoreWeek({ streak }: { streak: Streak }) {
       </h1>
       <StreakWeeks streak={streak} className="mt-8 w-full max-w-sm" />
       <p className="mt-5 text-pretty text-soft">{t("rule")}</p>
+    </>
+  );
+}
+
+function Titled({ titles }: { titles: Title[] }) {
+  const t = useTranslations();
+  const [taken, setTaken] = useState<Title>();
+  const [isTaking, startTaking] = useTransition();
+
+  const take = (title: Title) =>
+    startTaking(async () => {
+      const result = await takeTitleAction(title);
+      if (!result.ok) {
+        toast.error(t(`errors.${result.error}`));
+        return;
+      }
+      setTaken(title);
+      says(t("rewards.titleTaken"), "gavina:love");
+    });
+
+  return (
+    <>
+      <div className="relative isolate">
+        <Celebration />
+        <Character act="gavina:record" className="mx-auto size-56" />
+      </div>
+      <h1
+        ref={focusOnMount}
+        tabIndex={-1}
+        className="mt-6 font-sans text-base font-bold text-soft outline-none"
+      >
+        {t("rewards.titleWon", { count: titles.length })}
+      </h1>
+      <ul className="mt-2 flex w-full flex-col gap-6">
+        {titles.map((title, i) => (
+          <li key={title}>
+            <p className="font-display text-3xl font-semibold sm:text-4xl">
+              <Letters delay={250}>{t(`titles.${title}.name`)}</Letters>
+            </p>
+            <Button
+              className="mt-4"
+              variant={i === 0 ? "primary" : "secondary"}
+              disabled={isTaking || taken === title}
+              onClick={() => take(title)}
+            >
+              {t(taken === title ? "rewards.worn" : "rewards.takeTitle")}
+            </Button>
+          </li>
+        ))}
+      </ul>
+      <p className={cn("mt-5 text-pretty text-soft", taken && "invisible")}>
+        {t("rewards.titleWonText")}
+      </p>
     </>
   );
 }
