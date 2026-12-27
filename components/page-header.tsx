@@ -18,21 +18,8 @@ export function PageHeader({ title, text, act, children }: PageHeaderProps) {
   // His chin is higher than the feet of the others.
   const isGobul = act.startsWith("gobul:");
   return (
-    <header className="relative flex items-end gap-4 lg:gap-6">
-      {/* The line where whoever receives you stands. */}
-      <svg
-        aria-hidden
-        viewBox="0 0 400 4"
-        preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 h-1.5 w-full stroke-pen"
-        fill="none"
-        strokeWidth="2.5"
-      >
-        <path
-          d="M0 2.6Q50 0.9 110 2.2T230 1.9 330 2.6 400 1.7"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
+    // The line is where whoever receives you stands.
+    <header className="ruled-b relative flex items-end gap-4 lg:gap-6">
       <div className="min-w-0 flex-1 pb-4 lg:flex lg:flex-wrap lg:items-center lg:gap-x-6 lg:pb-5">
         <h1 className="text-3xl leading-tight wrap-break-word sm:text-4xl">
           <Letters>{title}</Letters>

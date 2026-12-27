@@ -125,7 +125,7 @@ function Pictures({
         <p className="mt-3 text-sm text-soft">{t("picture.fishText")}</p>
       </Group>
 
-      <div className="sticky -bottom-6 -mx-6 mt-6 -mb-6 border-t-2 border-line bg-card px-6 py-4">
+      <div className="ruled-t sticky -bottom-6 -mx-6 mt-6 -mb-6 bg-card px-6 py-4 before:bg-line">
         <Button
           size="lg"
           className="w-full sm:w-auto"

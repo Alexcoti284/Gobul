@@ -338,7 +338,7 @@ function Details({ id, entry, href, isMine }: DetailsProps) {
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b-2 border-line py-2 last:border-0">
+    <div className="ruled-b relative flex items-baseline justify-between gap-4 py-2 before:bg-line last:before:hidden">
       <dt className="shrink-0 text-sm">{label}</dt>
       <dd className="min-w-0 text-right font-display font-semibold break-words">
         {children}
