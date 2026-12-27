@@ -69,3 +69,48 @@ test("shows form errors next to each field without losing what was typed", async
   await expect(page.locator("[name=username]")).toHaveValue("a b");
   await expect(page.locator("[name=username]")).toBeFocused();
 });
+
+test("change the password, take the data and log in with the new one", async ({
+  page,
+}) => {
+  const checkConsole = failOnConsoleErrors(page);
+  const user = await signUp(page);
+  await page.goto("/settings");
+
+  const download = page.waitForEvent("download");
+  await page
+    .getByRole("link", { name: "Capturas", exact: true })
+    .last()
+    .click();
+  expect((await download).suggestedFilename()).toBe("gobul-capturas.csv");
+
+  await page.getByRole("button", { name: "Cambiar la contraseña" }).click();
+  const dialog = page.getByRole("dialog");
+  const current = dialog.locator("[name=current]");
+  await current.fill("wrong");
+  await dialog.locator("[name=password]").fill("another-password");
+  await dialog.locator("button[type=submit]").click();
+  await expect(current).toHaveAttribute("aria-invalid", "true");
+  await expect(current).toHaveAttribute("type", "password");
+
+  const eye = dialog.getByRole("button", { name: "Mostrar la contraseña" });
+  await eye.first().click();
+  await expect(current).toHaveAttribute("type", "text");
+  await current.fill(password);
+  await dialog.locator("button[type=submit]").click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText("Contraseña cambiada")).toBeVisible();
+
+  // This device is still in, and the next one needs the new password.
+  await page.reload();
+  await expect(page.getByText(user.email)).toBeVisible();
+  await page.context().clearCookies();
+  await page.goto("/login");
+  await page.locator("[name=email]").fill(user.email);
+  await page.locator("[name=password]").fill("another-password");
+  await page.locator("button[type=submit]").click();
+  await page.waitForURL("**/feed");
+
+  await deleteAccount(page, "another-password");
+  checkConsole();
+});

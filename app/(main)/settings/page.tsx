@@ -1,4 +1,4 @@
-import { LogOut } from "lucide-react";
+import { Download, LogOut } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -43,6 +43,23 @@ export default async function SettingsPage() {
           <div className="flex flex-col gap-5">
             <ThemeSwitcher current={await getTheme()} />
             <MotionSwitch isStill={await getStill()} />
+          </div>
+        </section>
+
+        <section className="mt-10 border-t-2 border-line pt-8">
+          <h2 className="mb-4 text-xl">{t("export.title")}</h2>
+          <div>
+            <p className="mb-5 text-soft">{t("export.text")}</p>
+            <div className="flex flex-wrap gap-4">
+              {(["catches", "trips", "spots"] as const).map((file) => (
+                <Button key={file} asChild variant="secondary">
+                  <a href={`/api/export/${file}`} download>
+                    <Download aria-hidden />
+                    {t(`export.${file}`)}
+                  </a>
+                </Button>
+              ))}
+            </div>
           </div>
         </section>
 

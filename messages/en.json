@@ -155,6 +155,19 @@
     "savePassword": "Save password",
     "passwordSaved": "Password changed. Don’t tell me what it is."
   },
+  "export": {
+    "title": "Your data",
+    "text": "Take what you’ve logged with you as a CSV file, which any spreadsheet can open.",
+    "catches": "Catches",
+    "trips": "Trips",
+    "spots": "Spots",
+    "scientificName": "Scientific name",
+    "tripStart": "Trip start",
+    "start": "Start",
+    "end": "End",
+    "lat": "Latitude",
+    "lng": "Longitude"
+  },
   "errors": {
     "unexpected": "Something went wrong and nothing was saved. Try again.",
     "serverDown": "The server isn't responding. Wait a moment and try again.",
