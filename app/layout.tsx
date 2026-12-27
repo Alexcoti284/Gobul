@@ -12,7 +12,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { WardrobeProvider } from "@/components/wardrobe";
 import { siteName, themeColors } from "@/config/site";
 import { getCurrentUser } from "@/lib/auth";
-import { getTheme } from "@/lib/theme";
+import { getStill, getTheme } from "@/lib/theme";
 
 import "./globals.css";
 
@@ -69,6 +69,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       data-theme={theme}
+      data-motion={(await getStill()) ? "still" : undefined}
       className={`${nunito.variable} ${fredoka.variable}`}
     >
       <body>

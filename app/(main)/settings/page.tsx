@@ -9,9 +9,10 @@ import { PageHeader } from "@/components/page-header";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth";
-import { getTheme } from "@/lib/theme";
+import { getStill, getTheme } from "@/lib/theme";
 
 import { DeleteAccount } from "./delete-account";
+import { MotionSwitch } from "./motion-switch";
 import { ProfileForm } from "./profile-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,7 +39,10 @@ export default async function SettingsPage() {
 
         <section className="mt-10 border-t-2 border-line pt-8">
           <h2 className="mb-4 text-xl">{t("theme.label")}</h2>
-          <ThemeSwitcher current={await getTheme()} />
+          <div className="flex flex-col gap-5">
+            <ThemeSwitcher current={await getTheme()} />
+            <MotionSwitch isStill={await getStill()} />
+          </div>
         </section>
 
         <section className="mt-10 border-t-2 border-line pt-8">

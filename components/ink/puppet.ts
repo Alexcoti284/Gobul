@@ -1,3 +1,5 @@
+import { prefersStill } from "@/lib/motion";
+
 import {
   asDrawn,
   lookAt,
@@ -389,10 +391,9 @@ export function makePuppet(svg: SVGSVGElement) {
         if (value) change(value);
       }
     },
-    /** Only the drawing that says the most. */
-    hold(next: Move) {
-      change(next);
-      time = next.still;
+    /** Only the drawing of the gesture that says the most. */
+    hold() {
+      time = move!.still;
       blend = 1;
       arrange();
       draw();
@@ -418,7 +419,8 @@ let last = 0;
 function tick(now: number) {
   const seconds = Math.min(0.1, (now - last) / 1000);
   last = now;
-  if (seconds > 0) for (const puppet of awake) puppet.step(seconds);
+  if (seconds > 0 && !prefersStill())
+    for (const puppet of awake) puppet.step(seconds);
   isTicking = awake.size > 0;
   if (isTicking) setTimeout(() => requestAnimationFrame(tick), 30);
 }
