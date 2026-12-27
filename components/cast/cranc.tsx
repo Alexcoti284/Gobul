@@ -20,12 +20,13 @@ const claw = (name: string) => (
   </>
 );
 
+// As long as he is wide: the teeth are at 0 and the ring, at the far end.
 const keyShape =
-  "M-6 0H78M0 0V18M17 0V13M79 0A15 15 0 0 1 109 0A15 15 0 0 1 79 0";
+  "M0 0H270M6 0V28M34 0V20M254 -12V12M270 0A22 22 0 0 1 314 0A22 22 0 0 1 270 0";
 const key = (
   <>
-    <path d={keyShape} strokeWidth="21" />
-    <path d={keyShape} strokeWidth="8" className="stroke-sun" />
+    <path d={keyShape} strokeWidth="28" />
+    <path d={keyShape} strokeWidth="13" className="stroke-sun" />
   </>
 );
 
@@ -119,7 +120,11 @@ export function Cranc() {
       <Part name="all" at={[128, 214]}>
         <Looks
           of="key"
-          tucked={<g transform="translate(122 80) rotate(-36)">{key}</g>}
+          tucked={
+            <Part name="key" at={[128, 110]} loose={0.7}>
+              <g transform="translate(-2 216) rotate(-39)">{key}</g>
+            </Part>
+          }
           none={null}
         />
         <Eye name="eye-left" x={96} />
@@ -130,13 +135,17 @@ export function Cranc() {
         />
         <g stroke="none" fill={light}>
           <path d="M56 134C62 117 82 107 108 104C88 111 76 118 68 132C64 140 53 142 56 134Z" />
-          <Oval at={[78, 136]} r={10} ry={6} />
-          <Oval at={[178, 136]} r={10} ry={6} />
         </g>
+        {/* The key hangs from a strap, like a sword. */}
+        <Limb
+          d="M206 116C196 156 146 194 84 206"
+          colour="stroke-teal-edge"
+          width={10}
+        />
         <Part name="blush" at={[128, 134]} isHidden>
           <g stroke="none" fill="#f9c4b6">
-            <Oval at={[78, 135]} r={16} ry={10} />
-            <Oval at={[178, 135]} r={16} ry={10} />
+            <Oval at={[84, 138]} r={15} ry={9} />
+            <Oval at={[168, 138]} r={15} ry={9} />
           </g>
         </Part>
         <Looks
@@ -160,14 +169,26 @@ export function Cranc() {
 
         <Looks
           of="right"
-          crossed={
-            <>
+          rest={
+            <Part name="arm-right" at={[212, 156]} loose={0.4}>
               <Limb
-                d="M214 158C218 190 186 206 132 194"
+                d="M212 156C240 168 238 202 204 208"
                 colour="stroke-coral"
                 width={14}
               />
-              <g transform="translate(92 180) rotate(-50) scale(1.05)">
+              <g transform="translate(188 196) scale(-1 1) rotate(-30)">
+                {claw("snap-right")}
+              </g>
+            </Part>
+          }
+          hold={
+            <>
+              <Limb
+                d="M212 156C238 172 232 200 200 188"
+                colour="stroke-coral"
+                width={14}
+              />
+              <g transform="translate(184 162) scale(-1 1) rotate(-14) scale(.92)">
                 {claw("snap-right")}
               </g>
             </>
@@ -198,13 +219,13 @@ export function Cranc() {
           }
           knock={
             <Part name="tap" at={[210, 158]}>
-              <g transform="translate(228 236) rotate(-84) scale(.72)">{key}</g>
+              <g transform="translate(216 238) rotate(-85) scale(.8)">{key}</g>
               <Limb
                 d="M208 158C228 152 240 146 240 138"
                 colour="stroke-coral"
                 width={14}
               />
-              <g transform="translate(234 150) rotate(196) scale(.9)">
+              <g transform="translate(228 156) rotate(196)">
                 {claw("snap-right")}
               </g>
             </Part>
@@ -212,19 +233,19 @@ export function Cranc() {
         />
         <Looks
           of="left"
-          crossed={
-            <>
+          rest={
+            <Part name="arm-left" at={[44, 156]} loose={0.4}>
               <Limb
-                d="M42 158C38 192 74 208 126 200"
+                d="M44 156C16 168 18 202 52 208"
                 colour="stroke-coral"
                 width={14}
               />
-              <Part name="claw" at={[143, 203]}>
-                <g transform="translate(166 184) scale(-1 1) rotate(-50) scale(1.05)">
+              <Part name="claw" at={[58, 210]}>
+                <g transform="translate(68 196) rotate(-30)">
                   {claw("snap-left")}
                 </g>
               </Part>
-            </>
+            </Part>
           }
           up={
             <Part name="up-left" at={[48, 158]} loose={0.6}>
@@ -270,6 +291,8 @@ export const cranc: Moves = {
       all: "0, 2.2 sx1.012 sy1.03",
       "eye-left": "0, 1.5 b-3, 3.1 b3",
       "eye-right": "0, 1.4 b-3, 3 b3",
+      "arm-left": "0, 2.2 r4",
+      "arm-right": "0, 2.2 r-4",
     },
     looks: { eyes: "3.5 shut, 3.67 half", "snap-left": snaps(1.5, 1) },
   },
@@ -279,12 +302,14 @@ export const cranc: Moves = {
     still: 0.55,
     parts: {
       all: "0, 0.14 q0.95 out, 0.42 q1.04 b-4 out, 1.4 q1.03 b-4, 1.7",
-      claw: "0.08, 0.2 y3 r10 out, 0.44 y-4 r-64 back, 0.66 y-3 r-38, 0.88 y-4 r-64, 1.1 y-3 r-38, 1.4 y-4 r-52, 1.7",
+      "arm-left": "0.08, 0.26 r34 in, 1.66 r34, 1.86 out",
+      "up-left":
+        "0.26 r-36 y12, 0.44 r-2 y8 back, 0.64 r-16 y10, 0.84 y8, 1.04 r-16 y10, 1.24 y8, 1.5 r-4 y9, 1.66 r-36 y12 in",
       pupil: "0.7, 0.85 x12 out, 1.15 x12, 1.28 out",
       "eye-left": "0.1, 0.42 b-6 out, 1.4 b-4, 1.7",
       "eye-right": "0.1, 0.42 b-4 out, 1.4 b-2, 1.7",
     },
-    looks: { "snap-left": snaps(0.5, 3) },
+    looks: { left: "0.26 up, 1.66 rest", "snap-left": snaps(0.5, 3) },
   },
   // Looks sideways at the fish. Caught looking, he looks away.
   catch: {
@@ -320,8 +345,8 @@ export const cranc: Moves = {
       blush: "1.4 o0, 1.6 o1, 3.6 o1, 4.2 o0",
     },
     looks: {
-      left: "0.14 up, 1.84 crossed",
-      right: "0.14 up, 1.84 crossed",
+      left: "0.14 up, 1.84 rest",
+      right: "0.14 up, 1.84 rest",
       "snap-left": snaps(0.3, 4),
       "snap-right": snaps(0.38, 4),
       eyes: "0.14 glad, 1.34 half, 1.95 shut, 3.4 half",
@@ -380,8 +405,8 @@ export const cranc: Moves = {
       blush: "4.8 o0, 5.1 o1, 5.7 o1, 6.1 o0",
     },
     looks: {
-      right: "0.12 up, 2.1 crossed, 3.1 knock, 4.9 crossed",
-      left: "0.12 up, 2.1 crossed",
+      right: "0.12 up, 2.1 rest, 3.1 knock, 4.9 rest",
+      left: "0.12 up, 2.1 rest",
       key: "3.1 none, 4.9 tucked",
       eyes: "0.12 wide, 2.1 half, 5 shut, 5.5 half",
       mouth: "0.12 shout, 2.1 sulk",
@@ -398,7 +423,10 @@ export const cranc: Moves = {
         pupil:
           "0.1, 0.25 x15 out, 0.7 x15, 0.85 x-3 out, 1.1 x-3, 2.75 x8, 3.2 x8, 3.35 x-3 out, 4 x-3, 4.2",
         all: "1.15, 1.3 q0.94 out, 1.5 y-6 b-10 q1.03 out, 1.7 q0.95, 1.9 y-6 b10 q1.03 out, 2.1 q0.95, 2.3 y-6 b-10 q1.03 out, 2.5 q0.95, 2.7 y-4 b8 out, 2.82 q0.96 out, 3",
-        claw: "1.2, 1.5 y-4 r-54 out, 1.7 r-20, 1.9 y-4 r-54, 2.1 r-20, 2.3 y-4 r-54, 2.5 r-20, 2.7 y-4 r-50, 2.84 out",
+        "arm-left":
+          "1.2, 1.5 r46 out, 1.7 r12, 1.9 r46, 2.1 r12, 2.3 r46, 2.5 r12, 2.7 r40, 2.84 out",
+        "arm-right":
+          "1.2, 1.5 r-12, 1.7 r-46 out, 1.9 r-12, 2.1 r-46, 2.3 r-12, 2.5 r-46, 2.7 r-40, 2.84 out",
         "eye-left":
           "1.2, 1.5 b-14, 1.9 b14, 2.3 b-14, 2.7 b14, 2.82 sy0.84 out, 3.2 sy0.9, 3.35",
         "eye-right":
@@ -421,6 +449,22 @@ export const cranc: Moves = {
         "eye-left": "0.2, 0.45 sy0.8 out, 1.5 sy0.8, 1.7 out",
         pupil: "0.5, 0.65 x12 out, 1 x-2, 1.45 x12, 1.6",
         leg: taps(2, 2),
+      },
+    },
+    // Hitches the key up his back: it weighs more than he says.
+    {
+      seconds: 3.2,
+      still: 0,
+      parts: {
+        all: "0.5, 0.72 q0.93 out, 0.92 y-9 q1.05 out, 1.1 q0.95 in, 1.3, 1.52 q0.94 out, 1.7 y-7 q1.04 out, 1.88 q0.96 in, 2.1",
+        legs: "0.72, 0.92 y-5 sy0.97 out, 1.1 in, 1.52, 1.7 y-4 sy0.97 out, 1.88 in",
+        key: "0.5, 0.72 y6 r1 out, 0.94 y-18 r-4 out, 1.14 y4 r2 in, 1.3, 1.52 y5 r1 out, 1.72 y-13 r-3 out, 1.9 y3 r1 in, 2.1",
+        pupil: "0.25, 0.4 x13 y-4 out, 2.1 x13 y-4, 2.25 out",
+      },
+      looks: {
+        right: "0.3 hold, 2.4 rest",
+        "snap-right": "0.3 shut, 2.4 open",
+        eyes: "0.7 shut, 1.2 half, 1.5 shut, 2 half",
       },
     },
   ],
