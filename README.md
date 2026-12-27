@@ -3,16 +3,18 @@
 Cuaderno de pesca para aficionados. Apuntas capturas y salidas desde el móvil, guardas tus spots en privado y
 completas un bestiario de 62 especies. Está en español e inglés y se instala como una app.
 
+<img src="docs/pantallas/reparto.gif" width="100%" alt="Los cinco personajes se saludan por turnos sobre una línea dibujada a mano: Gobul, el siluro; Rumbo, el caballito de mar; Gavina, la gaviota; Cranc, el cangrejo, y Candil, el rape con su farolillo">
+
 <p>
   <img src="docs/pantallas/portada.webp" width="49%" alt="Portada en un ordenador: Gobul, el siluro del logo, pesca desde su barca cerca de un faro">
   <img src="docs/pantallas/noche.webp" width="49%" alt="La misma portada de noche, con la luna y el haz del faro apuntando hacia el ratón">
 </p>
 <p>
   <img src="docs/pantallas/fondo.webp" width="49%" alt="Final de la portada, en el fondo del mar: Cranc, el cangrejo, guarda un cofre abierto">
-  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro: las especies pescadas, a color; las que faltan, en silueta, y la ficha de la lubina">
+  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro: las especies pescadas, a color; las que faltan, en silueta, y la ficha del jurel">
 </p>
 <p>
-  <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio en el móvil: 58 semanas de racha, dos cofres por abrir y la salida de otro pescador">
+  <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio en el móvil: 56 semanas de racha, dos cofres por abrir y la salida de otro pescador">
   <img src="docs/pantallas/registro.webp" width="24%" alt="Primer paso del registro guiado: elegir la especie">
   <img src="docs/pantallas/cofre.webp" width="24%" alt="Un cofre recién abierto: ha tocado una corona para Gobul">
   <img src="docs/pantallas/medicion.webp" width="24%" alt="Medición por foto: dos puntos en los extremos del pez y una talla estimada de 42 cm, con un margen de 1 cm">
@@ -22,6 +24,8 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
 
 ## Qué hace
 
+- **Primeros pasos.** A quien acaba de llegar, el inicio le propone tres: apuntar una captura, guardar un spot y seguir
+  a alguien.
 - **Registro guiado.** Una captura se apunta con una pregunta por pantalla. Solo hacen falta la especie y la fecha; lo
   demás queda «Sin apuntar» y se añade cuando quieras.
 - **Salidas.** Se empiezan y terminan en el agua, o se añaden después, con spot, modalidad, equipo y notas.
@@ -35,9 +39,12 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
 - **Spots en el mapa**, privados mientras no digas lo contrario.
 - **Equipo y estadísticas**, con récords y evolución por meses.
 - **Otros pescadores.** Seguir, me gusta, comentarios y ranking mensual.
-- **Cinco personajes con carácter.** Gobul, el siluro del logo, celebra las capturas sin perder la calma. Gavina, la
-  gaviota, lo festeja todo y trae los me gusta. Cranc, el cangrejo, guarda los cofres como si no le importaran. Rumbo,
-  el caballito de mar, lleva las salidas. Y Púa, un erizo con flequillo, sale cuando no hay nada o algo falla.
+- **Tus datos son tuyos.** Las capturas, las salidas y los spots se descargan en CSV, listos para abrir en una hoja de
+  cálculo. La cuenta se borra con todo lo que tiene.
+- **Cinco personajes con carácter, animados como en papel.** Gobul, el siluro del logo, celebra las capturas sin perder
+  la calma. Gavina, la gaviota, lo festeja todo y trae los me gusta. Cranc, el cangrejo, guarda los cofres como si no le
+  importaran. Rumbo, el caballito de mar, lleva las salidas. Y Candil, un rape asustadizo, alumbra con su farolillo
+  cuando no hay nada o algo falla. Las 62 especies están dibujadas con el mismo trazo.
 - **Una portada que se bucea.** Se baja desde la barca de Gobul hasta el fondo del mar siguiendo el sedal. Los peces se
   apartan del ratón o del dedo y, de noche, las luces responden a su paso.
 - **Modo claro y oscuro**, en el móvil y en el ordenador. De entrada sigue al dispositivo.
@@ -89,6 +96,8 @@ abierta en otra terminal mediante `npm run db:start`.
 | `npm run db:generate`      | Crea una migración a partir de los cambios en `db/schema.ts`                  |
 | `npm run build:species`    | Vuelve a dibujar las especies de `scripts/species`                            |
 | `npm run build:icons`      | Genera los iconos a partir de `design/logo`                                   |
+| `npm run build:share`      | Repite la imagen que se ve al compartir la web, con la app en marcha          |
+| `npm run admin`            | Da una contraseña nueva a un usuario o borra su cuenta                        |
 
 ## Cómo está hecha
 
@@ -100,7 +109,8 @@ app/          páginas: portada, acceso, la app y el registro guiado
 actions/      acciones de servidor: leen el formulario y llaman a lib
 lib/          reglas, validación y permisos; en lib/measure, el cálculo de la talla
 db/           esquema y consultas
-components/   interfaz; en components/cast, los personajes y sus gestos
+components/   interfaz; en components/cast, los personajes y sus gestos, y en components/ink, el motor que
+              los vuelve a dibujar
 messages/     todos los textos, en español e inglés
 data/         catálogo de especies, modalidades y premios
 config/       nombre de la app, idiomas y servidor de mapas
@@ -151,14 +161,24 @@ El nombre de la app se cambia en `config/site.ts`.
 **Interfaz**
 
 - **El idioma no va en la dirección.** Un enlace compartido se abre en el idioma de quien lo recibe.
-- **Todo es SVG plano, con el trazo del logo.** Pesa poco, se ve nítido a cualquier tamaño y no necesita ninguna
-  librería de dibujo.
-- **La portada se mueve con CSS.** JavaScript solo traza el sedal, que depende de dónde acaba cada texto, y aparta los
-  peces del ratón. Con el movimiento reducido se queda quieta y se entiende igual.
-- **Los personajes se mueven por piezas**, con la API de animaciones del navegador. Cada gesto es una lista corta de
-  tiempos y posiciones, de la que se encarga la tarjeta gráfica. Fuera de la pantalla, se paran.
+- **Un solo trazo para todo.** Personajes, peces, iconos, botones y tarjetas llevan la línea gruesa y redondeada del
+  logo, con las esquinas algo desiguales de quien dibuja a mano. Es SVG plano: pesa poco, se ve nítido a cualquier
+  tamaño y no necesita ninguna librería de dibujo.
+- **Los personajes se vuelven a dibujar doce veces por segundo**, como en la animación en papel, y veinticuatro cuando
+  algo va deprisa. Ninguna pieza se gira ni se estira entera: cada línea se calcula de nuevo en su sitio. Así el trazo
+  no cambia de grosor, los brazos se doblan, lo que cuelga llega tarde y la línea tiembla un poco. El motor está en
+  `components/ink`, y cada gesto es una lista corta de tiempos y posiciones.
+- **Lo que no se ve no se dibuja.** Ese motor gasta más que una animación CSS, así que se para fuera de la pantalla y
+  con la pestaña oculta. Con un procesador cuatro veces más lento, una página quieta ocupa entre el 4 y el 20 % del
+  hilo principal.
+- **El decorado de la portada se mueve con CSS.** JavaScript solo traza el sedal, que depende de dónde acaba cada texto,
+  y aparta los peces del ratón.
+- **El movimiento se puede quitar**, en el dispositivo o en los ajustes de la app. Todo se queda quieto y se entiende
+  igual.
 - **Las especies se dibujan con código**, en `scripts/species`. Las 62 comparten trazo y colores, y corregir una regla
   las corrige todas.
+- **El CSV cambia con el idioma.** En español separa con punto y coma y usa la coma decimal, que es lo que espera una
+  hoja de cálculo en español. Un texto que empieza como una fórmula se escribe de forma que no se ejecute.
 - **La racha es semanal y perdona una semana.** Casi nadie puede pescar a diario. Los demás ven la tuya contando solo
   lo público.
 - **Los cofres van numerados y los decide el servidor.** Pedir dos veces el mismo da el mismo premio. Las capturas
@@ -177,8 +197,8 @@ Las de la medición, con las pruebas que las decidieron, están en [docs/medicio
 
 ## Precisión de la medición
 
-Con fotos generadas de medidas conocidas, el error mediano va del 0,15 al 0,30 % con el marcador y del 0,23 al 0,61 %
-con la tarjeta; el peor caso fue del 1,34 %. Con una foto real de un tablero impreso, el error mediano fue del 0,8 %.
+Con fotos generadas de medidas conocidas, el error mediano va del 0,15 al 0,28 % con el marcador y ronda el 0,6 % con la
+tarjeta; el peor caso fue del 1,38 %. Con una foto real de un tablero impreso, el error mediano fue del 0,8 %.
 
 Eso es solo el cálculo. Los extremos que propone la app aciertan en ocho de cada diez fotos reales, y por eso siempre
 hay que confirmarlos. Todavía no se ha probado con un marcador impreso y un pez de verdad. El método, las tablas y los
@@ -186,6 +206,8 @@ límites están en [docs/medicion.md](docs/medicion.md).
 
 ## Privacidad y seguridad
 
+- La página de privacidad cuenta qué se guarda, quién lo ve y cómo llevárselo o borrarlo. Si cambias lo que guarda la
+  app, cámbiala también.
 - La regla de quién ve qué está en un solo archivo, `db/queries/visibility.ts`. De un spot privado, los demás solo
   reciben que existe: ni nombre ni coordenadas.
 - La ubicación se pide solo al pulsar «Usar mi ubicación».
@@ -193,6 +215,7 @@ límites están en [docs/medicion.md](docs/medicion.md).
   `config/site.ts`.
 - El login admite cinco intentos por correo e IP cada 15 minutos. También hay límites para registrarse, comentar y
   subir fotos.
+- Cambiar la contraseña pide la actual y cierra la sesión en los demás dispositivos.
 - La política de contenido es estricta: solo se ejecutan los scripts de la propia app.
 - Los registros del servidor no incluyen los valores de una consulta fallida.
 - Al borrar la cuenta se borran todos sus datos y sus fotos.
@@ -213,7 +236,12 @@ a 256 MB. La construcción necesita unos 2 GB de memoria libre.
    | ------------------- | --------------------------------------------------------------- |
    | `APP_URL`           | La dirección pública, como `https://gobul.example.com`          |
    | `POSTGRES_PASSWORD` | Una contraseña hecha con `openssl rand -hex 24`                 |
+   | `OWNER_NAME`        | Quién responde de los datos. Sale en la página de privacidad    |
+   | `CONTACT_EMAIL`     | Dónde escribirle. Sale ahí y en la página de entrar             |
    | `DEMO_PASSWORD`     | Opcional: la contraseña de la cuenta demo, si la vas a publicar |
+
+   Rellena `OWNER_NAME` y `CONTACT_EMAIL` antes de dejar que se registre nadie: el RGPD pide decir quién responde de los
+   datos. El correo será público.
 
 5. En **Domains**, añade el dominio al servicio `app` con el puerto interno: `https://gobul.example.com:3000`. El
    puerto solo le dice al proxy dónde escucha la app; la dirección pública no lo lleva.
@@ -228,7 +256,13 @@ Ten en cuenta:
   datos.
 - **Con Cloudflare delante en modo proxy, la app ve la IP de Cloudflare** y personas distintas compartirían los límites
   por IP. Deja el registro DNS en «DNS only».
-- **Una cuenta demo pública la puede cambiar cualquiera.** Repetir el paso 7 la deja como nueva sin tocar a nadie más.
+- **La cuenta demo es de todos.** Nadie puede borrarla ni cambiar su contraseña, pero sí lo que hay dentro. Para dejarla
+  como nueva cada noche, abre **Scheduled Tasks**, pulsa **+ Add** y pon el comando `node seed.mjs --demo`, la
+  frecuencia `daily` y el contenedor `app`. No toca a nadie más. Necesita `DEMO_PASSWORD`: sin ella, la contraseña
+  sería otra cada día.
+- **Está pensada para un grupo, no para miles.** En un PC, con el mismo ajuste de memoria que lleva el contenedor,
+  50 personas leyendo a la vez recibieron 765 páginas sin un error, la mitad en menos de 63 ms. Con tres fotos de 49
+  megapíxeles a la vez, el pico de memoria fue de 372 MB, de los 512 que tiene. En un servidor ARM64 no se ha medido.
 
 ### Copias de seguridad
 
@@ -249,10 +283,11 @@ docker run --rm -v VOLUMEN_FOTOS:/data -v "$PWD":/copia alpine tar xzf /copia/fo
 
 ## Limitaciones
 
-- No se puede recuperar una contraseña olvidada, porque la app no envía correos.
+- La app no envía correos, así que una contraseña olvidada la cambia quien administra el servidor. En la terminal del
+  contenedor `app`, `node admin.mjs password USUARIO` enseña una nueva y cierra sus sesiones.
 - Lo que se guarda sin cobertura espera con la app abierta. Si la cierras antes de recuperar la señal, se pierde.
 - No hay panel de moderación. Un comentario solo lo pueden borrar quien lo escribió y quien publicó la captura o la
-  salida.
+  salida. Una cuenta entera se borra con `node admin.mjs delete USUARIO yes`.
 
 ## Licencia
 
