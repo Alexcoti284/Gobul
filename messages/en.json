@@ -110,7 +110,7 @@
     "logTitle": "A journal for coast and river",
     "logText": "Log the trip, the gear and every catch, one step at a time. Only the species and the date are required. The rest can wait.",
     "streakTitle": "Come back each week and open chests",
-    "streakText": "One trip or one catch keeps your streak going all week, and it survives a week off. Along the way there are chests with hats and colors for your catfish. All of it is free."
+    "streakText": "One trip or one catch keeps your streak going all week, and it survives a week off. Along the way there are chests with hats, characters and backgrounds for your profile. All of it is free."
   },
   "privacy": {
     "title": "Privacy",
@@ -118,7 +118,7 @@
     "stored": {
       "title": "What’s stored",
       "account": "Your account: username, email, language and password, turned into a code that can’t be read back.",
-      "profile": "Your profile: name, photo, area and bio, if you fill them in.",
+      "profile": "Your profile: name, photo or picture, area and bio, if you fill them in. Also the character, hat, background, frame and title you choose.",
       "fishing": "Your fishing: catches, trips, spots, gear and chests. Also who you follow, your likes and your comments.",
       "photos": "Photos are made smaller and lose whatever the camera added to them, such as where they were taken.",
       "limits": "To stop people guessing passwords, a code worked out from the email and IP address is kept for a while, never the data itself.",
@@ -127,7 +127,7 @@
     "seen": {
       "title": "Who can see it",
       "public": "Nobody sees anything of yours without an account. With one, people can see your profile, your public catches and trips, and your public spots with their exact location.",
-      "private": "Only you see what you mark as private. Other people don’t get the name, the notes or the location of a private spot.",
+      "private": "Only you see what you mark as private. Other people don’t get the name, the notes or the location of a private spot. Titles count private catches too: people who see yours know you earned it, and nothing else.",
       "trip": "Nobody else sees a trip until you finish it.",
       "email": "Only you see your email, in your settings. Whoever runs the server can look at what’s on it, as with any website."
     },

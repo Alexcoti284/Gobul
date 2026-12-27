@@ -110,7 +110,7 @@
     "logTitle": "Un cuaderno para la costa y el río",
     "logText": "Apunta la salida, el equipo y cada captura paso a paso. Solo hacen falta la especie y la fecha; lo demás puede esperar.",
     "streakTitle": "Vuelve cada semana y abre cofres",
-    "streakText": "Una salida o una captura mantiene la racha toda la semana, y si un fin de semana no puedes, te espera. Por el camino hay cofres con sombreros y colores para tu siluro. Todo gratis."
+    "streakText": "Una salida o una captura mantiene la racha toda la semana, y si un fin de semana no puedes, te espera. Por el camino hay cofres con sombreros, personajes y fondos para tu perfil. Todo gratis."
   },
   "privacy": {
     "title": "Privacidad",
@@ -118,7 +118,7 @@
     "stored": {
       "title": "Qué se guarda",
       "account": "De tu cuenta: el nombre de usuario, el correo, el idioma y la contraseña, convertida en un código que no permite leerla.",
-      "profile": "De tu perfil: el nombre, la foto, la zona y la bio, si los pones.",
+      "profile": "De tu perfil: el nombre, la foto o la imagen, la zona y la bio, si los pones. También el personaje, el sombrero, el fondo, el marco y el título que elijas.",
       "fishing": "De tu pesca: las capturas, las salidas, los spots, el equipo y los cofres. También a quién sigues, tus me gusta y tus comentarios.",
       "photos": "Las fotos se reducen y pierden los datos que añade la cámara, como el sitio donde se hicieron.",
       "limits": "Para frenar a quien prueba contraseñas, durante un rato se guarda un código calculado con el correo y la dirección IP, no los datos en sí.",
@@ -127,7 +127,7 @@
     "seen": {
       "title": "Quién lo ve",
       "public": "Para ver algo de otra persona hace falta una cuenta. Quien la tiene ve tu perfil, tus capturas y salidas públicas y tus spots públicos, con el punto exacto.",
-      "private": "Lo que marcas como privado solo lo ves tú. De un spot privado, los demás no ven ni el nombre, ni las notas, ni dónde está.",
+      "private": "Lo que marcas como privado solo lo ves tú. De un spot privado, los demás no ven ni el nombre, ni las notas, ni dónde está. Los títulos cuentan también lo privado: quien ve el tuyo sabe que lo has conseguido y nada más.",
       "trip": "Una salida en curso no la ve nadie más hasta que la terminas.",
       "email": "Tu correo solo lo ves tú, en los ajustes. Quien administra el servidor puede consultar lo que hay en él, como en cualquier web."
     },
