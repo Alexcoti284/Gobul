@@ -18,8 +18,8 @@ import { readPath, shake, splitLine, writePath, type Line } from "./path";
 const TWO = 1 / 12; // seconds that a drawing usually lasts
 const FAR = 7; // what has moved this much does not wait for the next one
 const TAKES = 3; // times that each line was drawn, which gives it a pulse
-const TAKE = 0.19; // seconds that each one lasts
-const PULSE = 1.3; // how much a line shakes, out of 256
+const TAKE = 0.25; // seconds that each one lasts
+const PULSE = 0.75; // how much a line shakes, out of 256: hardly noticeable
 const BLEND = 0.16; // seconds to go from a gesture that is cut short to the next
 
 type Joint = {
