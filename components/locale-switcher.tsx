@@ -7,41 +7,37 @@ import { setLocaleAction } from "@/actions/account";
 import { locales } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+import { Segmented } from "./ui/segmented";
+
 type LocaleSwitcherProps = {
   short?: boolean; // the codes instead of the names, on phones
 };
 
 export function LocaleSwitcher({ short }: LocaleSwitcherProps) {
   const t = useTranslations("locale");
-  const current = useLocale();
   const [pending, startTransition] = useTransition();
 
   return (
-    <div
-      role="group"
-      aria-label={t("label")}
-      className="flex w-fit rounded-full border-2 border-edge bg-card p-1"
-    >
-      {locales.map((locale) => (
-        <button
-          key={locale}
-          type="button"
-          lang={locale}
-          aria-pressed={locale === current}
-          disabled={pending}
-          onClick={() => startTransition(() => setLocaleAction(locale))}
-          className="min-h-9 cursor-pointer rounded-full px-3 text-sm font-extrabold text-soft aria-pressed:bg-teal-1 aria-pressed:text-teal-dark"
-        >
-          {short && (
-            <span aria-hidden className="sm:hidden">
-              {locale.toUpperCase()}
+    <Segmented
+      label={t("label")}
+      value={useLocale()}
+      disabled={pending}
+      onChange={(locale) => startTransition(() => setLocaleAction(locale))}
+      options={locales.map((locale) => ({
+        value: locale,
+        name: (
+          <span lang={locale}>
+            {short && (
+              <span aria-hidden className="sm:hidden">
+                {locale.toUpperCase()}
+              </span>
+            )}
+            <span className={cn(short && "sr-only sm:not-sr-only")}>
+              {t(locale)}
             </span>
-          )}
-          <span className={cn(short && "sr-only sm:not-sr-only")}>
-            {t(locale)}
           </span>
-        </button>
-      ))}
-    </div>
+        ),
+      }))}
+    />
   );
 }

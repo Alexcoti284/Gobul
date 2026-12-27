@@ -34,7 +34,7 @@ export default async function MainLayout({
       >
         <div className="mx-auto max-w-7xl px-4 lg:px-10">{children}</div>
       </main>
-      <BottomNav username={user.username} trip={trip} chests={waiting} />
+      <BottomNav user={user} trip={trip} chests={waiting} />
     </>
   );
 }

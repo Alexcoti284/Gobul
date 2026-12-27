@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 import { wearAction } from "@/actions/rewards";
 import { Character } from "@/components/character";
-import { ChestIcon } from "@/components/chest";
+import { ChestIcon } from "@/components/icons";
 import { ItemArt } from "@/components/item-art";
 import { Progress } from "@/components/ui/progress";
 import { useWardrobe } from "@/components/wardrobe";
@@ -56,7 +56,7 @@ export function Closet({ owned }: { owned: Item[] }) {
 
       <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] xl:gap-10">
         <div className="lg:sticky lg:top-8">
-          <div className="flex justify-center rounded-3xl bg-sea-1 p-4">
+          <div className="flex justify-center rounded-sheet border-2 border-pen bg-sea-1 p-4">
             <Character
               act={changes ? acts[(changes - 1) % acts.length] : "gobul:idle"}
               hat={outfit.hat}
@@ -104,10 +104,10 @@ function Choice({ name, item, isOwned, isWorn, onChoose }: ChoiceProps) {
   return (
     <label
       className={cn(
-        "relative flex flex-col items-center card p-2 pb-3 text-center text-sm leading-tight font-bold sm:p-3 sm:pb-4",
+        "relative flex card flex-col items-center p-2 pb-3 text-center text-sm leading-tight font-bold sm:p-3 sm:pb-4",
         isOwned
-          ? "cursor-pointer hover:bg-mist has-checked:border-teal-edge has-checked:bg-teal-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea-bright"
-          : "border-dashed bg-transparent",
+          ? "cursor-pointer has-checked:bg-teal-2 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea-bright"
+          : "pointer-events-none border-dashed border-edge bg-transparent",
       )}
     >
       <input
@@ -129,12 +129,12 @@ function Choice({ name, item, isOwned, isWorn, onChoose }: ChoiceProps) {
         t(`items.${item}`)
       ) : (
         <>
-          <ChestIcon aria-hidden className="size-6 text-soft" />
+          <ChestIcon className="size-6" />
           <span className="sr-only">{t("rewards.hidden")}</span>
         </>
       )}
       {isWorn && (
-        <span className="absolute -top-2 -right-2 flex size-7 animate-pop items-center justify-center rounded-full bg-teal text-deep">
+        <span className="absolute -top-2 -right-2 flex size-7 animate-pop items-center justify-center rounded-full border-2 border-deep bg-teal text-deep">
           <Check aria-hidden className="size-4" strokeWidth={4} />
           <span className="sr-only">{t("rewards.worn")}</span>
         </span>

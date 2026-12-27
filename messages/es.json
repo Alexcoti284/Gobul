@@ -28,7 +28,8 @@
     "light": "Claro",
     "auto": "Automático",
     "dark": "Oscuro",
-    "toggle": "Cambiar entre claro y oscuro"
+    "toDark": "Modo oscuro",
+    "toLight": "Modo claro"
   },
   "flash": {
     "welcome": "Ya formas parte de la tripulación",
@@ -85,6 +86,7 @@
     "stats": "Estadísticas",
     "ranking": "Ranking",
     "people": "Pescadores",
+    "more": "Más",
     "profile": "Perfil",
     "settings": "Ajustes",
     "chest": "Cofres"
@@ -125,6 +127,8 @@
     "noAccount": "¿Aún no tienes cuenta? <link>Créala</link>"
   },
   "settings": {
+    "motion": "Personajes animados",
+    "motionText": "Si tu dispositivo ya pide menos movimiento, se quedan quietos.",
     "title": "Ajustes",
     "profile": "Perfil",
     "avatar": "Foto de perfil",
@@ -543,7 +547,6 @@
     "species": "{count, plural, one {Especie} other {Especies}}",
     "followers": "{count, plural, one {Seguidor} other {Seguidores}}",
     "following": "{count, plural, one {Seguido} other {Seguidos}}",
-    "shortcuts": "Tus apartados",
     "tabs": "Capturas o salidas",
     "noCatches": "Aún no hay capturas.",
     "noTrips": "Aún no hay salidas."

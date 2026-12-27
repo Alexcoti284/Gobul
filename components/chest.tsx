@@ -1,5 +1,3 @@
-import type { ComponentProps } from "react";
-
 import { cn } from "@/lib/utils";
 
 type ChestProps = {
@@ -66,23 +64,6 @@ export function Chest({ isOpen, isStill, className }: ChestProps) {
         />
         <path d="M100 107V114" />
       </g>
-    </svg>
-  );
-}
-
-// The same, small and in one line, like the rest of the icons.
-export function ChestIcon(props: ComponentProps<"svg">) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M3 11V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2M10 11H3v8a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-8h-7M10 10h4v4h-4z" />
     </svg>
   );
 }

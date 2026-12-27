@@ -28,7 +28,8 @@
     "light": "Light",
     "auto": "Auto",
     "dark": "Dark",
-    "toggle": "Switch between light and dark"
+    "toDark": "Dark mode",
+    "toLight": "Light mode"
   },
   "flash": {
     "welcome": "You’re part of the crew now",
@@ -85,6 +86,7 @@
     "stats": "Stats",
     "ranking": "Leaderboard",
     "people": "Anglers",
+    "more": "More",
     "profile": "Profile",
     "settings": "Settings",
     "chest": "Chests"
@@ -125,6 +127,8 @@
     "noAccount": "New here? <link>Create an account</link>"
   },
   "settings": {
+    "motion": "Animated characters",
+    "motionText": "If your device already asks for less motion, they keep still.",
     "title": "Settings",
     "profile": "Profile",
     "avatar": "Profile photo",
@@ -543,7 +547,6 @@
     "species": "{count, plural, one {Species} other {Species}}",
     "followers": "{count, plural, one {Follower} other {Followers}}",
     "following": "{count, plural, one {Following} other {Following}}",
-    "shortcuts": "Your sections",
     "tabs": "Catches or trips",
     "noCatches": "No catches yet.",
     "noTrips": "No trips yet."
