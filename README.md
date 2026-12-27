@@ -10,17 +10,17 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
   <img src="docs/pantallas/noche.webp" width="49%" alt="La misma portada de noche, con la luna y el haz del faro apuntando hacia el ratón">
 </p>
 <p>
-  <img src="docs/pantallas/fondo.webp" width="49%" alt="Final de la portada, en el fondo del mar: Cranc, el cangrejo, guarda un cofre abierto">
-  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro: las especies pescadas, a color; las que faltan, en silueta, y la ficha del jurel">
+  <img src="docs/pantallas/fondo.webp" width="49%" alt="Final de la portada, en el fondo del mar: Candil, el rape, alumbra con su farolillo y Cranc, el cangrejo, guarda un cofre abierto">
+  <img src="docs/pantallas/ordenador.webp" width="49%" alt="Bestiario en un ordenador, con el modo oscuro y a todo el ancho: las 62 especies pescadas y la ficha de la lubina">
 </p>
 <p>
-  <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio en el móvil: 56 semanas de racha, dos cofres por abrir y la salida de otro pescador">
+  <img src="docs/pantallas/inicio.webp" width="24%" alt="Inicio en el móvil: 60 semanas de racha, cinco cofres por abrir y la salida de otro pescador, con sus peces dibujados">
   <img src="docs/pantallas/registro.webp" width="24%" alt="Primer paso del registro guiado: elegir la especie">
-  <img src="docs/pantallas/cofre.webp" width="24%" alt="Un cofre recién abierto: ha tocado una corona para Gobul">
+  <img src="docs/pantallas/cofre.webp" width="24%" alt="Un cofre recién abierto: ha tocado un marco de escamas para la imagen del perfil">
   <img src="docs/pantallas/medicion.webp" width="24%" alt="Medición por foto: dos puntos en los extremos del pez y una talla estimada de 42 cm, con un margen de 1 cm">
 </p>
 
-<sub>Los pescadores son ficticios y las fotos están generadas.</sub>
+<sub>Los pescadores son ficticios y la foto de la medición está generada.</sub>
 
 ## Qué hace
 
@@ -28,12 +28,15 @@ completas un bestiario de 62 especies. Está en español e inglés y se instala 
   a alguien.
 - **Registro guiado.** Una captura se apunta con una pregunta por pantalla. Solo hacen falta la especie y la fecha; lo
   demás queda «Sin apuntar» y se añade cuando quieras.
-- **Salidas.** Se empiezan y terminan en el agua, o se añaden después, con spot, modalidad, equipo y notas.
+- **Salidas.** Se empiezan y terminan en el agua, o se añaden después, con spot, modalidad, equipo y notas. Si no hay
+  fotos, los demás ven dibujados los peces que salieron.
 - **Bestiario.** Un hueco para cada especie. Las que pescas pasan de silueta a color, con su ficha de récords y
   capturas, y cada perfil tiene el suyo.
 - **Racha semanal.** Basta una salida o una captura a la semana. Una semana libre se perdona; dos seguidas la apagan.
-- **Cofres.** Llegan con las capturas y con la racha, y traen doce premios: sombreros y colores para la mascota. No hay
-  nada de pago.
+- **Cofres.** Llegan con las capturas y con la racha, y traen 48 premios: personajes, colores, sombreros, fondos, marcos
+  e imágenes. No hay nada de pago.
+- **Un perfil a tu manera.** Eliges quién te acompaña y qué lleva puesto, el fondo, el marco y la imagen: una foto tuya,
+  un personaje, un dibujo o una especie que hayas pescado. Todo combina con todo. Los catorce títulos se ganan pescando.
 - **Talla con una foto.** Con el pez junto a un marcador impreso o una tarjeta, la app corrige la perspectiva y calcula
   la talla con su margen. La foto no sale del móvil.
 - **Spots en el mapa**, privados mientras no digas lo contrario.
@@ -77,7 +80,7 @@ npm run db:seed       # opcional, en otra terminal: datos de ejemplo
 ```
 
 `npm run dev` arranca también la base de datos y aplica las migraciones. La cuenta demo es `demo@example.com`, con
-contraseña `demo-demo`.
+contraseña `demo-demo`, y tiene pescadas las 62 especies.
 
 npm 12 avisa de que ha bloqueado unos scripts de instalación. No hacen falta.
 
@@ -95,6 +98,7 @@ abierta en otra terminal mediante `npm run db:start`.
 | `npm run measure:accuracy` | Repite la tabla del error de la medición                                      |
 | `npm run db:generate`      | Crea una migración a partir de los cambios en `db/schema.ts`                  |
 | `npm run build:species`    | Vuelve a dibujar las especies de `scripts/species`                            |
+| `npm run build:kit`        | Vuelve a dibujar los fondos, los marcos y las imágenes de perfil              |
 | `npm run build:icons`      | Genera los iconos a partir de `design/logo`                                   |
 | `npm run build:share`      | Repite la imagen que se ve al compartir la web, con la app en marcha          |
 | `npm run admin`            | Da una contraseña nueva a un usuario o borra su cuenta                        |
@@ -112,7 +116,7 @@ db/           esquema y consultas
 components/   interfaz; en components/cast, los personajes y sus gestos, y en components/ink, el motor que
               los vuelve a dibujar
 messages/     todos los textos, en español e inglés
-data/         catálogo de especies, modalidades y premios
+data/         catálogo de especies, modalidades, premios y títulos
 config/       nombre de la app, idiomas y servidor de mapas
 scripts/      migraciones, datos de ejemplo, dibujos e iconos
 models/       el modelo que separa el pez del fondo en la medición
@@ -141,6 +145,8 @@ El nombre de la app se cambia en `config/site.ts`.
 - **Nadie más ve una salida en curso.** Diría dónde estás en ese momento.
 - **El ranking corta los meses en hora peninsular** para que sea igual para todos. Las estadísticas usan la hora de
   cada persona.
+- **Los títulos no se guardan.** Se calculan con lo que hay apuntado, y la base de datos solo tiene el que cada uno
+  enseña. Uno nuevo no necesita repasar las cuentas que ya existen.
 - **El móvil elige el identificador de cada captura.** Si se envía dos veces porque se perdió la respuesta, se guarda
   una.
 
@@ -164,6 +170,10 @@ El nombre de la app se cambia en `config/site.ts`.
 - **Un solo trazo para todo.** Personajes, peces, iconos, botones y tarjetas llevan la línea gruesa y redondeada del
   logo, con las esquinas algo desiguales de quien dibuja a mano. Es SVG plano: pesa poco, se ve nítido a cualquier
   tamaño y no necesita ninguna librería de dibujo.
+- **En el ordenador, la app ocupa todo el ancho.** Las rejillas ganan columnas y los formularios se reparten en varias.
+  El registro guiado se queda en el centro, porque enseña una sola pregunta.
+- **El calendario y las listas son los del navegador, con otro aspecto.** Se escribe en ellos y se envían como siempre.
+  El calendario propio sale donde hay ratón; el móvil abre el suyo.
 - **Los personajes se vuelven a dibujar doce veces por segundo**, como en la animación en papel, y veinticuatro cuando
   algo va deprisa. Ninguna pieza se gira ni se estira entera: cada línea se calcula de nuevo en su sitio. Así el trazo
   no cambia de grosor, los brazos se doblan, lo que cuelga llega tarde y la línea tiembla un poco. El motor está en
@@ -176,7 +186,8 @@ El nombre de la app se cambia en `config/site.ts`.
 - **El movimiento se puede quitar**, en el dispositivo o en los ajustes de la app. Todo se queda quieto y se entiende
   igual.
 - **Las especies se dibujan con código**, en `scripts/species`. Las 62 comparten trazo y colores, y corregir una regla
-  las corrige todas.
+  las corrige todas. La dirección de cada dibujo lleva su versión: el navegador lo guarda un año y, si cambia, pide el
+  nuevo.
 - **El CSV cambia con el idioma.** En español separa con punto y coma y usa la coma decimal, que es lo que espera una
   hoja de cálculo en español. Un texto que empieza como una fórmula se escribe de forma que no se ejecute.
 - **La racha es semanal y perdona una semana.** Casi nadie puede pescar a diario. Los demás ven la tuya contando solo
