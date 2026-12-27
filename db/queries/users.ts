@@ -13,7 +13,7 @@ import {
 } from "drizzle-orm";
 
 import { db } from "@/db";
-import { catches, follows, users } from "@/db/schema";
+import { catches, follows, spots, users } from "@/db/schema";
 
 import { visibleCatches } from "./visibility";
 
@@ -67,6 +67,16 @@ export async function getProfileCounts(viewerId: string, userId: string) {
       )) > 0,
   };
 }
+
+// What someone new has already tried.
+export async function getFirstSteps(userId: string) {
+  return {
+    catch: (await db.$count(catches, eq(catches.userId, userId))) > 0,
+    spot: (await db.$count(spots, eq(spots.userId, userId))) > 0,
+    follow: (await db.$count(follows, eq(follows.followerId, userId))) > 0,
+  };
+}
+export type FirstSteps = Awaited<ReturnType<typeof getFirstSteps>>;
 
 export async function searchPeople(viewerId: string, query: string) {
   const pattern = `%${query.replace(/[\\%_]/g, "\\$&")}%`;

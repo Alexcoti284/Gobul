@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
 import type { Post as PostData } from "@/db/queries/feed";
+import { cn } from "@/lib/utils";
 
 import { Author } from "./author";
 import { CatchCard } from "./catch-card";
@@ -68,7 +69,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
             })}
           </Link>
         )}
-        <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-bold [&>li]:flex [&>li]:min-w-0 [&>li]:items-center [&>li]:gap-1.5 [&>li>svg]:size-4 [&>li>svg]:shrink-0 [&>li>svg]:text-soft">
+        <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-bold empty:hidden [&>li]:flex [&>li]:min-w-0 [&>li]:items-center [&>li]:gap-1.5 [&>li>svg]:size-4 [&>li>svg]:shrink-0 [&>li>svg]:text-soft">
           {trip?.endedAt && (
             <li>
               <Clock aria-hidden />
@@ -95,7 +96,12 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
         )}
 
         {catches.length > 0 ? (
-          <ul className="mt-3 divide-y-2 divide-line border-y-2 border-line">
+          <ul
+            className={cn(
+              "divide-y-2 divide-line border-y-2 border-line",
+              (trip || post.spot) && "mt-3",
+            )}
+          >
             {catches.slice(0, MAX_CATCHES).map((c) => (
               <li key={c.id}>
                 <CatchCard catch={{ ...c, photo: null }} inPost />

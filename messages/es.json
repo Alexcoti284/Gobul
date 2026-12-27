@@ -517,6 +517,13 @@
     "everyoneText": "Apunta una captura pública y estrena la portada.",
     "hello": "Hola, {name}"
   },
+  "firstSteps": {
+    "title": "Primeros pasos",
+    "catch": "Apunta una captura",
+    "spot": "Guarda un spot",
+    "follow": "Sigue a alguien",
+    "done": "Hecho"
+  },
   "social": {
     "like": "Me gusta",
     "likes": "{count, plural, =0 {Sin me gusta} one {# me gusta} other {# me gusta}}",
