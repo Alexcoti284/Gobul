@@ -16,7 +16,8 @@ import {
 
 import { locales } from "../config/site";
 import { gearTypes, lengthSources, modalities } from "../data/catalog";
-import type { Hat, Item, Skin } from "../data/rewards";
+import type { Banner, Frame, Hat, Item, Skin } from "../data/rewards";
+import type { Title } from "../data/titles";
 
 // Only identifiers are stored; their names live in messages/*.json.
 export const localeEnum = pgEnum("locale", locales);
@@ -40,7 +41,10 @@ export const users = pgTable("users", {
   passwordHash: text().notNull(),
   bio: text(),
   area: text(),
-  avatar: text(),
+  avatar: text(), // a photo of their own or one of the drawings
+  frame: text().$type<Frame>().notNull().default("plain"),
+  banner: text().$type<Banner>().notNull().default("calm"),
+  title: text().$type<Title>(),
   hat: text().$type<Hat>().notNull().default("felt"),
   skin: text().$type<Skin>().notNull().default("river"),
   locale: localeEnum().notNull(),

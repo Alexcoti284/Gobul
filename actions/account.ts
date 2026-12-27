@@ -12,6 +12,7 @@ import { isLocale } from "@/i18n/match-locale";
 import { LOCALE_COOKIE } from "@/i18n/request";
 import {
   changePassword,
+  changePicture,
   checkLogin,
   deleteAccount,
   register,
@@ -82,14 +83,20 @@ export async function setMotionAction(isStill: boolean) {
 export async function updateProfileAction(data: FormData) {
   return run(async () => {
     const user = await requireUser();
-    const { avatar, ...fields } = Object.fromEntries(data);
-    const photo =
-      avatar instanceof File && avatar.size > 0
-        ? avatar
-        : avatar === "remove"
-          ? "remove"
-          : null;
-    await updateProfile(user, fields, photo);
+    await updateProfile(user.id, Object.fromEntries(data));
+    refreshMenu();
+  });
+}
+
+// A photo of their own or, without it, only the initial. The drawings are put on
+// like everything else that comes in chests.
+export async function changePictureAction(data: FormData) {
+  return run(async () => {
+    const photo = data.get("photo");
+    await changePicture(
+      await requireUser(),
+      photo instanceof File ? photo : null,
+    );
     refreshMenu();
   });
 }

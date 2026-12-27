@@ -10,6 +10,7 @@ import { canSeePhoto } from "@/db/queries/photos";
 import { authSessions, catches, users } from "@/db/schema";
 import {
   changePassword,
+  changePicture,
   checkLogin,
   deleteAccount,
   register,
@@ -22,6 +23,7 @@ import {
 } from "@/lib/auth";
 import { hashPassword } from "@/lib/password";
 import { readPhoto } from "@/lib/photos";
+import { wear } from "@/lib/rewards";
 
 import { errorCode, newUser, PASSWORD, photoWithGps, random } from "./helpers";
 
@@ -178,7 +180,7 @@ describe("sessions", () => {
 describe("profile and photos", () => {
   it("stores empty texts as null", async () => {
     const user = await newUser();
-    await updateProfile(user, { name: " Marta ", bio: "  ", area: "" }, null);
+    await updateProfile(user.id, { name: " Marta ", bio: "  ", area: "" });
     const [row] = await db.select().from(users).where(eq(users.id, user.id));
     expect(row).toMatchObject({ name: "Marta", bio: null, area: null });
   });
@@ -191,7 +193,7 @@ describe("profile and photos", () => {
     // 0x8825 is the tag that points to the GPS block (little-endian).
     expect(before.exif!.includes(Buffer.from([0x25, 0x88]))).toBe(true);
 
-    await updateProfile(user, { name: "Marta" }, photo);
+    await changePicture(user, photo);
     const [{ avatar }] = await db
       .select()
       .from(users)
@@ -207,8 +209,7 @@ describe("profile and photos", () => {
 
   it("rejects files that are not photos, and photos that are too big", async () => {
     const user = await newUser();
-    const save = (file: File) =>
-      errorCode(updateProfile(user, { name: "Marta" }, file));
+    const save = (file: File) => errorCode(changePicture(user, file));
     const svg =
       "<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/>";
 
@@ -221,6 +222,27 @@ describe("profile and photos", () => {
     expect(
       await save(new File([new Uint8Array(9 * 1024 * 1024)], "big.jpg")),
     ).toBe("photoSize");
+  });
+
+  it("deletes the photo that a drawing, or nothing, takes the place of", async () => {
+    const user = await newUser();
+    const avatar = async () => {
+      const [row] = await db.select().from(users).where(eq(users.id, user.id));
+      return row.avatar;
+    };
+    const next = [
+      ["face-cranc", () => wear({ ...user, avatar: photo }, "face-cranc")],
+      [null, () => changePicture({ ...user, avatar: photo }, null)],
+    ] as const;
+    let photo = "";
+    for (const [after, change] of next) {
+      await changePicture({ ...user, avatar: null }, await photoWithGps());
+      photo = (await avatar())!;
+      expect(await readPhoto(photo, "small")).toBeTruthy();
+      await change();
+      expect(await avatar()).toBe(after);
+      await expect(readPhoto(photo, "small")).rejects.toThrow("ENOENT");
+    }
   });
 });
 
@@ -258,7 +280,7 @@ describe("delete account", () => {
   it("asks for the password, then removes rows and files", async () => {
     const user = await newUser();
     const other = await newUser();
-    await updateProfile(user, { name: "Marta" }, await photoWithGps());
+    await changePicture(user, await photoWithGps());
     await db.insert(catches).values({
       userId: user.id,
       speciesId: "sparus-aurata",

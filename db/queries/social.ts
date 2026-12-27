@@ -5,6 +5,7 @@ import { and, asc, eq, or } from "drizzle-orm";
 import { db } from "@/db";
 import { catches, comments, likes, trips, users } from "@/db/schema";
 
+import { author } from "./users";
 import { visibleCatches, visibleTrips } from "./visibility";
 
 // What can be liked and commented on.
@@ -39,11 +40,7 @@ export async function getReactions(viewerId: string, target: Target) {
       body: comments.body,
       createdAt: comments.createdAt,
       userId: comments.userId,
-      user: {
-        username: users.username,
-        name: users.name,
-        avatar: users.avatar,
-      },
+      user: author,
     })
     .from(comments)
     .innerJoin(users, eq(users.id, comments.userId))

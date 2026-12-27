@@ -3,7 +3,15 @@ import "server-only";
 import { and, count, eq, ne, sql } from "drizzle-orm";
 import type { PgColumn } from "drizzle-orm/pg-core";
 
-import { CATCHES_PER_CHEST, prizes, WEEKS_PER_CHEST } from "@/data/rewards";
+import type { SpeciesId } from "@/data/catalog";
+import {
+  allItems,
+  CATCHES_PER_CHEST,
+  freeFish,
+  prizes,
+  WEEKS_PER_CHEST,
+  type Belonging,
+} from "@/data/rewards";
 import { db } from "@/db";
 import { catches, rewards, trips } from "@/db/schema";
 import { mondayOf, streakOf } from "@/lib/streak";
@@ -79,3 +87,21 @@ export async function getChests(
   };
 }
 export type Chests = Awaited<ReturnType<typeof getChests>>;
+
+// What someone can put on: what is for everybody, what they have won and, as a
+// picture, the species they have caught.
+export async function getBelongings(userId: string): Promise<Belonging[]> {
+  const won = await db
+    .select({ item: rewards.item })
+    .from(rewards)
+    .where(eq(rewards.userId, userId));
+  const caught = await db
+    .selectDistinct({ id: sql<SpeciesId>`${catches.speciesId}` })
+    .from(catches)
+    .where(eq(catches.userId, userId));
+  return [
+    ...allItems.filter((item) => !prizes.includes(item)),
+    ...won.map(({ item }) => item),
+    ...new Set([...freeFish, ...caught.map(({ id }) => id)]),
+  ];
+}

@@ -3,13 +3,15 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 
-import { hats, isHat, prizes, skins, type Item } from "@/data/rewards";
+import { kindOf, prizes, type Item } from "@/data/rewards";
 import { db } from "@/db";
-import { getChests } from "@/db/queries/rewards";
+import { getBelongings, getChests } from "@/db/queries/rewards";
+import { earnedTitles, getFeats } from "@/db/queries/titles";
 import { rewards, users } from "@/db/schema";
 
 import { AppError } from "./errors";
-import { itemSchema } from "./validation";
+import { deletePhoto } from "./photos";
+import { itemSchema, titleSchema } from "./validation";
 
 const itemIn = async (userId: string, chest: number) => {
   const [opened] = await db
@@ -42,22 +44,33 @@ export async function openChest(
   return (await itemIn(userId, chest))!;
 }
 
-export async function wear(userId: string, input: unknown) {
+export async function wear(
+  user: { id: string; avatar: string | null },
+  input: unknown,
+) {
   const item = itemSchema.parse(input);
-  if (item !== hats[0] && item !== skins[0]) {
-    const isOwned = await db.$count(
-      rewards,
-      and(eq(rewards.userId, userId), eq(rewards.item, item)),
-    );
-    if (!isOwned) throw new AppError("notFound");
-  }
+  if (!(await getBelongings(user.id)).includes(item))
+    throw new AppError("notFound");
+  const kind = kindOf(item);
   await db
     .update(users)
-    .set(isHat(item) ? { hat: item } : { skin: item })
-    .where(eq(users.id, userId));
+    .set({ [kind]: item })
+    .where(eq(users.id, user.id));
+  if (kind === "avatar") await deletePhoto(user.avatar);
 }
 
-// What a catch has just brought: one more week, a chest (its number), both or
+export async function takeTitle(
+  userId: string,
+  input: unknown,
+  timeZone: string,
+) {
+  const title = titleSchema.parse(input);
+  if (title && !earnedTitles(await getFeats(userId, timeZone)).includes(title))
+    throw new AppError("notFound");
+  await db.update(users).set({ title }).where(eq(users.id, userId));
+}
+
+// What a catch has just brought: one more week, a chest (its number), titles or
 // nothing.
 export async function newsOf(
   userId: string,
@@ -66,8 +79,11 @@ export async function newsOf(
 ) {
   const before = await getChests(userId, timeZone, catchId);
   const after = await getChests(userId, timeZone);
+  const had = earnedTitles(await getFeats(userId, timeZone, catchId));
+  const has = earnedTitles(await getFeats(userId, timeZone));
   return {
     streak: after.streak.weeks > before.streak.weeks ? after.streak : null,
     chest: after.waiting > before.waiting ? after.owned.length + 1 : 0,
+    titles: has.filter((title) => !had.includes(title)),
   };
 }

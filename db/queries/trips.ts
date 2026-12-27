@@ -5,6 +5,7 @@ import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { catches, gear, spots, tripGear, trips, users } from "@/db/schema";
 
+import { author } from "./users";
 import {
   spotRef,
   visibleCatches,
@@ -32,11 +33,7 @@ export async function getTrip(viewerId: string, id: string) {
   const [row] = await db
     .select({
       trip: trips,
-      user: {
-        username: users.username,
-        name: users.name,
-        avatar: users.avatar,
-      },
+      user: author,
       spot,
     })
     .from(trips)

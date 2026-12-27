@@ -2,10 +2,11 @@
 
 import { getTimeZone } from "next-intl/server";
 
-import type { Item } from "@/data/rewards";
+import type { Belonging } from "@/data/rewards";
+import type { Title } from "@/data/titles";
 import { refreshMenu, run } from "@/lib/action";
 import { requireUser } from "@/lib/auth";
-import { openChest, wear } from "@/lib/rewards";
+import { openChest, takeTitle, wear } from "@/lib/rewards";
 
 export async function openChestAction(chest: number) {
   return run(async () => {
@@ -14,10 +15,17 @@ export async function openChestAction(chest: number) {
   });
 }
 
-export async function wearAction(item: Item) {
+export async function wearAction(item: Belonging) {
+  return run(async () => {
+    await wear(await requireUser(), item);
+    refreshMenu();
+  });
+}
+
+export async function takeTitleAction(title: Title | null) {
   return run(async () => {
     const user = await requireUser();
-    await wear(user.id, item);
+    await takeTitle(user.id, title, await getTimeZone());
     refreshMenu();
   });
 }

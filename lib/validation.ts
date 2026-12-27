@@ -6,7 +6,8 @@ import {
   modalities,
   speciesIds,
 } from "@/data/catalog";
-import { hats, skins } from "@/data/rewards";
+import { allItems } from "@/data/rewards";
+import { titleIds } from "@/data/titles";
 
 import { parseDecimal } from "./decimal";
 
@@ -157,7 +158,9 @@ export const targetSchema = z.object({
   id: z.guid("notFound"),
 });
 
-export const itemSchema = z.enum([...hats, ...skins], "notFound");
+export const itemSchema = z.enum([...allItems, ...speciesIds], "notFound");
+
+export const titleSchema = z.enum(titleIds, "notFound").nullable();
 
 export const commentSchema = z.object({ body: requiredText(500) });
 
