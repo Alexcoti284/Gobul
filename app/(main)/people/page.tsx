@@ -83,7 +83,7 @@ function People({ title, people }: { title?: string; people: Person[] }) {
   return (
     <section className="mt-8">
       {title && <h2 className="mb-3 text-xl">{title}</h2>}
-      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:tiles-96">
         {people.map((person) => (
           <li key={person.id}>
             <PersonRow person={person} />

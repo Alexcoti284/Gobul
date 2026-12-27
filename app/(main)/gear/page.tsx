@@ -45,7 +45,7 @@ export default async function GearPage() {
             className="mt-8 gap-6 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]"
           >
             <h2 className="text-xl">{t(`gearTypes.${type}`)}</h2>
-            <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-0">
+            <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-0 lg:tiles-64">
               {items
                 .filter((item) => item.type === type)
                 .map((item) => (

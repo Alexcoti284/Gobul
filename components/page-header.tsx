@@ -33,12 +33,12 @@ export function PageHeader({ title, text, act, children }: PageHeaderProps) {
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <div className="min-w-0 flex-1 pb-4 lg:pb-5">
+      <div className="min-w-0 flex-1 pb-4 lg:flex lg:flex-wrap lg:items-center lg:gap-x-6 lg:pb-5">
         <h1 className="text-3xl leading-tight wrap-break-word sm:text-4xl">
           <Letters>{title}</Letters>
         </h1>
-        {text && <p className="mt-1 text-pretty text-soft">{text}</p>}
-        {children && <div className="mt-4 flex gap-3">{children}</div>}
+        {text && <p className="mt-1 text-pretty text-soft lg:w-full">{text}</p>}
+        {children && <div className="mt-4 flex gap-3 lg:mt-0">{children}</div>}
       </div>
       <Greeter
         act={act}

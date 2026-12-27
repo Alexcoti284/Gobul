@@ -138,40 +138,15 @@ export default async function StatsPage({ searchParams }: PageProps<"/stats">) {
               <p className="text-soft">{t("stats.noRecords")}</p>
             ) : (
               <div className="card overflow-hidden">
-                <table className="w-full text-left">
-                  <thead className="bg-mist text-sm text-soft">
-                    <tr>
-                      <th scope="col" className="px-4 py-3 font-bold">
-                        {t("catch.species")}
-                      </th>
-                      <th scope="col" className="py-3 pr-3 font-bold">
-                        {t("catch.length")}
-                      </th>
-                      <th scope="col" className="py-3 pr-4 font-bold">
-                        {t("catch.weight")}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {measured.map((row) => (
-                      <tr key={row.id} className="border-t-2 border-line">
-                        <th scope="row" className="px-4 py-3 font-extrabold">
-                          {t(`species.${row.id}`)}
-                        </th>
-                        <td className="py-3 pr-3">
-                          <Record catchId={row.longestId}>
-                            <Length mm={row.longest} />
-                          </Record>
-                        </td>
-                        <td className="py-3 pr-4">
-                          <Record catchId={row.heaviestId}>
-                            <Weight grams={row.heaviest} />
-                          </Record>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <Records species={measured.slice(0, TOP)} />
+                {measured.length > TOP && (
+                  <details className="border-t-2 border-line">
+                    <summary className="cursor-pointer px-4 py-3 font-extrabold text-teal-dark">
+                      {t("stats.more", { count: measured.length - TOP })}
+                    </summary>
+                    <Records species={measured.slice(TOP)} />
+                  </details>
+                )}
               </div>
             )}
           </Section>
@@ -187,6 +162,47 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <h2 className="mb-4 text-2xl">{title}</h2>
       {children}
     </section>
+  );
+}
+
+// Its columns do not depend on what they hold: there can be two in a row.
+function Records({ species }: { species: Stats["species"] }) {
+  const t = useTranslations();
+  return (
+    <table className="w-full table-fixed text-left text-sm sm:text-base">
+      <thead className="bg-mist text-sm text-soft">
+        <tr>
+          <th scope="col" className="px-4 py-3 font-bold">
+            {t("catch.species")}
+          </th>
+          <th scope="col" className="w-[32%] py-3 pr-3 font-bold">
+            {t("catch.length")}
+          </th>
+          <th scope="col" className="w-[32%] py-3 pr-3 font-bold">
+            {t("catch.weight")}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {species.map((row) => (
+          <tr key={row.id} className="border-t-2 border-line">
+            <th scope="row" className="px-4 py-3 font-extrabold">
+              {t(`species.${row.id}`)}
+            </th>
+            <td className="py-3 pr-3">
+              <Record catchId={row.longestId}>
+                <Length mm={row.longest} />
+              </Record>
+            </td>
+            <td className="py-3 pr-3">
+              <Record catchId={row.heaviestId}>
+                <Weight grams={row.heaviest} />
+              </Record>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

@@ -55,35 +55,35 @@ export async function SpeciesSheet({
   );
 
   return (
-    <article>
-      <div className="mt-2 grid grid-cols-1 items-center gap-6 md:grid-cols-[1.3fr_1fr] lg:gap-10">
-        <SpeciesScene
-          id={speciesId}
-          isCaught={summary.count > 0}
-          className="h-60 lg:h-72"
-        />
-        <div>
-          <h1 className="text-4xl">{name}</h1>
-          <p className="mt-1 text-lg text-soft italic">
-            {scientificName(speciesId)}
-          </p>
-          <p className="mt-3 font-bold">
-            {t(`bestiary.habitats.${habitatOf(speciesId)}`)}
-          </p>
-        </div>
+    <article className="mt-2 grid grid-cols-1 items-center gap-x-10 md:grid-cols-[1.3fr_1fr] 2xl:grid-cols-[1fr_1.4fr]">
+      <SpeciesScene
+        id={speciesId}
+        isCaught={summary.count > 0}
+        className="h-60 lg:h-72 2xl:row-span-2 2xl:h-96"
+      />
+      <div className="mt-6 md:mt-0">
+        <h1 className="text-4xl">{name}</h1>
+        <p className="mt-1 text-lg text-soft italic">
+          {scientificName(speciesId)}
+        </p>
+        <p className="mt-3 font-bold">
+          {t(`bestiary.habitats.${habitatOf(speciesId)}`)}
+        </p>
       </div>
 
       {!summary.first || !summary.last ? (
-        <EmptyState
-          act="gobul:empty"
-          title={t("bestiary.missingTitle")}
-          text={t(isMine ? "bestiary.missingText" : "bestiary.missingOther")}
-        >
-          {isMine && logCatch}
-        </EmptyState>
+        <div className="md:col-span-2 2xl:col-span-1">
+          <EmptyState
+            act="gobul:empty"
+            title={t("bestiary.missingTitle")}
+            text={t(isMine ? "bestiary.missingText" : "bestiary.missingOther")}
+          >
+            {isMine && logCatch}
+          </EmptyState>
+        </div>
       ) : (
         <>
-          <Facts className="mt-8 grid-cols-2 sm:grid-cols-12 [&>div]:sm:col-span-3 [&>div:first-child]:max-sm:col-span-2 [&>div:nth-child(-n+3)]:sm:col-span-4">
+          <Facts className="mt-8 grid-cols-2 sm:grid-cols-12 md:col-span-2 2xl:col-span-1 2xl:mt-0 [&>div]:sm:col-span-3 [&>div:first-child]:max-sm:col-span-2 [&>div:nth-child(-n+3)]:sm:col-span-4">
             <Fact label={t("bestiary.times")}>
               {format.number(summary.count)}
             </Fact>
@@ -130,11 +130,11 @@ export async function SpeciesSheet({
             </Fact>
           </Facts>
 
-          <div className="mt-10 mb-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="col-span-full mt-10 mb-4 flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-2xl">{t("bestiary.allCatches")}</h2>
             {isMine && logCatch}
           </div>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="col-span-full grid grid-cols-1 gap-4 md:grid-cols-2 lg:tiles-80">
             {list.slice(0, show).map((item) => (
               <li key={item.id}>
                 <CatchCard catch={item} showSpecies={false} />
@@ -142,7 +142,9 @@ export async function SpeciesSheet({
             ))}
           </ul>
           {list.length > show && (
-            <ShowMore href={`${path}?show=${show + PAGE}`} />
+            <div className="col-span-full">
+              <ShowMore href={`${path}?show=${show + PAGE}`} />
+            </div>
           )}
         </>
       )}

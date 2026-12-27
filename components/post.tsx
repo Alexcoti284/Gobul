@@ -125,7 +125,7 @@ export function Post({ post, now }: { post: PostData; now: Date }) {
                     <span className="min-w-36 flex-1 font-display text-lg leading-snug font-semibold">
                       {t(`species.${c.speciesId}`)}
                     </span>
-                    <Measures catch={c} className="w-56 *:flex-1" />
+                    <Measures catch={c} className="w-56" />
                   </span>
                 </Link>
               </li>

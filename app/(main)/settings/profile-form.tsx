@@ -19,7 +19,7 @@ export function ProfileForm({ user, belongings }: ProfileFormProps) {
       action={updateProfileAction}
       onSuccess={() => says(t("saved"), "cranc:catch")}
     >
-      <div className="ml-1 size-24 text-4xl">
+      <div className="mt-3 ml-3 size-24 text-4xl">
         <PictureDialog user={user} belongings={belongings} />
       </div>
 

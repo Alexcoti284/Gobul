@@ -74,15 +74,15 @@ export default async function RankingPage({
         )}
       >
         {hasPodium && (
-          <ol className="mt-8 grid max-w-2xl grid-cols-3 items-end gap-3">
+          <ol className="mt-8 grid max-w-2xl grid-cols-3 items-end gap-3 lg:max-w-none">
             <li className="order-2">
-              <Step row={rows[0]} className="h-32 bg-sun lg:h-52" />
+              <Step row={rows[0]} className="h-32 bg-sun lg:h-52 2xl:h-80" />
             </li>
             <li className="order-1">
-              <Step row={rows[1]} className="h-24 bg-gobul lg:h-40" />
+              <Step row={rows[1]} className="h-24 bg-gobul lg:h-40 2xl:h-60" />
             </li>
             <li className="order-3">
-              <Step row={rows[2]} className="h-20 bg-coral lg:h-32" />
+              <Step row={rows[2]} className="h-20 bg-coral lg:h-32 2xl:h-44" />
             </li>
           </ol>
         )}

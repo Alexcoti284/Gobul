@@ -5,6 +5,7 @@ const sizes = [
   { width: 1024, height: 768 },
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 },
+  { width: 2520, height: 1270 },
 ];
 
 test("the first screen is for the mascot and the way in", async ({ page }) => {

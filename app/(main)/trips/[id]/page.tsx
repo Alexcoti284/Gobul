@@ -18,6 +18,7 @@ import { listCatches } from "@/db/queries/catches";
 import { getStreak } from "@/db/queries/rewards";
 import { getTrip } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
+import { cn } from "@/lib/utils";
 import { isId } from "@/lib/validation";
 
 import { ActiveTrip } from "./active-trip";
@@ -36,6 +37,7 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
   const format = await getFormatter();
   const caught = await listCatches(user.id, { tripId: id }, { limit: 200 });
   const { weeks } = await getStreak(user.id, user.id, await getTimeZone());
+  const hasReactions = trip.isPublic && trip.endedAt;
 
   return (
     <div className="mx-auto w-full max-w-2xl lg:max-w-none">
@@ -51,8 +53,13 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
 
       {trip.isMine && <ActiveTrip trip={trip} catches={caught} weeks={weeks} />}
 
-      <div className="gap-8 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[24rem_minmax(0,1fr)]">
-        <div className="lg:sticky lg:top-10">
+      <div
+        className={cn(
+          "gap-x-8 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[24rem_minmax(0,1fr)]",
+          hasReactions && "2xl:grid-cols-[24rem_minmax(0,1fr)_26rem]",
+        )}
+      >
+        <div className="lg:sticky lg:top-10 lg:row-span-2 2xl:row-span-1">
           <div className="mt-6 card overflow-hidden">
             <dl>
               <Row label={t("trip.startedAt")}>
@@ -112,39 +119,40 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
           )}
         </div>
 
-        <div className="min-w-0">
-          <section className="mt-10 lg:mt-6">
-            <div className="flex min-h-11 items-center justify-between gap-4">
-              <h2 className="text-2xl">{t("trip.catches")}</h2>
-              {trip.isMine && trip.endedAt && (
-                <Button variant="secondary" size="sm" asChild>
-                  <Link href={`/log/catch?trip=${id}`}>
-                    <Plus aria-hidden strokeWidth={3} />
-                    {t("common.add")}
-                  </Link>
-                </Button>
-              )}
-            </div>
-            {caught.length > 0 ? (
-              <ul className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-                {caught.map((item) => (
-                  <li key={item.id}>
-                    <CatchCard catch={item} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-3 text-soft">
-                {trip.isMine
-                  ? t("trip.noCatchesText")
-                  : t("trip.noCatchesTitle")}
-              </p>
+        <section className="mt-10 min-w-0 lg:mt-6">
+          <div className="flex min-h-11 items-center justify-between gap-4">
+            <h2 className="text-2xl">{t("trip.catches")}</h2>
+            {trip.isMine && trip.endedAt && (
+              <Button variant="secondary" size="sm" asChild>
+                <Link href={`/log/catch?trip=${id}`}>
+                  <Plus aria-hidden strokeWidth={3} />
+                  {t("common.add")}
+                </Link>
+              </Button>
             )}
-          </section>
-          {trip.isPublic && trip.endedAt && (
-            <Reactions viewerId={user.id} target={{ type: "trip", id }} />
+          </div>
+          {caught.length > 0 ? (
+            <ul className="mt-4 grid grid-cols-1 gap-4 lg:tiles-80">
+              {caught.map((item) => (
+                <li key={item.id}>
+                  <CatchCard catch={item} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-soft">
+              {trip.isMine ? t("trip.noCatchesText") : t("trip.noCatchesTitle")}
+            </p>
           )}
-        </div>
+        </section>
+
+        {hasReactions && (
+          <Reactions
+            viewerId={user.id}
+            target={{ type: "trip", id }}
+            className="min-w-0 2xl:mt-6"
+          />
+        )}
       </div>
     </div>
   );

@@ -26,6 +26,7 @@ import { getOwnSpots } from "@/db/queries/spots";
 import { listTrips } from "@/db/queries/trips";
 import { requireUser } from "@/lib/auth";
 import { toLocalInput } from "@/lib/dates";
+import { cn } from "@/lib/utils";
 import { isId } from "@/lib/validation";
 
 import { CatchPhoto } from "./catch-photo";
@@ -69,8 +70,13 @@ export default async function CatchPage({
         <Author user={c.user} />
       )}
 
-      <div className="gap-10 lg:grid lg:grid-cols-[1.15fr_1fr] lg:items-start">
-        <div className="mt-3 lg:sticky lg:top-10">
+      <div
+        className={cn(
+          "gap-x-10 lg:grid lg:grid-cols-[1.15fr_1fr] lg:items-start",
+          c.isPublic && "2xl:grid-cols-[1.2fr_1fr_0.9fr]",
+        )}
+      >
+        <div className="mt-3 lg:sticky lg:top-10 lg:row-span-2 2xl:row-span-1">
           <CatchPhoto
             catchId={id}
             photo={c.photo}
@@ -305,10 +311,15 @@ export default async function CatchPage({
               />
             </div>
           )}
-          {c.isPublic && (
-            <Reactions viewerId={user.id} target={{ type: "catch", id }} />
-          )}
         </div>
+
+        {c.isPublic && (
+          <Reactions
+            viewerId={user.id}
+            target={{ type: "catch", id }}
+            className="min-w-0 2xl:mt-3"
+          />
+        )}
       </div>
     </div>
   );

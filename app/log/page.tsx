@@ -21,9 +21,9 @@ export default async function LogPage() {
   const trip = await getActiveTrip(user.id);
 
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-4 pb-10 lg:max-w-5xl lg:px-10 lg:pt-8">
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-4 pb-10 lg:max-w-page lg:px-10 lg:pt-8">
       <CloseLink href="/feed" className="-ml-2" />
-      <div className="mt-4 lg:mx-auto lg:max-w-md">
+      <div className="mt-4 lg:mx-auto lg:mt-auto">
         <Asks>
           <h1 className="text-2xl sm:text-3xl">{t("title")}</h1>
         </Asks>
@@ -31,7 +31,7 @@ export default async function LogPage() {
 
       <ul
         className={cn(
-          "mt-3 grid grid-cols-1 gap-5 lg:mt-6 lg:gap-6",
+          "mt-3 grid grid-cols-1 gap-5 lg:mt-8 lg:mb-auto lg:gap-6 lg:pb-16",
           trip ? "lg:grid-cols-4" : "lg:grid-cols-3",
         )}
       >
@@ -104,7 +104,7 @@ function Choice<T extends string>({
       <Link
         href={href}
         className={cn(
-          "flex h-full raised items-center gap-4 rounded-sheet p-5 lg:flex-col lg:justify-start lg:px-5 lg:py-8 lg:text-center [&_svg]:size-14 lg:[&_svg]:size-20",
+          "flex h-full raised items-center gap-4 rounded-sheet p-5 lg:flex-col lg:justify-start lg:px-5 lg:py-10 lg:text-center 2xl:py-16 [&_svg]:size-14 lg:[&_svg]:size-24 2xl:[&_svg]:size-32",
           main
             ? "bg-teal text-deep [--pen:--theme(--color-deep)]"
             : "bg-card hover:bg-mist",
@@ -112,10 +112,12 @@ function Choice<T extends string>({
       >
         {icon}
         <span>
-          <span className="block font-display text-xl leading-tight font-semibold lg:text-2xl">
+          <span className="block font-display text-xl leading-tight font-semibold lg:text-2xl 2xl:text-3xl">
             {title}
           </span>
-          {text && <span className="mt-0.5 block text-pretty">{text}</span>}
+          {text && (
+            <span className="mt-0.5 block text-pretty 2xl:text-lg">{text}</span>
+          )}
         </span>
       </Link>
     </li>

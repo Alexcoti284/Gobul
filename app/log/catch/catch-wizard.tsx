@@ -230,7 +230,9 @@ function Steps({
       <main
         className={cn(
           "mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-6 lg:py-8",
-          step === "species" && "lg:max-w-5xl lg:px-10",
+          step === "species"
+            ? "lg:max-w-page lg:px-10"
+            : "lg:max-w-3xl lg:justify-center lg:pb-16",
         )}
       >
         {error && <Alert className="mb-5">{t(`errors.${error}`)}</Alert>}
