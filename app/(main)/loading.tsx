@@ -11,7 +11,7 @@ const hosts: Record<string, Who> = {
   people: "gavina",
   ranking: "gavina",
   trips: "rumbo",
-  spots: "rumbo",
+  spots: "candil",
   gear: "rumbo",
   rewards: "cranc",
   settings: "cranc",

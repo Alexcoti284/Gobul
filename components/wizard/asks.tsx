@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
 import { Character } from "@/components/character";
+import type { Who } from "@/data/characters";
 
 type AsksProps = {
-  who?: "gobul" | "rumbo";
+  who?: Who;
   // Whoever asks nods each time this changes to something.
   answer?: string;
   children: ReactNode;
