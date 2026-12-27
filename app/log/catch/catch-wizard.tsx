@@ -22,6 +22,7 @@ import { Pill, PillGroup } from "@/components/pill";
 import { Switch } from "@/components/switch";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { DateTimeInput } from "@/components/ui/date-time";
 import { Asks } from "@/components/wizard/asks";
 import { ExitDialog } from "@/components/wizard/exit-dialog";
 import { WizardFooter } from "@/components/wizard/footer";
@@ -398,17 +399,21 @@ function Steps({
                 </>
               )}
               {!draft.isNow && (
-                <label className="block font-extrabold">
-                  {t("catchWizard.dateLabel")}
-                  <input
-                    type="datetime-local"
+                <div>
+                  <label
+                    htmlFor="caughtAt"
+                    className="mb-1.5 block font-extrabold"
+                  >
+                    {t("catchWizard.dateLabel")}
+                  </label>
+                  <DateTimeInput
+                    id="caughtAt"
                     value={draft.caughtAt}
                     onChange={(event) =>
                       change({ caughtAt: event.target.value })
                     }
-                    className={`${inputClass} mt-1.5`}
                   />
-                </label>
+                </div>
               )}
             </div>
           </Screen>

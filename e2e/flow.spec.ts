@@ -139,6 +139,18 @@ test("from signing up to completing a catch days later, keeping the spot secret"
   await expect(
     page.getByRole("button", { name: /^Peso.*0,935 kg/ }),
   ).toBeVisible();
+
+  // Escape closes the calendar, and only then what is being edited.
+  await page.getByRole("button", { name: /^Fecha/ }).click();
+  await dialog.getByRole("button", { name: "Abrir el calendario" }).click();
+  const calendar = dialog.getByRole("button", { name: "Listo" });
+  await expect(calendar).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(calendar).toBeHidden();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+
   await page.goto("/bestiary/dicentrarchus-labrax");
   await expect(fact(page, "Récord de peso")).toHaveText("0,935 kg");
   await expect(fact(page, "Peso medio")).toContainText("0,935 kg");
@@ -159,6 +171,31 @@ test("from signing up to completing a catch days later, keeping the spot secret"
 
   await deleteAccount(visitor);
   await visitor.context().close();
+  await deleteAccount(page);
+  checkConsole();
+});
+
+test("chooses the start of a past trip in the calendar", async ({ page }) => {
+  const checkConsole = failOnConsoleErrors(page);
+  await signUp(page);
+  await page.goto("/log/past-trip");
+  await page.getByRole("button", { name: "Abrir el calendario" }).click();
+  await expect(
+    page.getByRole("button", { name: "Mes siguiente" }),
+  ).toBeDisabled();
+  await page.getByRole("button", { name: "Mes anterior" }).click();
+  await page.getByRole("button", { name: /\b10 de / }).click();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await page.getByRole("combobox", { name: /^Hora/ }).selectOption("07");
+  await page.getByRole("combobox", { name: /^Minutos/ }).selectOption("30");
+  await page.getByRole("button", { name: "Listo" }).click();
+  await expect(page.getByLabel("Empezó")).toHaveValue(/-11T07:30$/);
+
+  await page.getByLabel("Horas").fill("3");
+  await page.getByRole("button", { name: "Guardar salida" }).click();
+  await page.waitForURL(/\/trips\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("main")).toContainText(/\b11 de .*7:30/);
   await deleteAccount(page);
   checkConsole();
 });

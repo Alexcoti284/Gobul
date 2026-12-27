@@ -24,6 +24,25 @@ type DialogContentProps = {
   children: ReactNode;
 };
 
+/** As a ref. While a list or a calendar is open in the dialog, Escape, the wheel
+ *  and what is pressed outside are for it: the dialog does not get to know. */
+function letWhatIsOnTop(element: HTMLElement | null) {
+  const closed = new AbortController();
+  for (const type of ["keydown", "wheel", "pointerdown"]) {
+    window.addEventListener(
+      type,
+      (event) => {
+        if (event instanceof KeyboardEvent && event.key !== "Escape") return;
+        if (element?.querySelector(":is(:popover-open, select:open)")) {
+          event.stopPropagation();
+        }
+      },
+      { capture: true, passive: true, signal: closed.signal },
+    );
+  }
+  return () => closed.abort();
+}
+
 export function DialogContent({
   title,
   description,
@@ -75,7 +94,9 @@ export function DialogContent({
             {description}
           </DialogPrimitive.Description>
         )}
-        <div className="mt-5">{children}</div>
+        <div ref={letWhatIsOnTop} className="mt-5">
+          {children}
+        </div>
         <DialogPrimitive.Close
           aria-label={t("close")}
           className="absolute top-4 right-4 flex size-11 cursor-pointer items-center justify-center rounded-full text-soft hover:bg-mist"

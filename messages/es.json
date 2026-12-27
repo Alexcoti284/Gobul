@@ -889,5 +889,14 @@
     "fishText": "Cada especie nueva que captures aparece aquí.",
     "save": "Guardar imagen",
     "saved": "Hecho. Te reconozco igual."
+  },
+  "calendar": {
+    "open": "Abrir el calendario",
+    "previous": "Mes anterior",
+    "next": "Mes siguiente",
+    "hour": "Hora",
+    "minute": "Minutos",
+    "now": "Ahora",
+    "done": "Listo"
   }
 }

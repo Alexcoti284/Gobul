@@ -41,6 +41,16 @@
   }
 }
 
+/* With a mouse, a date is chosen in our own calendar, wherever the one of the
+   browser can be taken away. */
+@custom-variant own-calendar {
+  @media (pointer: fine) {
+    @supports selector(::-webkit-calendar-picker-indicator) {
+      @slot;
+    }
+  }
+}
+
 /* "inline" writes the colours where they are used, so that a part of the page
    with its own data-theme takes the ones of that theme. For the same reason, use
    --theme(--color-…) here and in classes, not var(). */
@@ -710,6 +720,19 @@
   }
 }
 
+/* What opens under a button, or over it when there is no room. A browser that
+   cannot place it leaves it in the middle of the window. */
+@utility drop-down {
+  margin: auto;
+
+  @supports (position-area: end) {
+    inset: auto;
+    margin: 0.5rem 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+  }
+}
+
 /* Under the mouse the line is drawn again and again, as those of the cast. */
 @keyframes redraw {
   33% {
@@ -832,6 +855,54 @@ html .leaflet-container {
     padding-right: 2.75rem !important;
     background: --theme(--color-card) no-repeat right 1rem center / 1rem
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23708c9a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  }
+  /* The list too, where it can be drawn. Phones keep theirs, made for fingers. */
+  @media (pointer: fine) {
+    @supports (appearance: base-select) {
+      select,
+      ::picker(select) {
+        appearance: base-select;
+      }
+      select {
+        align-items: center;
+        cursor: pointer;
+      }
+      ::picker-icon {
+        display: none; /* the arrow is already in the background */
+      }
+      ::picker(select) {
+        /* Under the select, or over it if it does not fit. */
+        position-try-order: normal;
+        max-height: min(18rem, 42dvh);
+        margin-block: 0.375rem;
+        padding: 0.375rem;
+        border: 2.5px solid --theme(--color-pen);
+        border-radius: var(--radius-sheet);
+        background: --theme(--color-card);
+        color: --theme(--color-ink);
+      }
+      option {
+        min-height: 2.5rem;
+        scroll-margin-block: 2.5rem;
+        padding-inline: 0.75rem;
+        border-radius: 0.75rem;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+          background: --theme(--color-mist);
+          outline: none;
+        }
+        &:checked {
+          background: --theme(--color-teal);
+          color: --theme(--color-deep);
+        }
+        &::checkmark {
+          order: 1;
+          margin-inline-start: auto;
+        }
+      }
+    }
   }
   ::selection {
     background: --theme(--color-teal-2);
