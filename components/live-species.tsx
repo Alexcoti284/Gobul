@@ -8,7 +8,7 @@ import { prefersStill } from "@/lib/motion";
 import { dash, swim } from "./cast/swim";
 import type { Move } from "./ink/move";
 import { bringToLife, type Puppet } from "./ink/puppet";
-import { SpeciesArt } from "./species-art";
+import { artOf, SpeciesArt } from "./species-art";
 
 function* live(first = swim): Generator<Move, never> {
   yield first;
@@ -35,7 +35,7 @@ export function LiveSpecies({
   useEffect(() => {
     if (prefersStill()) return;
     const request = new AbortController();
-    fetch(`/species/${id}.svg`, request)
+    fetch(artOf(id), request)
       .then((response) => response.text())
       .then((file) => setLines(file.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")))
       .catch(() => {}); // the picture stays
