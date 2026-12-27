@@ -13,7 +13,7 @@ const itemClass =
 const activeClass = "text-ink [&>svg]:bg-teal-1";
 
 type BottomNavProps = {
-  user: CurrentUser;
+  user: Pick<CurrentUser, "username" | "name" | "avatar">;
   trip: { id: string; startedAt: Date } | null;
   chests: number;
 };
@@ -60,11 +60,7 @@ export function BottomNav({ user, trip, chests }: BottomNavProps) {
           {after}
           <li>
             <MoreMenu
-              user={{
-                username: user.username,
-                name: user.name,
-                avatar: user.avatar,
-              }}
+              user={user}
               chests={chests}
               className={itemClass}
               activeClassName={activeClass}

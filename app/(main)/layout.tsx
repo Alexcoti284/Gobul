@@ -12,11 +12,13 @@ export default async function MainLayout({
 }: {
   children: ReactNode;
 }) {
-  const user = await requireUser();
+  // The menu gets to the browser, so it carries nothing it does not show.
+  const { id, username, name, avatar } = await requireUser();
+  const user = { username, name, avatar };
   const t = await getTranslations("nav");
   const [trip, { waiting }] = await Promise.all([
-    getActiveTrip(user.id),
-    getChests(user.id, await getTimeZone()),
+    getActiveTrip(id),
+    getChests(id, await getTimeZone()),
   ]);
 
   return (

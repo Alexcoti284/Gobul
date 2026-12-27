@@ -12,7 +12,7 @@ import { navGroups } from "@/config/nav";
 import type { CurrentUser } from "@/lib/auth";
 
 type SidebarProps = {
-  user: CurrentUser;
+  user: Pick<CurrentUser, "username" | "name" | "avatar">;
   trip: { id: string; startedAt: Date } | null;
   chests: number; // waiting to be opened
 };
