@@ -124,7 +124,8 @@
     "login": "Entrar",
     "logout": "Cerrar sesión",
     "haveAccount": "¿Ya tienes cuenta? <link>Entra</link>",
-    "noAccount": "¿Aún no tienes cuenta? <link>Créala</link>"
+    "noAccount": "¿Aún no tienes cuenta? <link>Créala</link>",
+    "showPassword": "Mostrar la contraseña"
   },
   "settings": {
     "motion": "Personajes animados",
@@ -146,7 +147,13 @@
     "deleteConfirm": "Escribe tu contraseña para confirmar",
     "deleteAction": "Borrar para siempre",
     "save": "Guardar perfil",
-    "about": "Sobre la app"
+    "about": "Sobre la app",
+    "changePassword": "Cambiar la contraseña",
+    "changePasswordText": "En los demás dispositivos habrá que volver a entrar.",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Contraseña nueva",
+    "savePassword": "Guardar contraseña",
+    "passwordSaved": "Contraseña cambiada. No me la digas."
   },
   "errors": {
     "unexpected": "Algo ha fallado y no se ha guardado. Prueba otra vez.",
@@ -172,7 +179,8 @@
     "weightInvalid": "Escribe el peso en kg, por ejemplo 1,2. Si no lo sabes, déjalo vacío.",
     "durationInvalid": "La duración va de 1 minuto a 72 horas y no puede acabar en el futuro.",
     "tripActive": "Ya tienes una salida en curso. Termínala antes de empezar otra.",
-    "noChest": "No te queda ningún cofre por abrir."
+    "noChest": "No te queda ningún cofre por abrir.",
+    "demoAccount": "Esta cuenta es de muestra y la usa más gente. No se puede borrar ni cambiar su contraseña."
   },
   "errorPage": {
     "notFoundTitle": "Aquí no se ve nada",

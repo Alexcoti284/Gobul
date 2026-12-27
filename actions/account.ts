@@ -11,6 +11,7 @@ import { users } from "@/db/schema";
 import { isLocale } from "@/i18n/match-locale";
 import { LOCALE_COOKIE } from "@/i18n/request";
 import {
+  changePassword,
   checkLogin,
   deleteAccount,
   register,
@@ -90,6 +91,14 @@ export async function updateProfileAction(data: FormData) {
           : null;
     await updateProfile(user, fields, photo);
     refreshMenu();
+  });
+}
+
+export async function changePasswordAction(data: FormData) {
+  return run(async () => {
+    const user = await requireUser();
+    await changePassword(user.id, Object.fromEntries(data));
+    await logIn(user.id); // this device does not have to ask again
   });
 }
 
