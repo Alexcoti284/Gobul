@@ -19,7 +19,7 @@ export function ChestPanel({ chests }: { chests: Chests }) {
   const isComplete = owned.length === prizes.length;
 
   return (
-    <div className="@container">
+    <div className="@container h-full">
       {waiting > 0 ? (
         <section className="flex h-full flex-col items-center justify-center rounded-sheet border-2 border-deep bg-sun px-5 py-7 text-center text-deep @lg:flex-row @lg:gap-6 @lg:py-4 @lg:pr-8 @lg:text-left">
           <Chest className="mb-4 size-40 @lg:mb-0 @2xl:size-48" />
