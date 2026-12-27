@@ -155,6 +155,19 @@
     "savePassword": "Guardar contraseña",
     "passwordSaved": "Contraseña cambiada. No me la digas."
   },
+  "export": {
+    "title": "Tus datos",
+    "text": "Llévate lo que has apuntado en un archivo CSV, que se abre con cualquier hoja de cálculo.",
+    "catches": "Capturas",
+    "trips": "Salidas",
+    "spots": "Spots",
+    "scientificName": "Nombre científico",
+    "tripStart": "Inicio de la salida",
+    "start": "Inicio",
+    "end": "Fin",
+    "lat": "Latitud",
+    "lng": "Longitud"
+  },
   "errors": {
     "unexpected": "Algo ha fallado y no se ha guardado. Prueba otra vez.",
     "serverDown": "El servidor no responde. Espera un momento y prueba otra vez.",
