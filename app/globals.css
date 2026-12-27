@@ -634,7 +634,7 @@
 
   @media (hover: hover) {
     &:hover {
-      animation: redraw 0.45s step-end infinite;
+      animation: redraw 0.75s step-end infinite;
     }
   }
   &:active:not(:disabled) {
@@ -661,7 +661,7 @@
     @media (hover: hover) {
       &:hover {
         background: --theme(--color-mist);
-        animation: redraw-sheet 0.45s step-end infinite;
+        animation: redraw-sheet 0.75s step-end infinite;
       }
     }
     &:active {
@@ -674,18 +674,18 @@
 /* Under the mouse the line is drawn again and again, as those of the cast. */
 @keyframes redraw {
   33% {
-    border-radius: 14px 18px 15px 17px / 18px 14px 17px 14px;
+    border-radius: 16px 16px 17px 16px / 16px 16px 15px 16px;
   }
   66% {
-    border-radius: 18px 15px 14px 18px / 14px 17px 18px 15px;
+    border-radius: 18px 15px 16px 16px / 15px 17px 16px 15px;
   }
 }
 @keyframes redraw-sheet {
   33% {
-    border-radius: 21px 26px 22px 25px / 26px 20px 25px 21px;
+    border-radius: 23px 22px 25px 22px / 22px 24px 22px 23px;
   }
   66% {
-    border-radius: 26px 22px 20px 26px / 20px 25px 26px 22px;
+    border-radius: 26px 21px 24px 23px / 21px 25px 23px 22px;
   }
 }
 
