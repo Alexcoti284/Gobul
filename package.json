@@ -12,6 +12,7 @@
     "start": "next start",
     "build:measure": "tsx scripts/build-measure.ts",
     "build:species": "tsx scripts/build-species.ts",
+    "build:kit": "tsx scripts/build-kit.tsx",
     "build:icons": "tsx scripts/build-icons.ts",
     "build:share": "tsx scripts/build-share.ts",
     "build:scripts": "tsx scripts/build-scripts.ts",
@@ -28,7 +29,6 @@
     "admin": "tsx --conditions=react-server --env-file-if-exists=.env scripts/admin.ts"
   },
   "dependencies": {
-    "@radix-ui/react-avatar": "^1.3.5",
     "@radix-ui/react-dialog": "^1.3.6",
     "@radix-ui/react-progress": "^1.2.5",
     "@radix-ui/react-slot": "^1.5.4",
