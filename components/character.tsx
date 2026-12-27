@@ -73,8 +73,8 @@ export function Character({
   }, [who, hat, skin]);
 
   useEffect(() => {
-    if (prefersStill()) puppet.current!.hold(moveOf(act));
-    else puppet.current!.play(live(act, then));
+    puppet.current!.play(live(act, then));
+    if (prefersStill()) puppet.current!.hold();
   }, [act, then, take, hat, skin]);
 
   return (

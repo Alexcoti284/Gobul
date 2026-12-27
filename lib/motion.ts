@@ -1,5 +1,9 @@
-/** Whether to keep still: it is asked for in the settings, of the device or of
- *  the app. */
+const device =
+  typeof window === "undefined"
+    ? undefined
+    : matchMedia("(prefers-reduced-motion: reduce)");
+
+/** Whether to keep still: it can be asked for in the device or in the settings
+ *  of the app. */
 export const prefersStill = () =>
-  document.documentElement.dataset.motion === "still" ||
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
+  !!device?.matches || document.documentElement.dataset.motion === "still";

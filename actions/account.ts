@@ -19,7 +19,7 @@ import {
 import { refreshMenu, run } from "@/lib/action";
 import { getCurrentUser, logIn, logOut, requireUser } from "@/lib/auth";
 import { flash } from "@/lib/flash";
-import { isTheme, THEME_COOKIE } from "@/lib/theme";
+import { isTheme, STILL_COOKIE, THEME_COOKIE } from "@/lib/theme";
 
 const preference = {
   path: "/",
@@ -70,6 +70,12 @@ export async function setLocaleAction(locale: Locale) {
 
 export async function setThemeAction(theme: Theme) {
   if (isTheme(theme)) (await cookies()).set(THEME_COOKIE, theme, preference);
+}
+
+export async function setMotionAction(isStill: boolean) {
+  const store = await cookies();
+  if (isStill) store.set(STILL_COOKIE, "1", preference);
+  else store.delete(STILL_COOKIE);
 }
 
 export async function updateProfileAction(data: FormData) {
